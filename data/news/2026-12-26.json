@@ -100,5 +100,297 @@
    "origin": "BBC"
   },
   "story": "a9841ec2a107"
+ },
+ {
+  "id": "288244fec060",
+  "title": "Air attack kills two at Yemen fuel port",
+  "summary": "Saudi-led coalition says it destroyed a Houthi drone bound for Riyadh as thousands of families flee fighting in Taiz.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/air-attack-kills-two-at-yemen-fuel-port?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798221118,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "288244fec060"
+ },
+ {
+  "id": "5546f00a7b5e",
+  "title": "Stampede at Nigeria Christmas charity event kills 19",
+  "summary": "Amnesty Nigeria calls for investigation into deadly charity stampede amid growing poverty and food insecurity.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/stampede-at-nigeria-christmas-charity-event-kills-19?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798221432,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5546f00a7b5e"
+ },
+ {
+  "id": "b6cb09f44093",
+  "title": "Bitcoin went mainstream, but can it stay revolutionary?",
+  "summary": "As Wall Street embraces Bitcoin, its growing institutional adoption raises questions about its original promise of financial freedom, individual sovereignty and decentralization.",
+  "link": "https://cointelegraph.com/magazine/bitcoin-went-mainstream-but-can-it-stay-revolutionary?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798221600,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "b6cb09f44093"
+ },
+ {
+  "id": "22282baa35f4",
+  "title": "The 10 Most-Hyped Crypto Projects of 2026",
+  "summary": "Crypto traders spent part of 2026 betting on oil, Wall Street got into prediction markets, and Robinhood built a blockchain for stocks that quickly became a playground for meme coins.",
+  "link": "https://decrypt.co/385405/10-most-hyped-crypto-projects-2026",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798221662,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "22282baa35f4"
+ },
+ {
+  "id": "cc84f6972616",
+  "title": "How is Iran exporting oil despite the US naval blockade?",
+  "summary": "US asserts naval blockade halts Iran's crude exports, while Tehran explores unofficial routes and diversifies exports.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/how-is-iran-exporting-oil-despite-the-us-naval-blockade?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798222700,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "cc84f6972616"
+ },
+ {
+  "id": "bbaafaef3fe1",
+  "title": "Al Jazeera ‘strongly condemns’ Pakistan move to close its Islamabad bureau",
+  "summary": "Authorities had previously tightened controls for international media outlets.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/al-jazeera-condemns-pakistan-decision-to-close-its-islamabad-bureau?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798222988,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bbaafaef3fe1"
+ },
+ {
+  "id": "884452df50fa",
+  "title": "Jerusalem Daily: 74-year-old Palestinian woman assaulted at Israeli base",
+  "summary": "Jerusalem Daily: 74-year-old Palestinian woman assaulted at Israeli base",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/jerusalem-daily-74-year-old-palestinian-woman-assaulted-at-israeli-base?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798224331,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "884452df50fa"
+ },
+ {
+  "id": "1f10d089f23d",
+  "title": "Crypto’s 12 biggest stories of 2026: From bitcoin’s bear market to Strategy’s BTC sales, tokenized stocks and the $6.3 billion Binance hack",
+  "summary": "This Christmas, we look back at 12 of the biggest stories that defined the crypto industry in 2026, from bitcoin's downturn to record hacks.",
+  "link": "https://www.theblock.co/news/markets/2026-12-25-cryptos-12-biggest-stories-of-2026-from-bitcoins-bear-market-to-strategys-btc-sales-tokenized-stocks-and-the-6-3-billion-binance-hack-447061",
+  "source": "The Block",
+  "official": false,
+  "time": 1798225262,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "BTC": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "1f10d089f23d"
+ },
+ {
+  "id": "79ff92081732",
+  "title": "Trump says ‘MERRY CHRISTMAS’ while railing against criminals, immigration",
+  "summary": "US president touted his administration’s record on crime and deportations while downplaying Republicans’ midterm losses.",
+  "link": "https://www.aljazeera.com/economy/2026/12/25/trump-says-merry-christmas-while-railing-against-criminals-immigration?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798225963,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "79ff92081732"
+ },
+ {
+  "id": "b272c688e6da",
+  "title": "Israeli strikes leave widespread destruction across Gaza",
+  "summary": "Israeli strikes leave widespread destruction across Gaza",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/israeli-strikes-leave-widespread-destruction-across-gaza?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798226144,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b272c688e6da"
+ },
+ {
+  "id": "adf1cb58297a",
+  "title": "Pakistan shuts Al Jazeera bureau in Islamabad",
+  "summary": "CCTV captures security officials taking part in the closure of Al Jazeera’s Islamabad bureau.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/pakistan-shuts-al-jazeera-bureau-in-islamabad?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798227943,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bbaafaef3fe1"
+ },
+ {
+  "id": "fee18934692d",
+  "title": "My daughter, 39, earns $115,000, lives rent-free — and has $30,000 for retirement. Is it too late to catch up?",
+  "summary": "“Her employer does not offer any retirement plan.”",
+  "link": "https://www.marketwatch.com/story/she-has-no-plans-for-marriage-my-daughter-39-earns-115-000-lives-rent-free-but-only-has-30-000-for-retirement-what-should-she-do-923c358a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798229520,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "fee18934692d"
+ },
+ {
+  "id": "4abbb2d62de3",
+  "title": "As Trump again threatens Iran, what are the war’s prospects in 2027?",
+  "summary": "A likely breakthrough in diplomacy and more negative impacts on global energy trade are some of the predictions.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/as-trump-again-threatens-iran-what-are-the-wars-prospects-in-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798229572,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4abbb2d62de3"
+ },
+ {
+  "id": "e68edf392e61",
+  "title": "Ukrainians fear renewed attacks as Christmas ceasefire ends",
+  "summary": "Christmas brought a brief US-brokered pause in fighting in Ukraine’s major cities.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ukrainians-fear-renewed-attacks-as-christmas-ceasefire-ends?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798229918,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e68edf392e61"
  }
 ]

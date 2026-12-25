@@ -146,6 +146,21 @@
    ],
    "engine": "local",
    "time": 1798212735
+  },
+  "1f10d089f23d": {
+   "what_happened": "The Block published a list of the top crypto stories for 2026.",
+   "already_known": "The headline mentions a $6.3 billion Binance hack. This event is already priced in.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "No reason to expect a price increase.",
+   "case_down": "No reason to expect a price decrease.",
+   "would_prove_wrong": "A new, unannounced hack or regulatory action could move prices.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "1f10d089f23d"
+   ],
+   "engine": "local",
+   "time": 1798230619
   }
  },
  "alerts": [],
@@ -155,7 +170,7 @@
  },
  "tried": {},
  "calendar": {
-  "fetched": 1798205709,
+  "fetched": 1798230584,
   "events": [
    {
     "time": 1797813000,
@@ -951,7 +966,9 @@
    "token": 1798216588,
    "stock": 1798216588,
    "exchange": 1798219543,
-   "infra": 1798219543
+   "infra": 1798219543,
+   "depin": 1798230639,
+   "storage": 1798230639
   },
   "coins": {
    "ai": [
@@ -5256,7 +5273,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6334,7 +6351,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "0G",
@@ -7446,7 +7463,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8536,7 +8553,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "0G",
@@ -12666,7 +12683,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "0G",
@@ -17182,7 +17199,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798219543,
+   "at": 1798230639,
    "source": "own",
    "known": [
     "0G",
@@ -20581,7 +20598,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798199743
+   "tried": 1798210839
   }
  }
 }

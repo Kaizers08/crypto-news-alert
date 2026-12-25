@@ -1,0 +1,31 @@
+[
+ {
+  "id": "1f10d089f23d-BTC",
+  "story": "1f10d089f23d",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.43,
+  "group": "hack|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798230639,
+  "news_time": 1798225262,
+  "due": 1798317039,
+  "entry": 49324.89,
+  "result": null
+ }
+]
