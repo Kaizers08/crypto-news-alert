@@ -66,7 +66,7 @@ const SPANS = { "1m": ["1 min", "1m", 90, 60, "90 minutes"], "5m": ["5 min", "5m
   "4h": ["4 hours", "4h", 90, 14400, "15 days"], "1d": ["1 day", "1d", 90, 86400, "90 days"], "1w": ["1 week", "1w", 52, 604800, "1 year"], days: ["Day by day", "15m", 288, 900, "today"] };
 const ORDERS = [["strong", "Strongest"], ["weak", "Weakest"], ["volume", "Most traded"], ["new", "New coins"]], SIZES = [["40", "Top 40"], ["100", "Top 100"], ["all", "All coins"]], LOOKS = [["color", "All colors"], ["ends", "Strongest and weakest"]];
 const MIN_VOLUME = 1e6;
-const sp = { root: null, span: "15m", size: "40", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
+const sp = { root: null, span: "15m", size: "40", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
 const money = (x) => `$${x >= 1e9 ? `${(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`}`;
 const nameOf = (s) => (app.live.names[s] && app.live.names[s] !== s ? app.live.names[s] : "");
 const tradable = () => [...live.coins].filter(([s, c]) => c.p && c.o && c.q > 0 && !app.live.exclude.includes(s));
@@ -129,31 +129,33 @@ const button = (options, current, pick, label) => h("div", { class: "chips", rol
   pick(id);
 } }, text)));
 
+const tool = (text, onclick, label) => h("button", { type: "button", onclick, "aria-label": label }, text);
 const COLUMNS = [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta" };
 function spaghetti() {
   const e = sp.el = { status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), problem: h("p", { class: "note", hidden: true }), svg: h("svg", { role: "img", "aria-label": "Price change of every charted coin. The table has the same numbers." }), tip: h("div", { class: "tip", hidden: true }), back: h("g", {}), front: h("g", {}),
-    summary: h("p", {}), note: h("p", { class: "small muted" }), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
+    summary: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
     more: h("button", { type: "button", class: "more", onclick: () => { sp.limit += 50; sp.sorted = 0; paint(); } }, "Show 50 more") };
   e.svg.append(e.back, e.front);
-  const box = h("div", { class: "chart" }, e.svg, e.tip);
-  const move = (ev) => { const b = e.svg.getBoundingClientRect(); sp.hover = [ev.clientX - b.left, ev.clientY - b.top]; paintFront(); };
-  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
-  box.addEventListener("pointerleave", () => { sp.hover = null; paintFront(); });
-  e.svg.addEventListener("click", () => { if (sp.near) pick(sp.near, true); });
+  const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": "Chart. Use plus and minus to zoom, arrow keys to move, 0 to reset." }, e.svg, e.tip);
+  gestures(box, e.svg);
   const heads = COLUMNS.map(([k, t]) => h("th", { scope: "col", "data-k": k }, h("button", { type: "button", onclick: () => { sp.sort = [k, sp.sort[0] === k ? -sp.sort[1] : k === "s" ? 1 : -1]; mark(); sp.sorted = 0; paint(); } }, t, SPOKEN[k] && h("span", { class: "sr" }, ` ${SPOKEN[k]}`))));
   const mark = () => heads.forEach((th) => (th.dataset.k === sp.sort[0] ? th.setAttribute("aria-sort", sp.sort[1] > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
   mark();
   const r = app.radar.rising;
   sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary,
-    button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; series(); }, "Timeframe"),
-    h("div", { class: "options" }, button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors")),
-    h("div", { class: "spag" }, h("div", { class: "panel" }, box, e.note), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body))), e.detail,
+    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" },
+      button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
+      button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
+      h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
+        h("button", { type: "button", "aria-pressed": String(sp.table), onclick: (ev) => { sp.table = !sp.table; ev.currentTarget.setAttribute("aria-pressed", String(sp.table)); e.stage.classList.toggle("wide-only", !sp.table); redraw(); } }, "Table"), e.full = tool("Full screen", () => big(!sp.big)))),
+      h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail,
     h("details", {}, h("summary", {}, "What do Δ, r, RSI and β mean?"), h("dl", {}, [["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
     h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
     h("h2", {}, "All coins, last 24 hours"), e.fresh,
     h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: sp.query, oninput: (ev) => { sp.query = ev.target.value; sp.limit = 30; sp.sorted = 0; paint(); } })),
     button(ORDERS, sp.order, (k) => { sp.order = k; sp.limit = 30; sp.sorted = 0; paint(); }, "Order"), e.count, e.all, e.more);
+  e.stage.classList.toggle("wide-only", !sp.table);
   start();
   return sp.root;
 }
@@ -258,60 +260,172 @@ function coinRow(s) {
   return li;
 }
 
+/* Time window. No view means the whole period; end null means it follows the live price. */
+function windowNow() {
+  const now = Date.now() / 1000, first = Math.min(...sp.rows.map((r) => r.points[0][0])), v = sp.view;
+  return v ? { first, now, t1: v.end ?? now, t0: (v.end ?? now) - v.width } : { first, now, t0: first, t1: now };
+}
+function setWindow(t0, t1) {
+  const { first, now } = windowNow(), width = Math.max(SPANS[sp.span][3] * 5, t1 - t0);
+  const end = Math.max(first + width, Math.min(now, t1));
+  sp.view = width >= (now - first) * 0.995 ? null : { width, end: end >= now - 1 ? null : end };
+  redraw();
+}
+function zoom(f, at) {
+  if (!sp.scale) return;
+  const { t0, t1 } = windowNow(), c = at ?? t1;
+  setWindow(c - (c - t0) * f, c + (t1 - c) * f);
+}
+function zoomY(f, at) {
+  if (!sp.scale) return;
+  const { lo, hi } = sp.scale, c = at ?? (lo + hi) / 2;
+  sp.range = [c - (c - lo) * f, c + (hi - c) * f];
+  redraw();
+}
+let frame = 0;
+function redraw() {
+  if (!frame) frame = requestAnimationFrame(() => { frame = 0; if (sp.root && sp.root.isConnected && sp.rows) { paintBack(); paintFront(); } });
+}
+addEventListener("resize", redraw);
+
+/* Drag moves, wheel or pinch zooms, a tap follows a coin, a double tap resets. The scale on the right zooms up and down. */
+function gestures(box, svg) {
+  const down = new Map();
+  let moved = 0, pinch = 0;
+  const at = (e) => { const b = svg.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+  const time = (x) => sp.scale.t0 + ((x - sp.scale.L) / (sp.scale.X1 - sp.scale.L)) * (sp.scale.t1 - sp.scale.t0), level = (y) => sp.scale.hi - ((y - sp.scale.T) / sp.scale.plot) * (sp.scale.hi - sp.scale.lo);
+  box.addEventListener("pointerdown", (e) => { if (e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, at(e)); pinch = 0; sp.hover = at(e); paintFront(); });
+  box.addEventListener("pointermove", (e) => {
+    const p = at(e), old = down.get(e.pointerId), s = sp.scale;
+    sp.hover = p;
+    if (!old || !s) return paintFront();
+    const dx = p[0] - old[0], dy = p[1] - old[1];
+    moved += Math.abs(dx) + Math.abs(dy);
+    down.set(e.pointerId, p);
+    if (moved < 6) return paintFront();
+    if (!box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId);
+    if (down.size === 2) {
+      const [a, b] = [...down.values()], gap = Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1]));
+      if (pinch) zoom(pinch / gap, time(Math.min(s.X1, (a[0] + b[0]) / 2)));
+      pinch = gap;
+    } else if (old[0] > s.X1) zoomY(Math.exp(dy / 200));
+    else {
+      const shift = (dx / (s.X1 - s.L)) * (s.t1 - s.t0);
+      if (sp.range) { const up = (dy / s.plot) * (s.hi - s.lo); sp.range = [s.lo + up, s.hi + up]; }
+      if (sp.view) setWindow(s.t0 - shift, s.t1 - shift); else redraw();
+    }
+  });
+  const up = (e) => { down.delete(e.pointerId); pinch = 0; };
+  box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+  box.addEventListener("pointerleave", () => { if (!down.size) { sp.hover = null; paintFront(); } });
+  svg.addEventListener("click", () => { if (moved < 6 && sp.near) pick(sp.near, true); });
+  svg.addEventListener("dblclick", reset);
+  box.addEventListener("wheel", (e) => {
+    const s = sp.scale, p = at(e);
+    if (!s || e.ctrlKey && !e.deltaY) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (!sp.view) return; e.preventDefault(); const d = (e.deltaX / (s.X1 - s.L)) * (s.t1 - s.t0); return setWindow(s.t0 + d, s.t1 + d); }
+    if (p[0] > s.X1) { e.preventDefault(); return zoomY(Math.exp(e.deltaY / 600), level(p[1])); }
+    if (e.deltaY > 0 && !sp.view && !sp.big) return; // Fully zoomed out: let the page scroll.
+    e.preventDefault();
+    zoom(Math.exp(e.deltaY / 500), time(p[0]));
+  }, { passive: false });
+  box.addEventListener("keydown", (e) => {
+    const s = sp.scale, d = s && (s.t1 - s.t0) / 10, act = { ArrowLeft: () => sp.view && setWindow(s.t0 - d, s.t1 - d), ArrowRight: () => sp.view && setWindow(s.t0 + d, s.t1 + d), "+": () => zoom(0.7), "=": () => zoom(0.7), "-": () => zoom(1.4), 0: reset }[e.key];
+    if (s && act) { e.preventDefault(); act(); }
+  });
+}
+function reset() { sp.view = sp.range = null; redraw(); }
+/* Fills the screen. iPhones cannot do that for a page part, so there it covers the app instead. */
+function big(on) {
+  const stage = sp.el.stage;
+  sp.big = on;
+  stage.classList.toggle("big", on);
+  document.documentElement.classList.toggle("locked", on);
+  sp.el.full.textContent = on ? "Exit full screen" : "Full screen";
+  if (on && stage.requestFullscreen) stage.requestFullscreen().then(redraw, () => {});
+  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  redraw();
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sp.big) big(false); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && sp.big) big(false); });
+addEventListener("hashchange", () => { if (sp.big) big(false); });
+
+const TIMES = [60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 172800, 604800, 1209600, 2592000, 5184000];
 function paintBack() {
-  const e = sp.el, rows = sp.rows, W = Math.max(270, e.svg.parentNode.clientWidth || 300), small = W < 560, H = small ? 420 : 560, L = 2, T = 10, B = 24, TAG = small ? 62 : 82, BARS = small ? 34 : 110, R = TAG + BARS + 12;
+  const e = sp.el, rows = sp.rows, W = Math.max(270, e.svg.parentNode.clientWidth || 300), small = W < 640;
+  const H = Math.round(sp.big ? Math.max(200, innerHeight - e.svg.parentNode.getBoundingClientRect().top - 10) : small ? Math.max(420, Math.min(560, innerHeight * 0.62)) : Math.max(460, Math.min(1100, innerHeight - e.svg.parentNode.getBoundingClientRect().top - scrollY - 22)));
+  const L = 2, T = 10, B = 26, TAG = small ? 62 : 92, BARS = small ? 0 : Math.min(150, W * 0.09), AXIS = small ? 0 : 58, X1 = W - TAG - 10 - (BARS && BARS + 12) - AXIS, plot = H - T - B;
   e.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  e.stage.style.setProperty("--h", `${H}px`);
   sp.scale = null;
   if (rows.length < 2) { e.note.textContent = sp.problem ? "" : "Loading the chart…"; return e.back.replaceChildren(); }
-  const t1 = Date.now() / 1000, t0 = Math.min(...rows.map((r) => r.points[0][0]));
+  const { t0, t1, now } = windowNow(), live1 = t1 >= now - 1;
+  /* Only the part in view sets the scale. */
+  const shown = rows.map((r, i) => {
+    let a = r.points.findIndex((p) => p[0] >= t0), b = live1 ? r.points.length - 1 : r.points.findLastIndex((p) => p[0] <= t1);
+    if (a < 0 || b < 0) return null;
+    const inside = r.points.slice(a, b + 1), values = inside.map((p) => p[1]);
+    return { r, i, v: r.points[b][1], points: r.points.slice(Math.max(0, a - 1), b + 2), max: Math.max(...values), min: Math.min(...values) };
+  }).filter((x) => x && Number.isFinite(x.max)).sort((a, b) => b.v - a.v);
+  if (shown.length < 2) return e.back.replaceChildren();
   /* One coin that doubled would flatten all the others, so far outliers run off the chart and are named below it. */
-  const tops = rows.map((r) => Math.max(...r.points.map((p) => p[1]))).sort((a, b) => b - a), lows = rows.map((r) => Math.min(...r.points.map((p) => p[1]))).sort((a, b) => a - b), k = Math.min(Math.max(3, Math.floor(rows.length * 0.04)), rows.length - 1);
+  const tops = shown.map((r) => r.max).sort((a, b) => b - a), lows = shown.map((r) => r.min).sort((a, b) => a - b), k = Math.min(Math.max(3, Math.floor(shown.length * 0.04)), shown.length - 1);
   let hi = Math.min(tops[0], Math.max(tops[k] * 1.6, 0.002)), lo = Math.max(lows[0], Math.min(lows[k] * 1.6, -0.002));
-  const off = rows.filter((r) => r.v > hi * 1.001 || r.v < lo * 1.001), pad = (hi - lo) * 0.04; hi += pad; lo -= pad;
-  const X1 = W - R, x = (t) => L + ((t - t0) / (t1 - t0)) * (X1 - L), y = (v) => T + (1 - (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo)) * (H - T - B);
+  if (hi <= lo) { hi = tops[0]; lo = lows.at(-1); }
+  const pad = (hi - lo) * 0.04 || 0.001; hi += pad; lo -= pad;
+  if (sp.range) [lo, hi] = sp.range;
+  const x = (t) => L + ((t - t0) / (t1 - t0)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot, edge = (v) => Math.min(H - B, Math.max(T, y(v)));
   const path = (pts) => pts.map((p, i) => `${!i || p[2] ? "M" : "L"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
-  sp.scale = { W, H, L, X1, t0, t1, x, y, path };
-  const n = Math.min(5, Math.floor(rows.length / 2)), ends = sp.look === "ends", isEnd = (i) => i < n || i >= rows.length - n, crowd = rows.length > 150;
-  const step = [0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find((s) => (hi - lo) / s <= 7) || 50, ticks = [];
+  sp.scale = { W, H, L, T, B, X1, AXIS, plot, t0, t1, lo, hi, x, y, path };
+  const n = Math.min(5, Math.floor(shown.length / 2)), ends = sp.look === "ends", isEnd = (i) => i < n || i >= shown.length - n, crowd = shown.length > 150;
+  const step = [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find((s) => (hi - lo) / s <= plot / 55) || 50, digits = step < 0.001 ? 2 : step < 0.01 ? 1 : 0, ticks = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 2 ? 0 : v);
-  const format = { hour: "numeric", minute: "2-digit" }, date = { month: "short", day: "numeric" }, long = t1 - t0 > 100000;
+  const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 110)) || 7776000, zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
+  for (let t = Math.ceil((t0 - zone) / every) * every + zone; t < t1; t += every) if (x(t) > 24 && x(t) < X1 - 45) times.push(t);
+  const clock = (t) => ((t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, { month: "short", day: "numeric" }));
   /* As many name tags as fit: all of them when possible, otherwise the strongest, the weakest and the big two. */
-  const gap = 15, room = Math.floor((H - T - B) / gap), must = rows.filter((r) => ["BTC", "ETH", sp.picked].includes(r.s)), half = Math.max(1, Math.floor((room - must.length) / 2));
-  const tagged = ends ? rows.filter((r, i) => isEnd(i) || r.s === sp.picked) : rows.length <= room ? rows : rows.filter((r, i) => i < half || i >= rows.length - half || must.includes(r));
-  const tags = tagged.map((r) => ({ r, y: y(r.v), at: 0 }));
+  const gap = 15, room = Math.floor(plot / gap), must = shown.filter((l) => ["BTC", "ETH", sp.picked].includes(l.r.s)), half = Math.max(1, Math.floor((room - must.length) / 2));
+  const tags = (ends ? shown.filter((l, i) => isEnd(i) || l.r.s === sp.picked) : shown.length <= room ? shown : shown.filter((l, i) => i < half || i >= shown.length - half || must.includes(l))).map((l) => ({ s: l.r.s, y: edge(l.v), at: 0 }));
   tags.forEach((l, i) => { l.at = Math.max(T + 7, l.y, i ? tags[i - 1].at + gap : 0); });
   for (let i = tags.length - 1, floor = H - B; i >= 0; i--) { tags[i].at = Math.min(tags[i].at, floor); floor = tags[i].at - gap; }
-  const bins = small ? 10 : 12, counts = Array(bins).fill(0);
-  for (const r of rows) counts[Math.min(bins - 1, Math.floor(((hi - Math.min(hi, Math.max(lo, r.v))) / (hi - lo)) * bins))]++;
-  const most = Math.max(...counts), high = (H - T - B) / bins, X2 = X1 + TAG + 12;
+  const bins = Math.max(8, Math.round(plot / 38)), counts = Array(bins).fill(0), high = plot / bins, X2 = X1 + TAG + 12, XA = W - AXIS + 6, cut = small ? 7 : 11;
+  for (const l of shown) counts[Math.min(bins - 1, Math.floor((edge(l.v) - T) / high))]++;
+  const most = Math.max(...counts);
   e.back.replaceChildren(
-    ...ticks.flatMap((v) => [h("line", { x1: L, x2: X1, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--ink-2)", "stroke-dasharray": v ? null : "3 4" }), h("text", { x: L + 2, y: y(v) - 3 }, pct(v, step < 0.001 ? 2 : step < 0.01 ? 1 : 0))]),
-    ...[0, 0.5, 1].map((f) => h("text", { x: x(t0 + f * (t1 - t0)), y: H - 5, "text-anchor": f === 0 ? "start" : f === 1 ? "end" : "middle" }, f === 1 ? "Now" : when(t0 + f * (t1 - t0), long ? date : format))),
-    h("g", { class: "noodles" }, ...rows.map((r, i) => [r, i]).sort((a, b) => (ends ? isEnd(a[1]) - isEnd(b[1]) : 0)).map(([r, i]) => h("path", { d: path(r.points), fill: "none", stroke: ends && !isEnd(i) ? "var(--axis)" : lineColor(r.s), "stroke-width": ends && isEnd(i) ? 2.5 : ends || crowd ? 1 : 1.6, "stroke-linejoin": "round", opacity: crowd && !(ends && isEnd(i)) ? 0.65 : 1 }))),
-    h("path", { d: path(sp.average), fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "7 5" }),
-    ...tags.flatMap((l) => { const a = l.at; return [h("path", { d: `M${X1 + 1},${l.y.toFixed(1)}L${X1 + 6},${a.toFixed(1)}`, stroke: lineColor(l.r.s), fill: "none" }),
-      h("path", { d: `M${X1 + 5},${a}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, fill: tagColor(l.r.s), stroke: l.r.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: a + 3.8 }, l.r.s.length > (small ? 7 : 10) ? `${l.r.s.slice(0, small ? 6 : 9)}…` : l.r.s)]; }),
-    ...counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(small ? 14 : 18, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 4, y: T + (i + 0.5) * high + 4 }, c)] : [])));
-  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. Tap a line or a coin to follow it.${off.length ? ` Off the chart: ${off.slice(0, 8).map((r) => `${r.s} ${pct(r.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
+    h("clipPath", { id: "plot" }, h("rect", { x: L, y: T, width: X1 - L, height: plot })),
+    ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 7, "text-anchor": "middle" }, clock(t))]),
+    h("text", { x: X1, y: H - 7, "text-anchor": "end" }, live1 ? "Now" : ""),
+    ...ticks.flatMap((v) => [h("line", { x1: L, x2: small ? X1 : W - AXIS, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--ink-2)", "stroke-dasharray": v ? null : "3 4" }), h("text", small ? { x: L + 2, y: y(v) - 3 } : { x: XA, y: y(v) + 4 }, pct(v, digits))]),
+    h("g", { "clip-path": "url(#plot)" },
+      h("g", { class: "noodles" }, shown.map((l, i) => [l, i]).sort((a, b) => (ends ? isEnd(a[1]) - isEnd(b[1]) : 0)).map(([l, i]) => h("path", { d: path(l.points), fill: "none", stroke: ends && !isEnd(i) ? "var(--axis)" : lineColor(l.r.s), "stroke-width": ends && isEnd(i) ? 2.75 : ends || crowd ? 1 : small ? 1.5 : 2, "stroke-linejoin": "round", opacity: crowd && !(ends && isEnd(i)) ? 0.65 : 1 }))),
+      h("path", { d: path(sp.average), fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "7 5" })),
+    ...tags.flatMap((l) => [h("path", { d: `M${X1 + 1},${l.y.toFixed(1)}L${X1 + 6},${l.at.toFixed(1)}`, stroke: lineColor(l.s), fill: "none" }),
+      h("path", { d: `M${X1 + 5},${l.at}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: l.at + 3.8 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
+    ...(BARS ? counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(26, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 5, y: T + (i + 0.5) * high + 4 }, c)] : [])) : []));
+  const off = shown.filter((l) => l.v > hi || l.v < lo);
+  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
 }
-/* The followed line and the tooltip sit on top, so moving a finger never redraws hundreds of lines. */
+/* The followed line, crosshair and tooltip sit on top, so moving a finger never redraws hundreds of lines. */
 function paintFront() {
   const e = sp.el, g = sp.scale, rows = sp.rows || [];
   if (!g) { e.tip.hidden = true; return e.front.replaceChildren(); }
   let near = null;
-  if (sp.hover) {
-    const [hx, hy] = sp.hover, t = g.t0 + ((Math.min(hx, g.X1) - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0);
+  const [hx, hy] = sp.hover || [-1, -1], over = hx >= g.L && hx <= g.X1 && hy >= g.T && hy <= g.H - g.B, t = g.t0 + ((hx - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0);
+  if (over) {
     for (const r of rows) { const p = r.points.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a)), gap = Math.abs(g.y(p[1]) - hy); if (!near || gap < near.gap) near = { r, p, gap }; }
-    if (near.gap > 40) near = null;
+    if (near && near.gap > 40) near = null;
   }
   sp.near = near && near.r.s;
-  const on = rows.filter((r) => r.s === sp.picked || r.s === sp.near);
+  const on = rows.filter((r) => r.s === sp.picked || r.s === sp.near), v = g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo), stamp = when(t), sw = stamp.length * 6.6 + 12, sx = Math.max(g.L, Math.min(g.X1 - sw, hx - sw / 2));
   e.back.classList.toggle("dim", on.length > 0);
-  e.front.replaceChildren(...on.flatMap((r) => [h("path", { d: g.path(r.points), fill: "none", stroke: "var(--surface)", "stroke-width": 7, "stroke-linejoin": "round" }), h("path", { d: g.path(r.points), fill: "none", stroke: lineColor(r.s), "stroke-width": 3.5, "stroke-linejoin": "round" })]),
-    ...(near ? [h("circle", { cx: g.x(near.p[0]), cy: g.y(near.p[1]), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })] : []));
+  e.front.replaceChildren(h("g", { "clip-path": "url(#plot)" }, on.map((r) => [h("path", { d: g.path(r.points), fill: "none", stroke: "var(--surface)", "stroke-width": 7, "stroke-linejoin": "round" }), h("path", { d: g.path(r.points), fill: "none", stroke: lineColor(r.s), "stroke-width": 3.5, "stroke-linejoin": "round" })]),
+    near && h("circle", { cx: g.x(near.p[0]), cy: g.y(near.p[1]), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })),
+    ...(over ? [h("path", { d: `M${hx},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.AXIS ? g.W - g.AXIS : g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
+      h("rect", { x: sx, y: g.H - g.B + 3, width: sw, height: 20, rx: 3, fill: "var(--ink)" }), h("text", { class: "mark", x: sx + 6, y: g.H - g.B + 17 }, stamp),
+      ...(g.AXIS ? [h("rect", { x: g.W - g.AXIS, y: hy - 10, width: g.AXIS, height: 20, rx: 3, fill: "var(--ink)" }), h("text", { class: "mark", x: g.W - g.AXIS + 6, y: hy + 4 }, pct(v, g.hi - g.lo < 0.02 ? 2 : 1))] : [])] : []));
   e.tip.hidden = !near;
   if (near) {
     e.tip.replaceChildren(h("strong", {}, near.r.s), h("div", {}, `${pct(near.p[1], 2)} at ${when(near.p[0])}`));
-    const px = g.x(near.p[0]); e.tip.style.top = `${Math.max(0, g.y(near.p[1]) - 64)}px`; e.tip.style.left = px > g.W / 2 ? "auto" : `${px + 10}px`; e.tip.style.right = px > g.W / 2 ? `${g.W - px + 10}px` : "auto";
+    const px = g.x(near.p[0]), left = px > g.X1 / 2; e.tip.style.top = `${Math.min(g.H - 90, Math.max(0, g.y(near.p[1]) - 64))}px`; e.tip.style.left = left ? "auto" : `${px + 14}px`; e.tip.style.right = left ? `${g.W - px + 14}px` : "auto";
   }
 }

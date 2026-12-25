@@ -6,7 +6,7 @@ let app = null, group = "crypto", grid = "crypto", drawn = 0;
 
 /* Every string from a feed or the AI goes in as text, never as HTML. */
 function h(tag, attrs, ...kids) {
-  const svg = ["svg", "path", "line", "circle", "text", "rect", "g"].includes(tag);
+  const svg = ["svg", "path", "line", "circle", "text", "rect", "g", "clipPath"].includes(tag);
   const el = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === null || v === undefined || v === false) continue;
@@ -298,6 +298,7 @@ async function render(top = false) {
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
   if (id !== drawn) return;
+  document.body.dataset.page = page;
   const old = Date.now() / 1000 - app.updated;
   $("updated").textContent = `Updated ${ago(app.updated)}`;
   view.replaceChildren(...[old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
