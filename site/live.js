@@ -136,8 +136,9 @@ function middle(coins) {
 const hue = (s) => { if (rotating()) { const i = ["BTC", "ETH", "Altcoins", ...cats().map((c) => c.name)].indexOf(s); if (i >= 0) return Math.round((i * 137.5 + 60) % 360); } let n = 7; for (const c of s) n = (n * 31 + c.codePointAt(0)) % 9973; return Math.round((n * 137.5) % 360); };
 const lineColor = (s) => `oklch(var(--line-l) 0.12 ${hue(s)})`, tagColor = (s) => `oklch(0.82 0.1 ${hue(s)})`;
 
+let starts = 0;
 async function start() {
-  const run = ++sp.run;
+  const mine = ++starts;
   try {
     const rows = await get(`${REST}/ticker/24hr?type=MINI`);
     for (const r of rows) {
@@ -148,10 +149,11 @@ async function start() {
     }
     live.full = true; sp.problem = "";
   } catch { sp.problem = "Could not reach Binance. Some networks block it. Try another connection."; }
-  if (run === sp.run) await series();
+  if (mine === starts) await series(); // Also when a button was pressed while the coins were still loading.
 }
 /* Candles for the charted coins, as change since the start of the period. */
 async function series() {
+  if (rotating() && !live.full) return paint(); // Categories need the whole coin list. start() comes back here once it has it.
   const span = sp.span, [, interval, n, step] = SPANS[span], run = ++sp.run, own = inCat(sp.cat), coins = tradable().filter(([s]) => own(s)).sort((a, b) => b[1].q - a[1].q), now = Date.now() / 1000;
   const from = span === "days" ? (Math.floor(now / 86400) - 2) * 86400 : Math.floor(now / step) * step - (n - 1) * step;
   const turn = rotating(), tick0 = Math.floor(now / step), tag = `${sp.mode}|${span}|${sp.set}|${market.ex}|${market.kind}`;
