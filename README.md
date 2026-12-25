@@ -70,3 +70,7 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 - **Presyo:** laging galing sa Binance spot, kaya puwedeng may kaunting pagkakaiba sa presyo ng ibang exchange. Ang mga coin na wala sa Binance spot ay nakalista sa ibaba ng chart, pero walang linya.
 - **Bagong coin:** sa Binance spot, lumalabas agad. Sa ibang exchange, ina-update ang listahan sa bawat takbo ng GitHub.
 - **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
+
+## Category rotation (Spaghetti Chart)
+
+Pindutin ang **Category rotation** para maging isang linya ang bawat category (BTC, ETH, Altcoins, AI, Meme at iba pa). Ipinapakita ng table ang galaw ng presyo, kung lamang ang bumibili o nagbebenta, at kung lumalaki ang bahagi nito sa trading. Hindi nito nakikita kung institusyon ang bumibili. Sa test sa 330 araw, 51% lang ng "moving into" ang nakatalo sa ibang category kinabukasan, kaya pang-obserba lang ito.

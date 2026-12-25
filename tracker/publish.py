@@ -72,7 +72,7 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
         "radar": {"rows": radar_rows[:30], "error": radar_error, "study": {k: v for k, v in load(ROOT / "radar_stats.json", {}).items() if k != "patterns"},
                   "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal"),
                   "rising": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("rising")},
-        "live": {"exclude": cfg["radar"]["exclude_bases"], "names": {s: c["name"] for s, c in state.get("coins", {}).get("info", {}).items()}, "cats": cats, "markets": markets}, "plans": plans,
+        "live": {"exclude": cfg["radar"]["exclude_bases"], "names": {s: c["name"] for s, c in state.get("coins", {}).get("info", {}).items()}, "cats": cats, "markets": markets}, "plans": plans, "rotation": load(ROOT / "rotation_stats.json", None),
         "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": symbols, "grid": grid},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],

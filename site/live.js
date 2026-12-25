@@ -67,7 +67,7 @@ const SPANS = { "1m": ["1 min", "1m", 90, 60, "90 minutes"], "5m": ["5 min", "5m
   "4h": ["4 hours", "4h", 90, 14400, "15 days"], "1d": ["1 day", "1d", 90, 86400, "90 days"], "1w": ["1 week", "1w", 52, 604800, "1 year"], days: ["Day by day", "15m", 288, 900, "today"] };
 const ORDERS = [["strong", "Strongest"], ["weak", "Weakest"], ["volume", "Most traded"], ["new", "New coins"]], SIZES = [["40", "Top 40"], ["100", "Top 100"], ["all", "Show all"]], LOOKS = [["color", "All colors"], ["ends", "Strongest and weakest"]];
 const MIN_VOLUME = 1e6;
-const sp = { root: null, span: "15m", size: "40", cat: "all", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
+const sp = { mode: "coins", set: "main", tag: "", root: null, span: "15m", size: "40", cat: "all", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
 const money = (x) => `$${x >= 1e9 ? `${(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`}`;
 const nameOf = (s) => (app.live.names[s] && app.live.names[s] !== s ? app.live.names[s] : "");
 /* Where the user trades. Prices always come from Binance spot; the other lists say which of those coins the exchange also has. */
@@ -98,13 +98,42 @@ function inCat(id) {
   const own = new Set((cats().find((c) => c.id === id) || { coins: [] }).coins);
   return (s) => own.has(s);
 }
+/* Category rotation: one line per category, made from its most traded coins. BTC, ETH and the altcoins are always there to compare with. */
+const MAIN = ["defi", "rwa", "depin", "exchange"], PER_LINE = 12, ALTS = 40;
+const LINE_SETS = () => [["main", "Main"], ...[...new Set(cats().map((c) => c.group))].filter((g) => g !== "Popular").map((g) => [g, g]), ["all", "All"]];
+const rotating = () => sp.mode === "cats";
+try { if (localStorage.getItem("chart") === "cats") sp.mode = "cats"; } catch { /* Starts with the coins. */ }
+function groups() {
+  const by = tradable().sort((a, b) => b[1].q - a[1].q).map(([s]) => s), stock = inCat("stock"), have = new Set(by);
+  const list = cats().filter((c) => sp.set === "all" || (sp.set === "main" ? c.group === "Popular" || MAIN.includes(c.id) : c.group === sp.set)).map((c) => { const own = new Set(c.coins); return { name: c.name, id: c.id, coins: by.filter((s) => own.has(s)).slice(0, PER_LINE) }; }).filter((g) => g.coins.length > 2);
+  return [...["BTC", "ETH"].filter((s) => have.has(s)).map((s) => ({ name: s, coins: [s] })), { name: "Altcoins", coins: by.filter((s) => s !== "BTC" && s !== "ETH" && !stock(s)).slice(0, ALTS) }, ...list].filter((g) => g.coins.length);
+}
+const mid = (v) => { v.sort((a, b) => a - b); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
+/* Each point is the middle coin of the group at that moment, so one wild coin cannot bend the line. */
+function lines(coins) {
+  const by = new Map(coins.map((r) => [r.s, r])), sizes = new Map();
+  for (const r of coins) if (r.whole) sizes.set(r.points.length, (sizes.get(r.points.length) || 0) + 1);
+  const size = [...sizes].sort((a, b) => b[1] - a[1])[0]?.[0], ok = (r) => r && r.whole && r.points.length === size, sum = (list, a, b, k) => list.reduce((t, r) => t + r.flow.slice(a, b).reduce((x, f) => x + f[k], 0), 0);
+  const all = coins.filter(ok), n = Math.min(...all.map((r) => r.flow.length)), cut = n - Math.floor(n / 4), whole = sum(all, 0, cut, 0), late = sum(all, cut, n, 0);
+  return (sp.groups || []).map((g) => {
+    const m = g.coins.map((s) => by.get(s)).filter(ok);
+    if (!m.length || (g.id && m.length < 3)) return null;
+    const points = m[0].points.map((p, i) => [p[0], mid(m.map((r) => r.points[i][1])), p[2]]), traded = sum(m, 0, n, 0);
+    return { s: g.name, id: g.id, members: m, whole: true, points, v: points.at(-1)[1], n: m.length, net: traded ? (2 * sum(m, 0, n, 1)) / traded - 1 : null, share: n >= 8 && whole && late ? sum(m, cut, n, 0) / late / (sum(m, 0, cut, 0) / whole) - 1 : null };
+  }).filter(Boolean);
+}
+/* Into: rising more than the average line, more buying than selling, and a growing share of all trading. Out of: the average line is ahead and sellers lead. */
+function rotation(rows) {
+  const into = rows.filter((r) => r.v > sp.mean && r.net > 0 && r.share > 0), out = rows.filter((r) => r.v < sp.mean && r.net < 0).reverse(), names = (l) => l.slice(0, 4).map((r) => r.s).join(", ");
+  return into.length || out.length ? `Money looks to be moving into: ${names(into) || "nothing clear"}. Out of: ${names(out) || "nothing clear"}.` : "No clear rotation between categories right now.";
+}
 /* The middle coin's 24-hour change, so one wild coin cannot make a whole category look strong. */
 function middle(coins) {
   const v = coins.map(([, c]) => change24(c)).sort((a, b) => a - b), n = v.length;
   return n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null;
 }
 /* A coin keeps its color in every timeframe. */
-const hue = (s) => { let n = 7; for (const c of s) n = (n * 31 + c.codePointAt(0)) % 9973; return Math.round((n * 137.5) % 360); };
+const hue = (s) => { if (rotating()) { const i = ["BTC", "ETH", "Altcoins", ...cats().map((c) => c.name)].indexOf(s); if (i >= 0) return Math.round((i * 137.5 + 60) % 360); } let n = 7; for (const c of s) n = (n * 31 + c.codePointAt(0)) % 9973; return Math.round((n * 137.5) % 360); };
 const lineColor = (s) => `oklch(var(--line-l) 0.12 ${hue(s)})`, tagColor = (s) => `oklch(0.82 0.1 ${hue(s)})`;
 
 async function start() {
@@ -125,16 +154,20 @@ async function start() {
 async function series() {
   const span = sp.span, [, interval, n, step] = SPANS[span], run = ++sp.run, own = inCat(sp.cat), coins = tradable().filter(([s]) => own(s)).sort((a, b) => b[1].q - a[1].q), now = Date.now() / 1000;
   const from = span === "days" ? (Math.floor(now / 86400) - 2) * 86400 : Math.floor(now / step) * step - (n - 1) * step;
-  const want = new Set(coins.slice(0, sp.size === "all" ? 1000 : +sp.size).map(([s]) => s));
-  for (const [s, c] of coins) if (c.fresh && c.q >= MIN_VOLUME) want.add(s);
-  if (sp.picked) want.add(sp.picked);
+  const turn = rotating(), tick0 = Math.floor(now / step), tag = `${sp.mode}|${span}|${sp.set}|${market.ex}|${market.kind}`;
+  if (turn) sp.groups = groups();
+  const want = new Set(turn ? sp.groups.flatMap((g) => g.coins) : coins.slice(0, sp.size === "all" ? 1000 : +sp.size).map(([s]) => s));
+  if (!turn) { for (const [s, c] of coins) if (c.fresh && c.q >= MIN_VOLUME) want.add(s); if (sp.picked) want.add(sp.picked); }
   // Saved candles are used for one candle or 5 minutes, whichever is longer, so changing the view is quick.
-  const good = (d) => d && Date.now() - d.at < Math.max(step, 300) * 1000, key = (s) => `${span}|${s}`;
-  const show = () => { if (run !== sp.run || !sp.root || !sp.root.isConnected) return; sp.data = new Map([...want].filter((s) => sp.saved.has(key(s))).map((s) => [s, sp.saved.get(key(s))])); sp.sorted = sp.drawn = 0; paint(); };
+  // Category lines need every coin at the same candle.
+  const good = (d) => d && (!turn || d.tick === tick0) && Date.now() - d.at < Math.max(step, 300) * 1000, key = (s) => `${span}|${s}`;
+  const show = () => { if (run !== sp.run || !sp.root || !sp.root.isConnected) return; sp.data = new Map([...want].filter((s) => (turn ? sp.saved.get(key(s))?.tick === tick0 : sp.saved.has(key(s)))).map((s) => [s, sp.saved.get(key(s))])); sp.sorted = sp.drawn = 0; paint(); };
   const queue = [...want].filter((s) => !good(sp.saved.get(key(s))));
   let failed = 0, last = Date.now();
   sp.waiting = queue.length;
-  show();
+  if (!turn || !queue.length) show(); // Half-loaded categories would show wrong lines, so those wait.
+  else if (sp.tag !== tag) { sp.data = new Map(); sp.rows = []; sp.drawn = sp.sorted = 0; paint(); }
+  sp.tag = tag;
   await Promise.all(Array.from({ length: 8 }, async () => {
     for (let s; run === sp.run && (s = queue.shift());) {
       try {
@@ -145,10 +178,11 @@ async function series() {
           if (span === "days" ? open % 86400 === 0 : !points.length) { base = +r[1]; points.push([open, 0, true]); }
           if (r !== rows.at(-1)) points.push([(r[6] + 1) / 1000, r[4] / base - 1]);
         }
-        sp.saved.set(key(s), { at: Date.now(), base, points, closes: [+rows[0][1], ...rows.slice(0, -1).map((r) => +r[4])], whole: rows[0][0] / 1000 < from + step });
+        const today = span === "days" ? Math.floor(now / 86400) * 86400 : 0;
+        sp.saved.set(key(s), { at: Date.now(), tick: tick0, flow: rows.filter((r) => r[0] / 1000 >= today).map((r) => [+r[7], +r[10]]), base, points, closes: [+rows[0][1], ...rows.slice(0, -1).map((r) => +r[4])], whole: rows[0][0] / 1000 < from + step });
       } catch { failed++; }
       sp.waiting = queue.length;
-      if (Date.now() - last > 1500) { last = Date.now(); show(); }
+      if (!turn && Date.now() - last > 1500) { last = Date.now(); show(); }
     }
   }));
   if (run !== sp.run) return;
@@ -169,7 +203,7 @@ function showTable(on) {
   redraw();
 }
 const tool = (text, onclick, label) => h("button", { type: "button", onclick, "aria-label": label }, text);
-const COLUMNS = [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta" };
+const COLUMNS = { coins: [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], cats: [["s", "Category"], ["v", "Δ"], ["net", "Buyers"], ["share", "Volume"], ["n", "Coins"]] }, SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta", net: "lead over sellers", share: "share, recent change" };
 function spaghetti() {
   const e = sp.el = { status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), problem: h("p", { class: "note", hidden: true }), svg: h("svg", { role: "img", "aria-label": "Price change of every charted coin. The table has the same numbers." }), tip: h("div", { class: "tip", hidden: true }), back: h("g", {}), front: h("g", {}),
     summary: h("p", { class: "summary" }), catLine: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), market: h("div", {}), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
@@ -182,15 +216,17 @@ function spaghetti() {
       if (sp.range) { const up = (pixels / s.plot) * (s.hi - s.lo); sp.range = [s.lo + up, s.hi + up]; }
       if (sp.view) setWindow(s.t0 - seconds, s.t1 - seconds); else redraw();
     } });
-  const heads = COLUMNS.map(([k, t]) => h("th", { scope: "col", "data-k": k }, h("button", { type: "button", onclick: () => { sp.sort = [k, sp.sort[0] === k ? -sp.sort[1] : k === "s" ? 1 : -1]; mark(); sp.sorted = 0; paint(); } }, t, SPOKEN[k] && h("span", { class: "sr" }, ` ${SPOKEN[k]}`))));
+  let heads;
   const mark = () => heads.forEach((th) => (th.dataset.k === sp.sort[0] ? th.setAttribute("aria-sort", sp.sort[1] > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
-  mark();
+  const head = h("tr", {}), columns = () => { heads = COLUMNS[sp.mode].map(([k, t]) => h("th", { scope: "col", "data-k": k }, h("button", { type: "button", onclick: () => { sp.sort = [k, sp.sort[0] === k ? -sp.sort[1] : k === "s" ? 1 : -1]; mark(); sp.sorted = 0; paint(); } }, t, SPOKEN[k] && h("span", { class: "sr" }, ` ${SPOKEN[k]}`)))); head.replaceChildren(...heads); mark(); };
+  columns();
   e.chips = new Map();
   const choose = (k) => {
     if (k !== sp.cat) { sp.cat = k; sp.picked = null; sp.view = sp.range = null; sp.limit = 30; }
     for (const [id, b] of e.chips) b.setAttribute("aria-pressed", String(id === k));
     e.catButton.textContent = `Category: ${catName(k)} ▾`;
   };
+  e.choose = choose;
   const open = (on) => { e.cats.hidden = !on; e.catButton.setAttribute("aria-expanded", String(on));
     if (!on) return;
     /* It floats under its button, so nothing on the page moves. */
@@ -219,26 +255,45 @@ function spaghetti() {
   const kinds = Object.keys(KINDS).map((k) => [k, h("button", { type: "button", "aria-pressed": String(k === market.kind), onclick: () => trade({ kind: k }) }, k === "spot" ? "Spot" : "Perpetual")]);
   const where = h("select", { "aria-label": "Exchange", onchange: (ev) => trade({ ex: ev.target.value }) }, markets().map((m) => h("option", { value: m.id }, m.name)));
   where.value = market.ex;
+  /* Coins, or one line per category. Each has its own buttons. */
+  const show = (mode) => {
+    if (mode !== sp.mode) { sp.mode = mode; sp.picked = sp.hover = null; sp.view = sp.range = null; sp.sort = ["v", -1]; sp.rows = []; sp.data = new Map(); try { localStorage.setItem("chart", mode); } catch { /* Lasts until the app is closed. */ } }
+    for (const [k, b] of modes) b.setAttribute("aria-pressed", String(k === mode));
+    open(false);
+    e.stage.classList.toggle("by-category", mode === "cats");
+    e.catButton.hidden = e.sizes.hidden = e.lower.hidden = mode === "cats";
+    e.sets.hidden = e.proof.hidden = mode !== "cats"; e.strong.hidden = mode === "cats";
+    const t = app.rotation;
+    e.proof.textContent = `${t ? `We tested this on ${t.tested_days} past days. After money seemed to move into a category, it beat the average category the next day ${whole(t.into.ahead)} of the time, about the same as a coin flip. ` : ""}Use this to see what is strong now, not to decide long or short. Check LONG, SHORT or WAIT first.`;
+    e.body.replaceChildren(); columns();
+    sp.sorted = sp.drawn = 0;
+  };
+  const modes = [["coins", "Coins"], ["cats", "Category rotation"]].map(([k, t]) => [k, h("button", { type: "button", onclick: () => { show(k); series(); } }, t)]);
+  e.show = show;
+  e.sizes = button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart");
+  if (!LINE_SETS().some(([k]) => k === sp.set)) sp.set = "main";
+  e.sets = button(LINE_SETS(), sp.set, (k) => { sp.set = k; sp.picked = null; sp.view = sp.range = null; series(); }, "Categories in the chart");
   const r = app.radar.rising;
   sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary, e.catLine,
-    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "chips where" }, where, kinds.map(([, b]) => b), e.catButton),
+    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "chips", role: "group", "aria-label": "What the lines are" }, modes.map(([, b]) => b)), h("div", { class: "chips where" }, where, kinds.map(([, b]) => b), e.catButton),
       button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
-      button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
+      e.sizes, e.sets, button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
       h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
         e.tableButton = h("button", { type: "button", onclick: () => showTable(!sp.table) }, "Table"), e.full = tool("Full screen", () => fullScreen(e.stage, e.full, (on) => {
           /* Full screen starts with the chart alone. The table comes back afterwards. */
           if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
           sp.big = on; redraw();
         })))),
-      e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail, e.market,
-    h("details", {}, h("summary", {}, "What do spot, perpetual, the categories, Δ, r, RSI and β mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
+      e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, head), e.body)))), e.note, e.detail, e.market,
+    h("details", {}, h("summary", {}, "What do the words and numbers mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Category rotation", `Each line is one category: the middle coin of its ${PER_LINE} most traded coins, or ${ALTS} for Altcoins. A category needs at least 3 coins. When one line climbs while others fall, traders may be moving between them.`], ["Buyers", "How far buying is ahead of selling on Binance spot in this view, counting trades that took the offered price. Above 0% means more buying."], ["Volume", "How much the category's share of all trading changed in the last quarter of this view, compared with the rest of it."], ["Moving into, out of", "Into: the line is above the average, buyers lead and its share of trading is growing. Out of: the line is below the average and sellers lead. It describes what already happened and is not a forecast."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
-    h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
-    e.title = h("h2", {}, "All coins, last 24 hours"), e.fresh,
+    e.proof = h("p", {}), e.strong = h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
+    e.lower = h("div", {}, e.title = h("h2", {}, "All coins, last 24 hours"), e.fresh,
     h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: sp.query, oninput: (ev) => { sp.query = ev.target.value; sp.limit = 30; sp.sorted = 0; paint(); } })),
-    button(ORDERS, sp.order, (k) => { sp.order = k; sp.limit = 30; sp.sorted = 0; paint(); }, "Order"), e.count, e.all, e.more);
+    button(ORDERS, sp.order, (k) => { sp.order = k; sp.limit = 30; sp.sorted = 0; paint(); }, "Order"), e.count, e.all, e.more));
   e.stage.addEventListener("keydown", sp.closeCats);
   sp.big = false;
+  show(sp.mode);
   showTable(sp.table);
   start();
   return sp.root;
@@ -248,7 +303,7 @@ setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected && Da
 async function pick(s, stay) {
   sp.picked = sp.picked === s ? null : s;
   sp.drawn = 0;
-  if (sp.picked && !sp.data.has(s)) await series(); else paint();
+  if (sp.picked && !rotating() && !sp.data.has(s)) await series(); else paint();
   if (sp.picked && !stay) sp.el.svg.closest(".panel").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
@@ -261,7 +316,13 @@ function rsi(closes, n = 14) {
 /* Every charted coin with the live price as its last candle, strongest first. r and β compare candle returns with the average coin. */
 function standing() {
   const now = Date.now() / 1000;
-  const rows = [...sp.data].filter(([s]) => live.coins.has(s)).map(([s, d]) => { const p = live.coins.get(s).p, closes = [...d.closes, p]; return { s, whole: d.whole, points: [...d.points, [now, p / d.base - 1]], v: p / d.base - 1, rsi: rsi(closes), ret: closes.slice(1).map((c, i) => c / closes[i] - 1), r: null, b: null }; });
+  let rows = [...sp.data].filter(([s]) => live.coins.has(s)).map(([s, d]) => { const p = live.coins.get(s).p, closes = [...d.closes, p]; return { s, whole: d.whole, flow: d.flow, points: [...d.points, [now, p / d.base - 1]], v: p / d.base - 1, rsi: rsi(closes), ret: closes.slice(1).map((c, i) => c / closes[i] - 1), r: null, b: null }; });
+  if (rotating()) {
+    rows = lines(rows);
+    sp.average = rows.length ? rows[0].points.map((p, i) => [p[0], rows.reduce((a, r) => a + r.points[i][1], 0) / rows.length, p[2]]) : [];
+    sp.mean = sp.average.length ? sp.average.at(-1)[1] : 0;
+    return rows.sort((a, b) => b.v - a.v);
+  }
   const length = Math.max(0, ...rows.map((r) => r.ret.length)), full = rows.filter((r) => r.whole && r.ret.length === length), size = full.length || 1, avg = (a) => a.reduce((x, y) => x + y, 0) / (a.length || 1);
   const market = Array.from({ length }, (_, i) => full.reduce((a, r) => a + r.ret[i], 0) / size), mm = avg(market), vm = avg(market.map((x) => (x - mm) ** 2));
   for (const r of full) { const m = avg(r.ret), cov = avg(r.ret.map((x, i) => (x - m) * (market[i] - mm))), vr = avg(r.ret.map((x) => (x - m) ** 2)); if (vm && vr) { r.b = cov / vm; r.r = cov / Math.sqrt(vm * vr); } }
@@ -272,7 +333,7 @@ function standing() {
 function paint() {
   const e = sp.el, period = SPANS[sp.span][4], size = sp.data.size, resort = Date.now() - sp.sorted > 5000; // Rows change place every 5 seconds, not every second, so they can be tapped.
   e.problem.hidden = !sp.problem; e.problem.textContent = sp.problem;
-  if (Date.now() - sp.drawn >= (size > 150 ? 5000 : size > 60 ? 3000 : 900)) { sp.drawn = Date.now(); sp.rows = standing(); paintBack(); paintFront(); }
+  if (Date.now() - sp.drawn >= (rotating() ? 2000 : size > 150 ? 5000 : size > 60 ? 3000 : 900)) { sp.drawn = Date.now(); sp.rows = standing(); paintBack(); paintFront(); }
   const rows = sp.rows || [], names = (list) => list.map((r) => `${r.s} ${pct(r.v)}`).join(", ");
   e.summary.textContent = rows.length > 5 ? `Strongest: ${names(rows.slice(0, 3))}. Weakest: ${names(rows.slice(-3).reverse())}.` : "";
   screener(rows, resort);
@@ -280,7 +341,7 @@ function paint() {
     const every = tradable(), own = inCat(sp.cat), name = catName(sp.cat);
     const scores = new Map([...e.chips].map(([id, b]) => { const mine = inCat(id), list = every.filter(([s]) => mine(s)), v = middle(list); b.disabled = !list.length; b.lastChild.replaceChildren(v === null ? "" : change(v)); return [id, list.length > 4 ? v : null]; }));
     const ranked = cats().map((c) => [c.name, scores.get(c.id)]).filter((x) => x[1] !== null).sort((a, b) => b[1] - a[1]);
-    e.catLine.textContent = ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
+    e.catLine.textContent = rotating() ? (rows.length ? rotation(rows) : "") : ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
     e.title.textContent = `${name}${home() ? "" : ` on ${marketName()}`}, last 24 hours`;
     marketNote();
     const q = sp.query.trim().toUpperCase(), all = every.filter(([s]) => own(s)), fresh = [...live.coins].filter(([s, c]) => c.fresh && c.q > 0 && !app.live.exclude.includes(s));
@@ -294,6 +355,7 @@ function paint() {
     if (rows.length) sp.sorted = Date.now();
   } else fill(e.all, false);
   const r = rows.find((x) => x.s === sp.picked);
+  if (rotating()) return groupDetail(r, period);
   e.detail.hidden = !r;
   if (r) {
     const d = plan(r.s), gap = r.v - sp.mean, own = app.assets.some((a) => a.symbol === r.s && a.class === "crypto") || app.radar.rows.some((x) => x.symbol === r.s && x.class === "crypto");
@@ -305,6 +367,19 @@ function paint() {
     }
     e.detail.children[1].textContent = `${pct(r.v)} in ${period}${r.whole ? "" : ", counted from its first trade"}. That is ${Math.abs(gap * 100).toFixed(1)} points ${gap >= 0 ? "stronger" : "weaker"} than the average of the charted coins.`;
   } else e.detail.dataset.key = "";
+}
+/* The chosen category: its numbers and the coins behind its line. */
+function groupDetail(r, period) {
+  const box = sp.el.detail;
+  box.hidden = !r;
+  box.dataset.key = r ? `group ${r.s}` : "";
+  if (!r || (Date.now() - (sp.told || 0) < 5000 && sp.toldOf === r.s) || box.contains(document.activeElement)) return;
+  sp.told = Date.now(); sp.toldOf = r.s;
+  const gap = (r.v - sp.mean) * 100;
+  box.replaceChildren(h("h2", {}, r.s), h("p", {}, `${pct(r.v)} in ${period}. That is ${Math.abs(gap).toFixed(1)} points ${gap >= 0 ? "stronger" : "weaker"} than the average line.`),
+    h("p", {}, r.net === null ? "" : `${r.net >= 0 ? "Buyers" : "Sellers"} lead by ${Math.abs(r.net * 100).toFixed(1)}%.${r.share === null ? "" : ` Its share of trading ${r.share >= 0 ? "grew" : "shrank"} by ${Math.abs(r.share * 100).toFixed(0)}% lately.`}`),
+    r.n > 1 ? h("p", {}, `Coins in this line: ${[...r.members].sort((a, b) => b.v - a.v).map((m) => `${m.s} ${pct(m.v)}`).join(", ")}.`) : "",
+    r.id ? h("button", { type: "button", class: "more", onclick: () => { sp.el.choose(r.id); sp.el.show("coins"); series(); sp.el.stage.scrollIntoView({ block: "start" }); } }, `Show all ${r.s} coins in the chart`) : "", h("button", { type: "button", class: "more", onclick: () => pick(r.s, true) }, "Clear selection"));
 }
 /* What the chosen exchange has, what is new there, and what cannot be charted. */
 function marketNote() {
@@ -331,7 +406,7 @@ function screener(rows, resort) {
   for (const tr of body.children) {
     const r = by.get(tr.dataset.s);
     if (!r) continue;
-    [pct(r.v, 2), two(r.r), r.rsi === null ? "–" : r.rsi.toFixed(0), two(r.b)].forEach((t, i) => { if (tr.children[i + 1].textContent !== t) tr.children[i + 1].textContent = t; });
+    (rotating() ? [pct(r.v, 2), r.net === null ? "–" : pct(r.net), r.share === null ? "–" : pct(r.share, 0), String(r.n)] : [pct(r.v, 2), two(r.r), r.rsi === null ? "–" : r.rsi.toFixed(0), two(r.b)]).forEach((t, i) => { if (tr.children[i + 1].textContent !== t) tr.children[i + 1].textContent = t; });
     tr.firstChild.firstChild.setAttribute("aria-pressed", String(sp.picked === r.s));
   }
 }
@@ -488,11 +563,11 @@ const TIMES = [60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 
 function paintBack() {
   const e = sp.el, rows = sp.rows, W = Math.max(270, e.svg.parentNode.clientWidth || 300), small = W < 640;
   const H = Math.round(sp.big ? Math.max(200, innerHeight - e.svg.parentNode.getBoundingClientRect().top - 10) : small ? Math.max(420, Math.min(560, innerHeight * 0.62)) : Math.max(460, Math.min(1100, innerHeight - e.svg.parentNode.getBoundingClientRect().top - scrollY - 22)));
-  const L = 2, T = 10, B = 26, TAG = small ? 62 : 92, BARS = small ? 0 : Math.min(150, W * 0.09), AXIS = small ? 0 : 58, LEAD = small ? 14 : 26, X1 = W - TAG - LEAD - 5 - (BARS && BARS + 12) - AXIS, plot = H - T - B;
+  const L = 2, T = 10, B = 26, wideTag = rotating(), TAG = wideTag ? (small ? 92 : 128) : small ? 62 : 92, BARS = small ? 0 : Math.min(150, W * 0.09), AXIS = small ? 0 : 58, LEAD = small ? 14 : 26, X1 = W - TAG - LEAD - 5 - (BARS && BARS + 12) - AXIS, plot = H - T - B;
   e.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   e.stage.style.setProperty("--h", `${H}px`);
   sp.scale = null;
-  if (rows.length < 2) { e.note.textContent = sp.problem ? "" : sp.waiting || !live.full ? "Loading the chart…" : "Too few coins trade in this category for a chart."; return e.back.replaceChildren(); }
+  if (rows.length < 2) { e.note.textContent = sp.problem ? "" : sp.waiting || !live.full ? `Loading the chart…${sp.waiting ? ` ${sp.waiting} coins left.` : ""}` : "Too few coins trade in this category for a chart."; return e.back.replaceChildren(); }
   const { t0, t1, now } = windowNow(), live1 = t1 >= now - 1;
   /* Only the part in view sets the scale. */
   const shown = rows.map((r, i) => {
@@ -526,7 +601,7 @@ function paintBack() {
   const gap = 19, room = Math.min(24, Math.floor((plot * 0.8) / gap)), must = shown.filter((l) => ["BTC", "ETH", sp.picked].includes(l.r.s)), half = Math.max(1, Math.floor((room - must.length) / 2));
   const tags = (ends ? shown.filter((l, i) => isEnd(i) || l.r.s === sp.picked) : shown.length <= room ? shown : shown.filter((l, i) => i < half || i >= shown.length - half || must.includes(l))).map((l) => ({ s: l.r.s, y: edge(l.v), at: 0 }));
   spread(tags, gap, T + 8, H - B - 8);
-  const bins = Math.max(8, Math.round(plot / 38)), counts = Array(bins).fill(0), high = plot / bins, XT = X1 + LEAD, X2 = XT + TAG + 7, XA = W - AXIS + 6, cut = small ? 7 : 11;
+  const bins = Math.max(8, Math.round(plot / 38)), counts = Array(bins).fill(0), high = plot / bins, XT = X1 + LEAD, X2 = XT + TAG + 7, XA = W - AXIS + 6, cut = wideTag ? (small ? 11 : 16) : small ? 7 : 11;
   for (const l of shown) counts[Math.min(bins - 1, Math.floor((edge(l.v) - T) / high))]++;
   const most = Math.max(...counts);
   e.back.replaceChildren(
@@ -542,7 +617,7 @@ function paintBack() {
       h("path", { d: `M${XT},${l.at.toFixed(1)}l6,-8h${TAG - 8}v16h${8 - TAG}z`, "stroke-linejoin": "round", fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: XT + 9, y: l.at + 4 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
     ...(BARS ? counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(26, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 5, y: T + (i + 0.5) * high + 4 }, c)] : [])) : []));
   const off = shown.filter((l) => l.v > hi || l.v < lo);
-  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together${sp.cat === "all" ? "" : ` (${catName(sp.cat)})`}, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average.${tags.length < shown.length ? " Only some names fit beside the chart; the table has them all." : ""} ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
+  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rotating() ? `This cannot show who is trading, so it does not prove that institutions are buying. ${rows.length} lines, one per category` : `${rows.length} coins together${sp.cat === "all" ? "" : ` (${catName(sp.cat)})`}`}, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average.${tags.length < shown.length ? " Only some names fit beside the chart; the table has them all." : ""} ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
 }
 /* The followed line, crosshair and tooltip sit on top, so moving a finger never redraws hundreds of lines. */
 function paintFront() {
