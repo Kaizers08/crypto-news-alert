@@ -80,5 +80,25 @@
    "origin": "Al Jazeera"
   },
   "story": "cba292696242"
+ },
+ {
+  "id": "a9841ec2a107",
+  "title": "South African influencer Sbahle Mpisane, 33, found dead in Johannesburg",
+  "summary": "Police say Mpisane, a fitness influencer and reality TV star, had been stabbed.",
+  "link": "https://www.bbc.co.uk/news/articles/c3ewwx2r91eko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798218053,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "a9841ec2a107"
  }
 ]

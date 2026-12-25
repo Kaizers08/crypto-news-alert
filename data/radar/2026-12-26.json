@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1798219543-AAVE",
+  "symbol": "AAVE",
+  "class": "crypto",
+  "pair": "AAVEUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798219543,
+  "due": 1798305943,
+  "entry": 94.31,
+  "result": null
+ }
+]
