@@ -179,12 +179,20 @@ function spaghetti() {
     for (const [id, b] of e.chips) b.setAttribute("aria-pressed", String(id === k));
     e.catButton.textContent = `Category: ${catName(k)} ▾`;
   };
-  const open = (on) => { e.cats.hidden = !on; e.catButton.setAttribute("aria-expanded", String(on)); redraw(); };
+  const open = (on) => { e.cats.hidden = !on; e.catButton.setAttribute("aria-expanded", String(on));
+    if (!on) return;
+    /* It floats under its button, so nothing on the page moves. */
+    const b = e.catButton.getBoundingClientRect(), s = e.stage.getBoundingClientRect(), below = innerHeight - b.bottom - 20;
+    e.cats.style.setProperty("--top", `${b.bottom - s.top + e.stage.scrollTop + 6}px`);
+    e.cats.style.setProperty("--room", `${Math.max(280, below)}px`);
+    (e.chips.get(sp.cat) || e.catButton).focus({ preventScroll: true });
+  };
+  sp.outside = (target) => { if (!e.cats.hidden && !e.cats.contains(target) && !e.catButton.contains(target)) open(false); };
   e.catButton = h("button", { type: "button", class: "cat-button", "aria-expanded": "false", "aria-controls": "cats", onclick: () => open(e.cats.hidden) });
   const chip = ([id, text]) => { const b = h("button", { type: "button", onclick: () => { choose(id); open(false); e.catButton.focus(); series(); } }, text, h("span", { class: "num" })); e.chips.set(id, b); return b; };
   const ready = cats().length > 40, stocks = cats().some((c) => c.id === "stock"); // Lists still being collected would make these two wrong.
   const groups = [["General", GENERAL.filter(([k]) => (k !== "other" || ready) && (k !== "nostock" || stocks))], ...[...new Set(cats().map((c) => c.group))].map((g) => [g, cats().filter((c) => c.group === g).map((c) => [c.id, c.name])])];
-  e.cats = h("div", { class: "cats panel", id: "cats", hidden: true }, groups.map(([g, list]) => h("section", {}, h("h3", {}, g), h("div", { class: "chips", role: "group", "aria-label": g }, list.map(chip)))));
+  e.cats = h("div", { class: "cats panel", id: "cats", hidden: true, role: "dialog", "aria-label": "Choose a category" }, h("div", { class: "cats-head" }, h("h2", {}, "Choose a category"), tool("Close", () => { open(false); e.catButton.focus(); })), groups.map(([g, list]) => h("section", {}, h("h3", {}, g), h("div", { class: "chips", role: "group", "aria-label": g }, list.map(chip)))));
   sp.closeCats = (ev) => { if (ev.key === "Escape" && !e.cats.hidden) { ev.stopPropagation(); open(false); e.catButton.focus(); } };
   if (!e.chips.has(sp.cat)) sp.cat = "all";
   choose(sp.cat);
@@ -400,6 +408,7 @@ function curve(pts) {
   for (let i = 0; i < n - 1; i++) { const w = (pts[i + 1][0] - pts[i][0]) / 3; out += `C${(pts[i][0] + w).toFixed(1)},${(pts[i][1] + m[i] * w).toFixed(1)} ${(pts[i + 1][0] - w).toFixed(1)},${(pts[i + 1][1] - m[i + 1] * w).toFixed(1)} ${pts[i + 1][0].toFixed(1)},${pts[i + 1][1].toFixed(1)}`; }
   return out;
 }
+document.addEventListener("pointerdown", (e) => { if (sp.outside && sp.root && sp.root.isConnected) sp.outside(e.target); });
 /* Fills the screen. iPhones cannot do that for a page part, so there it covers the app instead. */
 let bigger = null;
 function fullScreen(part, button, after = () => {}) {
