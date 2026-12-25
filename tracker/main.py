@@ -160,10 +160,9 @@ def finish(cfg, now):
         made = predictor.build(group, state["analyses"].get(sid), price_data, cfg, tag, stats, soon, now)
         new += predictor.merge(preds, made, now, cfg["predict"]["merge_hours"])
 
-    good = {p["symbol"] for p in preds if p["direction"] == 1 and p["confirmed"] and now - p["created"] < 12 * 3600}
-    rows, radar_error = pump_radar.scan(cfg, price_data, good, now)
+    rows, radar_error = pump_radar.scan(cfg, price_data, items, state, now)
     scorer.resolve_radar(radar_log, price_data, cfg, now)
-    pump_radar.track(rows, radar_log, cfg, now)
+    pump_radar.track(rows, radar_log, now)
     headlines = {sid: g[0]["title"] for sid, g in stories.items()}
     labels = {e["id"]: e["label"] for e in cfg["events"]}
     chosen = alerts.choose(preds, rows, state["alerts"], cfg, stats, headlines, labels, now)

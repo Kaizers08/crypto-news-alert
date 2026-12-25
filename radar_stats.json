@@ -1,0 +1,95 @@
+{
+ "made": "2026-12-25",
+ "coins": 43,
+ "days": 325,
+ "patterns": {
+  "normal": {
+   "n": 11040,
+   "up": 0.47,
+   "down": 0.522,
+   "big_up": 0.088,
+   "big_down": 0.091,
+   "direction": 0
+  },
+  "busy": {
+   "n": 2703,
+   "up": 0.477,
+   "down": 0.516,
+   "big_up": 0.118,
+   "big_down": 0.118,
+   "direction": 0
+  },
+  "rising": {
+   "n": 2523,
+   "up": 0.447,
+   "down": 0.545,
+   "big_up": 0.114,
+   "big_down": 0.092,
+   "direction": 0
+  },
+  "falling": {
+   "n": 3014,
+   "up": 0.512,
+   "down": 0.482,
+   "big_up": 0.101,
+   "big_down": 0.084,
+   "direction": 0
+  },
+  "breakout": {
+   "n": 591,
+   "up": 0.438,
+   "down": 0.555,
+   "big_up": 0.127,
+   "big_down": 0.11,
+   "direction": -1
+  },
+  "crash": {
+   "n": 177,
+   "up": 0.61,
+   "down": 0.384,
+   "big_up": 0.384,
+   "big_down": 0.198,
+   "direction": 1
+  },
+  "jump": {
+   "n": 1361,
+   "up": 0.432,
+   "down": 0.564,
+   "big_up": 0.152,
+   "big_down": 0.176,
+   "direction": -1
+  },
+  "drop": {
+   "n": 970,
+   "up": 0.569,
+   "down": 0.427,
+   "big_up": 0.156,
+   "big_down": 0.099,
+   "direction": 1
+  },
+  "surge_volume": {
+   "n": 210,
+   "up": 0.419,
+   "down": 0.581,
+   "big_up": 0.252,
+   "big_down": 0.357,
+   "direction": -1
+  },
+  "surge": {
+   "n": 215,
+   "up": 0.47,
+   "down": 0.53,
+   "big_up": 0.233,
+   "big_down": 0.279,
+   "direction": 0
+  },
+  "collapse": {
+   "n": 7,
+   "up": 0.286,
+   "down": 0.714,
+   "big_up": 0.143,
+   "big_down": 0.429,
+   "direction": 0
+  }
+ }
+}

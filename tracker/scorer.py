@@ -41,7 +41,7 @@ def resolve_radar(records, prices, cfg, now, get=http_json):
         end = price_at_or_after(bars, r["due"])
         if end and end[0] <= now:
             move = end[1] / r["entry"] - 1
-            r["result"] = {"move": round(move, 5), "pump": move >= cfg["radar"]["pump_threshold"][r["class"]]}
+            r["result"] = {"move": round(move, 5), "vs_market": None, "hit": move * r.get("direction", 1) > 0}
 
 
 def tally(rows):
@@ -84,9 +84,6 @@ def summary(preds, radar):
         for name in p["people"]:
             people[name].append(p)
     out = {"overall": tally(done), "alerted": tally([p for p in done if p.get("alerted")]), "open": len(preds) - len(done),
-           "methods": methods, "people": {k: tally(v) for k, v in people.items()}, "groups": groups(preds), "radar": {}}
-    for kind in ("pick", "control"):
-        rows = [r["result"] for r in radar if r["kind"] == kind and r["result"] and not r["result"].get("missing")]
-        out["radar"][kind] = {"n": len(rows), "pumps": sum(r["pump"] for r in rows), "falls": sum(r["move"] < 0 for r in rows),
-                              "avg_move": statistics.fmean(r["move"] for r in rows) if rows else None}
+           "methods": methods, "people": {k: tally(v) for k, v in people.items()}, "groups": groups(preds),
+           "radar": tally([r for r in radar if r["kind"] == "call" and r["result"] and not r["result"].get("missing")])}
     return out

@@ -29,7 +29,7 @@ May alert lang kung kumpirmado ang balita (opisyal o dalawang magkahiwalay na so
 
 Lalabas lang ang porsiyento ng confidence kapag may 50 nang natapos na magkakatulad na hula.
 
-**Radar:** naka-off ang alerts nito. Sa 117-araw na test, halos doble ang dalas ng biglang pagbagsak ng mga maagang napili nito kumpara sa karaniwan. Ulitin ang test gamit ang `python tools/backtest_radar.py`.
+**Radar:** nagsasabi ng UP o DOWN batay sa kung ano ang mas madalas nangyari pagkatapos ng magkakatulad na galaw (mga 11 buwan ng presyo). Maliit lang ang lamang, kaya marami pa ring mali at walang alerts mula rito. Ulitin ang pagsukat gamit ang `python tools/study_radar.py`.
 
 ## Mga limitasyon
 

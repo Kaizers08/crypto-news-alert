@@ -1,7 +1,7 @@
 """Write the JSON files the phone app reads."""
 from . import correlation, scorer
 from .prices import last_price
-from .util import ROOT, save
+from .util import ROOT, load, save
 
 OUT = ROOT / "site" / "data"
 
@@ -68,7 +68,8 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, radar_log, prices
 
     save(out / "app.json", {
         "updated": int(now), "labels": labels, "minSamples": minimum, "assets": assets, "news": news[:200],
-        "radar": {"rows": radar_rows[:30], "error": radar_error}, "corr": {"symbols": symbols, "grid": grid},
+        "radar": {"rows": radar_rows[:30], "error": radar_error, "study": {k: v for k, v in load(ROOT / "radar_stats.json", {}).items() if k != "patterns"},
+                  "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal")}, "corr": {"symbols": symbols, "grid": grid},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
         "history": [view(p) for p in sorted((p for p in preds if p["result"]), key=lambda p: -p["due"])[:100]],

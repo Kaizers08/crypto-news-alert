@@ -35,9 +35,9 @@ def choose(preds, radar_rows, log, cfg, groups, headlines, labels, now):
                       "confidence": confidence(g, minimum), "why": why(p, labels, headlines.get(p["story"], ""))})
     if cfg["radar"]["alerts_enabled"]:
         for r in radar_rows:
-            if r["stage"] == "early" and r["score"] >= cfg["radar"]["alert_score"] and not r["suspicious"] and r["reasons"]:
-                found.append({"symbol": r["symbol"], "direction": 1, "story": None, "score": r["score"] / 100, "pred": None,
-                              "confidence": None, "why": shorten("; ".join(r["reasons"]))})
+            if r["direction"] and not r["suspicious"]:
+                found.append({"symbol": r["symbol"], "direction": r["direction"], "story": None, "score": r["score"] / 100, "pred": None,
+                              "confidence": None, "why": shorten(r["happened"])})
     classes = {a["symbol"]: a["class"] for a in cfg["assets"]}
     order = c["alert_class_order"]
     for a in found:

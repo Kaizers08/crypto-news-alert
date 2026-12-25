@@ -295,17 +295,54 @@ class Radar(unittest.TestCase):
         self.assertIsNone(pump_radar.features(bars(300, noise=0.0001), None))
         self.assertIsNone(pump_radar.features(bars(300, volume=0), None))
 
-    def test_falling_price_gets_no_volume_points(self):
-        f = {"volume_ratio": 6, "ret6": -0.3, "ret24": -0.5, "rel6": -0.3, "z6": -5, "z24": -5, "breakout": False}
-        self.assertEqual(pump_radar.rate(f, "crypto", CFG), (0, "none"))
+    def test_patterns(self):
+        f = {"volume_ratio": 1, "ret6": 0, "ret24": 0, "z6": 0, "z24": 0, "breakout": False}
+        for change, want in (({}, "normal"), ({"ret24": .2, "volume_ratio": 4}, "surge_volume"), ({"ret24": -.2, "volume_ratio": 9}, "crash"),
+                             ({"ret24": -.58, "volume_ratio": 9}, "collapse"), ({"volume_ratio": 3, "z6": 2}, "jump"), ({"volume_ratio": 3, "z6": -2}, "drop"), ({"volume_ratio": 3}, "busy"), ({"breakout": True}, "breakout")):
+            self.assertEqual(pump_radar.pattern({**f, **change}), want)
 
-    def test_track_has_controls(self):
-        rows = [{"symbol": f"C{n}", "class": "crypto", "pair": "x", "score": 90 if n == 0 else 5, "stage": "early" if n == 0 else "none", "price": 1} for n in range(5)]
+    def test_name_needs_matching_price(self):
+        rows = [{"symbol": "dash", "name": "Fake Dash", "current_price": 5, "market_cap_rank": 9}, {"symbol": "dash", "name": "Small Dash", "current_price": 40, "market_cap_rank": 5000}, {"symbol": "dash", "name": "Dash", "current_price": 30.1, "market_cap_rank": 80}]
+        state = {}
+        self.assertEqual(pump_radar.coin_info(state, {"DASH": 30.0}, NOW, lambda u: rows), {"DASH": {"name": "Dash", "rank": 80}})
+
+        def fail(u):
+            raise HttpError(429, "busy")
+        self.assertEqual(pump_radar.coin_info(state, {"DASH": 30.0, "NEW1": 1.0}, NOW + 8 * 86400, fail)["DASH"]["name"], "Dash")
+        asked = []
+        pump_radar.coin_info(state, {"DASH": 30.0, "NEW1": 1.0}, NOW + 8 * 86400 + 900, lambda u: asked.append(u) or [])
+        self.assertTrue(asked[0].endswith("symbols=dash%2Cnew1"))
+        pump_radar.coin_info(state, {"DASH": 30.0, "NEW1": 1.0}, NOW + 8 * 86400 + 1800, lambda u: asked.append(u) or [])
+        self.assertEqual(len(asked), 1)
+
+    def test_news_match_is_strict(self):
+        items = [item("Investors dash for the exit near the close"), item("Avalanche opens a new office")]
+        self.assertIsNone(pump_radar.find_news("DASH", "Dash", items, NOW))
+        self.assertEqual(pump_radar.find_news("AVAX", "Avalanche", items, NOW)["title"], items[1]["title"])
+
+    def test_scan_and_live_record(self):
+        b = bars(200, noise=0.002)
+        jump = b[:-4] + [(x[0], x[1], x[2] * 1.05, x[3], x[4] * 1.05, 9000.0) for x in b[-4:]]
+
+        def get(url):
+            if "ticker/24hr" in url:
+                return [{"symbol": "XYZUSDT", "quoteVolume": "9000000"}]
+            if "klines" in url:
+                return [[x[0] * 1000, *x[1:5], 0, 0, x[5]] for x in jump]
+            raise HttpError(429, "busy")
+        stats = {"patterns": {"jump": {"n": 1405, "up": .43, "down": .57, "big_up": .15, "big_down": .18, "direction": -1}}}
+        rows, error = pump_radar.scan(CFG, {}, [], {}, NOW, get, stats)
+        self.assertIsNone(error)
+        r = rows[0]
+        self.assertEqual((r["symbol"], r["class"], r["pattern"], r["direction"], r["name"], r["suspicious"]), ("XYZ", "crypto", "jump", -1, None, True))
+        self.assertTrue(r["why"] and r["wrong"] and r["facts"])
         log = []
-        pump_radar.track(rows, log, CFG, NOW, random.Random(1))
-        self.assertEqual([r["kind"] for r in log], ["pick", "control"])
-        pump_radar.track(rows, log, CFG, NOW + 3600, random.Random(1))
-        self.assertEqual(len(log), 2)
+        pump_radar.track(rows, log, NOW)
+        pump_radar.track(rows, log, NOW + 3600)
+        self.assertEqual(len(log), 1)
+        scorer.resolve_radar(log, {}, CFG, NOW + 90000, lambda u: [[(NOW + 86400) * 1000, 1.0, 1, 1, 1, 0, 0, 1]])
+        self.assertTrue(log[0]["result"]["hit"])
+        self.assertEqual(scorer.summary([], log)["radar"]["n"], 1)
 
 
 class Correlation(unittest.TestCase):
