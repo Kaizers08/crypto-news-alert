@@ -1,0 +1,106 @@
+[
+ {
+  "id": "220ef765ac9b",
+  "title": "Minutes of the Meeting of the Court of Directors held on 22 October 2026",
+  "summary": "The Bank's Court of Directors acts as a unitary board, setting the organisation's strategy and budget and taking key decisions on resourcing and appointments. Required to meet a minimum seven times per year, it has five executive members from the Bank and up to nine non-executive members.",
+  "link": "https://www.bankofengland.co.uk/minutes/2026/december/court-minutes-22-october-2026",
+  "source": "Bank of England",
+  "official": true,
+  "time": 1798034400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Bank of England"
+  },
+  "story": "220ef765ac9b"
+ },
+ {
+  "id": "c7f79341934f",
+  "title": "From Screen Price to Wallet: How a Tokenized Stock Swap Actually Works",
+  "summary": "A tokenized stock's swap quote can differ from the share price on screen. Here's why—and how it works, from issuer to solver to wallet.",
+  "link": "https://decrypt.co/385634/from-screen-price-to-wallet-how-a-tokenized-stock-swap-actually-works",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798036453,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "c7f79341934f"
+ },
+ {
+  "id": "662e0a523060",
+  "title": "Ethereum Foundation tests whether AI can handle the network’s future upgrades",
+  "summary": "The Ethereum Foundation tested 17 AI models across five major Ethereum clients to measure their ability to implement new upgrades.",
+  "link": "https://www.theblock.co/news/ecosystems/2026-12-23-ethereum-foundation-tests-whether-ai-can-handle-networks-future-upgrades-456647",
+  "source": "The Block",
+  "official": false,
+  "time": 1798037749,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "662e0a523060"
+ },
+ {
+  "id": "43ac69f0b941",
+  "title": "Pet owners given more information on vet costs as reforms kick in",
+  "summary": "Large UK vets must now publish price lists for common treatments and clearer breakdowns of pet care plans",
+  "link": "https://www.bbc.co.uk/news/articles/c6p33w0xkvw1o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798038840,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "43ac69f0b941"
+ },
+ {
+  "id": "b5d37b854100",
+  "title": "Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat",
+  "summary": "Bitcoin Magazine Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat Nic Carter said Tuesday he moderated his freeze-fork view after broad community opposition, and he and Lyn Alden expect a well-vetted post-quantum proposal in the first half of 2027. This post Lyn Alden…",
+  "link": "https://bitcoinmagazine.com/news/lyn-alden-and-nic-carter-discuss-bitcoin",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798041540,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "b5d37b854100"
+ }
+]

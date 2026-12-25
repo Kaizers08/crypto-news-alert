@@ -1,0 +1,49 @@
+# News Signals
+
+Libreng phone app na nagbabasa ng crypto at forex news, nanghuhula ng UP o DOWN sa susunod na 24 oras, at nagtatala kung tama ang bawat hula. May kaunting stocks at commodities din.
+
+**Hindi ito financial advice.** Walang app na nakakaalam kung ano ang tataas. Hangga't "Still testing" ang nakalagay, wala pang patunay na tama ang mga hula.
+
+## Setup
+
+1. **GitHub:** gumawa ng public repository at i-push ang folder na ito sa `main`.
+2. **Pages:** sa repository, buksan ang Settings → Pages. Sa Source, piliin ang **GitHub Actions**.
+3. **Secrets:** Settings → Secrets and variables → Actions → New repository secret.
+   - `NTFY_TOPIC`: mahaba at random na pangalan. Password ang turing dito: sinumang makaalam nito ay makakabasa at makakapagpadala ng alerts.
+   - `GEMINI_API_KEY`: libreng key mula sa Google AI Studio (optional). Huwag maglagay ng billing sa project para hindi ka masingil.
+4. **Phones:** i-install ang **ntfy** sa Android at iPhone, tapos mag-subscribe sa parehong topic.
+5. **Test:** Actions → Update signals → Run workflow, at i-check ang "Send one test alert".
+6. **App:** buksan ang `https://USERNAME.github.io/REPOSITORY/`. Sa Android (Chrome): menu → Add to Home screen. Sa iPhone (Safari): Share → Add to Home Screen.
+
+## Paano ito gumagana
+
+Kada mga 15 minuto (puwedeng maantala ng GitHub):
+
+1. Kukunin ang balita, economic calendar at presyo.
+2. Lalagyan ng rules ang bawat balita ng asset, uri at direksiyon.
+3. Susuriin ng Gemini ang mahahalagang balita. Kapag wala o naubos ito, open-source AI (Qwen3.5-4B) ang gagamitin. Kapag pumalya pareho, rules lang.
+4. Itatala ang hula at mamarkahan pagkalipas ng 24 oras. Ang mga saradong market ay mamarkahan sa susunod na bukas.
+5. Magpapadala ng hanggang 8 alerts bawat araw. Crypto at forex ang inuuna.
+
+May alert lang kung kumpirmado ang balita (opisyal o dalawang magkahiwalay na source), wala pang 2 oras, malakas ang signal, at hindi magkasalungat ang AI at rules.
+
+Lalabas lang ang porsiyento ng confidence kapag may 50 nang natapos na magkakatulad na hula.
+
+**Radar:** naka-off ang alerts nito. Sa 117-araw na test, halos doble ang dalas ng biglang pagbagsak ng mga maagang napili nito kumpara sa karaniwan. Ulitin ang test gamit ang `python tools/backtest_radar.py`.
+
+## Mga limitasyon
+
+- Hindi direktang nababasa ang X dahil may bayad ito. Makukuha lang ang posts na ibinalita ng news sites.
+- Hindi opisyal na API ang Yahoo Finance at puwedeng maputol.
+- Grey area sa patakaran ng GitHub Actions ang ganitong gamit at puwede itong ihinto ng GitHub. Puwede ring patakbuhin sa PC.
+- Public ang code, mga balita at mga hula. Hindi public ang mga secret.
+
+## Sa PC
+
+```
+python -m tracker.main run
+python -m http.server 8000 -d site
+python -m unittest discover -s tests
+```
+
+Mababago ang feeds, coins, keywords at alert limits sa `config.json`.

@@ -1,0 +1,176 @@
+[
+ {
+  "id": "0bf1fef14593-BTC",
+  "story": "0bf1fef14593",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "etf_in",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "etf_in|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798205851,
+  "news_time": 1798188247,
+  "due": 1798292251,
+  "entry": 49630.2,
+  "result": null
+ },
+ {
+  "id": "cc724598aee9-NVDA",
+  "story": "cc724598aee9",
+  "symbol": "NVDA",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798205851,
+  "news_time": 1798188891,
+  "due": 1798292251,
+  "entry": 140.85000610351562,
+  "result": null
+ },
+ {
+  "id": "700616ca4445-COIN",
+  "story": "700616ca4445",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798205924,
+  "news_time": 1798205501,
+  "due": 1798292324,
+  "entry": 100.78520202636719,
+  "result": null
+ },
+ {
+  "id": "700616ca4445-BTC",
+  "story": "700616ca4445",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798205924,
+  "news_time": 1798205501,
+  "due": 1798292324,
+  "entry": 49603.48,
+  "result": null
+ },
+ {
+  "id": "700616ca4445-ETH",
+  "story": "700616ca4445",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798205924,
+  "news_time": 1798205501,
+  "due": 1798292324,
+  "entry": 1586.36,
+  "result": null
+ },
+ {
+  "id": "700616ca4445-SP500",
+  "story": "700616ca4445",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798205924,
+  "news_time": 1798205501,
+  "due": 1798292324,
+  "entry": 7430.93017578125,
+  "result": null
+ }
+]

@@ -1,0 +1,108 @@
+name: Update signals
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+    inputs:
+      test_alert:
+        description: Send one test alert to the phones
+        type: boolean
+        default: false
+  push:
+    branches: [main]
+    paths-ignore: ["data/**", "README.md"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+env:
+  LLAMA_BUILD: b13710
+  LLAMA_SHA256: 6ba5cdcfdaba4168a839c376a87619314eaa0fa2722d8e2653572556d8387c1c
+  MODEL_URL: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_K_M.gguf
+  MODEL_SHA256: 00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4
+
+jobs:
+  update:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Tests
+        if: github.event_name != 'schedule'
+        run: python3 -m unittest discover -s tests
+
+      - name: Read news and prices
+        id: collect
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 -m tracker.main collect
+
+      # The open-source AI is only loaded when an important story still needs it.
+      - name: Load the open-source AI
+        id: ai_cache
+        if: steps.collect.outputs.needs_local == 'true'
+        continue-on-error: true
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/ai
+          key: ai-${{ env.LLAMA_BUILD }}-${{ env.MODEL_SHA256 }}
+
+      - name: Download the open-source AI
+        if: steps.collect.outputs.needs_local == 'true' && steps.ai_cache.outputs.cache-hit != 'true'
+        continue-on-error: true
+        run: |
+          mkdir -p ~/ai/llama
+          curl -fsSL --retry 3 -o /tmp/llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/${LLAMA_BUILD}/llama-${LLAMA_BUILD}-bin-ubuntu-x64.tar.gz"
+          curl -fsSL --retry 3 -o /tmp/model.gguf "$MODEL_URL"
+          echo "$LLAMA_SHA256  /tmp/llama.tar.gz" | sha256sum -c
+          echo "$MODEL_SHA256  /tmp/model.gguf" | sha256sum -c
+          tar -xzf /tmp/llama.tar.gz -C ~/ai/llama
+          mv /tmp/model.gguf ~/ai/model.gguf
+
+      - name: Analyse, predict and score
+        run: |
+          if [ -f ~/ai/model.gguf ]; then
+            LLAMA_SERVER="$(find ~/ai/llama -name llama-server -type f | head -n 1)"
+            LLAMA_MODEL="$HOME/ai/model.gguf"
+            export LLAMA_SERVER LLAMA_MODEL
+          fi
+          python3 -m tracker.main finish
+
+      # Saved before sending: if saving fails, no alert goes out, so none is ever sent twice.
+      - name: Save results
+        id: save
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update data"
+          git pull -q --rebase origin "$GITHUB_REF_NAME"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
+
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+
+      - name: Send alerts
+        if: ${{ !cancelled() && steps.save.outcome == 'success' }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST_ALERT: ${{ inputs.test_alert }}
+        run: |
+          export SITE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          python3 -m tracker.main send
+          if [ "$TEST_ALERT" = "true" ]; then python3 -m tracker.main test-alert; fi

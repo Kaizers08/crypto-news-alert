@@ -1,0 +1,234 @@
+"use strict";
+const $ = (id) => document.getElementById(id);
+const CLASSES = [["crypto", "Crypto"], ["forex", "Forex"], ["stock", "Stocks"], ["commodity", "Commodities"]];
+const NS = "http://www.w3.org/2000/svg";
+let app = null, group = "crypto", grid = "crypto", drawn = 0;
+
+/* Every string from a feed or the AI goes in as text, never as HTML. */
+function h(tag, attrs, ...kids) {
+  const svg = ["svg", "path", "line", "circle", "text", "rect", "g"].includes(tag);
+  const el = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  el.append(...kids.flat(3).filter((k) => k !== null && k !== undefined && k !== false));
+  return el;
+}
+const pct = (x, d = 1) => (x === null || x === undefined ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x * 100).toFixed(d)}%`);
+const price = (x) => (x === null || x === undefined ? "–" : x.toLocaleString("en-US", { maximumSignificantDigits: x >= 1000 ? 7 : 5 }));
+const when = (t, o) => new Date(t * 1000).toLocaleString("en-US", o || { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+function ago(t) {
+  const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
+  return m < 1 ? "just now" : m < 60 ? `${m} min ago` : m < 2880 ? `${Math.round(m / 60)} hr ago` : `${Math.round(m / 1440)} days ago`;
+}
+const dir = (d) => h("span", { class: d > 0 ? "up" : d < 0 ? "down" : "muted" }, d > 0 ? "▲ UP" : d < 0 ? "▼ DOWN" : "No clear effect");
+const change = (x) => h("span", { class: x > 0 ? "up" : x < 0 ? "down" : "muted" }, pct(x));
+const trust = (p) => (p.confidence === null ? "Still testing" : `${p.confidence}% of similar calls were right`);
+const safe = (u) => (/^https?:\/\//.test(u) ? u : "#/");
+const engines = { gemini: "Gemini", local: "open-source AI" };
+const chips = (options, current, pick) => h("div", { class: "chips" }, options.map(([id, name]) =>
+  h("button", { type: "button", "aria-pressed": String(id === current), onclick: () => pick(id) }, name)));
+
+function analysis(a) {
+  if (!a) return h("p", { class: "muted small" }, "Keyword rules only. No AI analysis for this story.");
+  const parts = [["What happened", a.what_happened], ["Is it already in the price?", a.already_known], ["What could follow", a.next_effects],
+    ["Case for up", a.case_up], ["Case for down", a.case_down], ["What would prove this wrong", a.would_prove_wrong]];
+  return [h("dl", {}, parts.filter((p) => p[1]).map(([t, d]) => [h("dt", {}, t), h("dd", {}, d)])),
+    h("p", { class: "muted small" }, `Written by ${engines[a.engine]}. It can be wrong, so check the articles.`)];
+}
+
+function story(s) {
+  const sources = [...new Set(s.links.map((l) => l.source))];
+  const confirmed = s.predictions.some((p) => p.confirmed);
+  return h("li", { class: "story" },
+    h("h3", {}, s.title),
+    h("p", { class: "muted small" }, `${sources.join(", ")} · ${ago(s.time)}`, s.predictions.length ? ` · ${confirmed ? "Confirmed" : "Not confirmed yet"}` : ""),
+    s.predictions.length
+      ? h("ul", { class: "calls" }, s.predictions.map((p) => h("li", {}, h("a", { href: `#/asset/${p.symbol}` }, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)))))
+      : h("p", { class: "small muted" }, "No clear effect"),
+    h("details", {}, h("summary", {}, "Why, and sources"),
+      s.event && h("p", {}, `Type: ${app.labels[s.event]}`),
+      [...new Set(s.predictions.flatMap((p) => p.notes))].map((n) => h("p", { class: "small" }, n)),
+      s.predictions[0] && h("p", { class: "small" }, trust(s.predictions[0])),
+      analysis(s.analysis),
+      h("div", { class: "links" }, s.links.map((l) => h("a", { href: safe(l.url), target: "_blank", rel: "noopener noreferrer" }, `${l.source}: ${l.title}`)))));
+}
+
+function openCall(symbol) {
+  const now = Date.now() / 1000;
+  return app.news.flatMap((s) => s.predictions).filter((p) => p.symbol === symbol && !p.result && p.due > now).sort((a, b) => b.score - a.score)[0];
+}
+
+function today() {
+  const assets = app.assets.filter((a) => a.class === group), names = new Set(assets.map((a) => a.symbol));
+  const mine = app.news.filter((s) => s.relevant && (s.assets.some((x) => names.has(x)) || s.predictions.some((p) => names.has(p.symbol))));
+  const called = mine.filter((s) => s.predictions.some((p) => names.has(p.symbol))), rest = mine.filter((s) => !called.includes(s));
+  const soon = app.calendar.filter((e) => e.time > Date.now() / 1000 && (e.impact === "High" || group === "forex")).slice(0, 5);
+  const down = app.feeds.filter((f) => !f.ok).map((f) => f.source);
+  return [h("h1", {}, "Today"), chips(CLASSES, group, (g) => { group = g; render(); }),
+    h("ul", { class: "list" }, assets.map((a) => {
+      const call = openCall(a.symbol);
+      return h("li", {}, h("a", { class: "row", href: `#/asset/${a.symbol}` },
+        h("span", {}, h("span", { class: "sym" }, a.symbol), " ", h("span", { class: "muted small" }, a.name)),
+        h("span", { class: "r" }, a.price === undefined ? "No price" : price(a.price)),
+        h("span", { class: "small" }, call ? dir(call.direction) : h("span", { class: "muted" }, "No signal")),
+        h("span", { class: "r small" }, a.stale ? "Old price" : change(a.change24))));
+    })),
+    soon.length > 0 && [h("h2", {}, "Coming up"), h("ul", { class: "list" }, soon.map((e) => h("li", { class: "row" },
+      h("span", {}, `${e.country} ${e.title}`), h("span", { class: "r small" }, when(e.time)),
+      h("span", { class: "muted small" }, `${e.impact} impact. The price may swing either way.`))))],
+    h("h2", {}, "News with a signal"), called.length ? h("ul", { class: "list" }, called.slice(0, 30).map(story)) : h("p", { class: "empty" }, "No news with a clear direction right now."),
+    h("h2", {}, "Other news"), rest.length ? h("ul", { class: "list" }, rest.slice(0, 30).map(story)) : h("p", { class: "empty" }, "Nothing else in the last 3 days."),
+    down.length > 0 && h("p", { class: "muted small" }, `Could not read on the last update: ${[...new Set(down)].join(", ")}.`)];
+}
+
+const STAGE = { early: "Early sign", rising: "Already rising", late: "Late and risky", none: "Weak sign" };
+function radar() {
+  const rows = app.radar.rows.filter((r) => r.score >= 20), { pick, control } = app.track.radar;
+  return [h("h1", {}, "Radar"), h("p", { class: "muted" }, "Coins, stocks and commodities with unusual buying. This ranks signs of a move. It cannot tell you what will pump."),
+    app.radar.error && h("p", { class: "note" }, app.radar.error),
+    rows.length ? h("ul", { class: "list" }, rows.map((r) => {
+      const inner = [h("span", {}, h("span", { class: "sym" }, r.symbol), " ", h("span", { class: "small" }, STAGE[r.stage])), h("span", { class: "r" }, `${Math.round(r.score)}/100`),
+        h("span", { class: "muted small" }, r.suspicious ? "⚠ Possible pump-and-dump. " : "", r.reasons.join("; ")), h("span", { class: "r small" }, change(r.ret24))];
+      return h("li", {}, r.watched ? h("a", { class: "row", href: `#/asset/${r.symbol}` }, inner) : h("div", { class: "row" }, inner));
+    })) : h("p", { class: "empty" }, "Nothing unusual right now."),
+    h("h2", {}, "Does the radar work?"),
+    h("p", {}, "Not well enough to send alerts. In a 117-day test on 43 coins, its early picks jumped 5% or more slightly more often than other coins, but they also fell 5% or more nearly twice as often as usual. Treat it as a list to look into, not a list to buy."),
+    pick.n ? h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["After 24 hours", "Cases", "Pumped", "Fell", "Average"].map((t) => h("th", { scope: "col" }, t)))),
+      h("tbody", {}, [["Radar picks", pick], ["Random picks", control]].map(([n, x]) => h("tr", {}, h("td", {}, n), h("td", {}, x.n), h("td", {}, x.pumps), h("td", {}, x.falls), h("td", {}, pct(x.avg_move)))))))
+      : h("p", { class: "muted" }, "No finished cases yet. The first results come 24 hours after a pick.")];
+}
+
+const SETS = { crypto: (a) => a.class === "crypto", forex: (a) => a.class === "forex", mix: (a) => ["BTC", "ETH", "SP500", "GOLD", "OIL", "EURUSD", "USDJPY"].includes(a.symbol) };
+function correlation() {
+  const syms = app.assets.filter((a) => SETS[grid](a) && app.corr.symbols.includes(a.symbol)).map((a) => a.symbol), at = (s) => app.corr.symbols.indexOf(s);
+  return [h("h1", {}, "Correlation"), h("p", { class: "muted" }, "How closely daily moves matched over the last 30 shared trading days. 1 means they moved together, −1 means opposite. It does not show that one causes the other."),
+    chips([["crypto", "Crypto"], ["forex", "Forex"], ["mix", "Crypto and other markets"]], grid, (g) => { grid = g; render(); }),
+    h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}), syms.map((s) => h("th", { scope: "col" }, s)))),
+      h("tbody", {}, syms.map((a) => h("tr", {}, h("th", { scope: "row" }, h("a", { href: `#/asset/${a}` }, a)), syms.map((b) => {
+        const c = app.corr.grid[at(a)][at(b)];
+        if (c === null) return h("td", {}, "–");
+        const m = Math.round(Math.abs(c) * 100);
+        return h("td", { title: `${a} and ${b}: ${c.toFixed(2)}`, style: `background:color-mix(in oklab, var(${c < 0 ? "--neg" : "--pos"}) ${m}%, var(--mid));color:${m > 60 ? "#fff" : "var(--ink)"}` }, c.toFixed(2).replace("-", "−"));
+      }))))),
+    h("div", { class: "legend" }, h("span", { style: "--c:var(--pos)" }, "Move together"), h("span", { style: "--c:var(--neg)" }, "Move opposite")),
+    h("p", { class: "small muted" }, "Tap a name on the left to see its trendline."), averages()];
+}
+function averages() {
+  const rows = Object.entries(app.track.groups).filter(([, g]) => g.n >= 3).sort((a, b) => b[1].n - a[1].n);
+  return [h("h2", {}, "Average move after each type of news"), rows.length ? h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["News", "Cases", "Average, 24 hr"].map((t) => h("th", { scope: "col" }, t)))),
+    h("tbody", {}, rows.map(([k, g]) => { const [e, c, d] = k.split("|"); return h("tr", {}, h("td", {}, `${app.labels[e] || "AI only"}, ${c}, called ${d}`), h("td", {}, g.n), h("td", {}, pct(g.avg_move, 2))); }))))
+    : h("p", { class: "muted" }, "Shown after at least 3 finished cases of the same type.")];
+}
+
+function record() {
+  const t = app.track, o = t.overall, min = app.minSamples;
+  const line = (n, x) => h("tr", {}, h("td", {}, n), h("td", {}, x.n), h("td", {}, x.n ? `${Math.round(x.rate * 100)}%` : "–"), h("td", {}, x.n ? `${Math.round(x.baseline * 100)}%` : "–"));
+  const verdict = !o.n ? "No finished predictions yet. Each one is marked after 24 hours." : o.n < min ? `Only ${o.n} finished so far. That is too few to judge.`
+    : o.rate > o.baseline ? "So far the signals beat simply always saying UP or always saying DOWN." : "So far the signals do not beat simply always saying UP or always saying DOWN. Do not rely on them.";
+  return [h("h1", {}, "Record"), h("div", { class: "panel" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, verdict), h("p", { class: "muted small" }, `${t.open} predictions still running. Wrong ones are never removed.`)),
+    h("h2", {}, "Who was right"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["", "Cases", "Right", "Simple guess"].map((x) => h("th", { scope: "col" }, x)))),
+      h("tbody", {}, line("All signals", o), line("Sent as alerts", t.alerted), line("Keyword rules", t.methods.rules), line("Gemini", t.methods.gemini), line("Open-source AI", t.methods.local), Object.entries(t.people).map(([n, x]) => line(`News about ${n}`, x))))),
+    h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN."),
+    h("h2", {}, "Alerts sent"), app.alerts.length ? h("ul", { class: "list" }, app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
+    h("h2", {}, "Finished predictions"), app.history.length ? results(app.history) : h("p", { class: "empty" }, "Nothing finished yet.")];
+}
+const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
+  h("span", {}, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)), h("span", { class: "r" }, p.result ? (p.result.hit ? "✓ Right" : "✗ Wrong") : "Running"),
+  h("span", { class: "small muted" }, `${app.labels[p.event] || "AI only"} · ${when(p.created)}`), h("span", { class: "r small" }, p.result ? change(p.result.move) : `Due ${when(p.due)}`)))));
+
+/* Line chart with a crosshair. series: [{name, color, points:[[t, v]], dash}] on one shared axis. */
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, label }) {
+  const W = Math.max(280, Math.min(660, $("view").clientWidth - 62)), H = W < 450 ? 220 : 260, L = 4, R = 54, T = 14, B = 26, all = series.flatMap((s) => s.points);
+  const t0 = Math.min(...all.map((p) => p[0])), t1 = Math.max(...all.map((p) => p[0]));
+  let [lo, hi] = range || [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))];
+  if (!range) { const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad; }
+  const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const main = series[0].points, near = (t) => main.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
+  const cross = h("line", { y1: T, y2: H - B, stroke: "var(--ink-2)", visibility: "hidden" }), tip = h("div", { class: "tip", hidden: true });
+  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label },
+    [0, 1, 2, 3].map((i) => { const v = lo + ((hi - lo) * i) / 3; return [h("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)" }), h("text", { x: W - R + 6, y: y(v) + 4 }, (axis || fmt)(v))]; }),
+    zero && lo < 0 && hi > 0 && h("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--axis)" }),
+    [0, 0.5, 1].map((f) => h("text", { x: L + f * (W - L - R), y: H - 6, "text-anchor": f === 0 ? "start" : f === 1 ? "end" : "middle" }, when(t0 + f * (t1 - t0), { month: "short", day: "numeric" }))),
+    series.map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "7 5" : null, "vector-effect": "non-scaling-stroke" })),
+    marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(near(m.t)[1]), r: 6, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })), cross);
+  const box = h("div", { class: "chart" }, svg, tip);
+  const move = (e) => {
+    const b = svg.getBoundingClientRect(), p = near(t0 + (((e.clientX - b.left) / b.width) * W - L) / (W - L - R) * (t1 - t0));
+    const px = x(p[0]), gap = (t1 - t0) / 40, news = marks.filter((m) => Math.abs(m.t - p[0]) < gap).slice(0, 2);
+    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
+    tip.replaceChildren(h("div", {}, when(p[0], label.includes("Correlation") ? { month: "short", day: "numeric" } : undefined)),
+      ...series.filter((s) => !s.dash).map((s) => { const q = s.points.reduce((a, c) => (Math.abs(c[0] - p[0]) < Math.abs(a[0] - p[0]) ? c : a)); return h("div", {}, `${s.name}: ${fmt(q[1])}`); }), ...news.map((m) => h("div", {}, m.text)));
+    tip.hidden = false;
+    const left = (px / W) * b.width; tip.style.left = left > b.width / 2 ? "auto" : `${left + 10}px`; tip.style.right = left > b.width / 2 ? `${b.width - left + 10}px` : "auto";
+  };
+  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
+  box.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  return box;
+}
+const legend = (rows) => h("div", { class: "legend" }, rows.map(([n, c, k]) => h("span", { style: `--c:${c}`, class: k || "" }, n)));
+const asTable = (heads, rows) => h("details", {}, h("summary", {}, "Show as table"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c))))))));
+
+async function asset(sym) {
+  const a = app.assets.find((x) => x.symbol === sym);
+  if (!a) { // Radar alerts can be about coins without their own chart page.
+    const r = app.radar.rows.find((x) => x.symbol === sym);
+    return [h("h1", {}, sym), r ? h("p", {}, `${STAGE[r.stage]}: ${r.reasons.join("; ")}`) : h("p", { class: "muted" }, "This coin is no longer on the radar."), h("p", {}, h("a", { href: "#/radar" }, "Open the radar"))];
+  }
+  if (a.price === undefined) return [h("h1", {}, a.name), h("p", { class: "empty" }, "No price available right now, so there are no signals for it.")];
+  const d = await get(`data/assets/${encodeURIComponent(sym)}.json`), now = Date.now() / 1000;
+  const live = d.predictions.filter((p) => !p.result), call = live.filter((p) => p.due > now).sort((x, y) => y.score - x.score)[0];
+  const src = call && app.news.find((s) => s.id === call.story), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
+  const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
+  const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
+  const out = [h("h1", {}, a.name), h("div", { class: "big" }, price(d.price), " ", h("span", { style: "font-size:17px" }, change(d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
+    d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
+    h("div", { class: "panel" }, h("h2", {}, call ? dir(call.direction) : "No signal right now"),
+      call && [h("p", {}, `Why: ${app.labels[call.event] || (src ? src.title : "AI reading of the news")}`), h("p", { class: "small muted" }, `${trust(call)} · ${call.confirmed ? "Confirmed" : "Not confirmed yet"} · checked ${when(call.due)}`), call.notes.map((n) => h("p", { class: "small" }, n))],
+      src && h("details", {}, h("summary", {}, "Full explanation and sources"), analysis(src.analysis), h("div", { class: "links" }, src.links.map((l) => h("a", { href: safe(l.url), target: "_blank", rel: "noopener noreferrer" }, `${l.source}: ${l.title}`))))),
+    h("div", { class: "panel" }, h("h2", {}, `30-day trend: ${trend}`), legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
+      chart([{ name: "Price", color: "var(--s1)", points: d.series }, ...(d.trend ? [{ name: "Trendline", color: "var(--ink-2)", dash: true, points: [[d.series[0][0], d.trend[0]], [d.series.at(-1)[0], d.trend[1]]] }] : [])], { fmt: price, axis: (v) => v.toLocaleString("en-US", { maximumSignificantDigits: Math.abs(v) >= 1000 ? 3 : 4 }), marks, label: `${sym} price over 30 days, ${trend}` }),
+      asTable(["Date", "Price"], d.series.filter((_, i) => i % 6 === 0).map((p) => [when(p[0]), price(p[1])])))];
+  if (d.peer) {
+    const p = d.peer, b2 = p.series[0][1], rel = (s, b) => s.map(([t, v]) => [t, v / b - 1]), roll = p.rolling.map(([t, v]) => [Date.parse(t) / 1000, v]);
+    out.push(h("div", { class: "panel" }, h("h2", {}, `Moves most like ${p.symbol}`), h("p", { class: "small muted" }, `Correlation ${p.corr.toFixed(2).replace("-", "−")}${p.corr < 0 ? ", so they usually move opposite ways" : ""}. Both lines start at 0%.`), legend([[sym, "var(--s1)"], [p.symbol, "var(--s2)"]]),
+      chart([{ name: sym, color: "var(--s1)", points: rel(d.series, base) }, { name: p.symbol, color: "var(--s2)", points: rel(p.series, b2) }], { fmt: (v) => pct(v), zero: true, label: `${sym} and ${p.symbol}, change over 30 days` }),
+      asTable(["", "30-day change"], [[sym, pct(d.series.at(-1)[1] / base - 1)], [p.symbol, pct(p.series.at(-1)[1] / b2 - 1)]])));
+    if (roll.length > 5) out.push(h("div", { class: "panel" }, h("h2", {}, `Is the link with ${p.symbol} getting stronger?`), h("p", { class: "small muted" }, "Correlation over the previous 30 shared trading days."),
+      chart([{ name: "Correlation", color: "var(--s1)", points: roll }], { fmt: (v) => v.toFixed(2).replace("-", "−"), range: [-1, 1], zero: true, label: `Correlation of ${sym} and ${p.symbol} over time` }),
+      asTable(["Date", "Correlation"], p.rolling.filter((_, i) => i % 7 === 0).map(([t, v]) => [t, v.toFixed(2)]))));
+  }
+  out.push(h("h2", {}, "Past signals"), d.predictions.length ? results(d.predictions) : h("p", { class: "empty" }, "None yet."));
+  return out;
+}
+
+async function get(url) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+async function render(top = false) {
+  const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
+  const pages = { "": today, radar, correlation, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  let body;
+  try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
+  if (id !== drawn) return;
+  const old = Date.now() / 1000 - app.updated;
+  $("updated").textContent = `Updated ${ago(app.updated)}`;
+  view.replaceChildren(...[old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
+  if (top) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
+}
+async function load() {
+  try { app = await get("data/app.json"); } catch (e) {
+    if (!app) return $("view").replaceChildren(h("p", { class: "note" }, "Could not load the data. Check your connection, then reopen the app."));
+  }
+  await render();
+}
+addEventListener("hashchange", () => app && render(true));
+document.addEventListener("visibilitychange", () => { if (!document.hidden && app && Date.now() / 1000 - app.updated > 900) load(); });
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+load();

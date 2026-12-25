@@ -1,0 +1,1199 @@
+{
+  "feeds": [
+    {
+      "source": "CoinDesk",
+      "url": "https://www.coindesk.com/arc/outboundfeeds/rss/"
+    },
+    {
+      "source": "Cointelegraph",
+      "url": "https://cointelegraph.com/rss"
+    },
+    {
+      "source": "Decrypt",
+      "url": "https://decrypt.co/feed"
+    },
+    {
+      "source": "The Block",
+      "url": "https://www.theblock.co/rss.xml"
+    },
+    {
+      "source": "Bitcoin Magazine",
+      "url": "https://bitcoinmagazine.com/feed"
+    },
+    {
+      "source": "FXStreet",
+      "url": "https://www.fxstreet.com/rss/news"
+    },
+    {
+      "source": "investingLive",
+      "url": "https://investinglive.com/feed"
+    },
+    {
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+      "source": "BBC",
+      "url": "https://feeds.bbci.co.uk/news/business/rss.xml"
+    },
+    {
+      "source": "Al Jazeera",
+      "url": "https://www.aljazeera.com/xml/rss/all.xml"
+    },
+    {
+      "source": "MarketWatch",
+      "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories"
+    },
+    {
+      "source": "Federal Reserve",
+      "url": "https://www.federalreserve.gov/feeds/press_all.xml",
+      "official": true
+    },
+    {
+      "source": "SEC",
+      "url": "https://www.sec.gov/news/pressreleases.rss",
+      "official": true
+    },
+    {
+      "source": "European Central Bank",
+      "url": "https://www.ecb.europa.eu/rss/press.html",
+      "official": true
+    },
+    {
+      "source": "Bank of England",
+      "url": "https://www.bankofengland.co.uk/rss/news",
+      "official": true
+    },
+    {
+      "source": "Bank of Japan",
+      "url": "https://www.boj.or.jp/en/rss/whatsnew.xml",
+      "official": true
+    }
+  ],
+  "calendars": [
+    {
+      "source": "Forex Factory",
+      "url": "https://nfs.faireconomy.media/ff_calendar_thisweek.json"
+    },
+    {
+      "source": "CryptoCraft",
+      "url": "https://nfs.faireconomy.media/cc_calendar_thisweek.json"
+    }
+  ],
+  "calendar_refresh_hours": 6,
+  "assets": [
+    {
+      "symbol": "BTC",
+      "name": "Bitcoin",
+      "class": "crypto",
+      "binance": "BTCUSDT",
+      "coinbase": "BTC-USD",
+      "words": [
+        "bitcoin"
+      ],
+      "tickers": [
+        "BTC"
+      ]
+    },
+    {
+      "symbol": "ETH",
+      "name": "Ethereum",
+      "class": "crypto",
+      "binance": "ETHUSDT",
+      "coinbase": "ETH-USD",
+      "words": [
+        "ethereum",
+        "ether"
+      ],
+      "tickers": [
+        "ETH"
+      ]
+    },
+    {
+      "symbol": "SOL",
+      "name": "Solana",
+      "class": "crypto",
+      "binance": "SOLUSDT",
+      "coinbase": "SOL-USD",
+      "words": [
+        "solana"
+      ],
+      "tickers": [
+        "SOL"
+      ]
+    },
+    {
+      "symbol": "XRP",
+      "name": "XRP",
+      "class": "crypto",
+      "binance": "XRPUSDT",
+      "coinbase": "XRP-USD",
+      "words": [
+        "ripple"
+      ],
+      "tickers": [
+        "XRP"
+      ]
+    },
+    {
+      "symbol": "BNB",
+      "name": "BNB",
+      "class": "crypto",
+      "binance": "BNBUSDT",
+      "coinbase": "BNB-USD",
+      "words": [
+        "bnb chain"
+      ],
+      "tickers": [
+        "BNB"
+      ]
+    },
+    {
+      "symbol": "DOGE",
+      "name": "Dogecoin",
+      "class": "crypto",
+      "binance": "DOGEUSDT",
+      "coinbase": "DOGE-USD",
+      "words": [
+        "dogecoin"
+      ],
+      "tickers": [
+        "DOGE"
+      ]
+    },
+    {
+      "symbol": "ADA",
+      "name": "Cardano",
+      "class": "crypto",
+      "binance": "ADAUSDT",
+      "coinbase": "ADA-USD",
+      "words": [
+        "cardano"
+      ],
+      "tickers": [
+        "ADA"
+      ]
+    },
+    {
+      "symbol": "EURUSD",
+      "name": "Euro / US dollar",
+      "class": "forex",
+      "yahoo": "EURUSD=X",
+      "words": [
+        "eur/?usd",
+        "euro"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "GBPUSD",
+      "name": "British pound / US dollar",
+      "class": "forex",
+      "yahoo": "GBPUSD=X",
+      "words": [
+        "gbp/?usd",
+        "sterling",
+        "british pound",
+        "pound sterling"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "USDJPY",
+      "name": "US dollar / Japanese yen",
+      "class": "forex",
+      "yahoo": "JPY=X",
+      "words": [
+        "usd/?jpy",
+        "japanese yen",
+        "yen"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "AUDUSD",
+      "name": "Australian dollar / US dollar",
+      "class": "forex",
+      "yahoo": "AUDUSD=X",
+      "words": [
+        "aud/?usd",
+        "australian dollar",
+        "aussie dollar"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "USDCHF",
+      "name": "US dollar / Swiss franc",
+      "class": "forex",
+      "yahoo": "CHF=X",
+      "words": [
+        "usd/?chf",
+        "swiss franc"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "USDCAD",
+      "name": "US dollar / Canadian dollar",
+      "class": "forex",
+      "yahoo": "CAD=X",
+      "words": [
+        "usd/?cad",
+        "canadian dollar"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "USDPHP",
+      "name": "US dollar / Philippine peso",
+      "class": "forex",
+      "yahoo": "PHP=X",
+      "words": [
+        "usd/?php",
+        "philippine peso"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "SP500",
+      "name": "S&P 500",
+      "class": "stock",
+      "yahoo": "^GSPC",
+      "words": [
+        "s&p 500",
+        "wall street stocks"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "NVDA",
+      "name": "Nvidia",
+      "class": "stock",
+      "yahoo": "NVDA",
+      "words": [
+        "nvidia"
+      ],
+      "tickers": [
+        "NVDA"
+      ]
+    },
+    {
+      "symbol": "AAPL",
+      "name": "Apple",
+      "class": "stock",
+      "yahoo": "AAPL",
+      "words": [],
+      "proper": [
+        "Apple"
+      ],
+      "tickers": [
+        "AAPL"
+      ]
+    },
+    {
+      "symbol": "MSFT",
+      "name": "Microsoft",
+      "class": "stock",
+      "yahoo": "MSFT",
+      "words": [
+        "microsoft"
+      ],
+      "tickers": [
+        "MSFT"
+      ]
+    },
+    {
+      "symbol": "GOOGL",
+      "name": "Alphabet (Google)",
+      "class": "stock",
+      "yahoo": "GOOGL",
+      "words": [
+        "google"
+      ],
+      "proper": [
+        "Alphabet"
+      ],
+      "tickers": [
+        "GOOGL"
+      ]
+    },
+    {
+      "symbol": "AMZN",
+      "name": "Amazon",
+      "class": "stock",
+      "yahoo": "AMZN",
+      "words": [],
+      "proper": [
+        "Amazon(?! (?:rain|river|basin|jungle|region))"
+      ],
+      "tickers": [
+        "AMZN"
+      ]
+    },
+    {
+      "symbol": "META",
+      "name": "Meta",
+      "class": "stock",
+      "yahoo": "META",
+      "words": [],
+      "proper": [
+        "Meta",
+        "Facebook"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla",
+      "class": "stock",
+      "yahoo": "TSLA",
+      "words": [],
+      "proper": [
+        "Tesla"
+      ],
+      "tickers": [
+        "TSLA"
+      ]
+    },
+    {
+      "symbol": "AMD",
+      "name": "AMD",
+      "class": "stock",
+      "yahoo": "AMD",
+      "words": [],
+      "tickers": [
+        "AMD"
+      ]
+    },
+    {
+      "symbol": "COIN",
+      "name": "Coinbase",
+      "class": "stock",
+      "yahoo": "COIN",
+      "words": [
+        "coinbase"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "MSTR",
+      "name": "Strategy",
+      "class": "stock",
+      "yahoo": "MSTR",
+      "words": [
+        "microstrategy"
+      ],
+      "proper": [
+        "(?:Saylor's|Michael Saylor's) Strategy",
+        "Strategy(?= (?:buys|bought|acquires|adds|sells|sold))"
+      ],
+      "tickers": [
+        "MSTR"
+      ]
+    },
+    {
+      "symbol": "GOLD",
+      "name": "Gold",
+      "class": "commodity",
+      "yahoo": "GC=F",
+      "words": [
+        "gold prices?",
+        "gold futures",
+        "bullion",
+        "spot gold"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "SILVER",
+      "name": "Silver",
+      "class": "commodity",
+      "yahoo": "SI=F",
+      "words": [
+        "silver prices?",
+        "silver futures",
+        "spot silver"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "OIL",
+      "name": "Oil (WTI)",
+      "class": "commodity",
+      "yahoo": "CL=F",
+      "words": [
+        "oil prices?",
+        "crude",
+        "opec\\+?",
+        "brent"
+      ],
+      "tickers": [
+        "WTI"
+      ]
+    },
+    {
+      "symbol": "NATGAS",
+      "name": "Natural gas",
+      "class": "commodity",
+      "yahoo": "NG=F",
+      "words": [
+        "natural gas",
+        "gas prices?",
+        "lng"
+      ],
+      "tickers": []
+    },
+    {
+      "symbol": "COPPER",
+      "name": "Copper",
+      "class": "commodity",
+      "yahoo": "HG=F",
+      "words": [
+        "copper"
+      ],
+      "tickers": []
+    }
+  ],
+  "benchmarks": {
+    "crypto": "BTC",
+    "forex": null,
+    "stock": "SP500",
+    "commodity": null
+  },
+  "people": [
+    {
+      "name": "Michael Saylor",
+      "pattern": "saylor"
+    },
+    {
+      "name": "Vitalik Buterin",
+      "pattern": "vitalik|buterin"
+    },
+    {
+      "name": "CZ",
+      "pattern": "changpeng zhao|(?-i:\\bCZ\\b)"
+    },
+    {
+      "name": "Brian Armstrong",
+      "pattern": "brian armstrong"
+    },
+    {
+      "name": "Elon Musk",
+      "pattern": "\\bmusk\\b"
+    },
+    {
+      "name": "Donald Trump",
+      "pattern": "\\btrump\\b"
+    },
+    {
+      "name": "Fed Chair",
+      "pattern": "fed(?:eral reserve)? chair"
+    },
+    {
+      "name": "BlackRock",
+      "pattern": "blackrock"
+    },
+    {
+      "name": "Strategy",
+      "pattern": "microstrategy|(?-i:\\bMSTR\\b)"
+    }
+  ],
+  "events": [
+    {
+      "id": "hack",
+      "label": "Hack or exploit",
+      "strength": 0.8,
+      "mentioned": -1,
+      "default": {},
+      "needs": "crypto|bitcoin|ether|token|defi|exchange|wallet|protocol|blockchain|bridge|stablecoin|solana",
+      "patterns": [
+        "\\bhack(?:ed|ers?)?\\b",
+        "\\bexploit(?:ed|er)?\\b",
+        "\\bdrained\\b",
+        "\\bstolen\\b",
+        "security breach"
+      ],
+      "unless": "\\brecover\\w*|arrest\\w*|seize[ds]?|sentenced|jailed|pleads?|quantum|\\bthreats?\\b"
+    },
+    {
+      "id": "etf_yes",
+      "label": "ETF approved or launched",
+      "strength": 0.8,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1
+      },
+      "patterns": [
+        "\\betfs?\\b.{0,60}\\b(?:approv(?:ed|al|es)|launch(?:es|ed)?|debuts?|goes live|green ?light)",
+        "\\b(?:approv(?:ed|es)|launch(?:es|ed)?|green ?lights?)\\b.{0,60}\\betfs?\\b"
+      ]
+    },
+    {
+      "id": "etf_no",
+      "label": "ETF rejected or delayed",
+      "strength": 0.75,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "patterns": [
+        "\\betfs?\\b.{0,60}\\b(?:reject(?:ed|s|ion)?|den(?:ied|ies)|delay(?:ed|s)?|withdraw(?:n|s)?)",
+        "\\b(?:rejects?|rejected|denies|denied|delays?|delayed)\\b.{0,60}\\betfs?\\b"
+      ]
+    },
+    {
+      "id": "etf_in",
+      "label": "Money flowing into ETFs",
+      "strength": 0.65,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1
+      },
+      "patterns": [
+        "\\betfs?\\b.{0,60}\\binflows?\\b",
+        "\\binflows?\\b.{0,60}\\betfs?\\b",
+        "\\betfs?\\b.{0,40}\\b(?:draws?|attracts?|pulls? in|adds?|sees?)\\b.{0,12}\\$\\d(?!.{0,20}\\boutflows?\\b)",
+        "\\betfs?\\b.{0,80}\\b(?:reverse|reversing|ends?|ending|snaps?|snapping)\\b.{0,40}\\boutflows?\\b"
+      ],
+      "unless": "\\b(?:revers\\w+|end(?:s|ing)?|snap\\w*)\\b.{0,40}\\binflows?\\b"
+    },
+    {
+      "id": "etf_out",
+      "label": "Money leaving ETFs",
+      "strength": 0.65,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "patterns": [
+        "\\betfs?\\b.{0,60}\\b(?:outflows?|bleed)\\b",
+        "\\boutflows?\\b.{0,60}\\betfs?\\b"
+      ],
+      "unless": "\\b(?:revers\\w+|end(?:s|ing)?|snap\\w*)\\b.{0,40}\\boutflows?\\b"
+    },
+    {
+      "id": "enforcement",
+      "label": "Lawsuit or penalty",
+      "strength": 0.6,
+      "mentioned": -1,
+      "default": {},
+      "patterns": [
+        "\\b(?:sues?|sued|lawsuit|charges|charged|indict(?:ed|ment)|fined|subpoena|probe|investigat(?:es|ion|ing)|antitrust)\\b"
+      ]
+    },
+    {
+      "id": "ban",
+      "label": "Ban or restriction",
+      "strength": 0.7,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "needs": "crypto|bitcoin|stablecoin|token|mining|chip|export",
+      "patterns": [
+        "\\b(?:bans?|banned|crackdown|prohibits?|outlaws?)\\b"
+      ]
+    },
+    {
+      "id": "reg_good",
+      "label": "Favorable regulation",
+      "strength": 0.65,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1,
+        "ETH": 1
+      },
+      "needs": "crypto|bitcoin|stablecoin|digital asset|token",
+      "patterns": [
+        "\\b(?:drops|dismiss(?:es|ed)|ends)\\b.{0,40}\\b(?:case|lawsuit|probe|investigation)\\b",
+        "\\b(?:passes|passed|signs|signed|approves|approved)\\b.{0,60}\\b(?:bill|act|law|framework|rules?)\\b",
+        "strategic (?:bitcoin )?reserve"
+      ]
+    },
+    {
+      "id": "listing",
+      "label": "New exchange listing",
+      "strength": 0.6,
+      "mentioned": 1,
+      "default": {},
+      "patterns": [
+        "\\b(?:binance|coinbase|kraken|robinhood|upbit)\\b.{0,30}\\b(?:to list|lists|listing|adds support)\\b"
+      ]
+    },
+    {
+      "id": "delisting",
+      "label": "Exchange delisting",
+      "strength": 0.7,
+      "mentioned": -1,
+      "default": {},
+      "patterns": [
+        "\\bdelist(?:s|ed|ing)?\\b"
+      ]
+    },
+    {
+      "id": "big_buy",
+      "label": "Large purchase",
+      "strength": 0.6,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1
+      },
+      "needs": "bitcoin|btc|ether|eth\\b|crypto|solana|treasury|gold",
+      "patterns": [
+        "\\b(?:buys|bought|acquires?|acquired|purchases?|purchased|adds)\\b.{0,50}(?:\\$?\\d[\\d,.]*\\s?(?:k|m|b|million|billion|btc|eth|sol|bitcoin)\\b)"
+      ]
+    },
+    {
+      "id": "big_sell",
+      "label": "Large sale",
+      "strength": 0.6,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "needs": "bitcoin|btc|ether|eth\\b|crypto|solana|treasury|gold|whale",
+      "patterns": [
+        "\\b(?:sells|sold|dumps|dumped|offloads?|liquidates)\\b.{0,50}(?:\\$?\\d[\\d,.]*\\s?(?:k|m|b|million|billion|btc|eth|sol|bitcoin)\\b)"
+      ]
+    },
+    {
+      "id": "liquidation",
+      "label": "Wave of liquidations",
+      "strength": 0.55,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "patterns": [
+        "\\blong(?:s)?\\b.{0,40}\\bliquidat",
+        "\\bliquidations?\\b.{0,40}\\b(?:million|billion)\\b"
+      ]
+    },
+    {
+      "id": "insolvency",
+      "label": "Insolvency or withdrawal freeze",
+      "strength": 0.85,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1
+      },
+      "needs": "crypto|exchange|lender|bank|stablecoin|token|fund",
+      "patterns": [
+        "\\b(?:bankrupt(?:cy)?|insolven(?:t|cy)|collaps(?:e|es|ed)|chapter 11)\\b",
+        "\\b(?:halts?|freezes?|suspends?|pauses?)\\b.{0,30}\\bwithdrawals?\\b",
+        "\\bdepegs?\\b|\\blos(?:es|t) (?:its )?peg\\b"
+      ]
+    },
+    {
+      "id": "outage",
+      "label": "Network outage",
+      "strength": 0.6,
+      "mentioned": -1,
+      "default": {},
+      "needs": "network|blockchain|mainnet|solana|chain|exchange",
+      "patterns": [
+        "\\b(?:outage|goes down|went down|halted block production)\\b"
+      ]
+    },
+    {
+      "id": "rate_cut",
+      "label": "US interest rate cut",
+      "strength": 0.7,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1,
+        "SP500": 1,
+        "GOLD": 1,
+        "EURUSD": 1,
+        "GBPUSD": 1,
+        "AUDUSD": 1,
+        "USDJPY": -1,
+        "USDCHF": -1,
+        "USDCAD": -1,
+        "USDPHP": -1
+      },
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ],
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b"
+    },
+    {
+      "id": "rate_hike",
+      "label": "US interest rate increase",
+      "strength": 0.7,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1,
+        "SP500": -1,
+        "GOLD": -1,
+        "EURUSD": -1,
+        "GBPUSD": -1,
+        "AUDUSD": -1,
+        "USDJPY": 1,
+        "USDCHF": 1,
+        "USDCAD": 1,
+        "USDPHP": 1
+      },
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ],
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b"
+    },
+    {
+      "id": "inflation_hot",
+      "label": "Higher US inflation",
+      "strength": 0.6,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1,
+        "SP500": -1,
+        "EURUSD": -1,
+        "GBPUSD": -1,
+        "AUDUSD": -1,
+        "USDJPY": 1,
+        "USDCHF": 1,
+        "USDCAD": 1,
+        "USDPHP": 1
+      },
+      "patterns": [
+        "\\b(?:inflation|cpi|pce)\\b.{0,50}\\b(?:hotter|accelerat\\w+|jumps?|surges?|rises? more|above (?:forecast|expect\\w+))"
+      ],
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b"
+    },
+    {
+      "id": "inflation_cool",
+      "label": "Cooling US inflation",
+      "strength": 0.6,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1,
+        "SP500": 1,
+        "EURUSD": 1,
+        "GBPUSD": 1,
+        "AUDUSD": 1,
+        "USDJPY": -1,
+        "USDCHF": -1,
+        "USDCAD": -1,
+        "USDPHP": -1
+      },
+      "patterns": [
+        "\\b(?:inflation|cpi|pce)\\b.{0,50}\\b(?:cools?|cooler|eases?|eased|slows?|slowed|falls?|fell|below (?:forecast|expect\\w+))"
+      ],
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b"
+    },
+    {
+      "id": "tariff",
+      "label": "New tariffs or trade war",
+      "strength": 0.6,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1,
+        "SP500": -1,
+        "GOLD": 1
+      },
+      "patterns": [
+        "\\b(?:imposes?|new|raises?|threatens?|announces?|slaps?)\\b.{0,30}\\btariffs?\\b",
+        "\\btrade war\\b"
+      ]
+    },
+    {
+      "id": "war",
+      "label": "War or military attack",
+      "strength": 0.65,
+      "mentioned": -1,
+      "default": {
+        "BTC": -1,
+        "SP500": -1,
+        "OIL": 1,
+        "GOLD": 1
+      },
+      "needs": "iran|israel|russia|ukraine|china|taiwan|nato|gulf|hormuz|saudi|north korea|\\bus\\b|united states|pakistan|india",
+      "patterns": [
+        "\\b(?:air ?strikes?|missiles?|invades?|invasion|declares war|retaliat\\w+)\\b",
+        "\\b(?:bombs|bombed|strikes|attacks)\\b.{0,40}\\b(?:iran|israel|russia|ukraine|taiwan|saudi|nuclear|refiner\\w+|oil)\\b"
+      ],
+      "unless": "suicide|funeral|labou?r strike|workers|trade truce"
+    },
+    {
+      "id": "ceasefire",
+      "label": "Ceasefire or peace deal",
+      "strength": 0.55,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1,
+        "SP500": 1,
+        "OIL": -1,
+        "GOLD": -1
+      },
+      "patterns": [
+        "\\b(?:agrees?|agreed|signs?|signed|reach(?:es|ed)?|announces?)\\b.{0,40}\\b(?:cease-?fire|peace (?:deal|agreement)|truce)\\b"
+      ],
+      "unless": "\\btrade\\b"
+    },
+    {
+      "id": "supply_cut",
+      "label": "Supply cut",
+      "strength": 0.65,
+      "mentioned": 1,
+      "default": {
+        "OIL": 1
+      },
+      "needs": "oil|opec|crude|gas|copper",
+      "patterns": [
+        "\\b(?:cuts?|cutting|reduces?|halts?|disrupt\\w*)\\b.{0,30}\\b(?:output|production|supply|supplies|exports)\\b"
+      ]
+    },
+    {
+      "id": "supply_up",
+      "label": "Supply increase",
+      "strength": 0.65,
+      "mentioned": -1,
+      "default": {
+        "OIL": -1
+      },
+      "needs": "oil|opec|crude|gas|copper",
+      "patterns": [
+        "\\b(?:raises?|boosts?|increases?|hikes?)\\b.{0,30}\\b(?:output|production|supply|supplies|exports)\\b"
+      ]
+    },
+    {
+      "id": "earn_good",
+      "label": "Strong company results",
+      "strength": 0.65,
+      "mentioned": 1,
+      "default": {},
+      "patterns": [
+        "\\b(?:beats?|tops?|exceeds?)\\b.{0,40}\\b(?:earnings|revenue|estimates|expectations|forecasts?)\\b",
+        "\\brecord (?:revenue|profit|earnings)\\b",
+        "\\braises (?:its )?(?:guidance|outlook)\\b"
+      ],
+      "unless": "inflation|\\bcpi\\b|\\bpce\\b|\\bgdp\\b|payrolls?|jobless|\\bpmi\\b|retail sales"
+    },
+    {
+      "id": "earn_bad",
+      "label": "Weak company results",
+      "strength": 0.65,
+      "mentioned": -1,
+      "default": {},
+      "patterns": [
+        "\\b(?:miss(?:es|ed)?|falls short)\\b.{0,40}\\b(?:earnings|revenue|estimates|expectations|forecasts?)\\b",
+        "\\b(?:cuts|lowers) (?:its )?(?:guidance|outlook|forecast)\\b",
+        "\\bprofit warning\\b"
+      ],
+      "unless": "inflation|\\bcpi\\b|\\bpce\\b|\\bgdp\\b|payrolls?|jobless|\\bpmi\\b|retail sales"
+    },
+    {
+      "id": "partnership",
+      "label": "Partnership or adoption",
+      "strength": 0.4,
+      "mentioned": 1,
+      "default": {},
+      "patterns": [
+        "\\b(?:partners? with|partnership|integrates?|adopts?|teams up)\\b"
+      ]
+    },
+    {
+      "id": "trade_deal",
+      "label": "Trade deal or truce",
+      "strength": 0.6,
+      "mentioned": 1,
+      "default": {
+        "BTC": 1,
+        "SP500": 1,
+        "AUDUSD": 1
+      },
+      "patterns": [
+        "\\btrade (?:truce|deal|agreement|pact)\\b.{0,30}\\b(?:agreed|signed|reached|extended)\\b",
+        "\\b(?:agrees?|agreed|signs?|signed|reach(?:es|ed)?|extends?|extended|announces?)\\b.{0,40}\\btrade (?:truce|deal|agreement|pact)\\b"
+      ]
+    },
+    {
+      "id": "us_jobs_strong",
+      "label": "Strong US jobs data",
+      "strength": 0.6,
+      "mentioned": 0,
+      "default": {
+        "EURUSD": -1,
+        "GBPUSD": -1,
+        "AUDUSD": -1,
+        "USDJPY": 1,
+        "USDCHF": 1,
+        "USDCAD": 1,
+        "USDPHP": 1
+      },
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b",
+      "patterns": [
+        "\\b(?:payrolls?|nfp|jobs report|job growth)\\b.{0,50}\\b(?:beats?|surges?|jumps?|stronger|tops?|above)\\b"
+      ]
+    },
+    {
+      "id": "us_jobs_weak",
+      "label": "Weak US jobs data",
+      "strength": 0.6,
+      "mentioned": 0,
+      "default": {
+        "EURUSD": 1,
+        "GBPUSD": 1,
+        "AUDUSD": 1,
+        "USDJPY": -1,
+        "USDCHF": -1,
+        "USDCAD": -1,
+        "USDPHP": -1
+      },
+      "needs": "\\bfed\\b|federal reserve|fomc|powell|\\bus\\b|u\\.s\\.|united states",
+      "unless": "\\buk\\b|britain|british|bank of england|\\bboe\\b|euro ?zone|\\becb\\b|germany|japan|\\bboj\\b|china|india|turkey|canada|australia|\\brba\\b|swiss|\\bsnb\\b|korea|mexico|brazil|argentina|russia|philippine|\\bbsp\\b",
+      "patterns": [
+        "\\b(?:payrolls?|nfp|jobs report|job growth)\\b.{0,50}\\b(?:miss(?:es)?|slumps?|falls?|weaker|slows?|below)\\b"
+      ]
+    },
+    {
+      "id": "fx_intervention",
+      "label": "Yen support by Japan",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "USDJPY": -1
+      },
+      "needs": "\\byen\\b|japan",
+      "patterns": [
+        "\\b(?:intervenes?|intervened|intervention)\\b.{0,60}\\b(?:yen|currency|fx)\\b",
+        "\\byen\\b.{0,40}\\binterven\\w+"
+      ]
+    },
+    {
+      "id": "ecb_cut",
+      "label": "ECB rate cut",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "EURUSD": -1
+      },
+      "needs": "\\becb\\b|european central bank",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ]
+    },
+    {
+      "id": "ecb_hike",
+      "label": "ECB rate increase",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "EURUSD": 1
+      },
+      "needs": "\\becb\\b|european central bank",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ]
+    },
+    {
+      "id": "boe_cut",
+      "label": "Bank of England rate cut",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "GBPUSD": -1
+      },
+      "needs": "\\bboe\\b|bank of england",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ]
+    },
+    {
+      "id": "boe_hike",
+      "label": "Bank of England rate increase",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "GBPUSD": 1
+      },
+      "needs": "\\bboe\\b|bank of england",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ]
+    },
+    {
+      "id": "boj_cut",
+      "label": "Bank of Japan rate cut",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "USDJPY": 1
+      },
+      "needs": "\\bboj\\b|bank of japan",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ]
+    },
+    {
+      "id": "boj_hike",
+      "label": "Bank of Japan rate increase",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "USDJPY": -1
+      },
+      "needs": "\\bboj\\b|bank of japan",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ]
+    },
+    {
+      "id": "rba_cut",
+      "label": "Reserve Bank of Australia rate cut",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "AUDUSD": -1
+      },
+      "needs": "\\brba\\b|reserve bank of australia",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ]
+    },
+    {
+      "id": "rba_hike",
+      "label": "Reserve Bank of Australia rate increase",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "AUDUSD": 1
+      },
+      "needs": "\\brba\\b|reserve bank of australia",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ]
+    },
+    {
+      "id": "bsp_cut",
+      "label": "Philippine central bank rate cut",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "USDPHP": 1
+      },
+      "needs": "\\bbsp\\b|bangko sentral|philippine central bank",
+      "patterns": [
+        "\\b(?:cuts?|lowers?|slash(?:es|ed)?|reduces?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate cut\\b"
+      ]
+    },
+    {
+      "id": "bsp_hike",
+      "label": "Philippine central bank rate increase",
+      "strength": 0.7,
+      "mentioned": 0,
+      "default": {
+        "USDPHP": -1
+      },
+      "needs": "\\bbsp\\b|bangko sentral|philippine central bank",
+      "patterns": [
+        "\\b(?:raises?|raised|hikes?|hiked|increases?)\\b.{0,30}\\b(?:interest )?rates?\\b",
+        "\\b(?:delivers?|announces?|surprise|approves?)\\b.{0,30}\\brate (?:hike|increase)\\b"
+      ]
+    }
+  ],
+  "opinion_patterns": [
+    "\\?\\s*$",
+    "^(?:why|how|what|here'?s|opinion|should|can|could|will)\\b",
+    "price (?:prediction|analysis)",
+    "\\b(?:could|might|may)\\b",
+    "\\banalysts? (?:says?|predicts?|expects?)\\b",
+    "\\bi'?m\\b|\\bmy\\b",
+    "\\bnewsletter\\b|\\bpodcast\\b",
+    "\\b(?:expected to|likely to|bets? on|hopes?|expectations|ahead of|outlook|forecast to|odds|weighs?|considers?)\\b",
+    "\\bbets?\\b|\\beyes?\\b|\\bsignals?\\b|\\bpauses?\\b|\\bhow (?:fast|much|soon)\\b|\\bfactor in\\b|\\bprice forecast\\b"
+  ],
+  "relevance_words": "crypto|bitcoin|token|stablecoin|blockchain|\\bfed\\b|federal reserve|inflation|interest rate|tariff|stocks?\\b|markets?\\b|\\boil\\b|gold price|recession|jobs report|treasury yield|\\bsec\\b|nasdaq|s&p|forex|currency|us dollar|\\bdollar index\\b|\\bdxy\\b|central bank|exchange rate",
+  "predict": {
+    "horizon_hours": 24,
+    "merge_hours": 12,
+    "min_samples_for_percent": 50,
+    "alert_score": 0.65,
+    "alert_max_age_hours": 2,
+    "alert_daily_cap": 8,
+    "alert_repeat_hours": 24,
+    "alert_class_order": [
+      "crypto",
+      "forex",
+      "commodity",
+      "stock"
+    ],
+    "alert_cap_other_classes": 2
+  },
+  "radar": {
+    "alerts_enabled": false,
+    "min_quote_volume_24h": 5000000,
+    "max_crypto_pairs": 80,
+    "alert_score": 75,
+    "track_score": 50,
+    "suspicious_volume_24h": 20000000,
+    "pump_threshold": {
+      "crypto": 0.05,
+      "stock": 0.03,
+      "commodity": 0.02
+    },
+    "late_threshold": {
+      "crypto": 0.15,
+      "stock": 0.08,
+      "commodity": 0.05
+    },
+    "exclude_bases": [
+      "USDC",
+      "FDUSD",
+      "TUSD",
+      "USDP",
+      "DAI",
+      "BUSD",
+      "USDE",
+      "USD1",
+      "EUR",
+      "EURI",
+      "AEUR",
+      "GBP",
+      "TRY",
+      "BRL",
+      "PAXG",
+      "XAUT",
+      "WBTC",
+      "WBETH",
+      "BNSOL",
+      "XUSD",
+      "BFUSD",
+      "RLUSD",
+      "USDS",
+      "PYUSD",
+      "U",
+      "RWUSD"
+    ]
+  },
+  "ai": {
+    "gemini_models": [
+      "gemini-3.8-flash",
+      "gemini-3.6-flash",
+      "gemini-flash-latest"
+    ],
+    "gemini_daily_limit": 60,
+    "gemini_per_run": 5,
+    "local_per_run": 4,
+    "local_time_budget_seconds": 360,
+    "max_story_age_hours": 6,
+    "min_strength": 0.5
+  }
+}

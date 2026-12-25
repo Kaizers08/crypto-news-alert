@@ -1,0 +1,74 @@
+"""Write the JSON files the phone app reads."""
+from . import correlation, scorer
+from .prices import last_price
+from .util import ROOT, save
+
+OUT = ROOT / "site" / "data"
+
+
+def sig(x, digits=6):
+    return float(f"{x:.{digits}g}") if x is not None else None
+
+
+def thin(bars, now, days=30, hours=4):
+    recent = [b for b in bars if b[0] >= now - days * 86400]
+    keep = recent[::hours]
+    if recent and keep[-1] != recent[-1]:
+        keep.append(recent[-1])
+    return [[b[0], sig(b[4])] for b in keep]
+
+
+def write(cfg, items, stories, preds, radar_rows, radar_error, radar_log, prices, price_errors, feed_status, events, groups, state, now, out=OUT):
+    minimum = cfg["predict"]["min_samples_for_percent"]
+    labels = {e["id"]: e["label"] for e in cfg["events"]}
+
+    def view(p):
+        return {**{k: p[k] for k in ("id", "symbol", "event", "direction", "score", "agreement", "confirmed", "notes", "created", "due", "entry", "result", "story")},
+                "engine": next((m for m in ("gemini", "local") if m in p["calls"]), None), "alerted": bool(p.get("alerted")),
+                "confidence": scorer.confidence(groups.get(p["group"]), minimum), "samples": groups.get(p["group"], {"n": 0})["n"]}
+
+    by_story = {}
+    for p in preds:
+        for sid in [p["story"], *p.get("also", [])]:
+            by_story.setdefault(sid, []).append(p)
+    news = []
+    for sid, group in stories.items():
+        lead = group[0]
+        news.append({"id": sid, "title": lead["title"], "time": lead["time"], "event": lead["tags"]["event"], "people": sorted({n for i in group for n in i["tags"]["people"]}),
+                     "relevant": any(i["tags"]["relevant"] for i in group), "assets": sorted({s for i in group for s in i["tags"]["assets"]}),
+                     "links": [{"source": i["source"], "url": i["link"], "title": i["title"]} for i in group[:6]],
+                     "predictions": [view(p) for p in sorted(by_story.get(sid, []), key=lambda p: p["rank"])],
+                     "analysis": state["analyses"].get(sid)})
+    news.sort(key=lambda s: -s["time"])
+
+    closes = {s: correlation.daily_returns(p["d"]) for s, p in prices.items()}
+    symbols = [a["symbol"] for a in cfg["assets"] if a["symbol"] in closes]
+    grid = correlation.matrix(closes, symbols)
+    assets = []
+    for a in cfg["assets"]:
+        sym = a["symbol"]
+        row = {"symbol": sym, "name": a["name"], "class": a["class"], "error": price_errors.get(sym)}
+        if sym in prices:
+            p, i = prices[sym], symbols.index(sym)
+            peers = sorted(((abs(c), symbols[j], c) for j, c in enumerate(grid[i]) if j != i and c is not None), reverse=True)
+            series = thin(p["h"], now)
+            line = correlation.trendline(series)
+            then = [b for b in p["h"] if b[0] <= now - 86400]
+            price = last_price(p["h"], now)
+            row.update(price=sig(price), change24=round(price / then[-1][4] - 1, 5) if then and price else None, provider=p["provider"], stale=p["stale"])
+            detail = {**row, "updated": int(now), "series": series, "trend": [sig(v) for v in line] if line else None, "peer": None,
+                      "predictions": [view(q) for q in sorted((q for q in preds if q["symbol"] == sym), key=lambda q: -q["created"])[:30]]}
+            if peers:
+                _, other, c = peers[0]
+                detail["peer"] = {"symbol": other, "corr": c, "series": thin(prices[other]["h"], now), "rolling": correlation.rolling(closes[sym], closes[other])}
+            save(out / "assets" / f"{sym}.json", detail, compact=True)
+        assets.append(row)
+
+    save(out / "app.json", {
+        "updated": int(now), "labels": labels, "minSamples": minimum, "assets": assets, "news": news[:200],
+        "radar": {"rows": radar_rows[:30], "error": radar_error}, "corr": {"symbols": symbols, "grid": grid},
+        "track": scorer.summary(preds, radar_log), "feeds": feed_status,
+        "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
+        "history": [view(p) for p in sorted((p for p in preds if p["result"]), key=lambda p: -p["due"])[:100]],
+        "alerts": sorted(state["alerts"], key=lambda a: -a["time"])[:30],
+    }, compact=True)

@@ -1,0 +1,688 @@
+{
+ "analyses": {
+  "0bf1fef14593": {
+   "what_happened": "Bitcoin ETFs showed net inflows of $7.6 million on Christmas Eve after significant outflows earlier in the week.",
+   "already_known": "The market has already reacted to this news, as Bitcoin is up 3.6% in the last 24 hours.",
+   "next_effects": "No major events are scheduled for the next 24 hours.",
+   "case_up": "The news is likely priced in. The small inflow amount is not a major market mover.",
+   "case_down": "If the trend of outflows continues, prices could drop, but there is no evidence of this yet.",
+   "would_prove_wrong": "A sudden surge in ETF inflows or a major regulatory announcement would change the outcome.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "0bf1fef14593"
+   ],
+   "engine": "local",
+   "time": 1798205715
+  },
+  "640e4d5809e6": {
+   "what_happened": "Bitcoin hit $50,000 on Christmas Day, ending a two-week decline.",
+   "already_known": "The price action is already reflected in the current +3.6% daily gain.",
+   "next_effects": "A potential 'death cross' in January may cause selling pressure, but no immediate catalyst exists.",
+   "case_up": "Santa rally sentiment could sustain gains if traders fear a drop.",
+   "case_down": "Technical weakness in January might trigger profit-taking.",
+   "would_prove_wrong": "If Bitcoin breaks $50,000 and holds, the 'death cross' fear is irrelevant.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "640e4d5809e6"
+   ],
+   "engine": "local",
+   "time": 1798205715
+  },
+  "cc724598aee9": {
+   "what_happened": "Trump plans to sign a bill restricting AI chip exports to China.",
+   "already_known": "The bill is described as an 'overhaul' prompted by a 'scandal'. The summary implies the decision is imminent.",
+   "next_effects": "This targets Nvidia's revenue from China. It does not directly mention US domestic chip makers or other sectors.",
+   "case_up": "Nvidia faces a potential loss of a major export market. This could hurt its quarterly earnings outlook.",
+   "case_down": "US export controls often benefit domestic manufacturers by limiting competition. However, the headline focuses on curbs, not subsidies.",
+   "would_prove_wrong": "If the bill is delayed, if China finds workarounds, or if the scandal is resolved without new restrictions.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "NVDA",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "cc724598aee9"
+   ],
+   "engine": "local",
+   "time": 1798205715
+  },
+  "700616ca4445": {
+   "what_happened": "Coinbase admits a bug allowed corporate cash theft but denies customer account access.",
+   "already_known": "The incident is confirmed by the company. It is not a rumor.",
+   "next_effects": "Market volatility is likely. Fear of contagion to other exchanges could spike.",
+   "case_up": "If the theft amount is small and customer funds are truly safe, the market may calm quickly.",
+   "case_down": "If the corporate cash loss is large, it could signal broader systemic risk.",
+   "would_prove_wrong": "If customer funds are compromised, the market will crash. If the loss is negligible, prices may stay flat.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "700616ca4445"
+   ],
+   "engine": "local",
+   "time": 1798205860
+  }
+ },
+ "alerts": [],
+ "gemini": {
+  "day": "2026-12-25",
+  "count": 0
+ },
+ "tried": {},
+ "calendar": {
+  "fetched": 1798205709,
+  "events": [
+   {
+    "time": 1797813000,
+    "title": "Private Sector Credit m/m",
+    "country": "AUD",
+    "impact": "Low",
+    "forecast": "0.4%",
+    "previous": "0.4%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797814800,
+    "title": "1-y Loan Prime Rate",
+    "country": "CNY",
+    "impact": "Low",
+    "forecast": "3.00%",
+    "previous": "3.00%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1797814800,
+    "title": "5-y Loan Prime Rate",
+    "country": "CNY",
+    "impact": "Low",
+    "forecast": "3.50%",
+    "previous": "3.50%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1797818400,
+    "title": "Credit Card Spending y/y",
+    "country": "NZD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "5.0%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797850800,
+    "title": "German Buba Monthly Report",
+    "country": "EUR",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797850800,
+    "title": "CBI Realized Sales",
+    "country": "GBP",
+    "impact": "Low",
+    "forecast": "8",
+    "previous": "9",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797865200,
+    "title": "Consumer Confidence",
+    "country": "EUR",
+    "impact": "Low",
+    "forecast": "-17",
+    "previous": "-17",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797899400,
+    "title": "Monetary Policy Meeting Minutes",
+    "country": "AUD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797915600,
+    "title": "BOJ Core CPI y/y",
+    "country": "JPY",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "2.3%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797922800,
+    "title": "Current Account",
+    "country": "GBP",
+    "impact": "Low",
+    "forecast": "-20.1B",
+    "previous": "-19.9B",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797922800,
+    "title": "Final GDP q/q",
+    "country": "GBP",
+    "impact": "Low",
+    "forecast": "0.7%",
+    "previous": "0.7%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797922800,
+    "title": "Public Sector Net Borrowing",
+    "country": "GBP",
+    "impact": "Low",
+    "forecast": "10.9B",
+    "previous": "17.0B",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797922800,
+    "title": "Revised Business Investment q/q",
+    "country": "GBP",
+    "impact": "Low",
+    "forecast": "0.4%",
+    "previous": "0.4%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797945300,
+    "title": "ADP Weekly Employment Change",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "1.3K",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797946200,
+    "title": "NHPI m/m",
+    "country": "CAD",
+    "impact": "Low",
+    "forecast": "-0.1%",
+    "previous": "-0.2%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797948000,
+    "title": "CB Leading Index m/m",
+    "country": "CNY",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "-0.3%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797951600,
+    "title": "CB Consumer Confidence",
+    "country": "USD",
+    "impact": "Medium",
+    "forecast": "101.6",
+    "previous": "103.3",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1797951600,
+    "title": "Richmond Manufacturing Index",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "4",
+    "previous": "3",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797975000,
+    "title": "API Weekly Statistical Bulletin",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1797983400,
+    "title": "Monetary Policy Meeting Minutes",
+    "country": "JPY",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798009200,
+    "title": "German Import Prices m/m",
+    "country": "EUR",
+    "impact": "Low",
+    "forecast": "-0.4%",
+    "previous": "1.8%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798016400,
+    "title": "UBS Economic Expectations",
+    "country": "CHF",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "2.3",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "GDP m/m",
+    "country": "CAD",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "-0.3%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Core PCE Price Index m/m",
+    "country": "USD",
+    "impact": "High",
+    "forecast": "0.2%",
+    "previous": "0.3%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Final GDP q/q",
+    "country": "USD",
+    "impact": "High",
+    "forecast": "4.3%",
+    "previous": "4.3%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Final GDP Price Index q/q",
+    "country": "USD",
+    "impact": "Medium",
+    "forecast": "1.9%",
+    "previous": "1.9%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Core Durable Goods Orders m/m",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "0.4%",
+    "previous": "0.5%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Durable Goods Orders m/m",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "-0.7%",
+    "previous": "0.2%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Personal Income m/m",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "0.3%",
+    "previous": "0.7%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Personal Spending m/m",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "0.3%",
+    "previous": "0.3%",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798032600,
+    "title": "Unemployment Claims",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "190K",
+    "previous": "181K",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798038000,
+    "title": "New Home Sales",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "655K",
+    "previous": "701K",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798039800,
+    "title": "Crude Oil Inventories",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "-0.9M",
+    "previous": "-2.1M",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798045200,
+    "title": "Natural Gas Storage",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "-100B",
+    "previous": "-55B",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798050600,
+    "title": "BOC Summary of Deliberations",
+    "country": "CAD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798069800,
+    "title": "SPPI y/y",
+    "country": "JPY",
+    "impact": "Low",
+    "forecast": "4.0%",
+    "previous": "4.2%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798083840,
+    "title": "BOJ Gov Ueda Speaks",
+    "country": "JPY",
+    "impact": "High",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798095720,
+    "title": "German Bank Holiday",
+    "country": "EUR",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798128000,
+    "title": "Bitcoin Futures Expiration",
+    "country": "USD",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "CryptoCraft"
+    ]
+   },
+   {
+    "time": 1798142400,
+    "title": "Bank Holiday",
+    "country": "NZD",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798146000,
+    "title": "Bank Holiday",
+    "country": "AUD",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798155000,
+    "title": "Tokyo Core CPI y/y",
+    "country": "JPY",
+    "impact": "Medium",
+    "forecast": "3.2%",
+    "previous": "2.9%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798155000,
+    "title": "Unemployment Rate",
+    "country": "JPY",
+    "impact": "Low",
+    "forecast": "2.4%",
+    "previous": "2.4%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798174800,
+    "title": "Housing Starts y/y",
+    "country": "JPY",
+    "impact": "Low",
+    "forecast": "0.5%",
+    "previous": "-10.0%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798182000,
+    "title": "Bank Holiday",
+    "country": "CHF",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798182060,
+    "title": "French Bank Holiday",
+    "country": "EUR",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798182120,
+    "title": "German Bank Holiday",
+    "country": "EUR",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798182180,
+    "title": "Italian Bank Holiday",
+    "country": "EUR",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798185600,
+    "title": "Bank Holiday",
+    "country": "GBP",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798189200,
+    "title": "Foreign Direct Investment ytd/y",
+    "country": "CNY",
+    "impact": "Low",
+    "forecast": "",
+    "previous": "-2.4%",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798203600,
+    "title": "Bank Holiday",
+    "country": "CAD",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   },
+   {
+    "time": 1798203600,
+    "title": "Bank Holiday",
+    "country": "USD",
+    "impact": "Holiday",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory"
+    ]
+   }
+  ]
+ }
+}
