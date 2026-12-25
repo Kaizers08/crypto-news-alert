@@ -60,5 +60,25 @@
    "origin": "BBC"
   },
   "story": "e56a1381e6bc"
+ },
+ {
+  "id": "cba292696242",
+  "title": "Suspected AI hack compromises data of 860,000 travellers to South Korea",
+  "summary": "Authorities investigate large data breach affecting names, birth dates, and passport details of travellers.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/suspected-ai-hack-compromises-data-of-860000-travellers-to-south-korea?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798214967,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cba292696242"
  }
 ]

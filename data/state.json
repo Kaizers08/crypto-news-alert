@@ -947,7 +947,9 @@
    "lend": 1798215307,
    "stake": 1798215307,
    "restake": 1798215794,
-   "rwa": 1798215794
+   "rwa": 1798215794,
+   "token": 1798216588,
+   "stock": 1798216588
   },
   "coins": {
    "ai": [
@@ -3565,6 +3567,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -3770,6 +3773,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -3802,6 +3806,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -3958,8 +3963,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798214276,
-   "source": "coingecko",
+   "at": 1798216588,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -5249,7 +5254,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6327,7 +6332,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "0G",
@@ -7439,7 +7444,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8529,7 +8534,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "0G",
@@ -12659,7 +12664,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "0G",
@@ -17175,7 +17180,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798215794,
+   "at": 1798216588,
    "source": "own",
    "known": [
     "0G",
@@ -18219,6 +18224,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -18597,6 +18603,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -18956,8 +18963,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798215307,
-   "source": "coingecko",
+   "at": 1798216588,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -19229,6 +19236,7 @@
     "ESPORTS",
     "ETC",
     "ETH",
+    "ETHBTC",
     "ETHFI",
     "ETN",
     "EUL",
@@ -19241,6 +19249,7 @@
     "EWZS",
     "F",
     "FARTCOIN",
+    "FET",
     "FF",
     "FHE",
     "FIDA",
@@ -20049,6 +20058,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -20188,8 +20198,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798214182,
-   "source": "coingecko",
+   "at": 1798216588,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
@@ -20202,6 +20212,7 @@
     "ACH",
     "ACS",
     "ADA",
+    "AEDZ",
     "AERO",
     "AEVO",
     "AGLD",
