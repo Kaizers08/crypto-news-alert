@@ -264,5 +264,10 @@ addEventListener("hashchange", async (e) => {
   if (back) { scrollTo(0, spots[to]); document.querySelector(`main a[href="${CSS.escape(from)}"]`)?.focus({ preventScroll: true }); }
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden && app && Date.now() / 1000 - app.updated > 900) load(); });
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator) {
+  const updating = Boolean(navigator.serviceWorker.controller);
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (updating && !reloaded) { reloaded = true; location.reload(); } });
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).catch(() => {});
+}
 load();
