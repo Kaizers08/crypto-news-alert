@@ -44,6 +44,7 @@ const isLive = () => Date.now() - live.at < 15000;
 function tick() {
   for (const el of document.querySelectorAll("[data-p]")) { const c = live.coins.get(el.dataset.p); if (c) el.textContent = price(c.p); }
   for (const el of document.querySelectorAll("[data-c]")) { const c = live.coins.get(el.dataset.c); if (c && c.o) el.replaceChildren(change(change24(c))); }
+  if (isLive()) for (const el of document.querySelectorAll("[data-line]")) { const c = live.coins.get(el.dataset.line); if (c) el.control.live(c.p); }
   for (const el of document.querySelectorAll("[data-status]")) el.textContent = isLive() ? "● Live prices" : "Connecting to live prices…";
   if (sp.root && sp.root.isConnected) paint();
 }
@@ -129,6 +130,12 @@ const button = (options, current, pick, label) => h("div", { class: "chips", rol
   pick(id);
 } }, text)));
 
+function showTable(on) {
+  sp.table = on;
+  sp.el.tableButton.setAttribute("aria-pressed", String(on));
+  sp.el.stage.classList.toggle("wide-only", !on);
+  redraw();
+}
 const tool = (text, onclick, label) => h("button", { type: "button", onclick, "aria-label": label }, text);
 const COLUMNS = [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta" };
 function spaghetti() {
@@ -137,7 +144,12 @@ function spaghetti() {
     more: h("button", { type: "button", class: "more", onclick: () => { sp.limit += 50; sp.sorted = 0; paint(); } }, "Show 50 more") };
   e.svg.append(e.back, e.front);
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": "Chart. Use plus and minus to zoom, arrow keys to move, 0 to reset." }, e.svg, e.tip);
-  gestures(box, e.svg);
+  gestures(box, e.svg, { get scale() { return sp.scale; }, hover(p) { sp.hover = p; paintFront(); }, zoom, zoomY, reset, idle: () => !sp.view, tap() { if (sp.near) pick(sp.near, true); },
+    drag(seconds, pixels) {
+      const s = sp.scale;
+      if (sp.range) { const up = (pixels / s.plot) * (s.hi - s.lo); sp.range = [s.lo + up, s.hi + up]; }
+      if (sp.view) setWindow(s.t0 - seconds, s.t1 - seconds); else redraw();
+    } });
   const heads = COLUMNS.map(([k, t]) => h("th", { scope: "col", "data-k": k }, h("button", { type: "button", onclick: () => { sp.sort = [k, sp.sort[0] === k ? -sp.sort[1] : k === "s" ? 1 : -1]; mark(); sp.sorted = 0; paint(); } }, t, SPOKEN[k] && h("span", { class: "sr" }, ` ${SPOKEN[k]}`))));
   const mark = () => heads.forEach((th) => (th.dataset.k === sp.sort[0] ? th.setAttribute("aria-sort", sp.sort[1] > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
   mark();
@@ -147,7 +159,11 @@ function spaghetti() {
       button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
       button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
       h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
-        h("button", { type: "button", "aria-pressed": String(sp.table), onclick: (ev) => { sp.table = !sp.table; ev.currentTarget.setAttribute("aria-pressed", String(sp.table)); e.stage.classList.toggle("wide-only", !sp.table); redraw(); } }, "Table"), e.full = tool("Full screen", () => big(!sp.big)))),
+        e.tableButton = h("button", { type: "button", onclick: () => showTable(!sp.table) }, "Table"), e.full = tool("Full screen", () => fullScreen(e.stage, e.full, (on) => {
+          /* Full screen starts with the chart alone. The table comes back afterwards. */
+          if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
+          sp.big = on; redraw();
+        })))),
       h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail,
     h("details", {}, h("summary", {}, "What do Δ, r, RSI and β mean?"), h("dl", {}, [["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
@@ -155,7 +171,8 @@ function spaghetti() {
     h("h2", {}, "All coins, last 24 hours"), e.fresh,
     h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: sp.query, oninput: (ev) => { sp.query = ev.target.value; sp.limit = 30; sp.sorted = 0; paint(); } })),
     button(ORDERS, sp.order, (k) => { sp.order = k; sp.limit = 30; sp.sorted = 0; paint(); }, "Order"), e.count, e.all, e.more);
-  e.stage.classList.toggle("wide-only", !sp.table);
+  sp.big = false;
+  showTable(sp.table);
   start();
   return sp.root;
 }
@@ -288,67 +305,85 @@ function redraw() {
 }
 addEventListener("resize", redraw);
 
-/* Drag moves, wheel or pinch zooms, a tap follows a coin, a double tap resets. The scale on the right zooms up and down. */
-function gestures(box, svg) {
+/* Shared by every chart. Drag moves, wheel or pinch zooms, a double tap resets. The scale on the right zooms up and down.
+   c: { scale, hover(point), zoom(f, time), zoomY(f, level), drag(seconds, pixels), tap(), reset(), idle() } */
+function gestures(box, svg, c) {
   const down = new Map();
   let moved = 0, pinch = 0;
   const at = (e) => { const b = svg.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
-  const time = (x) => sp.scale.t0 + ((x - sp.scale.L) / (sp.scale.X1 - sp.scale.L)) * (sp.scale.t1 - sp.scale.t0), level = (y) => sp.scale.hi - ((y - sp.scale.T) / sp.scale.plot) * (sp.scale.hi - sp.scale.lo);
-  box.addEventListener("pointerdown", (e) => { if (e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, at(e)); pinch = 0; sp.hover = at(e); paintFront(); });
+  const time = (x) => { const s = c.scale; return s.t0 + ((x - s.L) / (s.X1 - s.L)) * (s.t1 - s.t0); }, level = (y) => { const s = c.scale; return s.hi - ((y - s.T) / s.plot) * (s.hi - s.lo); };
+  box.addEventListener("pointerdown", (e) => { if (e.button) return; if (!down.size) moved = 0; down.set(e.pointerId, at(e)); pinch = 0; c.hover(at(e)); });
   box.addEventListener("pointermove", (e) => {
-    const p = at(e), old = down.get(e.pointerId), s = sp.scale;
-    sp.hover = p;
-    if (!old || !s) return paintFront();
+    const p = at(e), old = down.get(e.pointerId), s = c.scale;
+    c.hover(p);
+    if (!old || !s) return;
     const dx = p[0] - old[0], dy = p[1] - old[1];
     moved += Math.abs(dx) + Math.abs(dy);
     down.set(e.pointerId, p);
-    if (moved < 6) return paintFront();
+    if (moved < 6) return;
     if (!box.hasPointerCapture(e.pointerId)) box.setPointerCapture(e.pointerId);
     if (down.size === 2) {
       const [a, b] = [...down.values()], gap = Math.max(20, Math.hypot(a[0] - b[0], a[1] - b[1]));
-      if (pinch) zoom(pinch / gap, time(Math.min(s.X1, (a[0] + b[0]) / 2)));
+      if (pinch) c.zoom(pinch / gap, time(Math.min(s.X1, (a[0] + b[0]) / 2)));
       pinch = gap;
-    } else if (old[0] > s.X1) zoomY(Math.exp(dy / 200));
-    else {
-      const shift = (dx / (s.X1 - s.L)) * (s.t1 - s.t0);
-      if (sp.range) { const up = (dy / s.plot) * (s.hi - s.lo); sp.range = [s.lo + up, s.hi + up]; }
-      if (sp.view) setWindow(s.t0 - shift, s.t1 - shift); else redraw();
-    }
+    } else if (old[0] > s.X1) c.zoomY(Math.exp(dy / 200));
+    else c.drag((dx / (s.X1 - s.L)) * (s.t1 - s.t0), dy);
   });
   const up = (e) => { down.delete(e.pointerId); pinch = 0; };
   box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
-  box.addEventListener("pointerleave", () => { if (!down.size) { sp.hover = null; paintFront(); } });
-  svg.addEventListener("click", () => { if (moved < 6 && sp.near) pick(sp.near, true); });
-  svg.addEventListener("dblclick", reset);
+  box.addEventListener("pointerleave", () => { if (!down.size) c.hover(null); });
+  svg.addEventListener("click", () => { if (moved < 6 && c.tap) c.tap(); });
+  svg.addEventListener("dblclick", c.reset);
   box.addEventListener("wheel", (e) => {
-    const s = sp.scale, p = at(e);
-    if (!s || e.ctrlKey && !e.deltaY) return;
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (!sp.view) return; e.preventDefault(); const d = (e.deltaX / (s.X1 - s.L)) * (s.t1 - s.t0); return setWindow(s.t0 + d, s.t1 + d); }
-    if (p[0] > s.X1) { e.preventDefault(); return zoomY(Math.exp(e.deltaY / 600), level(p[1])); }
-    if (e.deltaY > 0 && !sp.view && !sp.big) return; // Fully zoomed out: let the page scroll.
+    const s = c.scale, p = at(e);
+    if (!s) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (c.idle()) return; e.preventDefault(); return c.drag((-e.deltaX / (s.X1 - s.L)) * (s.t1 - s.t0), 0); }
+    if (p[0] > s.X1) { e.preventDefault(); return c.zoomY(Math.exp(e.deltaY / 600), level(p[1])); }
+    if (e.deltaY > 0 && c.idle() && !box.closest(".filled")) return; // Fully zoomed out: let the page scroll.
     e.preventDefault();
-    zoom(Math.exp(e.deltaY / 500), time(p[0]));
+    c.zoom(Math.exp(e.deltaY / 500), time(p[0]));
   }, { passive: false });
   box.addEventListener("keydown", (e) => {
-    const s = sp.scale, d = s && (s.t1 - s.t0) / 10, act = { ArrowLeft: () => sp.view && setWindow(s.t0 - d, s.t1 - d), ArrowRight: () => sp.view && setWindow(s.t0 + d, s.t1 + d), "+": () => zoom(0.7), "=": () => zoom(0.7), "-": () => zoom(1.4), 0: reset }[e.key];
+    const s = c.scale, d = s && (s.t1 - s.t0) / 10, act = { ArrowLeft: () => c.drag(d, 0), ArrowRight: () => c.drag(-d, 0), "+": () => c.zoom(0.7), "=": () => c.zoom(0.7), "-": () => c.zoom(1.4), 0: c.reset }[e.key];
     if (s && act) { e.preventDefault(); act(); }
   });
 }
-function reset() { sp.view = sp.range = null; redraw(); }
-/* Fills the screen. iPhones cannot do that for a page part, so there it covers the app instead. */
-function big(on) {
-  const stage = sp.el.stage;
-  sp.big = on;
-  stage.classList.toggle("big", on);
-  document.documentElement.classList.toggle("locked", on);
-  sp.el.full.textContent = on ? "Exit full screen" : "Full screen";
-  if (on && stage.requestFullscreen) stage.requestFullscreen().then(redraw, () => {});
-  if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
-  redraw();
+/* A curve through every point that never swings past them, so it shows no price that did not happen. */
+function curve(pts) {
+  const n = pts.length;
+  if (n < 3) return pts.map((p, i) => `${i ? "L" : "M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join("");
+  const d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0] || 1e-6));
+  for (let i = 0; i < n; i++) m.push(!i ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i]));
+  let out = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < n - 1; i++) { const w = (pts[i + 1][0] - pts[i][0]) / 3; out += `C${(pts[i][0] + w).toFixed(1)},${(pts[i][1] + m[i] * w).toFixed(1)} ${(pts[i + 1][0] - w).toFixed(1)},${(pts[i + 1][1] - m[i + 1] * w).toFixed(1)} ${pts[i + 1][0].toFixed(1)},${pts[i + 1][1].toFixed(1)}`; }
+  return out;
 }
-document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && sp.big) big(false); });
-addEventListener("keydown", (e) => { if (e.key === "Escape" && sp.big) big(false); });
-addEventListener("hashchange", () => { if (sp.big) big(false); });
+/* Fills the screen. iPhones cannot do that for a page part, so there it covers the app instead. */
+let bigger = null;
+function fullScreen(part, button, after = () => {}) {
+  if (bigger) return leaveFull();
+  bigger = { part, button, after };
+  part.classList.add("filled");
+  document.documentElement.classList.add("locked");
+  button.textContent = "Exit full screen";
+  if (part.requestFullscreen) part.requestFullscreen().then(() => after(true), () => {});
+  after(true);
+}
+function leaveFull() {
+  if (!bigger) return;
+  const { part, button, after } = bigger;
+  bigger = null;
+  part.classList.remove("filled");
+  document.documentElement.classList.remove("locked");
+  button.textContent = "Full screen";
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  after(false);
+}
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) leaveFull(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape") leaveFull(); });
+addEventListener("hashchange", leaveFull);
+function reset() { sp.view = sp.range = null; redraw(); }
 
 const TIMES = [60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 172800, 604800, 1209600, 2592000, 5184000];
 function paintBack() {
@@ -375,7 +410,12 @@ function paintBack() {
   const pad = (hi - lo) * 0.04 || 0.001; hi += pad; lo -= pad;
   if (sp.range) [lo, hi] = sp.range;
   const x = (t) => L + ((t - t0) / (t1 - t0)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot, edge = (v) => Math.min(H - B, Math.max(T, y(v)));
-  const path = (pts) => pts.map((p, i) => `${!i || p[2] ? "M" : "L"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+  const path = (pts) => {
+    if (pts.length < 3 || rows.length > 150) return pts.map((p, i) => `${!i || p[2] ? "M" : "L"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
+    const parts = [];
+    for (const p of pts) { if (!parts.length || p[2]) parts.push([]); parts.at(-1).push([x(p[0]), y(p[1])]); }
+    return parts.map(curve).join("");
+  };
   sp.scale = { W, H, L, T, B, X1, AXIS, plot, t0, t1, lo, hi, x, y, path };
   const n = Math.min(5, Math.floor(shown.length / 2)), ends = sp.look === "ends", isEnd = (i) => i < n || i >= shown.length - n, crowd = shown.length > 150;
   const step = [0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10].find((s) => (hi - lo) / s <= plot / 55) || 50, digits = step < 0.001 ? 2 : step < 0.01 ? 1 : 0, ticks = [];
@@ -399,8 +439,8 @@ function paintBack() {
     h("g", { "clip-path": "url(#plot)" },
       h("g", { class: "noodles" }, shown.map((l, i) => [l, i]).sort((a, b) => (ends ? isEnd(a[1]) - isEnd(b[1]) : 0)).map(([l, i]) => h("path", { d: path(l.points), fill: "none", stroke: ends && !isEnd(i) ? "var(--axis)" : lineColor(l.r.s), "stroke-width": ends && isEnd(i) ? 2.75 : ends || crowd ? 1 : small ? 1.5 : 2, "stroke-linejoin": "round", opacity: crowd && !(ends && isEnd(i)) ? 0.65 : 1 }))),
       h("path", { d: path(sp.average), fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "7 5" })),
-    ...tags.flatMap((l) => [h("path", { d: `M${X1 + 1},${l.y.toFixed(1)}L${X1 + 6},${l.at.toFixed(1)}`, stroke: lineColor(l.s), fill: "none" }),
-      h("path", { d: `M${X1 + 5},${l.at}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: l.at + 3.8 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
+    ...tags.flatMap((l) => [h("path", { d: `M${X1 + 1},${l.y.toFixed(1)}L${X1 + 6},${l.at.toFixed(1)}`, stroke: lineColor(l.s), fill: "none" }), h("circle", { cx: X1, cy: l.y, r: 3, fill: lineColor(l.s) }),
+      h("path", { d: `M${X1 + 5},${l.at}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, "stroke-linejoin": "round", fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: l.at + 3.8 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
     ...(BARS ? counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(26, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 5, y: T + (i + 0.5) * high + 4 }, c)] : [])) : []));
   const off = shown.filter((l) => l.v > hi || l.v < lo);
   e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;

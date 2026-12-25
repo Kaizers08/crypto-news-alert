@@ -6,7 +6,7 @@ let app = null, group = "crypto", grid = "crypto", drawn = 0;
 
 /* Every string from a feed or the AI goes in as text, never as HTML. */
 function h(tag, attrs, ...kids) {
-  const svg = ["svg", "path", "line", "circle", "text", "rect", "g", "clipPath"].includes(tag);
+  const svg = ["svg", "path", "line", "circle", "text", "rect", "g", "clipPath", "defs", "linearGradient", "stop"].includes(tag);
   const el = svg ? document.createElementNS(NS, tag) : document.createElement(tag);
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v === null || v === undefined || v === false) continue;
@@ -218,35 +218,84 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
   h("span", {}, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)), h("span", { class: "r" }, p.result ? (p.result.hit ? "✓ Right" : "✗ Wrong") : "Running"),
   h("span", { class: "small muted" }, `${app.labels[p.event] || "AI only"} · ${when(p.created)}`), h("span", { class: "r small" }, p.result ? change(p.result.move) : `Due ${when(p.due)}`)))));
 
-/* Line chart with a crosshair. series: [{name, color, points:[[t, v]], dash}] on one shared axis. */
+/* Line chart on one shared axis. series: [{name, color, points:[[t, v]], dash}]. It redraws itself at any size. */
+let charts = 0;
 function chart(series, { fmt, axis, marks = [], range = null, zero = false, label }) {
-  const W = Math.max(280, Math.min(660, $("view").clientWidth - 62)), H = W < 450 ? 220 : 260, L = 4, R = 54, T = 14, B = 26, all = series.flatMap((s) => s.points);
-  const t0 = Math.min(...all.map((p) => p[0])), t1 = Math.max(...all.map((p) => p[0]));
-  let [lo, hi] = range || [Math.min(...all.map((p) => p[1])), Math.max(...all.map((p) => p[1]))];
-  if (!range) { const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad; }
-  const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (W - L - R), y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
-  const path = (pts) => pts.map((p, i) => `${i ? "L" : "M"}${x(p[0]).toFixed(1)},${y(p[1]).toFixed(1)}`).join("");
-  const main = series[0].points, near = (t) => main.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
-  const cross = h("line", { y1: T, y2: H - B, stroke: "var(--ink-2)", visibility: "hidden" }), tip = h("div", { class: "tip", hidden: true });
-  const svg = h("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": label },
-    [0, 1, 2, 3].map((i) => { const v = lo + ((hi - lo) * i) / 3; return [h("line", { x1: L, x2: W - R, y1: y(v), y2: y(v), stroke: "var(--grid)" }), h("text", { x: W - R + 6, y: y(v) + 4 }, (axis || fmt)(v))]; }),
-    zero && lo < 0 && hi > 0 && h("line", { x1: L, x2: W - R, y1: y(0), y2: y(0), stroke: "var(--axis)" }),
-    [0, 0.5, 1].map((f) => h("text", { x: L + f * (W - L - R), y: H - 6, "text-anchor": f === 0 ? "start" : f === 1 ? "end" : "middle" }, when(t0 + f * (t1 - t0), { month: "short", day: "numeric" }))),
-    series.map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": s.dash ? "7 5" : null, "vector-effect": "non-scaling-stroke" })),
-    marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(near(m.t)[1]), r: 6, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })), cross);
-  const box = h("div", { class: "chart" }, svg, tip);
-  const move = (e) => {
-    const b = svg.getBoundingClientRect(), p = near(t0 + (((e.clientX - b.left) / b.width) * W - L) / (W - L - R) * (t1 - t0));
-    const px = x(p[0]), gap = (t1 - t0) / 40, news = marks.filter((m) => Math.abs(m.t - p[0]) < gap).slice(0, 2);
-    cross.setAttribute("x1", px); cross.setAttribute("x2", px); cross.setAttribute("visibility", "visible");
-    tip.replaceChildren(h("div", {}, when(p[0], label.includes("Correlation") ? { month: "short", day: "numeric" } : undefined)),
-      ...series.filter((s) => !s.dash).map((s) => { const q = s.points.reduce((a, c) => (Math.abs(c[0] - p[0]) < Math.abs(a[0] - p[0]) ? c : a)); return h("div", {}, `${s.name}: ${fmt(q[1])}`); }), ...news.map((m) => h("div", {}, m.text)));
+  const id = `chart${++charts}`, all = series.flatMap((s) => s.points), first = Math.min(...all.map((p) => p[0])), main = series[0].points, daily = label.includes("Correlation");
+  const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
+  const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
+  let last = Math.max(...all.map((p) => p[0])), following = false, view = null, manual = null, scale = null, hover = null, frame = 0;
+  const near = (pts, t) => pts.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
+  const level = (pts, t) => { const i = Math.max(1, pts.findIndex((p) => p[0] >= t)), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
+  function draw() {
+    frame = 0;
+    const W = box.clientWidth;
+    if (!W) return;
+    const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)), L = 2, R = 70, T = 14, B = 28, X1 = W - R, plot = H - T - B;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const [t0, t1] = view || [first, last];
+    let lo, hi;
+    if (manual) [lo, hi] = manual;
+    else if (range) [lo, hi] = range;
+    else {
+      const seen = series.flatMap((s) => [...s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => p[1]), level(s.points, t0), level(s.points, t1)]);
+      lo = Math.min(...seen); hi = Math.max(...seen);
+      const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;
+    }
+    const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot;
+    scale = { W, H, L, T, B, X1, plot, t0, t1, lo, hi, x, y };
+    const rough = (hi - lo) / Math.max(2, plot / 60), ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= rough), ticks = [];
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 1e6 ? 0 : v);
+    const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 115)) || 7776000, zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
+    for (let t = Math.ceil((t0 - zone) / every) * every + zone; t <= t1; t += every) if (x(t) > 22 && x(t) < X1 - 20) times.push(t);
+    const path = (pts) => curve(pts.map((p) => [x(p[0]), y(p[1])])), solid = series.filter((s) => !s.dash), fill = solid.length === 1 && !zero;
+    /* The latest value of each line, in its color, on the scale. */
+    const ends = solid.map((s) => ({ color: s.color, v: s.points.at(-1)[1], y: Math.min(H - B - 9, Math.max(T + 9, y(s.points.at(-1)[1]))) })).sort((a, b) => a.y - b.y);
+    if (ends[1] && ends[1].y - ends[0].y < 20) { const mid = Math.min(H - B - 19, Math.max(T + 19, (ends[0].y + ends[1].y) / 2)); ends[0].y = mid - 10; ends[1].y = mid + 10; }
+    back.replaceChildren(
+      h("defs", {}, h("clipPath", { id }, h("rect", { x: L, y: T, width: X1 - L, height: plot })), h("linearGradient", { id: `${id}f`, x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, "stop-color": "var(--s1)", "stop-opacity": 0.32 }), h("stop", { offset: 1, "stop-color": "var(--s1)", "stop-opacity": 0 }))),
+      ...ticks.flatMap((v) => [h("line", { x1: L, x2: X1, y1: y(v), y2: y(v), stroke: "var(--grid)" }), !ends.some((e) => Math.abs(e.y - y(v)) < 17) && h("text", { x: X1 + 8, y: y(v) + 4 }, (axis || fmt)(v))].filter(Boolean)),
+      ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, { month: "short", day: "numeric" }))]),
+      h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
+        fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
+        series.map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.dash ? 2 : large ? 3 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
+        marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 6, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
+      ...solid.map((s) => s.points.at(-1)).filter((p) => p[0] <= t1 && p[1] >= lo && p[1] <= hi).map((p, i) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 4.5, fill: solid[i].color, stroke: "var(--surface)", "stroke-width": 2 })),
+      ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]));
+    cross();
+  }
+  function cross() {
+    const g = scale, [hx, hy] = hover || [-1, -1];
+    if (!g || hx < g.L || hx > g.X1 || hy < g.T || hy > g.H - g.B) { tip.hidden = true; return front.replaceChildren(); }
+    const t = g.t0 + ((hx - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0), p = near(main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1).length ? main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1) : main, t), px = g.x(p[0]), solid = series.filter((s) => !s.dash);
+    const day = daily ? { month: "short", day: "numeric" } : undefined, news = marks.filter((m) => Math.abs(m.t - p[0]) < (g.t1 - g.t0) / 40).slice(0, 2);
+    front.replaceChildren(h("path", { d: `M${px},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
+      h("rect", { x: g.X1 + 4, y: hy - 10, width: 65, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo))),
+      h("g", { "clip-path": `url(#${id})` }, solid.map((s) => { const q = near(s.points, p[0]); return h("circle", { cx: g.x(q[0]), cy: g.y(q[1]), r: 5, fill: "var(--surface)", stroke: s.color, "stroke-width": 2.5 }); })));
+    tip.replaceChildren(h("div", {}, when(p[0], day)), ...solid.map((s) => h("div", {}, `${s.name}: ${fmt(near(s.points, p[0])[1])}`)), ...news.map((m) => h("div", {}, m.text)));
     tip.hidden = false;
-    const left = (px / W) * b.width; tip.style.left = left > b.width / 2 ? "auto" : `${left + 10}px`; tip.style.right = left > b.width / 2 ? `${b.width - left + 10}px` : "auto";
+    tip.style.left = px > g.X1 / 2 ? "auto" : `${px + 14}px`; tip.style.right = px > g.X1 / 2 ? `${g.W - px + 14}px` : "auto";
+  }
+  const again = () => { if (!frame) frame = requestAnimationFrame(draw); };
+  const show = (t0, t1) => { const w = Math.max((last - first) / 40, t1 - t0), end = Math.max(first + w, Math.min(last, t1)); view = w >= (last - first) * 0.995 ? null : [end - w, end]; again(); };
+  const c = box.control = {
+    get scale() { return scale; }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = manual = null; again(); }, draw: again,
+    /* The newest price becomes the last point of the line. */
+    live(v) { const p = [Date.now() / 1000, v], end = view && view[1] >= last - 1; if (following) main.pop(); following = true; main.push(p); last = p[0]; if (end) view = [last - (view[1] - view[0]), last]; again(); },
+    zoom(f, at) { if (!scale) return; const [a, b] = view || [first, last], m = at ?? (a + b) / 2; show(m - (m - a) * f, m + (b - m) * f); },
+    zoomY(f, at) { if (!scale) return; const { lo, hi } = scale, m = at ?? (lo + hi) / 2; manual = [m - (m - lo) * f, m + (hi - m) * f]; again(); },
+    drag(seconds, pixels) { if (manual) { const up = (pixels / scale.plot) * (scale.hi - scale.lo); manual = [scale.lo + up, scale.hi + up]; } if (view) show(view[0] - seconds, view[1] - seconds); again(); },
   };
-  box.addEventListener("pointermove", move); box.addEventListener("pointerdown", move);
-  box.addEventListener("pointerleave", () => { tip.hidden = true; cross.setAttribute("visibility", "hidden"); });
+  gestures(box, svg, c);
+  new ResizeObserver(again).observe(box);
   return box;
+}
+/* A chart with its title and its own zoom and full screen buttons. */
+function chartPanel(title, about, lines, box, table) {
+  const c = box.control, panel = h("section", { class: "panel chart-panel" });
+  const full = tool("Full screen", () => fullScreen(panel, full, c.draw));
+  panel.append(h("div", { class: "chart-head" }, h("div", {}, h("h2", {}, title), about && h("p", { class: "small muted" }, about)), h("div", { class: "chips", role: "group", "aria-label": `View of ${title}` }, tool("+", () => c.zoom(0.7), "Zoom in"), tool("−", () => c.zoom(1.4), "Zoom out"), tool("Reset", c.reset), full)), ...(lines ? [lines] : []), box, table);
+  return panel;
 }
 const legend = (rows) => h("div", { class: "legend" }, rows.map(([n, c, k]) => h("span", { style: `--c:${c}`, class: k || "" }, n)));
 const asTable = (heads, rows) => h("details", {}, h("summary", {}, "Show as table"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, heads.map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, rows.map((r) => h("tr", {}, r.map((c) => h("td", {}, c))))))));
@@ -259,6 +308,7 @@ async function asset(sym) {
   }
   if (a.price === undefined) return [h("h1", {}, a.name), h("p", { class: "empty" }, "No price available right now, so there are no signals for it.")];
   const d = await get(`data/assets/${encodeURIComponent(sym)}.json`);
+  let priceLine;
   const g = signal(sym), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
   const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
@@ -270,15 +320,16 @@ async function asset(sym) {
       g.calls.map(({ p, s }) => h("div", { class: "reason" }, h("p", {}, g.mixed && [dir(p.direction), " "], s.title),
         h("p", { class: "small muted" }, `${trust(p)}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`), p.notes.map((n) => h("p", { class: "small" }, `${n}.`)),
         h("details", {}, h("summary", {}, "Read why"), p.event && h("p", {}, `Type of news: ${app.labels[p.event]}`), analysis(s.analysis), articles(s))))),
-    h("div", { class: "panel" }, h("h2", {}, `30-day trend: ${trend}`), legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
-      chart([{ name: "Price", color: "var(--s1)", points: d.series }, ...(d.trend ? [{ name: "Trendline", color: "var(--ink-2)", dash: true, points: [[d.series[0][0], d.trend[0]], [d.series.at(-1)[0], d.trend[1]]] }] : [])], { fmt: price, axis: (v) => v.toLocaleString("en-US", { maximumSignificantDigits: Math.abs(v) >= 1000 ? 3 : 4 }), marks, label: `${sym} price over 30 days, ${trend}` }),
+    chartPanel(`30-day trend: ${trend}`, null, legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
+      priceLine = chart([{ name: "Price", color: "var(--s1)", points: [...d.series] }, ...(d.trend ? [{ name: "Trendline", color: "var(--ink-2)", dash: true, points: [[d.series[0][0], d.trend[0]], [d.series.at(-1)[0], d.trend[1]]] }] : [])], { fmt: price, axis: (v) => v.toLocaleString("en-US", { maximumSignificantDigits: 5 }), marks, label: `${sym} price over 30 days, ${trend}` }),
       asTable(["Date", "Price"], d.series.filter((_, i) => i % 6 === 0).map((p) => [when(p[0]), price(p[1])])))];
+  if (d.class === "crypto" && !d.stale) { priceLine.dataset.line = sym; }
   if (d.peer) {
     const p = d.peer, b2 = p.series[0][1], rel = (s, b) => s.map(([t, v]) => [t, v / b - 1]), roll = p.rolling.map(([t, v]) => [Date.parse(t) / 1000, v]);
-    out.push(h("div", { class: "panel" }, h("h2", {}, `Moves most like ${p.symbol}`), h("p", { class: "small muted" }, `Correlation ${p.corr.toFixed(2).replace("-", "−")}${p.corr < 0 ? ", so they usually move opposite ways" : ""}. Both lines start at 0%.`), legend([[sym, "var(--s1)"], [p.symbol, "var(--s2)"]]),
+    out.push(chartPanel(`Moves most like ${p.symbol}`, `Correlation ${p.corr.toFixed(2).replace("-", "−")}${p.corr < 0 ? ", so they usually move opposite ways" : ""}. Both lines start at 0%.`, legend([[sym, "var(--s1)"], [p.symbol, "var(--s2)"]]),
       chart([{ name: sym, color: "var(--s1)", points: rel(d.series, base) }, { name: p.symbol, color: "var(--s2)", points: rel(p.series, b2) }], { fmt: (v) => pct(v), zero: true, label: `${sym} and ${p.symbol}, change over 30 days` }),
       asTable(["", "30-day change"], [[sym, pct(d.series.at(-1)[1] / base - 1)], [p.symbol, pct(p.series.at(-1)[1] / b2 - 1)]])));
-    if (roll.length > 5) out.push(h("div", { class: "panel" }, h("h2", {}, `Is the link with ${p.symbol} getting stronger?`), h("p", { class: "small muted" }, "Correlation over the previous 30 shared trading days."),
+    if (roll.length > 5) out.push(chartPanel(`Is the link with ${p.symbol} getting stronger?`, "Correlation over the previous 30 shared trading days.", null,
       chart([{ name: "Correlation", color: "var(--s1)", points: roll }], { fmt: (v) => v.toFixed(2).replace("-", "−"), range: [-1, 1], zero: true, label: `Correlation of ${sym} and ${p.symbol} over time` }),
       asTable(["Date", "Correlation"], p.rolling.filter((_, i) => i % 7 === 0).map(([t, v]) => [t, v.toFixed(2)]))));
   }
@@ -313,7 +364,7 @@ async function load() {
 }
 /* New signals appear by themselves, unless something on the page is being read or used. */
 setInterval(async () => {
-  if (document.hidden || !app || Date.now() / 1000 - app.updated < 300) return;
+  if (document.hidden || bigger || !app || Date.now() / 1000 - app.updated < 300) return;
   try {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
@@ -333,7 +384,7 @@ addEventListener("hashchange", async (e) => {
   await render(!back);
   if (back) { scrollTo(0, spots[to]); document.querySelector(`main a[href="${CSS.escape(from)}"]`)?.focus({ preventScroll: true }); }
 });
-document.addEventListener("visibilitychange", () => { if (!document.hidden && app && Date.now() / 1000 - app.updated > 900) load(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !bigger && app && Date.now() / 1000 - app.updated > 900) load(); });
 if ("serviceWorker" in navigator) {
   const updating = Boolean(navigator.serviceWorker.controller);
   let reloaded = false;
