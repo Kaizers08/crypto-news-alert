@@ -55,3 +55,11 @@ Mababago ang feeds, coins, keywords at alert limits sa `config.json`.
 - **Big move likely**: malamang na gumalaw nang 8% o higit pa sa loob ng 24 oras. Hindi nito sinasabi kung pataas o pababa.
 
 Para ulitin ang pag-aaral: `python tools/study_radar.py`, at `python tools/train_big_move.py` (kailangan ng numpy ang pangalawa).
+
+## Spaghetti Chart
+
+Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timeframe, ng dami ng coin, o ng isang coin na susundan. Kapag may bagong coin sa Binance, lalabas ito habang bukas ang page.
+
+- Live ang presyo at chart. Ang balita, LONG, SHORT at WAIT ay sumusunod pa rin sa update ng GitHub.
+- Mga 45 MB bawat oras ang gamit na data habang bukas ang page na ito, kaya mas mainam sa Wi-Fi.
+- Hango ang ayos sa "Multi-Asset Performance [Spaghetti]" ni Leviathan sa TradingView. Sariling code ito.

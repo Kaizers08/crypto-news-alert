@@ -80,26 +80,30 @@ const whole = (x) => `${Math.round(x * 100)}%`;
 const proof = (d) => d.direction ? h("p", { class: "small wide sig-why" }, h("strong", {}, `${whole(d.won)} of ${d.n.toLocaleString("en-US")} past cases won, averaging ${pct(d.avg)} per trade after fees.`),
   d.against10 ? ` But ${whole(d.against10)} first moved 10% or more the wrong way, which can wipe out a 10x leveraged trade.` : "", d.source === "pattern" ? " Coins that have disappeared are not counted, so real results may be worse." : "") : null;
 
+/* Crypto prices carry a mark that live.js keeps up to date. */
+const livePrice = (a) => h("span", { "data-p": a.class === "crypto" ? a.symbol : null }, price(a.price));
+const liveChange = (a, x) => h("span", { "data-c": a.class === "crypto" ? a.symbol : null }, change(x));
+
 function signalRow(a, g) {
   const d = plan(a.symbol);
   if (!g) return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` }, h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
-    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, price(a.price), " ", change(a.change24))), h("span", { class: "sig-why" }, d.why), proof(d)));
+    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, livePrice(a), " ", liveChange(a, a.change24))), h("span", { class: "sig-why" }, d.why), proof(d)));
   const { p, s } = g.calls[0];
   return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` },
     h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
-    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, price(a.price), " ", change(a.change24))),
+    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, livePrice(a), " ", liveChange(a, a.change24))),
     d.direction ? [h("span", { class: "sig-why" }, d.why), proof(d)] : null,
     h("span", { class: "sig-why" }, g.mixed ? `The news disagrees: ${g.up} up, ${g.down} down.` : ["News leans ", dir(g.direction), `: ${s.title}`]),
     h("span", { class: "muted small sig-meta" }, `${p.confidence === null ? "Still testing" : `${p.confidence}% of similar calls were right`}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`)));
 }
 const priceRow = (a) => h("li", {}, h("a", { class: "price", href: `#/asset/${a.symbol}` },
   h("span", {}, h("span", { class: "sym" }, a.symbol), h("span", { class: "muted small name" }, a.name === a.symbol ? "" : a.name)), spark(a),
-  h("span", { class: "num" }, a.price === undefined ? "No price" : price(a.price), h("br"), h("span", { class: "small" }, a.price === undefined ? "" : a.stale ? "Old price" : change(a.change24)))));
+  h("span", { class: "num" }, a.price === undefined ? "No price" : livePrice(a), h("br"), h("span", { class: "small" }, a.price === undefined ? "" : a.stale ? "Old price" : liveChange(a, a.change24)))));
 
 function today() {
   const of = (c) => app.assets.filter((a) => a.class === c).map((a) => [a, signal(a.symbol)]), rows = of(group), names = new Set(rows.map(([a]) => a.symbol));
   // A coin outside the watch list still belongs here when it gets a LONG or SHORT.
-  if (group === "crypto") for (const r of app.radar.rows) if (!app.assets.some((a) => a.symbol === r.symbol) && r.class === "crypto" && plan(r.symbol).direction) rows.push([{ symbol: r.symbol, price: r.price, change24: r.ret24 }, null]);
+  if (group === "crypto") for (const r of app.radar.rows) if (!app.assets.some((a) => a.symbol === r.symbol) && r.class === "crypto" && plan(r.symbol).direction) rows.push([{ symbol: r.symbol, class: "crypto", price: r.price, change24: r.ret24 }, null]);
   const busy = ([a, g]) => g || plan(a.symbol).direction, rank = ([a, g]) => (plan(a.symbol).direction ? 10 : 0) + (g ? g.calls[0].p.score : 0);
   const on = rows.filter(busy).sort((x, y) => rank(y) - rank(x)), off = rows.filter((r) => !busy(r)), named = (d) => rows.filter(([a]) => plan(a.symbol).direction === d).map(([a]) => a.symbol).join(", ");
   const mine = app.news.filter((s) => s.relevant && (s.assets.some((x) => names.has(x)) || s.predictions.some((p) => names.has(p.symbol))));
@@ -114,7 +118,7 @@ function today() {
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
       h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),
-        off.length > 0 && [h("h2", {}, "Wait: no signal"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours.")),
+        off.length > 0 && [h("h2", {}, "Wait: no signal"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours."), group === "crypto" && h("p", { class: "muted small", "data-status": true })),
       h("section", {}, soon.length > 0 && [h("h2", { class: "first" }, "Coming up"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
         called.length > 0 && [h("h2", { class: soon.length ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
         h("h2", { class: soon.length || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
@@ -130,7 +134,7 @@ function radarRow(r) {
   const p = r.past, n = p && p.n.toLocaleString("en-US");
   return h("li", { class: "radar" },
     h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, r.symbol), h("span", { class: "sig-dir" }, r.direction ? dir(r.direction) : h("span", { class: "muted" }, "No clear direction"))),
-    h("div", { class: "sig-side num" }, price(r.price), h("br"), change(r.ret24), h("span", { class: "muted" }, " 24 hr")),
+    h("div", { class: "sig-side num" }, livePrice(r), h("br"), liveChange(r, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what(r)}.`),
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
     r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol))] : null,
@@ -148,7 +152,7 @@ function radarRow(r) {
 function bigRow(r) {
   const normal = r.range24 / r.typical;
   return h("li", { class: "radar" }, h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, r.symbol), h("span", { class: "sig-dir mixed" }, "◆ BIG MOVE")),
-    h("div", { class: "sig-side num" }, price(r.price), h("br"), change(r.ret24), h("span", { class: "muted" }, " 24 hr")),
+    h("div", { class: "sig-side num" }, livePrice({ ...r, class: "crypto" }), h("br"), liveChange({ ...r, class: "crypto" }, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what({ ...r, class: "crypto" })}.`),
     h("p", { class: "wide" }, h("strong", {}, `${whole(r.rate)} of ${r.n} similar past warnings moved 8% or more within 24 hours.`), ` The usual share is ${whole(app.big.usual)}.`),
     h("p", { class: "wide" }, `It could go up or down. ${r.calm ? "The price has not moved much yet, so this is an early warning. " : ""}In the last day it swung ${whole(r.range24)} between its high and low${normal >= 1.2 ? `, ${normal.toFixed(1)} times its usual day` : ""}, and trading was ${r.volume.toFixed(1)} times its weekly average.`));
@@ -258,7 +262,7 @@ async function asset(sym) {
   const g = signal(sym), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
   const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
-  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, price(d.price), " ", h("span", { style: "font-size:17px" }, change(d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
+  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
     h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym))),
     g && h("section", { class: "panel" }, h("h2", {}, "News: ", verdict(g)),
@@ -289,7 +293,7 @@ async function get(url) {
 }
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, radar, correlation, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  const pages = { "": today, radar, correlation, spaghetti, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
@@ -297,6 +301,7 @@ async function render(top = false) {
   const old = Date.now() / 1000 - app.updated;
   $("updated").textContent = `Updated ${ago(app.updated)}`;
   view.replaceChildren(...[old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
+  follow(page);
   if (top) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
 async function load() {
@@ -305,6 +310,17 @@ async function load() {
   }
   await render();
 }
+/* New signals appear by themselves, unless something on the page is being read or used. */
+setInterval(async () => {
+  if (document.hidden || !app || Date.now() / 1000 - app.updated < 300) return;
+  try {
+    const next = await get("data/app.json");
+    if (next.updated === app.updated) return;
+    app = next;
+    if (location.hash.startsWith("#/spaghetti") || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    else await render();
+  } catch { /* Offline: the page already shows how old it is. */ }
+}, 120000);
 /* Going back from an asset returns to the same row; any other move starts at the top. */
 const spots = {};
 let y = 0;
