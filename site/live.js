@@ -65,12 +65,32 @@ document.addEventListener("visibilitychange", () => {
 /* name: candle size, number of candles, seconds per candle, period covered. "days" starts again at 0% every day (UTC). */
 const SPANS = { "1m": ["1 min", "1m", 90, 60, "90 minutes"], "5m": ["5 min", "5m", 96, 300, "8 hours"], "15m": ["15 min", "15m", 96, 900, "24 hours"], "30m": ["30 min", "30m", 96, 1800, "2 days"], "1h": ["1 hour", "1h", 96, 3600, "4 days"],
   "4h": ["4 hours", "4h", 90, 14400, "15 days"], "1d": ["1 day", "1d", 90, 86400, "90 days"], "1w": ["1 week", "1w", 52, 604800, "1 year"], days: ["Day by day", "15m", 288, 900, "today"] };
-const ORDERS = [["strong", "Strongest"], ["weak", "Weakest"], ["volume", "Most traded"], ["new", "New coins"]], SIZES = [["40", "Top 40"], ["100", "Top 100"], ["all", "All coins"]], LOOKS = [["color", "All colors"], ["ends", "Strongest and weakest"]];
+const ORDERS = [["strong", "Strongest"], ["weak", "Weakest"], ["volume", "Most traded"], ["new", "New coins"]], SIZES = [["40", "Top 40"], ["100", "Top 100"], ["all", "Show all"]], LOOKS = [["color", "All colors"], ["ends", "Strongest and weakest"]];
 const MIN_VOLUME = 1e6;
-const sp = { root: null, span: "15m", size: "40", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
+const sp = { root: null, span: "15m", size: "40", cat: "all", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
 const money = (x) => `$${x >= 1e9 ? `${(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`}`;
 const nameOf = (s) => (app.live.names[s] && app.live.names[s] !== s ? app.live.names[s] : "");
 const tradable = () => [...live.coins].filter(([s, c]) => c.p && c.o && c.q > 0 && !app.live.exclude.includes(s));
+/* Categories come from CoinGecko lists. A coin can be in several. Coins on no list, such as very new ones, are under Other. */
+const cats = () => app.live.cats || [];
+const catsOf = (s) => cats().filter((c) => c.coins.includes(s)).map((c) => c.name);
+/* The general choices, before the ones from CoinGecko. */
+const GENERAL = [["all", "All coins"], ["nostock", "All except tokenized stocks"], ["nobtc", "All except BTC"], ["nobig", "All except BTC and ETH"], ["other", "Other"]];
+const catName = (id) => (GENERAL.find(([k]) => k === id) || [0, (cats().find((c) => c.id === id) || {}).name])[1];
+function inCat(id) {
+  if (id === "all") return () => true;
+  if (id === "nobtc") return (s) => s !== "BTC";
+  if (id === "nobig") return (s) => s !== "BTC" && s !== "ETH";
+  if (id === "nostock") { const stock = inCat("stock"); return (s) => !stock(s); }
+  if (id === "other") { const known = new Set(cats().flatMap((c) => c.coins)); return (s) => !known.has(s); }
+  const own = new Set((cats().find((c) => c.id === id) || { coins: [] }).coins);
+  return (s) => own.has(s);
+}
+/* The middle coin's 24-hour change, so one wild coin cannot make a whole category look strong. */
+function middle(coins) {
+  const v = coins.map(([, c]) => change24(c)).sort((a, b) => a - b), n = v.length;
+  return n ? (v[(n - 1) >> 1] + v[n >> 1]) / 2 : null;
+}
 /* A coin keeps its color in every timeframe. */
 const hue = (s) => { let n = 7; for (const c of s) n = (n * 31 + c.codePointAt(0)) % 9973; return Math.round((n * 137.5) % 360); };
 const lineColor = (s) => `oklch(var(--line-l) 0.12 ${hue(s)})`, tagColor = (s) => `oklch(0.82 0.1 ${hue(s)})`;
@@ -91,7 +111,7 @@ async function start() {
 }
 /* Candles for the charted coins, as change since the start of the period. */
 async function series() {
-  const span = sp.span, [, interval, n, step] = SPANS[span], run = ++sp.run, coins = tradable().sort((a, b) => b[1].q - a[1].q), now = Date.now() / 1000;
+  const span = sp.span, [, interval, n, step] = SPANS[span], run = ++sp.run, own = inCat(sp.cat), coins = tradable().filter(([s]) => own(s)).sort((a, b) => b[1].q - a[1].q), now = Date.now() / 1000;
   const from = span === "days" ? (Math.floor(now / 86400) - 2) * 86400 : Math.floor(now / step) * step - (n - 1) * step;
   const want = new Set(coins.slice(0, sp.size === "all" ? 1000 : +sp.size).map(([s]) => s));
   for (const [s, c] of coins) if (c.fresh && c.q >= MIN_VOLUME) want.add(s);
@@ -140,7 +160,7 @@ const tool = (text, onclick, label) => h("button", { type: "button", onclick, "a
 const COLUMNS = [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta" };
 function spaghetti() {
   const e = sp.el = { status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), problem: h("p", { class: "note", hidden: true }), svg: h("svg", { role: "img", "aria-label": "Price change of every charted coin. The table has the same numbers." }), tip: h("div", { class: "tip", hidden: true }), back: h("g", {}), front: h("g", {}),
-    summary: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
+    summary: h("p", { class: "summary" }), catLine: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
     more: h("button", { type: "button", class: "more", onclick: () => { sp.limit += 50; sp.sorted = 0; paint(); } }, "Show 50 more") };
   e.svg.append(e.back, e.front);
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": "Chart. Use plus and minus to zoom, arrow keys to move, 0 to reset." }, e.svg, e.tip);
@@ -153,9 +173,24 @@ function spaghetti() {
   const heads = COLUMNS.map(([k, t]) => h("th", { scope: "col", "data-k": k }, h("button", { type: "button", onclick: () => { sp.sort = [k, sp.sort[0] === k ? -sp.sort[1] : k === "s" ? 1 : -1]; mark(); sp.sorted = 0; paint(); } }, t, SPOKEN[k] && h("span", { class: "sr" }, ` ${SPOKEN[k]}`))));
   const mark = () => heads.forEach((th) => (th.dataset.k === sp.sort[0] ? th.setAttribute("aria-sort", sp.sort[1] > 0 ? "ascending" : "descending") : th.removeAttribute("aria-sort")));
   mark();
+  e.chips = new Map();
+  const choose = (k) => {
+    if (k !== sp.cat) { sp.cat = k; sp.picked = null; sp.view = sp.range = null; sp.limit = 30; }
+    for (const [id, b] of e.chips) b.setAttribute("aria-pressed", String(id === k));
+    e.catButton.textContent = `Category: ${catName(k)} ▾`;
+  };
+  const open = (on) => { e.cats.hidden = !on; e.catButton.setAttribute("aria-expanded", String(on)); redraw(); };
+  e.catButton = h("button", { type: "button", class: "cat-button", "aria-expanded": "false", "aria-controls": "cats", onclick: () => open(e.cats.hidden) });
+  const chip = ([id, text]) => { const b = h("button", { type: "button", onclick: () => { choose(id); open(false); e.catButton.focus(); series(); } }, text, h("span", { class: "num" })); e.chips.set(id, b); return b; };
+  const ready = cats().length > 40, stocks = cats().some((c) => c.id === "stock"); // Lists still being collected would make these two wrong.
+  const groups = [["General", GENERAL.filter(([k]) => (k !== "other" || ready) && (k !== "nostock" || stocks))], ...[...new Set(cats().map((c) => c.group))].map((g) => [g, cats().filter((c) => c.group === g).map((c) => [c.id, c.name])])];
+  e.cats = h("div", { class: "cats panel", id: "cats", hidden: true }, groups.map(([g, list]) => h("section", {}, h("h3", {}, g), h("div", { class: "chips", role: "group", "aria-label": g }, list.map(chip)))));
+  sp.closeCats = (ev) => { if (ev.key === "Escape" && !e.cats.hidden) { ev.stopPropagation(); open(false); e.catButton.focus(); } };
+  if (!e.chips.has(sp.cat)) sp.cat = "all";
+  choose(sp.cat);
   const r = app.radar.rising;
-  sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary,
-    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" },
+  sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary, e.catLine,
+    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "chips" }, e.catButton),
       button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
       button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
       h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
@@ -164,13 +199,14 @@ function spaghetti() {
           if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
           sp.big = on; redraw();
         })))),
-      h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail,
-    h("details", {}, h("summary", {}, "What do Δ, r, RSI and β mean?"), h("dl", {}, [["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
+      e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail,
+    h("details", {}, h("summary", {}, "What do the categories, Δ, r, RSI and β mean?"), h("dl", {}, [["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
     h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
-    h("h2", {}, "All coins, last 24 hours"), e.fresh,
+    e.title = h("h2", {}, "All coins, last 24 hours"), e.fresh,
     h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: sp.query, oninput: (ev) => { sp.query = ev.target.value; sp.limit = 30; sp.sorted = 0; paint(); } })),
     button(ORDERS, sp.order, (k) => { sp.order = k; sp.limit = 30; sp.sorted = 0; paint(); }, "Order"), e.count, e.all, e.more);
+  e.stage.addEventListener("keydown", sp.closeCats);
   sp.big = false;
   showTable(sp.table);
   start();
@@ -210,8 +246,13 @@ function paint() {
   e.summary.textContent = rows.length > 5 ? `Strongest: ${names(rows.slice(0, 3))}. Weakest: ${names(rows.slice(-3).reverse())}.` : "";
   screener(rows, resort);
   if (resort) {
-    const q = sp.query.trim().toUpperCase(), all = tradable(), fresh = all.filter(([, c]) => c.fresh);
-    let list = all.filter(([s]) => !q || s.toUpperCase().includes(q) || nameOf(s).toUpperCase().includes(q));
+    const every = tradable(), own = inCat(sp.cat), name = catName(sp.cat);
+    const scores = new Map([...e.chips].map(([id, b]) => { const mine = inCat(id), list = every.filter(([s]) => mine(s)), v = middle(list); b.disabled = !list.length; b.lastChild.replaceChildren(v === null ? "" : change(v)); return [id, list.length > 4 ? v : null]; }));
+    const ranked = cats().map((c) => [c.name, scores.get(c.id)]).filter((x) => x[1] !== null).sort((a, b) => b[1] - a[1]);
+    e.catLine.textContent = ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
+    e.title.textContent = `${name}, last 24 hours`;
+    const q = sp.query.trim().toUpperCase(), all = every.filter(([s]) => own(s)), fresh = every.filter(([, c]) => c.fresh);
+    let list = all.filter(([s]) => !q || s.toUpperCase().includes(q) || nameOf(s).toUpperCase().includes(q) || (q.length > 1 && catsOf(s).some((c) => c.toUpperCase().includes(q))));
     if (sp.order === "new") list = list.filter(([, c]) => c.fresh);
     list.sort((a, b) => (sp.order === "volume" ? b[1].q - a[1].q : (change24(b[1]) - change24(a[1])) * (sp.order === "weak" ? -1 : 1)));
     e.fresh.textContent = !live.full ? "" : fresh.length ? `New on Binance in the last 24 hours: ${fresh.map(([s]) => s).join(", ")}.` : "No new coins on Binance in the last 24 hours. A new one appears here as soon as it starts trading.";
@@ -227,7 +268,7 @@ function paint() {
     const key = `${r.s}${own}`;
     if (e.detail.dataset.key !== key) {
       e.detail.dataset.key = key;
-      e.detail.replaceChildren(h("h2", {}, r.s, nameOf(r.s) && h("span", { class: "muted" }, ` ${nameOf(r.s)}`)), h("p", {}), h("p", {}, "Long or short? ", h("strong", {}, action(own ? d : { direction: 0 })), own ? `. ${d.why}` : ". Nothing unusual was found, or it trades too little for us to study."),
+      e.detail.replaceChildren(h("h2", {}, r.s, nameOf(r.s) && h("span", { class: "muted" }, ` ${nameOf(r.s)}`)), h("p", {}), h("p", { class: "small muted" }, `Category: ${catsOf(r.s).join(", ") || "Other"}.`), h("p", {}, "Long or short? ", h("strong", {}, action(own ? d : { direction: 0 })), own ? `. ${d.why}` : ". Nothing unusual was found, or it trades too little for us to study."),
         own ? h("p", {}, h("a", { href: `#/asset/${encodeURIComponent(r.s)}` }, `Open ${r.s}`)) : "", h("button", { type: "button", class: "more", onclick: () => pick(r.s, true) }, "Clear selection"));
     }
     e.detail.children[1].textContent = `${pct(r.v)} in ${period}${r.whole ? "" : ", counted from its first trade"}. That is ${Math.abs(gap * 100).toFixed(1)} points ${gap >= 0 ? "stronger" : "weaker"} than the average of the charted coins.`;
@@ -266,14 +307,14 @@ function fill(ul, order, value) {
     const c = live.coins.get(li.dataset.s), v = value ? value(li.dataset.s) : c && change24(c);
     if (!c || v === undefined) continue;
     const [, vol, now, move] = li.parts;
-    vol.textContent = `${money(c.q)} traded in 24 hr${c.q < MIN_VOLUME ? ". Low volume" : ""}`; now.textContent = price(c.p); move.replaceChildren(change(v));
+    vol.textContent = `${money(c.q)} traded in 24 hr${c.q < MIN_VOLUME ? ". Low volume" : ""}${li.cats ? `. ${li.cats}` : ""}`; now.textContent = price(c.p); move.replaceChildren(change(v));
     li.firstChild.setAttribute("aria-pressed", String(sp.picked === li.dataset.s));
   }
 }
 function coinRow(s) {
   const parts = [h("span", {}, h("span", { class: "sym" }, s), " ", live.coins.get(s)?.fresh ? h("span", { class: "mixed small" }, "New") : h("span", { class: "muted small" }, nameOf(s))), h("span", { class: "muted small" }), h("span", { class: "num" }), h("span", { class: "num" })];
   const li = h("li", { "data-s": s }, h("button", { type: "button", class: "coin", onclick: () => pick(s) }, parts[0], parts[2], parts[1], parts[3]));
-  li.parts = parts;
+  li.parts = parts; li.cats = catsOf(s).slice(0, 3).join(", ");
   return li;
 }
 
@@ -393,7 +434,7 @@ function paintBack() {
   e.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   e.stage.style.setProperty("--h", `${H}px`);
   sp.scale = null;
-  if (rows.length < 2) { e.note.textContent = sp.problem ? "" : "Loading the chart…"; return e.back.replaceChildren(); }
+  if (rows.length < 2) { e.note.textContent = sp.problem ? "" : sp.waiting || !live.full ? "Loading the chart…" : "Too few coins trade in this category for a chart."; return e.back.replaceChildren(); }
   const { t0, t1, now } = windowNow(), live1 = t1 >= now - 1;
   /* Only the part in view sets the scale. */
   const shown = rows.map((r, i) => {
@@ -443,7 +484,7 @@ function paintBack() {
       h("path", { d: `M${X1 + 5},${l.at}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, "stroke-linejoin": "round", fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: l.at + 3.8 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
     ...(BARS ? counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(26, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 5, y: T + (i + 0.5) * high + 4 }, c)] : [])) : []));
   const off = shown.filter((l) => l.v > hi || l.v < lo);
-  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
+  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together${sp.cat === "all" ? "" : ` (${catName(sp.cat)})`}, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
 }
 /* The followed line, crosshair and tooltip sit on top, so moving a finger never redraws hundreds of lines. */
 function paintFront() {

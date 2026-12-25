@@ -128,7 +128,7 @@ function today() {
 const bar = (x) => h("span", { class: "bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.min(100, x)}%` }));
 const TYPE = { crypto: "Crypto coin", stock: "Stock", commodity: "Commodity" };
 const odds = (r) => { const p = r.past; return r.direction > 0 ? `Rose in ${Math.round(p.up * 100)}%` : `Fell in ${Math.round(p.down * 100)}%`; };
-const what = (r) => `${r.name && r.name !== r.symbol ? `${r.name}. ` : ""}${TYPE[r.class]}${r.rank ? `, number ${r.rank} by market value` : ""}`;
+const what = (r) => `${r.name && r.name !== r.symbol ? `${r.name}. ` : ""}${TYPE[r.class]}${r.rank ? `, number ${r.rank} by market value` : ""}${r.class === "crypto" && catsOf(r.symbol).length ? `. ${catsOf(r.symbol).slice(0, 4).join(", ")}` : ""}`;
 
 function radarRow(r) {
   const p = r.past, n = p && p.n.toLocaleString("en-US");
@@ -312,7 +312,7 @@ async function asset(sym) {
   const g = signal(sym), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
   const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
-  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
+  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours${d.class === "crypto" && catsOf(sym).length ? `. Category: ${catsOf(sym).join(", ")}` : ""}`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
     h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym))),
     g && h("section", { class: "panel" }, h("h2", {}, "News: ", verdict(g)),

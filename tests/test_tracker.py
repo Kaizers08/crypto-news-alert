@@ -2,7 +2,7 @@ import json
 import random
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, correlation, feeds, predictor, prices, pump_radar, scorer, tagger, trade
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, feeds, predictor, prices, pump_radar, scorer, tagger, trade
 from tracker.util import HttpError, config
 
 NOW = 1_800_000_000 - 1_800_000_000 % 3600
@@ -409,6 +409,33 @@ class BigMove(unittest.TestCase):
             pump_radar.track_big([{"symbol": "XYZ", "pair": "XYZUSDT", "p": .8, "price": 1.0, "strong": True}], log, NOW)
             scorer.resolve_radar(log, {}, CFG, NOW + 90000, lambda u: [[(NOW + 60) * 1000, 1, high, low, 1, 0, 0, 1], [(NOW + 86400) * 1000, 1, 2, 1, 1, 0, 0, 1]])
             self.assertEqual(log[0]["result"]["hit"], want)
+
+
+class Categories(unittest.TestCase):
+    def coin(self, symbol, price, rank=50):
+        return {"symbol": symbol, "current_price": price, "market_cap_rank": rank}
+
+    def test_ticker_and_price_must_match(self):
+        self.assertTrue(categories.same("FET", 1.0, self.coin("fet", 1.02)))
+        self.assertFalse(categories.same("FET", 1.0, self.coin("fet", 40)))
+        self.assertFalse(categories.same("FET", 1.0, self.coin("fet", 1.5, 5000)))
+        self.assertTrue(categories.same("1000SATS", .02, self.coin("sats", .00002)))
+        self.assertTrue(categories.same("1000SATS", .02, self.coin("1000sats", .02)))
+        self.assertFalse(categories.same("1000SATS", .02, self.coin("sats", .02)))
+
+    def test_refresh_is_gentle_and_keeps_old_lists(self):
+        state, asked = {"categories": {"at": {}, "coins": {"ai": ["OLD"], "agents": ["PEPE"]}}}, []
+
+        def get(url):
+            if "ticker" in url:
+                return [{"symbol": "FETUSDT", "lastPrice": "1", "count": 5, "closeTime": 9}]
+            asked.append(url)
+            if "ai-agents" in url:
+                raise HttpError(429, "busy")
+            return [self.coin("fet", 1.0)]
+        rows = {r["id"]: r["coins"] for r in categories.refresh(state, NOW, get)}
+        self.assertEqual((rows["ai"], rows["agents"], len(asked)), (["FET"], ["PEPE"], 2))
+        self.assertLess(state["categories"]["at"]["agents"], NOW - 10 * 3600)
 
 
 class Correlation(unittest.TestCase):
