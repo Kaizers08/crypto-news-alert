@@ -5,6 +5,7 @@ import statistics
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 
+from . import big_move
 from .prices import binance, closed
 from .util import ROOT, HttpError, http_json, load
 
@@ -59,7 +60,7 @@ WHY = {
     "collapse": ("The price collapsed by 30% or more in one day. Falls this deep are rare, and most of the few we studied kept falling. Be very careful.", "", ""),
     "jump": ("The price jumped within 6 hours on heavy trading.", "Quick traders may take their profit soon, which often pulls the price back.", "A real reason for the jump, such as confirmed good news, could keep it rising."),
     "drop": ("The price dropped within 6 hours on heavy trading.", "The rush to sell may be ending, and buyers sometimes return at the lower price.", "More bad news or a falling Bitcoin could keep it going down."),
-    "breakout": ("The price passed its highest point of the last 3 days without heavy trading.", "", ""),
+    "breakout": ("The price passed its highest point of the last 3 days without heavy trading.", "With little extra trading behind it, a new high like this often fades.", "Heavier trading or good news could carry it higher."),
     "busy": ("Trading is much heavier than usual, but the price has not moved much yet.", "", ""),
     "rising": ("The price is rising more than usual today.", "", ""),
     "falling": ("The price is falling more than usual today.", "", ""),
@@ -135,7 +136,7 @@ def trending_symbols(get=http_json):
 
 
 def scan(cfg, prices, items, state, now, get=http_json, stats=None):
-    """Return (rows, error). Crypto rows get a direction only where the past study found a lean."""
+    """Return (rows, error, big-move warnings). Crypto rows get a direction only where the past study found a lean."""
     stats = stats or load(ROOT / "radar_stats.json", {"patterns": {}})
     error, rows, watched = None, [], {a["symbol"]: a for a in cfg["assets"]}
     trend = trending_symbols(get)
@@ -178,7 +179,16 @@ def scan(cfg, prices, items, state, now, get=http_json, stats=None):
             # Small coin, big jump, no news we can find: a classic manipulation pattern.
             "suspicious": bool(cls == "crypto" and not news and vol < cfg["radar"]["suspicious_volume_24h"] and (f["ret24"] >= 0.1 or f["z6"] >= 2.5)),
         })
-    return sorted(rows, key=lambda r: (not r["direction"], -r["score"])), error
+    btc = next((closed(bars, now) for (_, base, _), bars in loaded if base == "BTC"), [])
+    big = big_move.warnings([(base, pair, closed(bars, now), bars[-1][4]) for (_, base, pair), bars in loaded], btc, info)
+    return sorted(rows, key=lambda r: (not r["direction"], -r["score"])), error, big
+
+
+def track_big(rows, records, now):
+    """Log each strongest warning once per coin per day."""
+    live = {r["symbol"] for r in records if r["kind"] == "big" and now - r["created"] < 86400}
+    records.extend({"id": f"{int(now)}-{r['symbol']}-big", "symbol": r["symbol"], "class": "crypto", "pair": r["pair"], "kind": "big", "p": r["p"],
+                    "created": int(now), "due": int(now + 86400), "entry": r["price"], "result": None} for r in rows if r["strong"] and r["symbol"] not in live)
 
 
 def track(rows, records, now):

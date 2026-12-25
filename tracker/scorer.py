@@ -2,7 +2,9 @@
 import statistics
 from collections import defaultdict
 
+from .big_move import SIZE
 from .prices import binance, price_at_or_after
+from .trade import COST
 from .util import HttpError, http_json
 
 
@@ -35,6 +37,11 @@ def resolve_radar(records, prices, cfg, now, get=http_json):
             r["result"] = {"missing": True}
             continue
         try:
+            if r["kind"] == "big":
+                bars = [b for b in binance(r["pair"], "1h", 30, get, start=r["created"]) if b[0] + 3600 <= r["due"]]
+                up, down = max(b[2] for b in bars) / r["entry"] - 1, 1 - min(b[3] for b in bars) / r["entry"]
+                r["result"] = {"move": round(up if up >= down else -down, 5), "vs_market": None, "hit": max(up, down) >= SIZE}
+                continue
             bars = binance(r["pair"], "1h", 3, get, start=r["due"]) if r["pair"] else prices[r["symbol"]]["h"]
         except (HttpError, KeyError, ValueError, TypeError, IndexError):
             continue
@@ -83,7 +90,12 @@ def summary(preds, radar):
     for p in done:
         for name in p["people"]:
             people[name].append(p)
+    def kind(name):
+        return [r for r in radar if r["kind"] == name and r["result"] and not r["result"].get("missing")]
+
+    trades = tally(kind("trade"))
+    trades["avg_net"] = statistics.fmean(r["result"]["move"] * r["direction"] - COST.get(r["class"], 0.0005) for r in kind("trade")) if trades["n"] else None
     out = {"overall": tally(done), "alerted": tally([p for p in done if p.get("alerted")]), "open": len(preds) - len(done),
            "methods": methods, "people": {k: tally(v) for k, v in people.items()}, "groups": groups(preds),
-           "radar": tally([r for r in radar if r["kind"] == "call" and r["result"] and not r["result"].get("missing")])}
+           "radar": tally(kind("call")), "trades": trades, "big": tally(kind("big"))}
     return out

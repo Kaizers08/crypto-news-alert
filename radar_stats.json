@@ -9,7 +9,8 @@
    "down": 0.522,
    "big_up": 0.088,
    "big_down": 0.091,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   },
   "busy": {
    "n": 2703,
@@ -17,7 +18,8 @@
    "down": 0.516,
    "big_up": 0.118,
    "big_down": 0.118,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   },
   "rising": {
    "n": 2523,
@@ -25,7 +27,8 @@
    "down": 0.545,
    "big_up": 0.114,
    "big_down": 0.092,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   },
   "falling": {
    "n": 3014,
@@ -33,7 +36,8 @@
    "down": 0.482,
    "big_up": 0.101,
    "big_down": 0.084,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   },
   "breakout": {
    "n": 591,
@@ -41,7 +45,17 @@
    "down": 0.555,
    "big_up": 0.127,
    "big_down": 0.11,
-   "direction": -1
+   "direction": -1,
+   "trade": {
+    "avg": -0.004,
+    "halves": [
+     -0.0017,
+     -0.0064
+    ],
+    "won": 0.54,
+    "against10": 0.102,
+    "ok": false
+   }
   },
   "crash": {
    "n": 177,
@@ -49,7 +63,17 @@
    "down": 0.384,
    "big_up": 0.384,
    "big_down": 0.198,
-   "direction": 1
+   "direction": 1,
+   "trade": {
+    "avg": 0.0244,
+    "halves": [
+     0.0344,
+     0.0146
+    ],
+    "won": 0.61,
+    "against10": 0.305,
+    "ok": true
+   }
   },
   "jump": {
    "n": 1361,
@@ -57,7 +81,17 @@
    "down": 0.564,
    "big_up": 0.152,
    "big_down": 0.176,
-   "direction": -1
+   "direction": -1,
+   "trade": {
+    "avg": -0.0032,
+    "halves": [
+     -0.0019,
+     -0.0044
+    ],
+    "won": 0.536,
+    "against10": 0.146,
+    "ok": false
+   }
   },
   "drop": {
    "n": 970,
@@ -65,7 +99,17 @@
    "down": 0.427,
    "big_up": 0.156,
    "big_down": 0.099,
-   "direction": 1
+   "direction": 1,
+   "trade": {
+    "avg": 0.0061,
+    "halves": [
+     -0.0003,
+     0.0125
+    ],
+    "won": 0.546,
+    "against10": 0.06,
+    "ok": false
+   }
   },
   "surge_volume": {
    "n": 210,
@@ -73,7 +117,17 @@
    "down": 0.581,
    "big_up": 0.252,
    "big_down": 0.357,
-   "direction": -1
+   "direction": -1,
+   "trade": {
+    "avg": -0.0088,
+    "halves": [
+     -0.0155,
+     -0.0021
+    ],
+    "won": 0.571,
+    "against10": 0.433,
+    "ok": false
+   }
   },
   "surge": {
    "n": 215,
@@ -81,7 +135,8 @@
    "down": 0.53,
    "big_up": 0.233,
    "big_down": 0.279,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   },
   "collapse": {
    "n": 7,
@@ -89,7 +144,8 @@
    "down": 0.714,
    "big_up": 0.143,
    "big_down": 0.429,
-   "direction": 0
+   "direction": 0,
+   "trade": null
   }
  }
 }

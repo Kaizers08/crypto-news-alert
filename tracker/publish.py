@@ -18,7 +18,7 @@ def thin(bars, now, days=30, hours=4):
     return [[b[0], sig(b[4])] for b in keep]
 
 
-def write(cfg, items, stories, preds, radar_rows, radar_error, radar_log, prices, price_errors, feed_status, events, groups, state, now, out=OUT):
+def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, now, out=OUT):
     minimum = cfg["predict"]["min_samples_for_percent"]
     labels = {e["id"]: e["label"] for e in cfg["events"]}
 
@@ -66,10 +66,12 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, radar_log, prices
             save(out / "assets" / f"{sym}.json", detail, compact=True)
         assets.append(row)
 
+    model = load(ROOT / "big_move_model.json", {})
     save(out / "app.json", {
         "updated": int(now), "labels": labels, "minSamples": minimum, "assets": assets, "news": news[:200],
         "radar": {"rows": radar_rows[:30], "error": radar_error, "study": {k: v for k, v in load(ROOT / "radar_stats.json", {}).items() if k != "patterns"},
-                  "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal")}, "corr": {"symbols": symbols, "grid": grid},
+                  "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal")}, "plans": plans,
+        "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": symbols, "grid": grid},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
         "history": [view(p) for p in sorted((p for p in preds if p["result"]), key=lambda p: -p["due"])[:100]],

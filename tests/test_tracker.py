@@ -2,7 +2,7 @@ import json
 import random
 import unittest
 
-from tracker import alerts, analyst, calendar_events, correlation, feeds, predictor, prices, pump_radar, scorer, tagger
+from tracker import alerts, analyst, big_move, calendar_events, correlation, feeds, predictor, prices, pump_radar, scorer, tagger, trade
 from tracker.util import HttpError, config
 
 NOW = 1_800_000_000 - 1_800_000_000 % 3600
@@ -200,7 +200,7 @@ class Alerts(unittest.TestCase):
         a = self.choose(self.ready())
         m = alerts.message(a[0], "secret", "https://u.github.io/r")
         self.assertEqual(m["title"], "SOL ⬆ UP · Still testing")
-        self.assertEqual(m["message"], "Why: ETF approved or launched; 2 sources")
+        self.assertEqual(m["message"], "Why: ETF approved or launched; 2 sources\nLong or short: WAIT, this is news only")
         self.assertEqual(m["click"], "https://u.github.io/r/#/asset/SOL")
 
     def test_blocked(self):
@@ -330,8 +330,8 @@ class Radar(unittest.TestCase):
             if "klines" in url:
                 return [[x[0] * 1000, *x[1:5], 0, 0, x[5]] for x in jump]
             raise HttpError(429, "busy")
-        stats = {"patterns": {"jump": {"n": 1405, "up": .43, "down": .57, "big_up": .15, "big_down": .18, "direction": -1}}}
-        rows, error = pump_radar.scan(CFG, {}, [], {}, NOW, get, stats)
+        stats = {"patterns": {"jump": {"n": 1405, "up": .43, "down": .57, "big_up": .15, "big_down": .18, "direction": -1, "trade": None}}}
+        rows, error, _ = pump_radar.scan(CFG, {}, [], {}, NOW, get, stats)
         self.assertIsNone(error)
         r = rows[0]
         self.assertEqual((r["symbol"], r["class"], r["pattern"], r["direction"], r["name"], r["suspicious"]), ("XYZ", "crypto", "jump", -1, None, True))
@@ -343,6 +343,72 @@ class Radar(unittest.TestCase):
         scorer.resolve_radar(log, {}, CFG, NOW + 90000, lambda u: [[(NOW + 86400) * 1000, 1.0, 1, 1, 1, 0, 0, 1]])
         self.assertTrue(log[0]["result"]["hit"])
         self.assertEqual(scorer.summary([], log)["radar"]["n"], 1)
+
+
+class LongShort(unittest.TestCase):
+    def row(self, direction=1, avg=.02, ok=True, suspicious=False):
+        return {"direction": direction, "suspicious": suspicious, "happened": "It fell.", "why": "It may bounce.", "symbol": "XYZ", "class": "crypto", "pair": "XYZUSDT", "price": 1.0,
+                "past": {"n": 177, "trade": {"avg": avg, "won": .61, "against10": .3, "ok": ok}}}
+
+    def call(self, direction, event="hack"):
+        return {"symbol": "BTC", "class": "crypto", "direction": direction, "group": f"{event}|{direction}", "confirmed": True, "agreement": "none", "result": None, "due": NOW + 9}
+
+    def test_pattern_must_have_made_money(self):
+        self.assertEqual(trade.decide([], self.row(), {}, 50)["action"], "LONG")
+        self.assertEqual(trade.decide([], self.row(-1), {}, 50)["action"], "SHORT")
+        losing = trade.decide([], self.row(-1, avg=-.003, ok=False), {}, 50)
+        self.assertEqual((losing["action"], losing["lean"]), ("WAIT", -1))
+        self.assertIn("still lost 0.3%", losing["why"])
+        self.assertEqual(trade.decide([], None, {}, 50)["action"], "WAIT")
+
+    def test_conflict_or_manipulation_means_wait(self):
+        self.assertEqual(trade.decide([self.call(-1)], self.row(), {}, 50)["action"], "WAIT")
+        self.assertEqual(trade.decide([], self.row(suspicious=True), {}, 50)["action"], "WAIT")
+
+    def test_news_needs_a_proven_profitable_record(self):
+        good = {"n": 60, "rate": .6, "baseline": .55, "avg_move": -.01}
+        for group, want in ((good, "SHORT"), ({**good, "n": 49}, "WAIT"), ({**good, "avg_move": -.001}, "WAIT"), ({**good, "rate": .5}, "WAIT")):
+            self.assertEqual(trade.decide([self.call(-1)], None, {"hack|-1": group}, 50)["action"], want)
+        self.assertEqual(trade.decide([{**self.call(-1), "confirmed": False}], None, {"hack|-1": good}, 50)["action"], "WAIT")
+
+    def test_logged_once_and_marked(self):
+        plans, log = {"XYZ": trade.decide([], self.row(), {}, 50)}, []
+        for t in (NOW, NOW + 3600):
+            trade.track(plans, {}, [self.row()], CFG, log, t)
+        self.assertEqual(len(log), 1)
+        scorer.resolve_radar(log, {}, CFG, NOW + 90000, lambda u: [[(NOW + 86400) * 1000, 1.1, 1, 1, 1, 0, 0, 1]])
+        self.assertAlmostEqual(scorer.summary([], log)["trades"]["avg_net"], .098)
+
+    def test_alert_says_long_once(self):
+        plans, log = {"XYZ": trade.decide([], self.row(), {}, 50)}, []
+        out = alerts.choose([], [], log, CFG, {}, {}, {}, NOW, plans)
+        self.assertIn("XYZ ⬆ LONG · 61%", alerts.message(out[0], "t", None)["title"])
+        self.assertEqual(alerts.choose([], [], log, CFG, {}, {}, {}, NOW + 900, plans), [])
+
+
+class BigMove(unittest.TestCase):
+    def test_inputs_use_only_the_last_week(self):
+        b = bars(260, noise=.004)
+        x = big_move.vector(b, b)
+        self.assertEqual(len(x), 18)
+        self.assertEqual(x, big_move.vector(b[-169:], b[-169:]))
+        self.assertIsNone(big_move.vector(b[:100], b))
+        self.assertIsNone(big_move.vector(b[:-1], b))  # Different hours must never be mixed.
+
+    def test_trees_and_bands(self):
+        b = bars(200, noise=.004)
+        model = {"base": 0, "trees": [[[[[0, -99]]], [-3, 3]]], "bands": [{"from": .4, "n": 9, "rate": .5}, {"from": .9, "n": 5, "rate": .7}]}
+        r = big_move.warnings([("XYZ", "XYZUSDT", b, 1.0)], b, {}, model)[0]
+        self.assertEqual((r["p"], r["rate"], r["strong"]), (.953, .7, True))
+        model["trees"][0][0][0][0][1] = None  # No split: everything goes left.
+        self.assertEqual(big_move.warnings([("XYZ", "XYZUSDT", b, 1.0)], b, {}, model), [])
+
+    def test_either_direction_counts(self):
+        for low, high, want in ((.99, 1.09, True), (.91, 1.01, True), (.95, 1.05, False)):
+            log = []
+            pump_radar.track_big([{"symbol": "XYZ", "pair": "XYZUSDT", "p": .8, "price": 1.0, "strong": True}], log, NOW)
+            scorer.resolve_radar(log, {}, CFG, NOW + 90000, lambda u: [[(NOW + 60) * 1000, 1, high, low, 1, 0, 0, 1], [(NOW + 86400) * 1000, 1, 2, 1, 1, 0, 0, 1]])
+            self.assertEqual(log[0]["result"]["hit"], want)
 
 
 class Correlation(unittest.TestCase):

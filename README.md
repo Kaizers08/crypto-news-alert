@@ -47,3 +47,11 @@ python -m unittest discover -s tests
 ```
 
 Mababago ang feeds, coins, keywords at alert limits sa `config.json`.
+
+## LONG, SHORT o WAIT
+
+- **LONG** o **SHORT**: lalabas lang kapag kumita, pagkatapos ng tinatayang fees, ang magkakatulad na lumang kaso, at walang senyales na sumasalungat. Puwede pa ring malugi.
+- **WAIT**: walang sapat na batayan. Ito ang madalas mong makikita.
+- **Big move likely**: malamang na gumalaw nang 8% o higit pa sa loob ng 24 oras. Hindi nito sinasabi kung pataas o pababa.
+
+Para ulitin ang pag-aaral: `python tools/study_radar.py`, at `python tools/train_big_move.py` (kailangan ng numpy ang pangalawa).

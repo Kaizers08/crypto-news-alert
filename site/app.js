@@ -73,12 +73,23 @@ function spark(a) {
   return h("svg", { class: "spark", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, h("path", { d: `M${v.map(pt).join("L")}`, fill: "none", stroke: "currentColor", "stroke-width": 1.75, "stroke-linejoin": "round" }), h("circle", { cx: ex, cy: ey, r: 2.75, fill: "currentColor" }));
 }
 
+/* LONG, SHORT or WAIT is decided in tracker/trade.py. */
+const plan = (s) => (app.plans || {})[s] || { action: "WAIT", direction: 0, why: "No decision available yet." };
+const action = (d) => h("span", { class: d.direction > 0 ? "up" : d.direction < 0 ? "down" : "muted" }, d.direction > 0 ? "▲ LONG" : d.direction < 0 ? "▼ SHORT" : "WAIT");
+const whole = (x) => `${Math.round(x * 100)}%`;
+const proof = (d) => d.direction ? h("p", { class: "small wide sig-why" }, h("strong", {}, `${whole(d.won)} of ${d.n.toLocaleString("en-US")} past cases won, averaging ${pct(d.avg)} per trade after fees.`),
+  d.against10 ? ` But ${whole(d.against10)} first moved 10% or more the wrong way, which can wipe out a 10x leveraged trade.` : "", d.source === "pattern" ? " Coins that have disappeared are not counted, so real results may be worse." : "") : null;
+
 function signalRow(a, g) {
+  const d = plan(a.symbol);
+  if (!g) return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` }, h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
+    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, price(a.price), " ", change(a.change24))), h("span", { class: "sig-why" }, d.why), proof(d)));
   const { p, s } = g.calls[0];
   return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` },
-    h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, verdict(g))),
+    h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
     h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, price(a.price), " ", change(a.change24))),
-    h("span", { class: "sig-why" }, g.mixed ? `The news disagrees: ${g.up} up, ${g.down} down.` : s.title),
+    d.direction ? [h("span", { class: "sig-why" }, d.why), proof(d)] : null,
+    h("span", { class: "sig-why" }, g.mixed ? `The news disagrees: ${g.up} up, ${g.down} down.` : ["News leans ", dir(g.direction), `: ${s.title}`]),
     h("span", { class: "muted small sig-meta" }, `${p.confidence === null ? "Still testing" : `${p.confidence}% of similar calls were right`}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`)));
 }
 const priceRow = (a) => h("li", {}, h("a", { class: "price", href: `#/asset/${a.symbol}` },
@@ -87,18 +98,23 @@ const priceRow = (a) => h("li", {}, h("a", { class: "price", href: `#/asset/${a.
 
 function today() {
   const of = (c) => app.assets.filter((a) => a.class === c).map((a) => [a, signal(a.symbol)]), rows = of(group), names = new Set(rows.map(([a]) => a.symbol));
-  const on = rows.filter(([, g]) => g).sort((x, y) => y[1].calls[0].p.score - x[1].calls[0].p.score), off = rows.filter(([, g]) => !g);
+  // A coin outside the watch list still belongs here when it gets a LONG or SHORT.
+  if (group === "crypto") for (const r of app.radar.rows) if (!app.assets.some((a) => a.symbol === r.symbol) && r.class === "crypto" && plan(r.symbol).direction) rows.push([{ symbol: r.symbol, price: r.price, change24: r.ret24 }, null]);
+  const busy = ([a, g]) => g || plan(a.symbol).direction, rank = ([a, g]) => (plan(a.symbol).direction ? 10 : 0) + (g ? g.calls[0].p.score : 0);
+  const on = rows.filter(busy).sort((x, y) => rank(y) - rank(x)), off = rows.filter((r) => !busy(r)), named = (d) => rows.filter(([a]) => plan(a.symbol).direction === d).map(([a]) => a.symbol).join(", ");
   const mine = app.news.filter((s) => s.relevant && (s.assets.some((x) => names.has(x)) || s.predictions.some((p) => names.has(p.symbol))));
   const called = mine.filter((s) => s.predictions.some((p) => names.has(p.symbol))), rest = mine.filter((s) => !called.includes(s));
   const soon = app.calendar.filter((e) => e.time > Date.now() / 1000 && (e.impact === "High" || group === "forex")).slice(0, 5);
   const missed = [...new Set(app.feeds.filter((f) => !f.ok).map((f) => f.source))], label = { crypto: "crypto", forex: "forex", stock: "stock", commodity: "commodity" }[group];
   const more = h("ul", { class: "lines" }, rest.slice(0, 6).map(quiet));
   const button = rest.length > 6 && h("button", { type: "button", class: "more", onclick: () => { const n = more.children.length; more.append(...rest.slice(6, 40).map(quiet)); button.remove(); more.children[n].querySelector("a").focus(); } }, `Show ${Math.min(rest.length, 40) - 6} more stories`);
-  return [h("h1", {}, on.length ? `${on.length} ${label} signal${on.length > 1 ? "s" : ""} now` : `No ${label} signals now`),
+  const title = [named(1) && `Long ${named(1)}`, named(-1) && `Short ${named(-1)}`].filter(Boolean).join(". ");
+  return [h("h1", {}, title || `Wait. No ${label} long or short now`),
+    h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees."),
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
       h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),
-        off.length > 0 && [h("h2", {}, on.length ? "No signal" : "Prices"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours.")),
+        off.length > 0 && [h("h2", {}, "Wait: no signal"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours.")),
       h("section", {}, soon.length > 0 && [h("h2", { class: "first" }, "Coming up"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
         called.length > 0 && [h("h2", { class: soon.length ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
         h("h2", { class: soon.length || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
@@ -117,6 +133,7 @@ function radarRow(r) {
     h("div", { class: "sig-side num" }, price(r.price), h("br"), change(r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what(r)}.`),
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
+    r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol))] : null,
     r.suspicious && h("p", { class: "wide small mixed" }, "⚠ Small coin, sharp move and no news found. This can be a pump-and-dump."),
     h("p", { class: "wide" }, `${r.happened} ${r.why}`),
     h("details", { class: "wide" }, h("summary", {}, "Full explanation"),
@@ -127,17 +144,34 @@ function radarRow(r) {
         h("dt", {}, "News"), h("dd", {}, r.news ? h("a", { href: safe(r.news.link), target: "_blank", rel: "noopener noreferrer" }, `${r.news.source}, ${ago(r.news.time)}: ${r.news.title}`) : "We found no recent headline that names it, so the reason for the move is unknown.")),
       r.watched && h("p", {}, h("a", { href: `#/asset/${r.symbol}` }, `Open the ${r.symbol} charts`))));
 }
+/* Early warning: a large move is likely, but its direction is not known. */
+function bigRow(r) {
+  const normal = r.range24 / r.typical;
+  return h("li", { class: "radar" }, h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, r.symbol), h("span", { class: "sig-dir mixed" }, "◆ BIG MOVE")),
+    h("div", { class: "sig-side num" }, price(r.price), h("br"), change(r.ret24), h("span", { class: "muted" }, " 24 hr")),
+    h("p", { class: "muted small wide" }, `${what({ ...r, class: "crypto" })}.`),
+    h("p", { class: "wide" }, h("strong", {}, `${whole(r.rate)} of ${r.n} similar past warnings moved 8% or more within 24 hours.`), ` The usual share is ${whole(app.big.usual)}.`),
+    h("p", { class: "wide" }, `It could go up or down. ${r.calm ? "The price has not moved much yet, so this is an early warning. " : ""}In the last day it swung ${whole(r.range24)} between its high and low${normal >= 1.2 ? `, ${normal.toFixed(1)} times its usual day` : ""}, and trading was ${r.volume.toFixed(1)} times its weekly average.`));
+}
+function bigMoves() {
+  const b = app.big, rows = (b && b.rows) || [], strong = rows.filter((r) => r.strong), rest = rows.filter((r) => !r.strong).slice(0, 8), t = app.track.big;
+  if (!b || !b.usual) return null;
+  return [h("h2", {}, "Big move likely in 24 hours"), h("p", {}, "This tells you a coin may swing hard soon, not which way. Do not go long or short because of this alone."),
+    strong.length ? h("ul", { class: "signals wide-grid" }, strong.map(bigRow)) : h("p", { class: "muted" }, "No strong warnings right now."),
+    rest.length > 0 && h("details", {}, h("summary", {}, `${rest.length} weaker warning${rest.length > 1 ? "s" : ""}`), h("ul", { class: "signals wide-grid" }, rest.map(bigRow))),
+    h("p", { class: "muted small" }, `Tested on ${b.test_days} days the model had not seen, with ${b.coins} coins. ${t && t.n ? `Live results: ${t.hits} of ${t.n} strong warnings were right.` : "Live results: none yet."}`)];
+}
 function radar() {
   const rows = app.radar.rows, calls = rows.filter((r) => r.direction), rest = rows.filter((r) => !r.direction && r.score >= 30), s = app.radar.study, t = app.track.radar, min = app.minSamples;
   return [h("h1", {}, calls.length ? `${calls.length} coin${calls.length > 1 ? "s" : ""} making unusual moves` : "No radar calls right now"),
-    h("p", {}, "UP or DOWN is where the price more often went in the next 24 hours after a similar move. It is a small lean, not a promise."),
     app.radar.error && h("p", { class: "note" }, app.radar.error),
-    calls.length > 0 && h("ul", { class: "signals wide-grid" }, calls.map(radarRow)),
+    bigMoves(),
+    calls.length > 0 && [h("h2", {}, "Unusual moves with a lean"), h("p", {}, "UP or DOWN is where the price more often went in the next 24 hours after a similar move. It is a small lean, not a promise."), h("ul", { class: "signals wide-grid" }, calls.map(radarRow))],
     rest.length > 0 && [h("h2", {}, "Unusual, but no clear direction"), h("ul", { class: "signals wide-grid" }, rest.map(radarRow))],
     h("h2", {}, "How accurate is it?"),
     h("p", {}, t.n ? `Live results: ${t.hits} of ${t.n} calls were right (${Math.round(t.rate * 100)}%). Always guessing the same direction would have been right ${Math.round(t.baseline * 100)}% of the time.${t.n < min ? " That is still too few calls to judge." : ""}` : "Live results: none yet. Each call is checked after 24 hours."),
     h("p", {}, `Past study: ${s.coins} coins over ${s.days} days. The calls were right a little more than half of the time, so expect many to be wrong. For comparison, on ordinary days coins rose ${Math.round(app.radar.normal.up * 100)}% and fell ${Math.round(app.radar.normal.down * 100)}% of the time.`),
-    h("p", { class: "muted small" }, "Coins that have since disappeared are not in the study, which makes UP calls look better than they really are. Trading fees are not included. Radar calls do not send alerts.")];
+    h("p", { class: "muted small" }, "Coins that have since disappeared are not in the study, which makes UP calls look better than they really are. Trading fees are not included in the UP and DOWN percentages, but they are included when we decide LONG or SHORT. Radar UP and DOWN calls do not send alerts.")];
 }
 
 const SETS = { crypto: (a) => a.class === "crypto", forex: (a) => a.class === "forex", mix: (a) => ["BTC", "ETH", "SP500", "GOLD", "OIL", "EURUSD", "USDJPY"].includes(a.symbol) };
@@ -170,9 +204,10 @@ function record() {
   return [h("h1", {}, "Record"), h("div", { class: "panel" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, summary),
     o.n < min && [bar((o.n / min) * 100), h("p", { class: "small" }, `${o.n} of the ${min} results needed for a fair first look`)], h("p", { class: "muted small" }, `${t.open} predictions still running. Wrong ones are never removed.`)),
     h("h2", {}, "Who was right"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["", "Cases", "Right", "Simple guess"].map((x) => h("th", { scope: "col" }, x)))),
-      h("tbody", {}, line("All signals", o), line("Sent as alerts", t.alerted), line("Keyword rules", t.methods.rules), line("Gemini", t.methods.gemini), line("Open-source AI", t.methods.local), line("Radar calls", t.radar), Object.entries(t.people).map(([n, x]) => line(`News about ${n}`, x))))),
-    h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN."),
-    h("h2", {}, "Alerts sent"), app.alerts.length ? h("ul", { class: "list" }, app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
+      h("tbody", {}, line("All signals", o), line("Sent as alerts", t.alerted), line("Keyword rules", t.methods.rules), line("Gemini", t.methods.gemini), line("Open-source AI", t.methods.local), line("Radar calls", t.radar), t.trades && line("LONG and SHORT calls", t.trades), t.big && line("Big move warnings", { ...t.big, baseline: app.big.usual }), Object.entries(t.people).map(([n, x]) => line(`News about ${n}`, x))))),
+    h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN. For big move warnings it is how often any coin moves that much."),
+    t.trades && t.trades.n > 0 && h("p", {}, `LONG and SHORT calls averaged ${pct(t.trades.avg_net)} per trade after estimated fees.`),
+    h("h2", {}, "Alerts sent"), app.alerts.length ? h("ul", { class: "list" }, app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
     h("h2", {}, "Finished predictions"), app.history.length ? results(app.history) : h("p", { class: "empty" }, "Nothing finished yet.")];
 }
 const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
@@ -225,9 +260,10 @@ async function asset(sym) {
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
   const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, price(d.price), " ", h("span", { style: "font-size:17px" }, change(d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
-    h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, g ? verdict(g) : "No signal right now"),
-      g && g.mixed && h("p", {}, `The news disagrees: ${g.up} up, ${g.down} down.`),
-      g && g.calls.map(({ p, s }) => h("div", { class: "reason" }, h("p", {}, g.mixed && [dir(p.direction), " "], s.title),
+    h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym))),
+    g && h("section", { class: "panel" }, h("h2", {}, "News: ", verdict(g)),
+      g.mixed && h("p", {}, `The news disagrees: ${g.up} up, ${g.down} down.`),
+      g.calls.map(({ p, s }) => h("div", { class: "reason" }, h("p", {}, g.mixed && [dir(p.direction), " "], s.title),
         h("p", { class: "small muted" }, `${trust(p)}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`), p.notes.map((n) => h("p", { class: "small" }, `${n}.`)),
         h("details", {}, h("summary", {}, "Read why"), p.event && h("p", {}, `Type of news: ${app.labels[p.event]}`), analysis(s.analysis), articles(s))))),
     h("div", { class: "panel" }, h("h2", {}, `30-day trend: ${trend}`), legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
