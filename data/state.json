@@ -116,6 +116,21 @@
    ],
    "engine": "local",
    "time": 1798208151
+  },
+  "81e0c1f63a71": {
+   "what_happened": "A financial blog asks readers to guess the S&P 500 end-of-year forecast.",
+   "already_known": "The market has already priced in the 2027 target.",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden shift in long-term economic policy.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "81e0c1f63a71"
+   ],
+   "engine": "local",
+   "time": 1798211714
   }
  },
  "alerts": [],
