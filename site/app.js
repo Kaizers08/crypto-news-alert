@@ -259,7 +259,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
         series.map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.dash ? 2 : large ? 3 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
-        marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 6, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
+        marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
       ...solid.map((s) => s.points.at(-1)).filter((p) => p[0] <= t1 && p[1] >= lo && p[1] <= hi).map((p, i) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 4.5, fill: solid[i].color, stroke: "var(--surface)", "stroke-width": 2 })),
       ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]));
     cross();

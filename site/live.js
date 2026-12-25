@@ -426,11 +426,25 @@ addEventListener("keydown", (e) => { if (e.key === "Escape") leaveFull(); });
 addEventListener("hashchange", leaveFull);
 function reset() { sp.view = sp.range = null; redraw(); }
 
+/* Moves name tags apart as little as possible, so each stays close to the end of its line. */
+function spread(tags, gap, top, bottom) {
+  const groups = [];
+  for (const t of tags) {
+    groups.push({ tags: [t], at: t.y });
+    for (;;) {
+      const b = groups.at(-1), a = groups.at(-2);
+      b.at = Math.max(top, Math.min(bottom - (b.tags.length - 1) * gap, b.tags.reduce((sum, x, i) => sum + x.y - i * gap, 0) / b.tags.length));
+      if (!a || a.at + a.tags.length * gap <= b.at) break;
+      a.tags.push(...b.tags); groups.pop();
+    }
+  }
+  for (const g of groups) g.tags.forEach((t, i) => { t.at = g.at + i * gap; });
+}
 const TIMES = [60, 300, 600, 900, 1800, 3600, 7200, 10800, 21600, 43200, 86400, 172800, 604800, 1209600, 2592000, 5184000];
 function paintBack() {
   const e = sp.el, rows = sp.rows, W = Math.max(270, e.svg.parentNode.clientWidth || 300), small = W < 640;
   const H = Math.round(sp.big ? Math.max(200, innerHeight - e.svg.parentNode.getBoundingClientRect().top - 10) : small ? Math.max(420, Math.min(560, innerHeight * 0.62)) : Math.max(460, Math.min(1100, innerHeight - e.svg.parentNode.getBoundingClientRect().top - scrollY - 22)));
-  const L = 2, T = 10, B = 26, TAG = small ? 62 : 92, BARS = small ? 0 : Math.min(150, W * 0.09), AXIS = small ? 0 : 58, X1 = W - TAG - 10 - (BARS && BARS + 12) - AXIS, plot = H - T - B;
+  const L = 2, T = 10, B = 26, TAG = small ? 62 : 92, BARS = small ? 0 : Math.min(150, W * 0.09), AXIS = small ? 0 : 58, LEAD = small ? 14 : 26, X1 = W - TAG - LEAD - 5 - (BARS && BARS + 12) - AXIS, plot = H - T - B;
   e.svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   e.stage.style.setProperty("--h", `${H}px`);
   sp.scale = null;
@@ -465,26 +479,26 @@ function paintBack() {
   for (let t = Math.ceil((t0 - zone) / every) * every + zone; t < t1; t += every) if (x(t) > 24 && x(t) < X1 - 45) times.push(t);
   const clock = (t) => ((t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, { month: "short", day: "numeric" }));
   /* As many name tags as fit: all of them when possible, otherwise the strongest, the weakest and the big two. */
-  const gap = 15, room = Math.floor(plot / gap), must = shown.filter((l) => ["BTC", "ETH", sp.picked].includes(l.r.s)), half = Math.max(1, Math.floor((room - must.length) / 2));
+  const gap = 19, room = Math.min(24, Math.floor((plot * 0.8) / gap)), must = shown.filter((l) => ["BTC", "ETH", sp.picked].includes(l.r.s)), half = Math.max(1, Math.floor((room - must.length) / 2));
   const tags = (ends ? shown.filter((l, i) => isEnd(i) || l.r.s === sp.picked) : shown.length <= room ? shown : shown.filter((l, i) => i < half || i >= shown.length - half || must.includes(l))).map((l) => ({ s: l.r.s, y: edge(l.v), at: 0 }));
-  tags.forEach((l, i) => { l.at = Math.max(T + 7, l.y, i ? tags[i - 1].at + gap : 0); });
-  for (let i = tags.length - 1, floor = H - B; i >= 0; i--) { tags[i].at = Math.min(tags[i].at, floor); floor = tags[i].at - gap; }
-  const bins = Math.max(8, Math.round(plot / 38)), counts = Array(bins).fill(0), high = plot / bins, X2 = X1 + TAG + 12, XA = W - AXIS + 6, cut = small ? 7 : 11;
+  spread(tags, gap, T + 8, H - B - 8);
+  const bins = Math.max(8, Math.round(plot / 38)), counts = Array(bins).fill(0), high = plot / bins, XT = X1 + LEAD, X2 = XT + TAG + 7, XA = W - AXIS + 6, cut = small ? 7 : 11;
   for (const l of shown) counts[Math.min(bins - 1, Math.floor((edge(l.v) - T) / high))]++;
   const most = Math.max(...counts);
   e.back.replaceChildren(
     h("clipPath", { id: "plot" }, h("rect", { x: L, y: T, width: X1 - L, height: plot })),
     ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 7, "text-anchor": "middle" }, clock(t))]),
     h("text", { x: X1, y: H - 7, "text-anchor": "end" }, live1 ? "Now" : ""),
-    ...ticks.flatMap((v) => [h("line", { x1: L, x2: small ? X1 : W - AXIS, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--ink-2)", "stroke-dasharray": v ? null : "3 4" }), h("text", small ? { x: L + 2, y: y(v) - 3 } : { x: XA, y: y(v) + 4 }, pct(v, digits))]),
+    ...ticks.flatMap((v) => [h("line", { x1: L, x2: small ? X1 : W - AXIS, y1: y(v), y2: y(v), stroke: v ? "var(--grid)" : "var(--ink-2)", "stroke-dasharray": v ? null : "3 4" }), !small && h("text", { x: XA, y: y(v) + 4 }, pct(v, digits))].filter(Boolean)),
     h("g", { "clip-path": "url(#plot)" },
       h("g", { class: "noodles" }, shown.map((l, i) => [l, i]).sort((a, b) => (ends ? isEnd(a[1]) - isEnd(b[1]) : 0)).map(([l, i]) => h("path", { d: path(l.points), fill: "none", stroke: ends && !isEnd(i) ? "var(--axis)" : lineColor(l.r.s), "stroke-width": ends && isEnd(i) ? 2.75 : ends || crowd ? 1 : small ? 1.5 : 2, "stroke-linejoin": "round", opacity: crowd && !(ends && isEnd(i)) ? 0.65 : 1 }))),
       h("path", { d: path(sp.average), fill: "none", stroke: "var(--ink)", "stroke-width": 2, "stroke-dasharray": "7 5" })),
-    ...tags.flatMap((l) => [h("path", { d: `M${X1 + 1},${l.y.toFixed(1)}L${X1 + 6},${l.at.toFixed(1)}`, stroke: lineColor(l.s), fill: "none" }), h("circle", { cx: X1, cy: l.y, r: 3, fill: lineColor(l.s) }),
-      h("path", { d: `M${X1 + 5},${l.at}l5,-6.5h${TAG - 8}v13h${8 - TAG}z`, "stroke-linejoin": "round", fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: X1 + 13, y: l.at + 3.8 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
+    ...(small ? ticks.filter((v) => y(v) > T + 12).map((v) => h("text", { class: "on-plot", x: L + 2, y: y(v) - 3 }, pct(v, digits))) : []),
+    ...tags.flatMap((l) => [h("path", { d: `M${X1 + 3},${l.y.toFixed(1)}C${X1 + LEAD * 0.6},${l.y.toFixed(1)} ${X1 + LEAD * 0.4},${l.at.toFixed(1)} ${XT},${l.at.toFixed(1)}`, stroke: lineColor(l.s), fill: "none" }), h("circle", { cx: X1, cy: l.y, r: 3, fill: lineColor(l.s) }),
+      h("path", { d: `M${XT},${l.at.toFixed(1)}l6,-8h${TAG - 8}v16h${8 - TAG}z`, "stroke-linejoin": "round", fill: tagColor(l.s), stroke: l.s === sp.picked ? "var(--ink)" : null, "stroke-width": 2 }), h("text", { class: "tag", x: XT + 9, y: l.at + 4 }, l.s.length > cut ? `${l.s.slice(0, cut - 1)}…` : l.s)]),
     ...(BARS ? counts.flatMap((c, i) => (c ? [h("rect", { x: X2, y: T + i * high + 1, width: Math.max(26, (c / most) * BARS), height: high - 2, rx: 2, fill: "var(--s1)", opacity: 0.35 + (0.65 * c) / most }), h("text", { class: "count-in", x: X2 + 5, y: T + (i + 0.5) * high + 4 }, c)] : [])) : []));
   const off = shown.filter((l) => l.v > hi || l.v < lo);
-  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together${sp.cat === "all" ? "" : ` (${catName(sp.cat)})`}, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average. ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
+  e.note.textContent = `${sp.waiting ? `Loading ${sp.waiting} more coins. ` : ""}${rows.length} coins together${sp.cat === "all" ? "" : ` (${catName(sp.cat)})`}, ${sp.span === "days" ? "starting again at 0% every day (UTC)" : `over ${SPANS[sp.span][4]}, all starting at 0%`}. The dashed line is their average.${tags.length < shown.length ? " Only some names fit beside the chart; the table has them all." : ""} ${matchMedia("(pointer: coarse)").matches ? "Pinch to zoom, drag to move, double tap to reset." : "Scroll to zoom, drag to move, double click to reset. Scroll on the % scale to stretch it."}${off.length ? ` Off the chart: ${off.slice(0, 8).map((l) => `${l.r.s} ${pct(l.v)}`).join(", ")}${off.length > 8 ? ` and ${off.length - 8} more` : ""}.` : ""}`;
 }
 /* The followed line, crosshair and tooltip sit on top, so moving a finger never redraws hundreds of lines. */
 function paintFront() {
