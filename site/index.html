@@ -5,16 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0b0b" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f4f6f5">
+<script src="theme.js"></script>
 <title>News Signals</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="preload" href="fonts/PublicSans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><a class="brand" href="#/">News Signals</a><span id="updated" role="status"></span></header>
+<header><a class="brand" href="#/">News Signals</a><span id="updated" role="status"></span><button id="theme" type="button">Dark mode</button></header>
 <main id="view" tabindex="-1"><p class="empty">Loading…</p></main>
 <nav aria-label="Main">
 <a href="#/" data-tab="today">Today</a>

@@ -40,50 +40,72 @@ function analysis(a) {
 }
 
 function story(s) {
-  const sources = [...new Set(s.links.map((l) => l.source))];
-  const confirmed = s.predictions.some((p) => p.confirmed);
+  const sources = [...new Set(s.links.map((l) => l.source))], confirmed = s.predictions.some((p) => p.confirmed);
   return h("li", { class: "story" },
     h("h3", {}, s.title),
-    h("p", { class: "muted small" }, `${sources.join(", ")} · ${ago(s.time)}`, s.predictions.length ? ` · ${confirmed ? "Confirmed" : "Not confirmed yet"}` : ""),
-    s.predictions.length
-      ? h("ul", { class: "calls" }, s.predictions.map((p) => h("li", {}, h("a", { href: `#/asset/${p.symbol}` }, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)))))
-      : h("p", { class: "small muted" }, "No clear effect"),
-    h("details", {}, h("summary", {}, "Why, and sources"),
-      s.event && h("p", {}, `Type: ${app.labels[s.event]}`),
-      [...new Set(s.predictions.flatMap((p) => p.notes))].map((n) => h("p", { class: "small" }, n)),
-      s.predictions[0] && h("p", { class: "small" }, trust(s.predictions[0])),
-      analysis(s.analysis),
-      h("div", { class: "links" }, s.links.map((l) => h("a", { href: safe(l.url), target: "_blank", rel: "noopener noreferrer" }, `${l.source}: ${l.title}`)))));
+    h("p", { class: "muted small" }, `${sources.join(", ")}, ${ago(s.time)}. ${confirmed ? "Confirmed" : "Not confirmed yet"}.`),
+    h("ul", { class: "calls" }, s.predictions.map((p) => h("li", {}, h("a", { href: `#/asset/${p.symbol}` }, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction))))),
+    h("details", {}, h("summary", {}, "Read why"),
+      s.event && h("p", {}, `Type of news: ${app.labels[s.event]}`),
+      [...new Set(s.predictions.flatMap((p) => p.notes))].map((n) => h("p", { class: "small" }, `${n}.`)),
+      analysis(s.analysis), articles(s)));
+}
+const articles = (s) => h("div", { class: "links" }, s.links.map((l) => h("a", { href: safe(l.url), target: "_blank", rel: "noopener noreferrer" }, `${l.source}: ${l.title}`)));
+/* News without a direction stays one tap away and takes one line each. */
+const quiet = (s) => h("li", {}, h("a", { class: "quiet", href: safe(s.links[0].url), target: "_blank", rel: "noopener noreferrer" }, h("span", {}, s.title), h("span", { class: "muted small" }, `${s.links[0].source}, ${ago(s.time)}`)));
+
+/* All running calls for one asset. Opposite calls are shown as mixed, never hidden. */
+function signal(symbol) {
+  const now = Date.now() / 1000, calls = [];
+  for (const s of app.news) for (const p of s.predictions) if (p.symbol === symbol && !p.result && p.due > now && !calls.some((c) => c.p.id === p.id)) calls.push({ p, s });
+  if (!calls.length) return null;
+  calls.sort((a, b) => b.p.score - a.p.score);
+  const up = calls.filter((c) => c.p.direction > 0).length, down = calls.length - up;
+  return { calls, up, down, mixed: up > 0 && down > 0, direction: up && down ? 0 : calls[0].p.direction };
+}
+const verdict = (g) => (g.mixed ? h("span", { class: "mixed" }, "◆ MIXED") : dir(g.direction));
+
+function spark(a) {
+  const v = a.spark || [];
+  if (v.length < 3) return null;
+  const lo = Math.min(...v), hi = Math.max(...v), W = 96, H = 32, pt = (x, i) => `${((i / (v.length - 1)) * (W - 6) + 1).toFixed(1)},${(3 + (1 - (x - lo) / (hi - lo || 1)) * (H - 6)).toFixed(1)}`;
+  const [ex, ey] = pt(v.at(-1), v.length - 1).split(",");
+  return h("svg", { class: "spark", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, h("path", { d: `M${v.map(pt).join("L")}`, fill: "none", stroke: "currentColor", "stroke-width": 1.75, "stroke-linejoin": "round" }), h("circle", { cx: ex, cy: ey, r: 2.75, fill: "currentColor" }));
 }
 
-function openCall(symbol) {
-  const now = Date.now() / 1000;
-  return app.news.flatMap((s) => s.predictions).filter((p) => p.symbol === symbol && !p.result && p.due > now).sort((a, b) => b.score - a.score)[0];
+function signalRow(a, g) {
+  const { p, s } = g.calls[0];
+  return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` },
+    h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, verdict(g))),
+    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, price(a.price), " ", change(a.change24))),
+    h("span", { class: "sig-why" }, g.mixed ? `The news disagrees: ${g.up} up, ${g.down} down.` : s.title),
+    h("span", { class: "muted small sig-meta" }, `${p.confidence === null ? "Still testing" : `${p.confidence}% of similar calls were right`}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`)));
 }
+const priceRow = (a) => h("li", {}, h("a", { class: "price", href: `#/asset/${a.symbol}` },
+  h("span", {}, h("span", { class: "sym" }, a.symbol), h("span", { class: "muted small name" }, a.name === a.symbol ? "" : a.name)), spark(a),
+  h("span", { class: "num" }, a.price === undefined ? "No price" : price(a.price), h("br"), h("span", { class: "small" }, a.price === undefined ? "" : a.stale ? "Old price" : change(a.change24)))));
 
 function today() {
-  const assets = app.assets.filter((a) => a.class === group), names = new Set(assets.map((a) => a.symbol));
+  const of = (c) => app.assets.filter((a) => a.class === c).map((a) => [a, signal(a.symbol)]), rows = of(group), names = new Set(rows.map(([a]) => a.symbol));
+  const on = rows.filter(([, g]) => g).sort((x, y) => y[1].calls[0].p.score - x[1].calls[0].p.score), off = rows.filter(([, g]) => !g);
   const mine = app.news.filter((s) => s.relevant && (s.assets.some((x) => names.has(x)) || s.predictions.some((p) => names.has(p.symbol))));
   const called = mine.filter((s) => s.predictions.some((p) => names.has(p.symbol))), rest = mine.filter((s) => !called.includes(s));
   const soon = app.calendar.filter((e) => e.time > Date.now() / 1000 && (e.impact === "High" || group === "forex")).slice(0, 5);
-  const down = app.feeds.filter((f) => !f.ok).map((f) => f.source);
-  return [h("h1", {}, "Today"), chips(CLASSES, group, (g) => { group = g; render(); }),
-    h("ul", { class: "list" }, assets.map((a) => {
-      const call = openCall(a.symbol);
-      return h("li", {}, h("a", { class: "row", href: `#/asset/${a.symbol}` },
-        h("span", {}, h("span", { class: "sym" }, a.symbol), " ", h("span", { class: "muted small" }, a.name)),
-        h("span", { class: "r" }, a.price === undefined ? "No price" : price(a.price)),
-        h("span", { class: "small" }, call ? dir(call.direction) : h("span", { class: "muted" }, "No signal")),
-        h("span", { class: "r small" }, a.stale ? "Old price" : change(a.change24))));
-    })),
-    soon.length > 0 && [h("h2", {}, "Coming up"), h("ul", { class: "list" }, soon.map((e) => h("li", { class: "row" },
-      h("span", {}, `${e.country} ${e.title}`), h("span", { class: "r small" }, when(e.time)),
-      h("span", { class: "muted small" }, `${e.impact} impact. The price may swing either way.`))))],
-    h("h2", {}, "News with a signal"), called.length ? h("ul", { class: "list" }, called.slice(0, 30).map(story)) : h("p", { class: "empty" }, "No news with a clear direction right now."),
-    h("h2", {}, "Other news"), rest.length ? h("ul", { class: "list" }, rest.slice(0, 30).map(story)) : h("p", { class: "empty" }, "Nothing else in the last 3 days."),
-    down.length > 0 && h("p", { class: "muted small" }, `Could not read on the last update: ${[...new Set(down)].join(", ")}.`)];
+  const missed = [...new Set(app.feeds.filter((f) => !f.ok).map((f) => f.source))], label = { crypto: "crypto", forex: "forex", stock: "stock", commodity: "commodity" }[group];
+  const more = h("ul", { class: "lines" }, rest.slice(0, 6).map(quiet));
+  const button = rest.length > 6 && h("button", { type: "button", class: "more", onclick: () => { const n = more.children.length; more.append(...rest.slice(6, 40).map(quiet)); button.remove(); more.children[n].querySelector("a").focus(); } }, `Show ${Math.min(rest.length, 40) - 6} more stories`);
+  return [h("h1", {}, on.length ? `${on.length} ${label} signal${on.length > 1 ? "s" : ""} now` : `No ${label} signals now`),
+    h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
+    h("div", { class: "split" },
+      h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),
+        off.length > 0 && [h("h2", {}, on.length ? "No signal" : "Prices"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours.")),
+      h("section", {}, soon.length > 0 && [h("h2", { class: "first" }, "Coming up"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
+        called.length > 0 && [h("h2", { class: soon.length ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
+        h("h2", { class: soon.length || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
+        missed.length > 0 && h("p", { class: "muted small" }, `Could not read ${missed.join(" and ")} on the last update.`)))];
 }
 
+const bar = (x) => h("span", { class: "bar", "aria-hidden": "true" }, h("span", { style: `width:${Math.min(100, x)}%` }));
 const STAGE = { early: "Early sign", rising: "Already rising", late: "Late and risky", none: "Weak sign" };
 function radar() {
   const rows = app.radar.rows.filter((r) => r.score >= 20), { pick, control } = app.track.radar;
@@ -92,7 +114,7 @@ function radar() {
     rows.length ? h("ul", { class: "list" }, rows.map((r) => {
       const inner = [h("span", {}, h("span", { class: "sym" }, r.symbol), " ", h("span", { class: "small" }, STAGE[r.stage])), h("span", { class: "r" }, `${Math.round(r.score)}/100`),
         h("span", { class: "muted small" }, r.suspicious ? "⚠ Possible pump-and-dump. " : "", r.reasons.join("; ")), h("span", { class: "r small" }, change(r.ret24))];
-      return h("li", {}, r.watched ? h("a", { class: "row", href: `#/asset/${r.symbol}` }, inner) : h("div", { class: "row" }, inner));
+      return h("li", {}, r.watched ? h("a", { class: "row", href: `#/asset/${r.symbol}` }, inner, bar(r.score)) : h("div", { class: "row" }, inner, bar(r.score)));
     })) : h("p", { class: "empty" }, "Nothing unusual right now."),
     h("h2", {}, "Does the radar work?"),
     h("p", {}, "Not well enough to send alerts. In a 117-day test on 43 coins, its early picks jumped 5% or more slightly more often than other coins, but they also fell 5% or more nearly twice as often as usual. Treat it as a list to look into, not a list to buy."),
@@ -105,7 +127,7 @@ const SETS = { crypto: (a) => a.class === "crypto", forex: (a) => a.class === "f
 function correlation() {
   const syms = app.assets.filter((a) => SETS[grid](a) && app.corr.symbols.includes(a.symbol)).map((a) => a.symbol), at = (s) => app.corr.symbols.indexOf(s);
   return [h("h1", {}, "Correlation"), h("p", { class: "muted" }, "How closely daily moves matched over the last 30 shared trading days. 1 means they moved together, −1 means opposite. It does not show that one causes the other."),
-    chips([["crypto", "Crypto"], ["forex", "Forex"], ["mix", "Crypto and other markets"]], grid, (g) => { grid = g; render(); }),
+    chips([["crypto", "Crypto"], ["forex", "Forex"], ["mix", "Crypto and others"]], grid, (g) => { grid = g; render(); }),
     h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}), syms.map((s) => h("th", { scope: "col" }, s)))),
       h("tbody", {}, syms.map((a) => h("tr", {}, h("th", { scope: "row" }, h("a", { href: `#/asset/${a}` }, a)), syms.map((b) => {
         const c = app.corr.grid[at(a)][at(b)];
@@ -126,9 +148,10 @@ function averages() {
 function record() {
   const t = app.track, o = t.overall, min = app.minSamples;
   const line = (n, x) => h("tr", {}, h("td", {}, n), h("td", {}, x.n), h("td", {}, x.n ? `${Math.round(x.rate * 100)}%` : "–"), h("td", {}, x.n ? `${Math.round(x.baseline * 100)}%` : "–"));
-  const verdict = !o.n ? "No finished predictions yet. Each one is marked after 24 hours." : o.n < min ? `Only ${o.n} finished so far. That is too few to judge.`
+  const summary = !o.n ? "No finished predictions yet. Each one is marked after 24 hours." : o.n < min ? `Only ${o.n} finished so far. That is too few to judge.`
     : o.rate > o.baseline ? "So far the signals beat simply always saying UP or always saying DOWN." : "So far the signals do not beat simply always saying UP or always saying DOWN. Do not rely on them.";
-  return [h("h1", {}, "Record"), h("div", { class: "panel" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, verdict), h("p", { class: "muted small" }, `${t.open} predictions still running. Wrong ones are never removed.`)),
+  return [h("h1", {}, "Record"), h("div", { class: "panel" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, summary),
+    o.n < min && [bar((o.n / min) * 100), h("p", { class: "small" }, `${o.n} of the ${min} results needed for a fair first look`)], h("p", { class: "muted small" }, `${t.open} predictions still running. Wrong ones are never removed.`)),
     h("h2", {}, "Who was right"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["", "Cases", "Right", "Simple guess"].map((x) => h("th", { scope: "col" }, x)))),
       h("tbody", {}, line("All signals", o), line("Sent as alerts", t.alerted), line("Keyword rules", t.methods.rules), line("Gemini", t.methods.gemini), line("Open-source AI", t.methods.local), Object.entries(t.people).map(([n, x]) => line(`News about ${n}`, x))))),
     h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN."),
@@ -179,16 +202,17 @@ async function asset(sym) {
     return [h("h1", {}, sym), r ? h("p", {}, `${STAGE[r.stage]}: ${r.reasons.join("; ")}`) : h("p", { class: "muted" }, "This coin is no longer on the radar."), h("p", {}, h("a", { href: "#/radar" }, "Open the radar"))];
   }
   if (a.price === undefined) return [h("h1", {}, a.name), h("p", { class: "empty" }, "No price available right now, so there are no signals for it.")];
-  const d = await get(`data/assets/${encodeURIComponent(sym)}.json`), now = Date.now() / 1000;
-  const live = d.predictions.filter((p) => !p.result), call = live.filter((p) => p.due > now).sort((x, y) => y.score - x.score)[0];
-  const src = call && app.news.find((s) => s.id === call.story), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
+  const d = await get(`data/assets/${encodeURIComponent(sym)}.json`);
+  const g = signal(sym), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
   const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
-  const out = [h("h1", {}, a.name), h("div", { class: "big" }, price(d.price), " ", h("span", { style: "font-size:17px" }, change(d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
+  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, price(d.price), " ", h("span", { style: "font-size:17px" }, change(d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
-    h("div", { class: "panel" }, h("h2", {}, call ? dir(call.direction) : "No signal right now"),
-      call && [h("p", {}, `Why: ${app.labels[call.event] || (src ? src.title : "AI reading of the news")}`), h("p", { class: "small muted" }, `${trust(call)} · ${call.confirmed ? "Confirmed" : "Not confirmed yet"} · checked ${when(call.due)}`), call.notes.map((n) => h("p", { class: "small" }, n))],
-      src && h("details", {}, h("summary", {}, "Full explanation and sources"), analysis(src.analysis), h("div", { class: "links" }, src.links.map((l) => h("a", { href: safe(l.url), target: "_blank", rel: "noopener noreferrer" }, `${l.source}: ${l.title}`))))),
+    h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, g ? verdict(g) : "No signal right now"),
+      g && g.mixed && h("p", {}, `The news disagrees: ${g.up} up, ${g.down} down.`),
+      g && g.calls.map(({ p, s }) => h("div", { class: "reason" }, h("p", {}, g.mixed && [dir(p.direction), " "], s.title),
+        h("p", { class: "small muted" }, `${trust(p)}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`), p.notes.map((n) => h("p", { class: "small" }, `${n}.`)),
+        h("details", {}, h("summary", {}, "Read why"), p.event && h("p", {}, `Type of news: ${app.labels[p.event]}`), analysis(s.analysis), articles(s))))),
     h("div", { class: "panel" }, h("h2", {}, `30-day trend: ${trend}`), legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
       chart([{ name: "Price", color: "var(--s1)", points: d.series }, ...(d.trend ? [{ name: "Trendline", color: "var(--ink-2)", dash: true, points: [[d.series[0][0], d.trend[0]], [d.series.at(-1)[0], d.trend[1]]] }] : [])], { fmt: price, axis: (v) => v.toLocaleString("en-US", { maximumSignificantDigits: Math.abs(v) >= 1000 ? 3 : 4 }), marks, label: `${sym} price over 30 days, ${trend}` }),
       asTable(["Date", "Price"], d.series.filter((_, i) => i % 6 === 0).map((p) => [when(p[0]), price(p[1])])))];
@@ -228,7 +252,17 @@ async function load() {
   }
   await render();
 }
-addEventListener("hashchange", () => app && render(true));
+/* Going back from an asset returns to the same row; any other move starts at the top. */
+const spots = {};
+let y = 0;
+addEventListener("scroll", () => { y = scrollY; }, { passive: true });
+addEventListener("hashchange", async (e) => {
+  if (!app) return;
+  const from = new URL(e.oldURL).hash || "#/", to = location.hash || "#/", back = from.startsWith("#/asset/") && !to.startsWith("#/asset/") && spots[to] !== undefined;
+  spots[from] = y;
+  await render(!back);
+  if (back) { scrollTo(0, spots[to]); document.querySelector(`main a[href="${CSS.escape(from)}"]`)?.focus({ preventScroll: true }); }
+});
 document.addEventListener("visibilitychange", () => { if (!document.hidden && app && Date.now() / 1000 - app.updated > 900) load(); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 load();

@@ -55,6 +55,8 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, radar_log, prices
             line = correlation.trendline(series)
             then = [b for b in p["h"] if b[0] <= now - 86400]
             price = last_price(p["h"], now)
+            week = [q for q in p["h"] if q[0] >= p["h"][-1][0] - 7 * 86400]
+            row["spark"] = [sig(q[4], 5) for q in week[::max(1, len(week) // 40)]]
             row.update(price=sig(price), change24=round(price / then[-1][4] - 1, 5) if then and price else None, provider=p["provider"], stale=p["stale"])
             detail = {**row, "updated": int(now), "series": series, "trend": [sig(v) for v in line] if line else None, "peer": None,
                       "predictions": [view(q) for q in sorted((q for q in preds if q["symbol"] == sym), key=lambda q: -q["created"])[:30]]}
