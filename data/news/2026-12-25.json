@@ -1711,5 +1711,25 @@
    "origin": "BBC"
   },
   "story": "0630d95f6377"
+ },
+ {
+  "id": "68cf0d618df2",
+  "title": "Where is Santa: How a wrong phone call started a Christmas tradition",
+  "summary": "A wrong phone call in 1955 sparked NORAD’s Christmas tradition of tracking Santa that continues to this day.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/where-is-santa-how-a-wrong-phone-call-started-a-christmas-tradition?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798208109,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "68cf0d618df2"
  }
 ]
