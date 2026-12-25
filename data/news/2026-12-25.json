@@ -1731,5 +1731,65 @@
    "origin": "Al Jazeera"
   },
   "story": "68cf0d618df2"
+ },
+ {
+  "id": "9375cdb2a0ce",
+  "title": "China launches remote-sensing satellites",
+  "summary": "China launches remote-sensing satellites",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/china-launches-remote-sensing-satellites?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798208891,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9375cdb2a0ce"
+ },
+ {
+  "id": "e56a1381e6bc",
+  "title": "Pope Leo laments suffering in Gaza, Sudan, Ukraine in Christmas blessing",
+  "summary": "The pope also decries the threat of AI and people's 'thirst for profit and success' instead of building together.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/pope-leo-laments-suffering-in-gaza-sudan-ukraine-in-christmas-blessing?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798208972,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e56a1381e6bc"
+ },
+ {
+  "id": "a3259f389b25",
+  "title": "Is it fair to ask a family member for a loan right before Christmas?",
+  "summary": "“I participate in a 12-step program and enabling is something we don’t do.”",
+  "link": "https://www.marketwatch.com/story/is-it-fair-to-ask-a-family-member-for-a-loan-right-before-christmas-4c069cfd?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798209000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "a3259f389b25"
  }
 ]
