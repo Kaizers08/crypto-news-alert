@@ -141,7 +141,7 @@ def view(saved):
         for kind in ("spot", "perp"):
             s = saved.get(f"{k}|{kind}", {})
             if s.get("coins"):
-                row[kind], row[f"{kind}Rest"], row[f"{kind}Others"] = s["coins"], s["rest"][:SHOWN], len(s["rest"])
+                row[kind], row[f"{kind}Rest"], row[f"{kind}Others"] = s["coins"], s["rest"] if kind == "perp" else s["rest"][:SHOWN], len(s["rest"])  # The app needs every perpetual to notice a new one.
                 row[f"{kind}New"] = sorted(s.get("new", {}), key=lambda c, new=s.get("new", {}): (-new[c], c))
         out.append(row)
     return out

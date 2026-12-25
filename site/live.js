@@ -54,6 +54,7 @@ function follow(page) {
   connect(page === "spaghetti" ? "!miniTicker@arr" : shown.map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
   tick();
 }
+setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected) relist(); }, 5000);
 setInterval(() => { // A silent connection is a dead one.
   if (live.socket && live.at && !isLive()) live.socket.close();
 }, 5000);
@@ -78,9 +79,53 @@ const home = () => market.ex === "binance" && market.kind === "spot";
 const exchange = () => markets().find((m) => m.id === market.ex) || { name: "Binance" };
 const marketName = () => `${exchange().name} ${KINDS[market.kind]}`;
 /* "Binance (spot, perpetual), OKX (spot)" */
-const venues = (s) => markets().map((m) => [m.name, Object.keys(KINDS).filter((k) => (m.id === "binance" && k === "spot") || (m[k] || []).includes(s)).map((k) => KINDS[k])]).filter(([, k]) => k.length).map(([n, k]) => `${n} (${k.join(", ")})`).join(", ");
+const venues = (s) => markets().map((m) => [m.name, Object.keys(KINDS).filter((k) => (m.id === "binance" && k === "spot") || onKind(m, k).includes(s)).map((k) => KINDS[k])]).filter(([, k]) => k.length).map(([n, k]) => `${n} (${k.join(", ")})`).join(", ");
+/* While the page is open the app reads the exchange's perpetual list itself, so a new coin is added without waiting for the next news update.
+   Spot lists take too many requests for the free limit, so those come with the news update. Binance spot is always live. */
+const GECKO = { binance: "binance_futures", okx: "okex_swap", bybit: "bybit", bingx: "bingx_futures", bitget: "bitget_futures" };
+const RELIST = 600000, NEW_FOR = 3 * 86400000, listed = new Map();
+const PACK = /^(1000000|100000|10000|1000|100|1M)(?=[A-Z])|(?<=[A-Z])(10000|1000)$/;
+function bare(s) { const m = PACK.exec(s); return m ? [s.slice(0, m.index) + s.slice(m.index + m[0].length), m[0] === "1M" ? 1e6 : +m[0]] : [s, 1]; }
+/* Tickers repeat, so a coin is the same only if the price agrees too. The tracker uses the same rule. */
+function onBinance(found) {
+  const by = new Map(), put = (k, v) => by.set(k, [...(by.get(k) || []), v]), out = new Map();
+  for (const [s, c] of live.coins) { const [coin, size] = bare(s); put(coin, [s, c.p / size]); if (size > 1) put(s, [s, c.p]); }
+  for (const [s, x] of found) {
+    const [coin, size] = bare(s), same = [[coin, x.p / size], [s, x.p]].flatMap(([k, p]) => (by.get(k) || []).filter(([, q]) => p / q > 0.9 && p / q < 1.1).map(([b]) => b));
+    if (same.length) out.set(s, [...new Set(same)]);
+  }
+  return out;
+}
+async function relist() {
+  const ex = market.ex, old = listed.get(ex);
+  if (market.kind !== "perp" || !live.full || !GECKO[ex] || (old && Date.now() - old.tried < (old.found ? RELIST : 60000))) return;
+  const entry = { found: null, ...old, tried: Date.now() };
+  listed.set(ex, entry);
+  try {
+    const rows = (await get(`https://api.coingecko.com/api/v3/derivatives/exchanges/${GECKO[ex]}?include_tickers=unexpired`)).tickers, found = new Map();
+    for (const r of rows) { const p = +(r.converted_last?.usd || 0); if (r.contract_type === "perpetual" && r.target === "USDT" && p) found.set(r.base.toUpperCase(), { p, move: r.h24_percentage_change / 100 }); }
+    if (found.size < 50) return; // A broken answer.
+    const same = onBinance(found), m = markets().find((x) => x.id === ex), known = new Set([...(m.perp || []), ...(m.perpRest || [])]), key = `perp ${ex}`;
+    let seen = null;
+    try { seen = JSON.parse(localStorage.getItem(key)); } catch { /* No memory: only the tracker's own list of new coins is shown. */ }
+    const news = Object.fromEntries(Object.entries(seen?.news || {}).filter(([s, t]) => Date.now() - t < NEW_FOR && found.has(s)));
+    if (seen) {
+      const before = new Set(seen.all), added = [...found.keys()].filter((s) => !before.has(s) && !known.has(s) && !(same.get(s) || []).some((b) => known.has(b)));
+      if (added.length <= 30) for (const s of added) news[s] = Date.now(); // Dozens at once is a repaired list, not news.
+    }
+    try { localStorage.setItem(key, JSON.stringify({ all: [...new Set([...(seen?.all || []), ...found.keys()])], news })); } catch { /* Same as above. */ }
+    const before = new Set(perps(m));
+    Object.assign(entry, { found, same, news, coins: [...new Set([...same.values()].flat())], at: Date.now() });
+    if (perps(m).some((s) => !before.has(s)) && sp.root && sp.root.isConnected && market.ex === ex && !sp.waiting) await series();
+  } catch { /* Busy or offline: tried again in a minute. */ }
+}
+const perps = (m) => [...new Set([...(m.perp || []), ...(listed.get(m.id)?.coins || [])])];
+const onKind = (m, k) => (k === "perp" ? perps(m) : m[k] || []);
+/* Newly listed on the chosen exchange, as the exchange calls them. */
+const newHere = () => { const m = exchange(), k = market.kind; return [...new Set([...(k === "perp" ? Object.keys(listed.get(m.id)?.news || {}) : []), ...(m[`${k}New`] || [])])]; };
+const pairOf = (s) => (market.kind === "perp" && listed.get(market.ex)?.same?.get(s)) || [s];
 function tradable() {
-  const list = home() ? null : new Set(exchange()[market.kind] || []);
+  const list = home() ? null : new Set(onKind(exchange(), market.kind));
   return [...live.coins].filter(([s, c]) => c.p && c.o && c.q > 0 && !app.live.exclude.includes(s) && (!list || list.has(s)));
 }
 /* Categories come from CoinGecko lists. A coin can be in several. Coins on no list, such as very new ones, are under Other. */
@@ -159,7 +204,7 @@ async function series() {
   const turn = rotating(), tick0 = Math.floor(now / step), tag = `${sp.mode}|${span}|${sp.set}|${market.ex}|${market.kind}`;
   if (turn) sp.groups = groups();
   const want = new Set(turn ? sp.groups.flatMap((g) => g.coins) : coins.slice(0, sp.size === "all" ? 1000 : +sp.size).map(([s]) => s));
-  if (!turn) { for (const [s, c] of coins) if (c.fresh && c.q >= MIN_VOLUME) want.add(s); if (sp.picked) want.add(sp.picked); }
+  if (!turn) { for (const [s, c] of coins) if (c.fresh && c.q >= MIN_VOLUME) want.add(s); const here = new Set(coins.map(([s]) => s)); if (!home()) for (const s of newHere().flatMap(pairOf)) if (here.has(s)) want.add(s); if (sp.picked) want.add(sp.picked); }
   // Saved candles are used for one candle or 5 minutes, whichever is longer, so changing the view is quick.
   // Category lines need every coin at the same candle.
   const good = (d) => d && (!turn || d.tick === tick0) && Date.now() - d.at < Math.max(step, 300) * 1000, key = (s) => `${span}|${s}`;
@@ -385,13 +430,14 @@ function groupDetail(r, period) {
 }
 /* What the chosen exchange has, what is new there, and what cannot be charted. */
 function marketNote() {
-  const box = sp.el.market, m = exchange(), k = market.kind, rest = m[`${k}Rest`] || [], others = m[`${k}Others`] || rest.length, fresh = m[`${k}New`] || [], key = home() ? "" : `${market.ex}${k}${(m[k] || []).length}|${others}|${fresh.join()}`;
+  const box = sp.el.market, m = exchange(), k = market.kind, rest = m[`${k}Rest`] || [], others = m[`${k}Others`] || rest.length, fresh = newHere(), own = listed.get(market.ex), all = onKind(m, k), key = home() ? "" : `${market.ex}${k}${k === "perp" ? own?.at : ""}${all.length}|${others}|${fresh.join()}`;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   if (!key) return box.replaceChildren();
-  if (!m[k]) return box.replaceChildren(h("p", {}, `The list of ${marketName()} coins is still being collected.`));
-  box.replaceChildren(h("p", {}, `${m[k].length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
-    h("p", {}, fresh.length ? `New on ${marketName()} in the last 3 days: ${fresh.join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`),
+  if (!all.length) return box.replaceChildren(h("p", {}, `The list of ${marketName()} coins is still being collected.`));
+  box.replaceChildren(h("p", {}, `${all.length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
+    h("p", {}, fresh.length ? `New on ${marketName()}, found in the last 3 days: ${fresh.map((s) => { const x = k === "perp" && own?.found?.get(s); return x ? `${s} at ${price(x.p)} (${pct(x.move)} in 24 hours)` : s; }).join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`),
+    k === "perp" ? h("p", { class: "small muted" }, own?.at ? `Coin list checked at ${when(own.at / 1000, { hour: "numeric", minute: "2-digit" })}. It is checked every 10 minutes while this page is open, and new coins are added by themselves.` : "Checking for new coins…") : "",
     rest.length ? h("details", {}, h("summary", {}, `${others} more on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}${others > rest.length ? ` and ${others - rest.length} more` : ""}.`)) : "");
 }
 function screener(rows, resort) {
