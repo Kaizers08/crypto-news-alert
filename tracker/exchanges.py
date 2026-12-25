@@ -28,6 +28,8 @@ API = "https://api.coingecko.com/api/v3"
 PACK = re.compile(r"^(1000000|100000|10000|1000|100|1M)(?=[A-Z])|(?<=[A-Z])(10000|1000)$")
 SIZES = {"1M": 1e6}
 NEW_FOR = 3 * 86400
+AGAIN = {"perp": 3600, "spot": 6 * 3600}  # CoinGecko gives all perpetuals in one answer, but spot in many pages.
+SHOWN = 300
 
 
 def bare(sym):
@@ -66,8 +68,9 @@ def gecko_list(key, get=http_json, wait=0):
                 break
             time.sleep(wait)
     for r in rows:
-        if r["target"] == "USDT" and float(r["last"] or 0) > 0:
-            out[r["base"].upper()] = float(r["last"])
+        price = float((r.get("converted_last") or {}).get("usd") or 0)  # "last" is rounded, to zero for the cheapest coins.
+        if r["target"] == "USDT" and price > 0:
+            out[r["base"].upper()] = price
     return out
 
 
@@ -95,7 +98,8 @@ def refresh(state, now, get=http_json):
     """Own lists on every run. CoinGecko only for one refused list per run, to stay inside its free limit."""
     saved = state.setdefault("exchanges", {})
     for key, row in load(FILE, {}).items():
-        saved.setdefault(key, {**row, "at": 0})
+        if row["at"] > saved.get(key, {}).get("at", -1):
+            saved[key] = {**saved.get(key, {}), **row}
     due = [k for k in OWN if now - saved.get(k, {}).get("at", 0) > 600]
     try:
         live = live_prices(get) if due else {}
@@ -108,12 +112,12 @@ def refresh(state, now, get=http_json):
         except (HttpError, KeyError, TypeError, ValueError):
             refused.append(key)
     refused.sort(key=lambda k: saved.get(k, {}).get("tried", 0))
-    for key in [k for k in refused if now - saved.get(k, {}).get("tried", 0) > 12 * 3600][:1]:
+    for key in [k for k in refused if now - saved.get(k, {}).get("tried", 0) >= AGAIN[k[-4:]]][:1]:
         saved.setdefault(key, {})["tried"] = int(now)
         try:
             keep(saved, key, gecko_list(key, get, 4), live, now, "coingecko")
         except (HttpError, KeyError, TypeError, ValueError):
-            saved[key]["tried"] -= 11 * 3600  # Busy: again in an hour.
+            saved[key]["tried"] += 1800 - AGAIN[key[-4:]]  # Busy: again in half an hour.
     return view(saved)
 
 
@@ -137,7 +141,7 @@ def view(saved):
         for kind in ("spot", "perp"):
             s = saved.get(f"{k}|{kind}", {})
             if s.get("coins"):
-                row[kind], row[f"{kind}Rest"] = s["coins"], s["rest"]
+                row[kind], row[f"{kind}Rest"], row[f"{kind}Others"] = s["coins"], s["rest"][:SHOWN], len(s["rest"])
                 row[f"{kind}New"] = sorted(s.get("new", {}), key=lambda c, new=s.get("new", {}): (-new[c], c))
         out.append(row)
     return out

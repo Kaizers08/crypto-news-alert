@@ -71,8 +71,8 @@ const sp = { root: null, span: "15m", size: "40", cat: "all", look: "color", sor
 const money = (x) => `$${x >= 1e9 ? `${(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`}`;
 const nameOf = (s) => (app.live.names[s] && app.live.names[s] !== s ? app.live.names[s] : "");
 /* Where the user trades. Prices always come from Binance spot; the other lists say which of those coins the exchange also has. */
-const KINDS = { spot: "spot", perp: "perpetual" }, market = { ex: "binance", kind: "spot" };
-try { const [ex, kind] = (localStorage.getItem("market") || "").split("|"); if (ex && KINDS[kind]) Object.assign(market, { ex, kind }); } catch { /* Starts on Binance spot. */ }
+const KINDS = { perp: "perpetual", spot: "spot" }, market = { ex: "binance", kind: "perp" };
+try { const [ex, kind] = (localStorage.getItem("market") || "").split("|"); if (ex && KINDS[kind]) Object.assign(market, { ex, kind }); } catch { /* Starts on Binance perpetual. */ }
 const markets = () => app.live.markets || [{ id: "binance", name: "Binance" }];
 const home = () => market.ex === "binance" && market.kind === "spot";
 const exchange = () => markets().find((m) => m.id === market.ex) || { name: "Binance" };
@@ -208,7 +208,7 @@ function spaghetti() {
   sp.closeCats = (ev) => { if (ev.key === "Escape" && !e.cats.hidden) { ev.stopPropagation(); open(false); e.catButton.focus(); } };
   if (!e.chips.has(sp.cat)) sp.cat = "all";
   choose(sp.cat);
-  if (!markets().some((m) => m.id === market.ex)) Object.assign(market, { ex: "binance", kind: "spot" });
+  if (!markets().some((m) => m.id === market.ex)) Object.assign(market, { ex: "binance", kind: "perp" });
   const trade = (change) => {
     Object.assign(market, change);
     try { localStorage.setItem("market", `${market.ex}|${market.kind}`); } catch { /* Lasts until the app is closed. */ }
@@ -308,14 +308,14 @@ function paint() {
 }
 /* What the chosen exchange has, what is new there, and what cannot be charted. */
 function marketNote() {
-  const box = sp.el.market, m = exchange(), k = market.kind, rest = m[`${k}Rest`] || [], fresh = m[`${k}New`] || [], key = home() ? "" : `${market.ex}${k}${(m[k] || []).length}|${rest.length}|${fresh.join()}`;
+  const box = sp.el.market, m = exchange(), k = market.kind, rest = m[`${k}Rest`] || [], others = m[`${k}Others`] || rest.length, fresh = m[`${k}New`] || [], key = home() ? "" : `${market.ex}${k}${(m[k] || []).length}|${others}|${fresh.join()}`;
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   if (!key) return box.replaceChildren();
   if (!m[k]) return box.replaceChildren(h("p", {}, `The list of ${marketName()} coins is still being collected.`));
   box.replaceChildren(h("p", {}, `${m[k].length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
     h("p", {}, fresh.length ? `New on ${marketName()} in the last 3 days: ${fresh.join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`),
-    rest.length ? h("details", {}, h("summary", {}, `${rest.length} more coins on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}.`)) : "");
+    rest.length ? h("details", {}, h("summary", {}, `${others} more on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}${others > rest.length ? ` and ${others - rest.length} more` : ""}.`)) : "");
 }
 function screener(rows, resort) {
   const body = sp.el.body, by = new Map(rows.map((r) => [r.s, r])), [k, way] = sp.sort, have = new Map([...body.children].map((tr) => [tr.dataset.s, tr]));

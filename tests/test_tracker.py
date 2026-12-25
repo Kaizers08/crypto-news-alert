@@ -453,7 +453,7 @@ class Exchanges(unittest.TestCase):
 
     def test_refused_list_uses_coingecko_once_and_broken_answers_change_nothing(self):
         coins = {f"C{chr(65 + i // 26)}{chr(65 + i % 26)}": 1.0 + i for i in range(60)}
-        state, asked = {"exchanges": {k: {"coins": ["OLD"], "rest": [], "at": 0} for k in exchanges.OWN}}, []
+        state, asked = {"exchanges": {k: {"coins": ["OLD"], "rest": [], "at": NOW - 3600} for k in exchanges.OWN}}, []
 
         def get(url):
             if "binance.vision" in url:
@@ -462,7 +462,7 @@ class Exchanges(unittest.TestCase):
                 return {"data": [{"instId": f"{s}-USDT", "last": str(p)} for s, p in coins.items()]}
             if "coingecko" in url:
                 asked.append(url)
-                return {"tickers": [{"base": s, "target": "USDT", "last": p, "contract_type": "perpetual"} for s, p in list(coins.items())[:55]]}
+                return {"tickers": [{"base": s, "target": "USDT", "last": 0.0, "converted_last": {"usd": str(p)}, "contract_type": "perpetual"} for s, p in list(coins.items())[:55]]}
             if "bitget" in url:
                 return {"data": []}
             raise HttpError(403, "refused")

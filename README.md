@@ -66,7 +66,7 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 
 ## Exchange at category (Spaghetti Chart)
 
-- **Exchange:** Binance ang default. Puwede ring OKX, Bybit, BingX o Bitget, at Spot o Perpetual (futures). Mga coin lang na nasa napiling platform ang lalabas.
+- **Exchange:** Binance Perpetual (futures) ang default. Puwede ring OKX, Bybit, BingX o Bitget, at Perpetual o Spot. Mga coin lang na nasa napiling platform ang lalabas.
 - **Presyo:** laging galing sa Binance spot, kaya puwedeng may kaunting pagkakaiba sa presyo ng ibang exchange. Ang mga coin na wala sa Binance spot ay nakalista sa ibaba ng chart, pero walang linya.
 - **Bagong coin:** sa Binance spot, lumalabas agad. Sa ibang exchange, ina-update ang listahan sa bawat takbo ng GitHub.
 - **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
