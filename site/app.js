@@ -312,7 +312,7 @@ async function asset(sym) {
   const g = signal(sym), base = d.series[0][1], end = d.trend ? d.trend[1] / d.trend[0] - 1 : 0;
   const trend = Math.abs(end) < 0.01 ? "flat" : end > 0 ? "rising" : "falling";
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
-  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours${d.class === "crypto" && catsOf(sym).length ? `. Category: ${catsOf(sym).join(", ")}` : ""}`),
+  const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours${d.class === "crypto" && catsOf(sym).length ? `. Category: ${catsOf(sym).join(", ")}` : ""}`), d.class === "crypto" && app.live.markets && h("p", { class: "muted small" }, `Available on: ${venues(sym)}.`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
     h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym))),
     g && h("section", { class: "panel" }, h("h2", {}, "News: ", verdict(g)),

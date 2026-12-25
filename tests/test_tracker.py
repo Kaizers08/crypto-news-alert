@@ -2,7 +2,7 @@ import json
 import random
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, feeds, predictor, prices, pump_radar, scorer, tagger, trade
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, exchanges, feeds, predictor, prices, pump_radar, scorer, tagger, trade
 from tracker.util import HttpError, config
 
 NOW = 1_800_000_000 - 1_800_000_000 % 3600
@@ -436,6 +436,45 @@ class Categories(unittest.TestCase):
         rows = {r["id"]: r["coins"] for r in categories.refresh(state, NOW, get)}
         self.assertEqual((rows["ai"], rows["agents"], len(asked)), (["FET"], ["PEPE"], 2))
         self.assertLess(state["categories"]["at"]["agents"], NOW - 10 * 3600)
+
+
+class Exchanges(unittest.TestCase):
+    LIVE = {"BTC": 90000.0, "PEPE": .00001, "1000SATS": .02, "AI": 1.0, "BONK": .00002}
+
+    def test_packs_and_shared_tickers(self):
+        got = exchanges.match({"BTC": 90100.0, "1000PEPE": .0101, "SATS": .00002, "AI": 40.0, "BONK1000": .02, "NEWCOIN": 3.0, "NCCOGOLD2USD": 4000.0}, self.LIVE)
+        self.assertEqual(got, {"coins": ["1000SATS", "BONK", "BTC", "PEPE"], "rest": ["AI", "NEWCOIN"]})
+
+    def test_own_list_reads_each_exchange(self):
+        okx = {"data": [{"instId": "BTC-USDT-SWAP", "last": "5"}, {"instId": "BTC-USD-SWAP", "last": "5"}, {"instId": "OLD-USDT-SWAP", "last": ""}]}
+        bybit = {"result": {"list": [{"symbol": "BTCUSDT", "lastPrice": "5"}, {"symbol": "BTCUSDT-26DEC25", "lastPrice": "5"}, {"symbol": "ETHPERP", "lastPrice": "5"}]}}
+        self.assertEqual(exchanges.own_list("okx|perp", lambda u: okx), {"BTC": 5.0})
+        self.assertEqual(exchanges.own_list("bybit|perp", lambda u: bybit), {"BTC": 5.0})
+
+    def test_refused_list_uses_coingecko_once_and_broken_answers_change_nothing(self):
+        coins = {f"C{chr(65 + i // 26)}{chr(65 + i % 26)}": 1.0 + i for i in range(60)}
+        state, asked = {"exchanges": {k: {"coins": ["OLD"], "rest": [], "at": 0} for k in exchanges.OWN}}, []
+
+        def get(url):
+            if "binance.vision" in url:
+                return [{"symbol": s + "USDT", "lastPrice": str(p), "count": 5, "closeTime": 9} for s, p in coins.items()]
+            if "okx" in url and "coingecko" not in url:
+                return {"data": [{"instId": f"{s}-USDT", "last": str(p)} for s, p in coins.items()]}
+            if "coingecko" in url:
+                asked.append(url)
+                return {"tickers": [{"base": s, "target": "USDT", "last": p, "contract_type": "perpetual"} for s, p in list(coins.items())[:55]]}
+            if "bitget" in url:
+                return {"data": []}
+            raise HttpError(403, "refused")
+        rows = {r["id"]: r for r in exchanges.refresh(state, NOW, get)}
+        self.assertEqual((len(rows["okx"]["spot"]), len(rows["binance"]["perp"]), len(asked)), (60, 55, 1))
+        self.assertEqual((rows["bitget"]["spot"], rows["bybit"]["perp"]), (["OLD"], ["OLD"]))
+        self.assertEqual(rows["okx"]["spotNew"], [])  # The first list is not news.
+        coins["JUSTLISTED"] = 2.0
+        rows = {r["id"]: r for r in exchanges.refresh(state, NOW + 900, get)}
+        self.assertEqual((rows["okx"]["spotNew"], "JUSTLISTED" in rows["okx"]["spot"], len(asked)), (["JUSTLISTED"], True, 2))
+        rows = {r["id"]: r for r in exchanges.refresh(state, NOW + 5 * 86400, get)}
+        self.assertEqual(rows["okx"]["spotNew"], [])
 
 
 class Correlation(unittest.TestCase):

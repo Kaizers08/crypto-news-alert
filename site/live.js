@@ -70,7 +70,19 @@ const MIN_VOLUME = 1e6;
 const sp = { root: null, span: "15m", size: "40", cat: "all", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
 const money = (x) => `$${x >= 1e9 ? `${(x / 1e9).toFixed(1)}B` : x >= 1e6 ? `${(x / 1e6).toFixed(1)}M` : `${Math.round(x / 1e3)}K`}`;
 const nameOf = (s) => (app.live.names[s] && app.live.names[s] !== s ? app.live.names[s] : "");
-const tradable = () => [...live.coins].filter(([s, c]) => c.p && c.o && c.q > 0 && !app.live.exclude.includes(s));
+/* Where the user trades. Prices always come from Binance spot; the other lists say which of those coins the exchange also has. */
+const KINDS = { spot: "spot", perp: "perpetual" }, market = { ex: "binance", kind: "spot" };
+try { const [ex, kind] = (localStorage.getItem("market") || "").split("|"); if (ex && KINDS[kind]) Object.assign(market, { ex, kind }); } catch { /* Starts on Binance spot. */ }
+const markets = () => app.live.markets || [{ id: "binance", name: "Binance" }];
+const home = () => market.ex === "binance" && market.kind === "spot";
+const exchange = () => markets().find((m) => m.id === market.ex) || { name: "Binance" };
+const marketName = () => `${exchange().name} ${KINDS[market.kind]}`;
+/* "Binance (spot, perpetual), OKX (spot)" */
+const venues = (s) => markets().map((m) => [m.name, Object.keys(KINDS).filter((k) => (m.id === "binance" && k === "spot") || (m[k] || []).includes(s)).map((k) => KINDS[k])]).filter(([, k]) => k.length).map(([n, k]) => `${n} (${k.join(", ")})`).join(", ");
+function tradable() {
+  const list = home() ? null : new Set(exchange()[market.kind] || []);
+  return [...live.coins].filter(([s, c]) => c.p && c.o && c.q > 0 && !app.live.exclude.includes(s) && (!list || list.has(s)));
+}
 /* Categories come from CoinGecko lists. A coin can be in several. Coins on no list, such as very new ones, are under Other. */
 const cats = () => app.live.cats || [];
 const catsOf = (s) => cats().filter((c) => c.coins.includes(s)).map((c) => c.name);
@@ -160,7 +172,7 @@ const tool = (text, onclick, label) => h("button", { type: "button", onclick, "a
 const COLUMNS = [["s", "Coin"], ["v", "Δ"], ["r", "r"], ["rsi", "RSI"], ["b", "β"]], SPOKEN = { v: "Change", r: "Correlation with the average", rsi: "RSI", b: "Beta" };
 function spaghetti() {
   const e = sp.el = { status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), problem: h("p", { class: "note", hidden: true }), svg: h("svg", { role: "img", "aria-label": "Price change of every charted coin. The table has the same numbers." }), tip: h("div", { class: "tip", hidden: true }), back: h("g", {}), front: h("g", {}),
-    summary: h("p", { class: "summary" }), catLine: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
+    summary: h("p", { class: "summary" }), catLine: h("p", { class: "summary" }), note: h("p", { class: "small muted" }), market: h("div", {}), detail: h("div", { class: "panel", hidden: true }), body: h("tbody", {}), fresh: h("p", {}), all: h("ul", { class: "lines" }), count: h("p", { class: "small muted" }),
     more: h("button", { type: "button", class: "more", onclick: () => { sp.limit += 50; sp.sorted = 0; paint(); } }, "Show 50 more") };
   e.svg.append(e.back, e.front);
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": "Chart. Use plus and minus to zoom, arrow keys to move, 0 to reset." }, e.svg, e.tip);
@@ -196,9 +208,20 @@ function spaghetti() {
   sp.closeCats = (ev) => { if (ev.key === "Escape" && !e.cats.hidden) { ev.stopPropagation(); open(false); e.catButton.focus(); } };
   if (!e.chips.has(sp.cat)) sp.cat = "all";
   choose(sp.cat);
+  if (!markets().some((m) => m.id === market.ex)) Object.assign(market, { ex: "binance", kind: "spot" });
+  const trade = (change) => {
+    Object.assign(market, change);
+    try { localStorage.setItem("market", `${market.ex}|${market.kind}`); } catch { /* Lasts until the app is closed. */ }
+    for (const [k, b] of kinds) b.setAttribute("aria-pressed", String(k === market.kind));
+    sp.picked = null; sp.view = sp.range = null; sp.limit = 30;
+    series();
+  };
+  const kinds = Object.keys(KINDS).map((k) => [k, h("button", { type: "button", "aria-pressed": String(k === market.kind), onclick: () => trade({ kind: k }) }, k === "spot" ? "Spot" : "Perpetual")]);
+  const where = h("select", { "aria-label": "Exchange", onchange: (ev) => trade({ ex: ev.target.value }) }, markets().map((m) => h("option", { value: m.id }, m.name)));
+  where.value = market.ex;
   const r = app.radar.rising;
   sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary, e.catLine,
-    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "chips" }, e.catButton),
+    e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "chips where" }, where, kinds.map(([, b]) => b), e.catButton),
       button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
       button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart"), button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors"),
       h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
@@ -207,8 +230,8 @@ function spaghetti() {
           if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
           sp.big = on; redraw();
         })))),
-      e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail,
-    h("details", {}, h("summary", {}, "What do the categories, Δ, r, RSI and β mean?"), h("dl", {}, [["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
+      e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, h("tr", {}, heads)), e.body)))), e.note, e.detail, e.market,
+    h("details", {}, h("summary", {}, "What do spot, perpetual, the categories, Δ, r, RSI and β mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
     h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
     e.title = h("h2", {}, "All coins, last 24 hours"), e.fresh,
@@ -258,8 +281,9 @@ function paint() {
     const scores = new Map([...e.chips].map(([id, b]) => { const mine = inCat(id), list = every.filter(([s]) => mine(s)), v = middle(list); b.disabled = !list.length; b.lastChild.replaceChildren(v === null ? "" : change(v)); return [id, list.length > 4 ? v : null]; }));
     const ranked = cats().map((c) => [c.name, scores.get(c.id)]).filter((x) => x[1] !== null).sort((a, b) => b[1] - a[1]);
     e.catLine.textContent = ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
-    e.title.textContent = `${name}, last 24 hours`;
-    const q = sp.query.trim().toUpperCase(), all = every.filter(([s]) => own(s)), fresh = every.filter(([, c]) => c.fresh);
+    e.title.textContent = `${name}${home() ? "" : ` on ${marketName()}`}, last 24 hours`;
+    marketNote();
+    const q = sp.query.trim().toUpperCase(), all = every.filter(([s]) => own(s)), fresh = [...live.coins].filter(([s, c]) => c.fresh && c.q > 0 && !app.live.exclude.includes(s));
     let list = all.filter(([s]) => !q || s.toUpperCase().includes(q) || nameOf(s).toUpperCase().includes(q) || (q.length > 1 && catsOf(s).some((c) => c.toUpperCase().includes(q))));
     if (sp.order === "new") list = list.filter(([, c]) => c.fresh);
     list.sort((a, b) => (sp.order === "volume" ? b[1].q - a[1].q : (change24(b[1]) - change24(a[1])) * (sp.order === "weak" ? -1 : 1)));
@@ -276,11 +300,22 @@ function paint() {
     const key = `${r.s}${own}`;
     if (e.detail.dataset.key !== key) {
       e.detail.dataset.key = key;
-      e.detail.replaceChildren(h("h2", {}, r.s, nameOf(r.s) && h("span", { class: "muted" }, ` ${nameOf(r.s)}`)), h("p", {}), h("p", { class: "small muted" }, `Category: ${catsOf(r.s).join(", ") || "Other"}.`), h("p", {}, "Long or short? ", h("strong", {}, action(own ? d : { direction: 0 })), own ? `. ${d.why}` : ". Nothing unusual was found, or it trades too little for us to study."),
+      e.detail.replaceChildren(h("h2", {}, r.s, nameOf(r.s) && h("span", { class: "muted" }, ` ${nameOf(r.s)}`)), h("p", {}), h("p", { class: "small muted" }, `Category: ${catsOf(r.s).join(", ") || "Other"}.`), h("p", { class: "small muted" }, `Available on: ${venues(r.s)}.`), h("p", {}, "Long or short? ", h("strong", {}, action(own ? d : { direction: 0 })), own ? `. ${d.why}` : ". Nothing unusual was found, or it trades too little for us to study."),
         own ? h("p", {}, h("a", { href: `#/asset/${encodeURIComponent(r.s)}` }, `Open ${r.s}`)) : "", h("button", { type: "button", class: "more", onclick: () => pick(r.s, true) }, "Clear selection"));
     }
     e.detail.children[1].textContent = `${pct(r.v)} in ${period}${r.whole ? "" : ", counted from its first trade"}. That is ${Math.abs(gap * 100).toFixed(1)} points ${gap >= 0 ? "stronger" : "weaker"} than the average of the charted coins.`;
   } else e.detail.dataset.key = "";
+}
+/* What the chosen exchange has, what is new there, and what cannot be charted. */
+function marketNote() {
+  const box = sp.el.market, m = exchange(), k = market.kind, rest = m[`${k}Rest`] || [], fresh = m[`${k}New`] || [], key = home() ? "" : `${market.ex}${k}${(m[k] || []).length}|${rest.length}|${fresh.join()}`;
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  if (!key) return box.replaceChildren();
+  if (!m[k]) return box.replaceChildren(h("p", {}, `The list of ${marketName()} coins is still being collected.`));
+  box.replaceChildren(h("p", {}, `${m[k].length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
+    h("p", {}, fresh.length ? `New on ${marketName()} in the last 3 days: ${fresh.join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`),
+    rest.length ? h("details", {}, h("summary", {}, `${rest.length} more coins on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}.`)) : "");
 }
 function screener(rows, resort) {
   const body = sp.el.body, by = new Map(rows.map((r) => [r.s, r])), [k, way] = sp.sort, have = new Map([...body.children].map((tr) => [tr.dataset.s, tr]));

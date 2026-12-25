@@ -63,3 +63,10 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 - Live ang presyo at chart. Ang balita, LONG, SHORT at WAIT ay sumusunod pa rin sa update ng GitHub.
 - Mga 45 MB bawat oras ang gamit na data habang bukas ang page na ito, kaya mas mainam sa Wi-Fi.
 - Hango ang ayos sa "Multi-Asset Performance [Spaghetti]" ni Leviathan sa TradingView. Sariling code ito.
+
+## Exchange at category (Spaghetti Chart)
+
+- **Exchange:** Binance ang default. Puwede ring OKX, Bybit, BingX o Bitget, at Spot o Perpetual (futures). Mga coin lang na nasa napiling platform ang lalabas.
+- **Presyo:** laging galing sa Binance spot, kaya puwedeng may kaunting pagkakaiba sa presyo ng ibang exchange. Ang mga coin na wala sa Binance spot ay nakalista sa ibaba ng chart, pero walang linya.
+- **Bagong coin:** sa Binance spot, lumalabas agad. Sa ibang exchange, ina-update ang listahan sa bawat takbo ng GitHub.
+- **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
