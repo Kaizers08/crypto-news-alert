@@ -172,5 +172,119 @@
   "due": 1798292324,
   "entry": 7430.93017578125,
   "result": null
+ },
+ {
+  "id": "0fc2241268da-BTC",
+  "story": "0fc2241268da",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798212769,
+  "news_time": 1798211400,
+  "due": 1798299169,
+  "entry": 49309.79,
+  "result": null
+ },
+ {
+  "id": "0fc2241268da-SP500",
+  "story": "0fc2241268da",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798212769,
+  "news_time": 1798211400,
+  "due": 1798299169,
+  "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "0fc2241268da-OIL",
+  "story": "0fc2241268da",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798212769,
+  "news_time": 1798211400,
+  "due": 1798299169,
+  "entry": 80.93000030517578,
+  "result": null
+ },
+ {
+  "id": "0fc2241268da-GOLD",
+  "story": "0fc2241268da",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798212769,
+  "news_time": 1798211400,
+  "due": 1798299169,
+  "entry": 3646.699951171875,
+  "result": null
  }
 ]

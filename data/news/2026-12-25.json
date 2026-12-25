@@ -1815,6 +1815,28 @@
   "story": "81e0c1f63a71"
  },
  {
+  "id": "2e8e7a6d0194",
+  "title": "Why are tensions high between the US and Cuba right now?",
+  "summary": "A series of economic sanctions and Trump's escalating threats of military action have pushed tensions with Cuba to a new high.",
+  "link": "https://www.bbc.co.uk/news/articles/c6vggln8l99do?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798210553,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "2e8e7a6d0194"
+ },
+ {
   "id": "810232f041ff",
   "title": "Crypto DATs in 2026: A year of reckoning and changing business models",
   "summary": "Public companies added to their crypto positions in 2026, even as the market selloff reduced the value of those holdings.",
@@ -1833,5 +1855,70 @@
    "origin": "The Block"
   },
   "story": "810232f041ff"
+ },
+ {
+  "id": "9d0452c965aa",
+  "title": "Supply chain ‘chaos’: China warns US against signing export bill",
+  "summary": "Beijing says the US export control bill risks creating chaos in international industrial and supply chains.",
+  "link": "https://www.aljazeera.com/economy/2026/12/25/supply-chain-chaos-china-warns-us-against-signing-export-bill?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798210940,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9d0452c965aa"
+ },
+ {
+  "id": "0fc2241268da",
+  "title": "Finland says it likely shot down an armed Russian cruise missile",
+  "summary": "Finland summons Russia’s ambassador as its president says there is no evidence the country was deliberately targeted.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/finland-says-it-likely-shot-down-an-armed-russian-cruise-missile?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798211400,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "0fc2241268da"
+ },
+ {
+  "id": "822e488a1a6e",
+  "title": "Europe’s far right says it is saving Christmas; but from whom?",
+  "summary": "From carols to nativity scenes, Christian symbols are being turned into a political badge, analysts say.",
+  "link": "https://www.aljazeera.com/news-analysis/2026/12/25/europes-far-right-says-it-is-saving-christmas-but-from-whom?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798211511,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "822e488a1a6e"
  }
 ]
