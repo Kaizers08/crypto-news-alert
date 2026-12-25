@@ -665,6 +665,26 @@
   "story": "b18af41bf889"
  },
  {
+  "id": "0e19a999eabc",
+  "title": "DR Congo floods kill at least 115 in Kinshasa",
+  "summary": "Some of the victims drowned this week, while others were electrocuted or killed when buildings collapsed, officials say.",
+  "link": "https://www.bbc.co.uk/news/articles/cmx22n1ekdz3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798154066,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "0e19a999eabc"
+ },
+ {
   "id": "9b8bf5da727f",
   "title": "Tokyo core inflation tops 3% in December but falls just short of forecast",
   "summary": "The figures leave the case for further BOJ rate hikes intact without adding urgency. A tenth-of-a-point miss on core gives the yen little fresh support, while the in-line reading without energy offers little reason to bet against more tightening. Short-dated Japanese yields are the clearest place t…",
@@ -705,6 +725,26 @@
    "origin": "BBC"
   },
   "story": "6a7d7f68ebbf"
+ },
+ {
+  "id": "7e84b5a74b0a",
+  "title": "The Nairobi roundabout home to 50 churches",
+  "summary": "The roundabout lies on one on Nairobi's busiest roads, but the churches now face an uncertain future.",
+  "link": "https://www.bbc.co.uk/news/articles/crq88298l0nlo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798157353,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "7e84b5a74b0a"
  },
  {
   "id": "fd95782d165c",
@@ -1545,6 +1585,26 @@
   "story": "bca08c2fa87d"
  },
  {
+  "id": "a38c0f1f82ac",
+  "title": "US storms leave over 200,000 without power and travel disrupted on Christmas Day",
+  "summary": "About 239,000 customers have lost power, mainly on the East Coast, and hundreds of flights are cancelled.",
+  "link": "https://www.bbc.co.uk/news/articles/ck055pjm7gyno?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798205186,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "a38c0f1f82ac"
+ },
+ {
   "id": "c828e8b6cc43",
   "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
   "summary": "“I have no other income beyond Social Security, which I started receiving at 62.”",
@@ -1585,5 +1645,71 @@
    "origin": "Cointelegraph"
   },
   "story": "700616ca4445"
+ },
+ {
+  "id": "3b631cd065cd",
+  "title": "Bitcoin: The Fed Stole Christmas",
+  "summary": "▶ Bitcoin Magazine Bitcoin: The Fed Stole Christmas BMTV's Sean Hagan marks the Federal Reserve's 113th birthday by making the case that the Fed stole Christmas. This post Bitcoin: The Fed Stole Christmas first appeared on Bitcoin Magazine and is written by Patrick Green .",
+  "link": "https://bitcoinmagazine.com/videos/bitcoin-the-fed-stole-christmas",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798207205,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "3b631cd065cd"
+ },
+ {
+  "id": "cb209eb59e3c",
+  "title": "The Year in Dogecoin 2026: DOGE Gets Wall Street's Stamp—And a Cold Shoulder",
+  "summary": "Regulators called it a commodity and its backers built it a company, but DOGE still ended the year below a nickel.",
+  "link": "https://decrypt.co/385522/year-in-dogecoin-2026-doge-gets-wall-street-stamp",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798207263,
+  "tags": {
+   "assets": [
+    "DOGE"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "cb209eb59e3c"
+ },
+ {
+  "id": "0630d95f6377",
+  "title": "China warns of global economic chaos over US chip law",
+  "summary": "Trump has acknowledged that the legislation would \"likely cause a large-scale trade war, and worse\".",
+  "link": "https://www.bbc.co.uk/news/articles/c9x22ny8pjpno?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798207280,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "0630d95f6377"
  }
 ]

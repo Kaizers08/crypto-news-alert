@@ -86,6 +86,36 @@
    ],
    "engine": "local",
    "time": 1798205860
+  },
+  "cb209eb59e3c": {
+   "what_happened": "A Decrypt article reviews Dogecoin's 2026 performance.",
+   "already_known": "The article confirms DOGE ended the year below a nickel.",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden regulatory announcement or major exchange outage.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "cb209eb59e3c"
+   ],
+   "engine": "local",
+   "time": 1798208151
+  },
+  "3b631cd065cd": {
+   "what_happened": "A Bitcoin Magazine writer published an opinion piece claiming the Federal Reserve stole Christmas.",
+   "already_known": "The article is confirmed and published. It is not a rumor.",
+   "next_effects": "This story is unlikely to move prices significantly.",
+   "case_up": "The article is a holiday joke with no economic data or policy changes.",
+   "case_down": "The Fed has not announced any rate cuts or stimulus.",
+   "would_prove_wrong": "A sudden Fed rate cut announcement or a major Bitcoin hack.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "3b631cd065cd"
+   ],
+   "engine": "local",
+   "time": 1798208151
   }
  },
  "alerts": [],
@@ -684,5 +714,184 @@
     ]
    }
   ]
+ },
+ "coins": {
+  "fetched": 1798208204,
+  "info": {
+   "BTC": {
+    "name": "Bitcoin",
+    "rank": 1
+   },
+   "ETH": {
+    "name": "Ethereum",
+    "rank": 2
+   },
+   "BNB": {
+    "name": "BNB",
+    "rank": 5
+   },
+   "SOL": {
+    "name": "Solana",
+    "rank": 7
+   },
+   "TRX": {
+    "name": "TRON",
+    "rank": 9
+   },
+   "HYPE": {
+    "name": "Hyperliquid",
+    "rank": 10
+   },
+   "DOGE": {
+    "name": "Dogecoin",
+    "rank": 13
+   },
+   "LINK": {
+    "name": "Chainlink",
+    "rank": 16
+   },
+   "ADA": {
+    "name": "Cardano",
+    "rank": 18
+   },
+   "XLM": {
+    "name": "Stellar",
+    "rank": 20
+   },
+   "BCH": {
+    "name": "Bitcoin Cash",
+    "rank": 22
+   },
+   "LTC": {
+    "name": "Litecoin",
+    "rank": 24
+   },
+   "NEAR": {
+    "name": "NEAR Protocol",
+    "rank": 26
+   },
+   "UNI": {
+    "name": "Uniswap",
+    "rank": 28
+   },
+   "AVAX": {
+    "name": "Avalanche",
+    "rank": 29
+   },
+   "SUI": {
+    "name": "Sui",
+    "rank": 33
+   },
+   "HBAR": {
+    "name": "Hedera",
+    "rank": 38
+   },
+   "TAO": {
+    "name": "Bittensor",
+    "rank": 39
+   },
+   "ENA": {
+    "name": "Ethena",
+    "rank": 43
+   },
+   "PEPE": {
+    "name": "Pepe",
+    "rank": 47
+   },
+   "AAVE": {
+    "name": "Aave",
+    "rank": 52
+   },
+   "PUMP": {
+    "name": "Pump.fun",
+    "rank": 62
+   },
+   "WLD": {
+    "name": "Worldcoin",
+    "rank": 65
+   },
+   "ONDO": {
+    "name": "Ondo",
+    "rank": 71
+   },
+   "ARB": {
+    "name": "Arbitrum",
+    "rank": 72
+   },
+   "INJ": {
+    "name": "Injective",
+    "rank": 97
+   },
+   "STRK": {
+    "name": "Starknet",
+    "rank": 98
+   },
+   "DASH": {
+    "name": "Dash",
+    "rank": 103
+   },
+   "NVDAB": {
+    "name": "NVIDIA (bStocks Tokenized Stock)",
+    "rank": 160
+   },
+   "CRCLB": {
+    "name": "Circle Internet Group (bStocks Tokenized",
+    "rank": 187
+   },
+   "SUPER": {
+    "name": "SuperVerse",
+    "rank": 305
+   },
+   "SNDKB": {
+    "name": "SanDisk (bStocks Tokenized Stock)",
+    "rank": 360
+   },
+   "GALA": {
+    "name": "GALA",
+    "rank": 385
+   },
+   "HOME": {
+    "name": "HOME",
+    "rank": 435
+   },
+   "CATI": {
+    "name": "Catizen",
+    "rank": 449
+   },
+   "SOXLB": {
+    "name": "Semicon Bull 3X ETF (bStocks Tokenized E",
+    "rank": 469
+   },
+   "ANTB": {
+    "name": "Anthropic (bStocks Tokenized Stock)",
+    "rank": 542
+   },
+   "MSTRB": {
+    "name": "Strategy (bStocks Tokenized Stock)",
+    "rank": 628
+   },
+   "PNUT": {
+    "name": "Peanut the Squirrel",
+    "rank": 902
+   },
+   "BMT": {
+    "name": "Bubblemaps",
+    "rank": 903
+   },
+   "XRP": {
+    "name": "XRP",
+    "rank": 6
+   },
+   "ZEC": {
+    "name": "Zcash",
+    "rank": 11
+   },
+   "ZIL": {
+    "name": "Zilliqa",
+    "rank": 675
+   }
+  },
+  "unknown": [],
+  "stale": []
  }
 }
