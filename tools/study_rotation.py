@@ -11,8 +11,7 @@ import numpy as np
 from tracker.categories import FILE, LISTS, live_prices
 from tracker.util import ROOT, day, http_json, load, save
 
-DAYS, PER_LINE, ALTS = 330, 12, 40
-MAIN = [k for k, v in LISTS.items() if v[0] == "Popular"] + ["defi", "rwa", "depin", "exchange"]
+DAYS = 330
 END = int(time.time()) // 86400 * 86400
 HOURS = DAYS * 24
 
@@ -28,18 +27,31 @@ def candles(sym):
     return out
 
 
+def typical(v):
+    """The app's number: the average without the top and bottom tenth."""
+    v, k = np.sort(v), 0 if len(v) < 4 else max(1, len(v) // 10)
+    return v[k:len(v) - k].mean()
+
+
 def main():
     lists, live = load(FILE, {})["coins"], live_prices()
     skip = set(load(ROOT / "config.json", {})["radar"]["exclude_bases"])
     rows = http_json("https://data-api.binance.vision/api/v3/ticker/24hr?type=MINI")
     traded = {r["symbol"][:-4]: float(r["quoteVolume"]) for r in rows if r["symbol"].endswith("USDT")}
-    syms = sorted((s for s in live if s not in skip and s not in lists["stock"]), key=lambda s: -traded[s])[:220]
-    with ThreadPoolExecutor(16) as pool:
-        data = np.stack(list(pool.map(candles, syms)))
+    syms = sorted((s for s in live if s not in skip and s not in lists["stock"]), key=lambda s: -traded[s])[:400]
+    keep = ROOT / ".cache" / f"rotation-{day(END)}.npz"
+    if keep.exists():
+        saved = np.load(keep)
+        syms, data = [str(s) for s in saved["syms"]], saved["data"]
+    else:
+        with ThreadPoolExecutor(16) as pool:
+            data = np.stack(list(pool.map(candles, syms)))
+        keep.parent.mkdir(exist_ok=True)
+        np.savez_compressed(keep, syms=np.array(syms), data=data)
     close, vol, buy = data[..., 0], np.nan_to_num(data[..., 1]), np.nan_to_num(data[..., 2])
     at = {s: i for i, s in enumerate(syms)}
     groups = {"BTC": [at["BTC"]], "ETH": [at["ETH"]], "Altcoins": [i for s, i in at.items() if s not in ("BTC", "ETH")]}
-    groups.update({LISTS[k][1]: [at[s] for s in lists[k] if s in at] for k in MAIN})
+    groups.update({LISTS[k][1]: [at[s] for s in lists[k] if s in at] for k in LISTS if lists.get(k)})
     found = []  # day, name, kind, next day against the average line, next day itself
     for t in range(48, HOURS - 24, 24):  # Decide at hour t, using only candles before it.
         now, past, later = close[:, t - 1], close[:, t - 25], close[:, t + 23]
@@ -47,10 +59,10 @@ def main():
         v24, late = vol[:, t - 24:t].sum(1), vol[:, t - 6:t].sum(1)
         line = {}
         for name, ids in groups.items():
-            ids = sorted((i for i in ids if good[i]), key=lambda i: -v24[i])[:ALTS if name == "Altcoins" else PER_LINE]
-            if len(ids) < (1 if name in ("BTC", "ETH") else 3):
+            ids = sorted((i for i in ids if good[i]), key=lambda i: -v24[i])
+            if not ids:
                 continue
-            line[name] = (np.median(now[ids] / past[ids] - 1), 2 * buy[ids, t - 24:t].sum() / v24[ids].sum() - 1, np.median(later[ids] / now[ids] - 1), ids)
+            line[name] = (typical(now[ids] / past[ids] - 1), 2 * buy[ids, t - 24:t].sum() / v24[ids].sum() - 1, typical(later[ids] / now[ids] - 1), ids)
         used = sorted({i for x in line.values() for i in x[3]})
         early_all, late_all = (v24 - late)[used].sum(), late[used].sum()
         mean, after = np.mean([x[0] for x in line.values()]), np.mean([x[2] for x in line.values()])

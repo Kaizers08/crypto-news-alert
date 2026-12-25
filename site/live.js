@@ -143,19 +143,19 @@ function inCat(id) {
   const own = new Set((cats().find((c) => c.id === id) || { coins: [] }).coins);
   return (s) => own.has(s);
 }
-/* Category rotation: one line per category, made from its most traded coins. BTC, ETH and the altcoins are always there to compare with. */
-const MAIN = ["defi", "rwa", "depin", "exchange"], PER_LINE = 12, ALTS = 40;
+/* Category rotation: one line per category, made from all of its coins together. BTC, ETH and the altcoins are always there to compare with. */
+const MAIN = ["defi", "rwa", "depin", "exchange"];
 const LINE_SETS = () => [["all", "All"], ["main", "Main"], ...[...new Set(cats().map((c) => c.group))].filter((g) => g !== "Popular").map((g) => [g, g])];
 const inSet = (c) => sp.set === "all" || (sp.set === "main" ? c.group === "Popular" || MAIN.includes(c.id) : c.group === sp.set);
 const rotating = () => sp.mode === "cats";
 try { if (localStorage.getItem("chart") === "cats") sp.mode = "cats"; } catch { /* Starts with the coins. */ }
 function groups() {
   const by = tradable().sort((a, b) => b[1].q - a[1].q).map(([s]) => s), stock = inCat("stock"), have = new Set(by);
-  const list = cats().filter(inSet).map((c) => { const own = new Set(c.coins); return { name: c.name, id: c.id, coins: by.filter((s) => own.has(s)).slice(0, PER_LINE) }; }).filter((g) => g.coins.length > 2);
-  return [...["BTC", "ETH"].filter((s) => have.has(s)).map((s) => ({ name: s, coins: [s] })), { name: "Altcoins", coins: by.filter((s) => s !== "BTC" && s !== "ETH" && !stock(s)).slice(0, ALTS) }, ...list].filter((g) => g.coins.length);
+  const list = cats().filter(inSet).map((c) => { const own = new Set(c.coins); return { name: c.name, id: c.id, coins: by.filter((s) => own.has(s)) }; });
+  return [...["BTC", "ETH"].filter((s) => have.has(s)).map((s) => ({ name: s, coins: [s] })), { name: "Altcoins", coins: by.filter((s) => s !== "BTC" && s !== "ETH" && !stock(s)) }, ...list].filter((g) => g.coins.length);
 }
-const mid = (v) => { v.sort((a, b) => a - b); return (v[(v.length - 1) >> 1] + v[v.length >> 1]) / 2; };
-/* Each point is the middle coin of the group at that moment, so one wild coin cannot bend the line. */
+/* The average of all coins without the top and bottom tenth (at least one coin on each side, from 4 coins up), so one wild coin does not speak for its whole category. The heatmap uses the same number. */
+const typical = (v) => { v.sort((a, b) => a - b); const k = v.length < 4 ? 0 : Math.max(1, Math.floor(v.length / 10)), m = v.slice(k, v.length - k); return m.reduce((a, b) => a + b, 0) / m.length; };
 function lines(coins) {
   const by = new Map(coins.map((r) => [r.s, r])), sizes = new Map();
   for (const r of coins) if (r.whole) sizes.set(r.points.length, (sizes.get(r.points.length) || 0) + 1);
@@ -163,8 +163,8 @@ function lines(coins) {
   const all = coins.filter(ok), n = Math.min(...all.map((r) => r.flow.length)), cut = n - Math.floor(n / 4), whole = sum(all, 0, cut, 0), late = sum(all, cut, n, 0);
   return (sp.groups || []).map((g) => {
     const m = g.coins.map((s) => by.get(s)).filter(ok);
-    if (!m.length || (g.id && m.length < 3)) return null;
-    const points = m[0].points.map((p, i) => [p[0], mid(m.map((r) => r.points[i][1])), p[2]]), traded = sum(m, 0, n, 0);
+    if (!m.length) return null;
+    const points = m[0].points.map((p, i) => [p[0], typical(m.map((r) => r.points[i][1])), p[2]]), traded = sum(m, 0, n, 0);
     return { s: g.name, id: g.id, members: m, whole: true, points, v: points.at(-1)[1], n: m.length, net: traded ? (2 * sum(m, 0, n, 1)) / traded - 1 : null, share: n >= 8 && whole && late ? sum(m, cut, n, 0) / late / (sum(m, 0, cut, 0) / whole) - 1 : null };
   }).filter(Boolean);
 }
@@ -216,7 +216,7 @@ async function series() {
   if (!turn || !queue.length) show(); // Half-loaded categories would show wrong lines, so those wait.
   else if (sp.tag !== tag) { sp.data = new Map(); sp.rows = []; sp.drawn = sp.sorted = 0; paint(); }
   sp.tag = tag;
-  await Promise.all(Array.from({ length: 8 }, async () => {
+  await Promise.all(Array.from({ length: turn ? 16 : 8 }, async () => {
     for (let s; run === sp.run && (s = queue.shift());) {
       try {
         const rows = await get(`${REST}/klines?symbol=${encodeURIComponent(s)}USDT&interval=${interval}&limit=${n}&startTime=${from * 1000}`), points = [];
@@ -312,7 +312,7 @@ function spaghetti() {
     e.catButton.hidden = e.sizes.hidden = e.lower.hidden = mode === "cats";
     e.sets.hidden = e.proof.hidden = e.heat.hidden = mode !== "cats"; e.strong.hidden = mode === "cats";
     const t = app.rotation;
-    e.proof.textContent = `${t ? `We tested this on ${t.tested_days} past days. After money seemed to move into a category, it beat the average category the next day ${whole(t.into.ahead)} of the time, about the same as a coin flip. ` : ""}Use this to see what is strong now, not to decide long or short. Check LONG, SHORT or WAIT first.`;
+    e.proof.textContent = `${t ? `We tested this on ${t.tested_days} past days${t.per_line ? `, with the ${t.per_line} most traded coins of each category` : ""}. After money seemed to move into a category, it beat the average category the next day ${whole(t.into.ahead)} of the time, about the same as a coin flip. ` : ""}Use this to see what is strong now, not to decide long or short. Check LONG, SHORT or WAIT first.`;
     e.body.replaceChildren(); columns();
     sp.sorted = sp.drawn = 0;
   };
@@ -333,7 +333,7 @@ function spaghetti() {
           sp.big = on; redraw();
         })))),
       e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, head), e.body)))), e.note, e.detail, e.heat = heatmap(), e.market,
-    h("details", {}, h("summary", {}, "What do the words and numbers mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Category rotation", `Each line is one category: the middle coin of its ${PER_LINE} most traded coins, or ${ALTS} for Altcoins. A category needs at least 3 coins. When one line climbs while others fall, traders may be moving between them.`], ["Buyers", "How far buying is ahead of selling on Binance spot in this view, counting trades that took the offered price. Above 0% means more buying."], ["Volume", "How much the category's share of all trading changed in the last quarter of this view, compared with the rest of it."], ["Heatmap", "Every coin of every category. Green rose and red fell since the start of the chosen time, and stronger color means a bigger move. A category's number is the average of its coins, without the top and bottom tenth. The volume number compares trading with the coin's own 7-day average. A bold outline means at least 3 times the usual volume: somebody is trading much more than normal, but nobody can see who."], ["Moving into, out of", "Into: the line is above the average, buyers lead and its share of trading is growing. Out of: the line is below the average and sellers lead. It describes what already happened and is not a forecast."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
+    h("details", {}, h("summary", {}, "What do the words and numbers mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Category rotation", `Each line is one category: the average of all its coins together, without the most extreme tenth on each side, so one wild coin does not bend it. When one line climbs while others fall, traders may be moving between them.`], ["Buyers", "How far buying is ahead of selling on Binance spot in this view, counting trades that took the offered price. Above 0% means more buying."], ["Volume", "How much the category's share of all trading changed in the last quarter of this view, compared with the rest of it."], ["Heatmap", "One box is one category. Green rose and red fell since the start of the chosen time, and stronger color means a bigger move. A category's number is the average of all its coins, without the top and bottom tenth. Tap a box for its coins. The volume number compares trading with the usual pace of the last 7 days. In the coin list, a bold outline means at least 3 times the usual volume: somebody is trading much more than normal, but nobody can see who."], ["Moving into, out of", "Into: the line is above the average, buyers lead and its share of trading is growing. Out of: the line is below the average and sellers lead. It describes what already happened and is not a forecast."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),
     e.proof = h("p", {}), e.strong = h("p", { class: "small muted" }, `Strong means it rose more than the other coins so far. It is not a reason to buy.${r ? ` In our past study, coins already rising more than usual rose again the next day only ${whole(r.up)} of the time.` : ""} Check LONG, SHORT or WAIT first.`),
     e.lower = h("div", {}, e.title = h("h2", {}, "All coins, last 24 hours"), e.fresh,
@@ -432,7 +432,7 @@ function groupDetail(r, period) {
 /* Heatmap under Category rotation: every coin of every category, colored by its live change since the start of the chosen time.
    Start prices and volume come from Binance once a minute, and the price itself is live. */
 const WINDOWS = [["5m", "5 min", 300], ["15m", "15 min", 900], ["30m", "30 min", 1800], ["1h", "1 hour", 3600], ["4h", "4 hours", 14400], ["12h", "12 hours", 43200], ["1d", "24 hours", 86400], ["3d", "3 days", 259200], ["7d", "7 days", 604800]];
-const heat = { win: "1h", from: new Map(), busy: "", problem: "", every: true, open: new Set(), order: "", sorted: 0, drawn: 0, FIRST: 24, UNUSUAL: 3 };
+const heat = { win: "1h", from: new Map(), busy: "", problem: "", open: null, order: "", sorted: 0, drawn: 0, UNUSUAL: 3 };
 try { const w = localStorage.getItem("heat"); if (WINDOWS.some(([k]) => k === w)) heat.win = w; } catch { /* Starts at 1 hour. */ }
 const plain = (s) => /^[A-Z0-9]+$/.test(s); // Binance refuses other letters in this request.
 async function opens(win) {
@@ -464,23 +464,21 @@ function heatOf(s) {
   if (!a || !a.o || !c) return null;
   return { v: c.p / a.o - 1, q: a.q, x: heat.win !== "7d" && w && w.q && a.q !== null && !w.young ? a.q / ((w.q * sec) / 604800) : null };
 }
-/* The average without the top and bottom tenth, so one wild coin does not speak for its whole category. */
-const typical = (v) => { v.sort((a, b) => a - b); const k = Math.floor(v.length / 10), m = v.slice(k, v.length - k); return m.reduce((a, b) => a + b, 0) / m.length; };
 const many = (x) => (x === null ? "" : `${x >= 10 ? Math.round(x) : x.toFixed(1)}× vol`);
 function heatmap() {
   const e = heat.el = { status: h("p", { class: "small muted" }), hot: h("p", {}), cold: h("p", {}), top: h("div", { class: "tiles groups" }), list: h("div", {}) };
-  e.every = h("button", { type: "button", onclick: () => { heat.every = !heat.every; heat.open.clear(); e.every.textContent = heat.every ? `Only the strongest ${heat.FIRST}` : "Show every coin"; heat.order = ""; heat.drawn = 0; paintHeat(); } }, heat.every ? `Only the strongest ${heat.FIRST}` : "Show every coin");
-  heat.order = "";
-  return h("section", { class: "heatmap" }, h("h2", {}, "Heatmap"), h("div", { class: "heat-bar" },
-    button(WINDOWS.map(([k, t]) => [k, t]), heat.win, (k) => { heat.win = k; heat.order = ""; heat.drawn = heat.again = 0; try { localStorage.setItem("heat", k); } catch { /* Lasts until the app is closed. */ } warm(); paintHeat(); }, "Heatmap time"), h("div", { class: "chips" }, e.every)),
-    e.status, e.hot, e.cold, h("h3", {}, "Categories"), e.top, e.list);
+  heat.order = ""; heat.open = null;
+  return h("section", { class: "heatmap" }, h("h2", {}, "Category heatmap"), h("div", { class: "heat-bar" },
+    button(WINDOWS.map(([k, t]) => [k, t]), heat.win, (k) => { heat.win = k; heat.order = ""; heat.drawn = heat.again = 0; try { localStorage.setItem("heat", k); } catch { /* Lasts until the app is closed. */ } warm(); paintHeat(); }, "Heatmap time")),
+    e.status, e.top, e.list, e.hot, e.cold);
 }
-const tile = (key, name, onclick, label) => { const b = h("button", { type: "button", class: "tile", "data-k": key, "aria-label": label, onclick }, h("span", { class: "tile-name" }, name), h("span", { class: "tile-v" }, "–"), h("span", { class: "tile-x" })); return b; };
-function heatGroups() {
-  const mine = tradable().map(([s]) => s), have = new Set(mine), listedIn = new Set(cats().flatMap((c) => c.coins));
-  const all = cats().filter(inSet).map((c) => ({ id: c.id, name: c.name, coins: c.coins.filter((s) => have.has(s)) }));
-  if (sp.set === "all") all.push({ id: "other", name: "Other", coins: mine.filter((s) => !listedIn.has(s)) });
-  return all.filter((g) => g.coins.length);
+const tile = (key, name, onclick, label) => h("button", { type: "button", class: "tile", "data-k": key, "aria-label": label, onclick }, h("span", { class: "tile-name" }, name), h("span", { class: "tile-v" }, "–"), h("span", { class: "tile-x" }));
+/* One tile is one category. Its coins show only after a tap. */
+function openGroup(id) {
+  heat.open = heat.open === id ? null : id;
+  heat.order = ""; heat.drawn = 0;
+  paintHeat();
+  if (heat.open) heat.el.list.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 function paintHeat() {
   const e = heat.el;
@@ -489,32 +487,29 @@ function paintHeat() {
   warm();
   heat.drawn = Date.now();
   const at = heat.from.get(`${market.ex}|${market.kind}|${heat.win}`), period = WINDOWS.find(([k]) => k === heat.win)[1];
-  e.status.textContent = heat.problem || (at ? `Change in the last ${period}. Prices are live, and volume is updated every minute. "2× vol" means twice the coin's usual trading for that long.` : "Loading the heatmap…");
+  e.status.textContent = heat.problem || (at ? `Change in the last ${period}. Each box is one category with all its coins together. Tap a box to see its coins. Prices are live, and volume is updated every minute. "2× vol" means twice the usual trading for that long.` : "Loading the heatmap…");
   if (!at) return;
   const now = new Map(tradable().map(([s, c]) => [s, { ...heatOf(s), day: c.q }]).filter(([, x]) => x.v !== undefined));
   const sizes = [...now.values()].map((x) => Math.abs(x.v)).sort((a, b) => a - b), full = Math.max(0.004, sizes[Math.floor(sizes.length * 0.93)] || 0);
-  const key = [market.ex, market.kind, heat.win, sp.set, heat.every, [...heat.open].join(), now.size].join("|"), busy = e.list.contains(document.activeElement) || e.top.contains(document.activeElement) || e.list.matches(":hover") || e.top.matches(":hover");
+  const key = [market.ex, market.kind, heat.win, sp.set, heat.open, now.size].join("|"), busy = e.list.contains(document.activeElement) || e.top.contains(document.activeElement) || e.list.matches(":hover") || e.top.matches(":hover");
   /* Tiles change place every 30 seconds, and never under a finger. */
   if (heat.order !== key || (!busy && Date.now() - heat.sorted > 30000)) {
     heat.order = key; heat.sorted = Date.now();
-    heat.groups = heatGroups().map((g) => ({ ...g, coins: g.coins.filter((s) => now.has(s)).sort((a, b) => now.get(b).v - now.get(a).v) })).filter((g) => g.coins.length);
+    heat.groups = groups().map((g) => ({ ...g, id: g.id || g.name, coins: g.coins.filter((s) => now.has(s)).sort((a, b) => now.get(b).v - now.get(a).v) })).filter((g) => g.coins.length);
     for (const g of heat.groups) g.v = typical(g.coins.map((s) => now.get(s).v));
     heat.groups.sort((a, b) => b.v - a.v);
     const focus = document.activeElement?.closest?.(".heatmap .tile")?.dataset.k, scroll = scrollY;
-    e.top.replaceChildren(...heat.groups.map((g) => tile(`g ${g.id}`, g.name, () => document.getElementById(`heat-${g.id}`)?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }), `${g.name}, go to its coins`)));
-    e.list.replaceChildren(...heat.groups.map((g) => {
-      const whole = heat.every || heat.open.has(g.id) || g.coins.length <= heat.FIRST, shown = whole ? g.coins : g.coins.slice(0, heat.FIRST);
-      return h("section", { class: "heat-group", id: `heat-${g.id}` }, h("h3", {}, g.name, h("span", { class: "num", "data-g": g.id }), h("span", { class: "small muted" }, `${g.coins.length} coin${g.coins.length === 1 ? "" : "s"}`)),
-        h("div", { class: "tiles" }, shown.map((s) => tile(`${g.id} ${s}`, s, () => showCoin(s, g.id), `${s}, show in the chart`))),
-        g.coins.length > heat.FIRST && !heat.every ? h("button", { type: "button", class: "more", onclick: () => { whole ? heat.open.delete(g.id) : heat.open.add(g.id); heat.drawn = 0; paintHeat(); } }, whole ? `Show only the strongest ${heat.FIRST}` : `Show all ${g.coins.length} coins`) : "");
-    }));
+    e.top.replaceChildren(...heat.groups.map((g) => { const b = tile(`g ${g.id}`, g.name, () => openGroup(g.id), null); b.setAttribute("aria-expanded", String(heat.open === g.id)); return b; }));
+    const g = heat.groups.find((x) => x.id === heat.open);
+    e.list.replaceChildren(...(g ? [h("section", { class: "heat-group panel" }, h("h3", {}, g.name, h("span", { class: "num", "data-g": g.id }), h("span", { class: "small muted" }, `${g.coins.length} coin${g.coins.length === 1 ? "" : "s"}`), h("button", { type: "button", class: "heat-close", onclick: () => openGroup(g.id) }, "Close")),
+      h("div", { class: "tiles" }, g.coins.map((s) => tile(`${g.id} ${s}`, s, () => showCoin(s, g.id), null))))] : []));
     if (focus) document.querySelector(`.heatmap .tile[data-k="${CSS.escape(focus)}"]`)?.focus({ preventScroll: true });
     if (scrollY !== scroll) scrollTo(0, scroll);
   }
   const show = (v) => pct(Math.abs(v) < 0.5 / 10 ** (digits + 2) ? 0 : v, digits);
   const color = (b, v, top = full) => { b.style.setProperty("--heat", `${Math.round(Math.min(1, Math.abs(v) / top) * 100)}%`); b.dataset.way = v > 0 ? "up" : v < 0 ? "down" : ""; }, digits = full < 0.02 ? 2 : 1;
   const set = (el, t) => { if (el.textContent !== t) el.textContent = t; };
-  const byId = new Map(heat.groups.map((g) => { const l = g.coins.filter((s) => now.has(s)).map((s) => now.get(s)), q = l.filter((x) => x.x); return [g.id, { v: l.length ? typical(l.map((x) => x.v)) : 0, x: q.length ? mid(q.map((x) => x.x)) : null }]; }));
+  const byId = new Map(heat.groups.map((g) => { const l = g.coins.filter((s) => now.has(s)).map((s) => now.get(s)), q = l.filter((x) => x.x); return [g.id, { v: l.length ? typical(l.map((x) => x.v)) : 0, x: q.length ? typical(q.map((x) => x.x)) : null }]; }));
   const most = Math.max(0.001, ...[...byId.values()].map((x) => Math.abs(x.v)).sort((a, b) => a - b).slice(0, Math.ceil(byId.size * 0.93))); // Categories move less than single coins, so they get their own color scale.
   for (const b of e.top.children) { const x = byId.get(b.dataset.k.slice(2)); color(b, x.v, most); set(b.children[1], show(x.v)); set(b.children[2], many(x.x)); }
   for (const el of e.list.querySelectorAll("[data-g]")) el.replaceChildren(change(byId.get(el.dataset.g).v));
