@@ -17,7 +17,7 @@ Libreng phone app na nagbabasa ng crypto at forex news, nanghuhula ng UP o DOWN 
 
 ## Paano ito gumagana
 
-Kada mga 15 minuto (puwedeng maantala ng GitHub):
+Kada mga 15 minuto. Bawat takbo ang nagpapasimula ng kasunod, dahil madalas laktawan ng GitHub ang schedule. Para ihinto: Actions → Update signals → "..." → Disable workflow.
 
 1. Kukunin ang balita, economic calendar at presyo.
 2. Lalagyan ng rules ang bawat balita ng asset, uri at direksiyon.

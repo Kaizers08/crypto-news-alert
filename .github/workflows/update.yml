@@ -17,10 +17,6 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: update
-  cancel-in-progress: false
-
 env:
   LLAMA_BUILD: b13710
   LLAMA_SHA256: 6ba5cdcfdaba4168a839c376a87619314eaa0fa2722d8e2653572556d8387c1c
@@ -31,11 +27,16 @@ jobs:
   update:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    concurrency:
+      group: update
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }} # The newest data, also when this run had to wait for another one.
 
       - name: Tests
         if: github.event_name != 'schedule'
@@ -106,3 +107,23 @@ jobs:
           export SITE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
           python3 -m tracker.main send
           if [ "$TEST_ALERT" = "true" ]; then python3 -m tracker.main test-alert; fi
+
+  # GitHub often skips the schedule for hours, so each run starts the next one. A newer run replaces this timer, so there is only ever one.
+  # To stop it: Actions > Update signals > "..." > Disable workflow.
+  next:
+    needs: update
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      actions: write
+    concurrency:
+      group: next-update
+      cancel-in-progress: true
+    steps:
+      - name: Wait, then start the next update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 720
+          gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main
