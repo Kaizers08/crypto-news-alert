@@ -617,6 +617,26 @@
   "story": "728052d70eca"
  },
  {
+  "id": "997599d395b5",
+  "title": "Israel says it targeted Hezbollah’s chief of staff ‌in Lebanon",
+  "summary": "Israel says it targeted Hezbollah’s chief of staff ‌in Lebanon",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/israel-says-it-targeted-hezbollahs-chief-of-staff-in-lebanon?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798321044,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "997599d395b5"
+ },
+ {
   "id": "4d129d150bff",
   "title": "Hezbollah's top military commander targeted in air strike, Israel says",
   "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
@@ -640,5 +660,25 @@
    "origin": "BBC"
   },
   "story": "4d129d150bff"
+ },
+ {
+  "id": "563298cc3667",
+  "title": "Halal butchery in France faces online Islamophobic attacks",
+  "summary": "A halal butchery in Bordeaux, France, has been the target of online anti-Muslim attacks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/halal-butchery-in-france-faces-online-islamophobic-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798321493,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "563298cc3667"
  }
 ]
