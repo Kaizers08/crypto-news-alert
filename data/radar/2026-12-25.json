@@ -61,6 +61,10 @@
   "created": 1798211005,
   "due": 1798297405,
   "entry": 0.0477,
-  "result": null
+  "result": {
+   "move": 0.08805,
+   "vs_market": null,
+   "hit": false
+  }
  }
 ]

@@ -1992,5 +1992,25 @@
    "origin": "Al Jazeera"
   },
   "story": "09c08013c823"
+ },
+ {
+  "id": "ee54fe9d4383",
+  "title": "Hezbollah supporters block Beirut airport road as protests resume",
+  "summary": "Travellers were forced to haul their luggage on foot as Hezbollah supporters blocked roads leading to Beirut’s airport.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-block-beirut-airport-road-as-protests-resume?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798299721,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ee54fe9d4383"
  }
 ]
