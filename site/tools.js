@@ -20,9 +20,9 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: ["heuristic", "hull"], agree: "all" };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.on)) kit.on = Object.keys(GUIDES).filter((g) => s.on.includes(g)); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, on: kit.on })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: Object.keys(GUIDES), agree: "all" };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, added: kit.on })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -235,7 +235,7 @@ function kitBands(s, frame) {
   if (kit.on.includes("hull")) { const v = hullLine(close); out.push({ id: "hull", points: points(v, v.map((_, i) => (i < 2 ? NaN : v[i - 2])), 0), color: (p) => (p[1] > p[2] ? "var(--pos)" : "var(--neg)"), fill: 0.38, edge: 0.8 }); }
   return out;
 }
-const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--s3)"], ema13: ["EMA 13", "var(--s2)"], ma200: ["MA 200", "var(--ink-2)", true] };
+const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--s2)"], ema13: ["EMA 13", "var(--s3)"], ma200: ["MA 200", "var(--ink-2)", true] };
 function kitChart(s, frame) {
   const name = frameName(frame), candle = kit.look === "candles", lists = kitSeries(s, frame);
   const was = kit.chart;
