@@ -5624,7 +5624,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6702,7 +6702,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "0G",
@@ -7814,7 +7814,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8899,7 +8899,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "0G",
@@ -13029,7 +13029,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "0G",
@@ -17545,7 +17545,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798326775,
+   "at": 1798327536,
    "source": "own",
    "known": [
     "0G",
@@ -18589,7 +18589,6 @@
     "ETHFI",
     "EUL",
     "F",
-    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -18968,7 +18967,6 @@
     "ELSA",
     "EQT",
     "ESPORTS",
-    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -19328,8 +19326,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798324495,
-   "source": "own",
+   "at": 1798327536,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000000MOG",
@@ -20180,7 +20178,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798323695
+   "tried": 1798327536
   },
   "bybit|spot": {
    "coins": [
