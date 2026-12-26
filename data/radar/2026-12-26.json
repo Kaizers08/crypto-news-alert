@@ -36,5 +36,17 @@
   "due": 1798340506,
   "entry": 0.0564,
   "result": null
+ },
+ {
+  "id": "1798258146-CATI-big",
+  "symbol": "CATI",
+  "class": "crypto",
+  "pair": "CATIUSDT",
+  "kind": "big",
+  "p": 0.776,
+  "created": 1798258146,
+  "due": 1798344546,
+  "entry": 0.05431,
+  "result": null
  }
 ]

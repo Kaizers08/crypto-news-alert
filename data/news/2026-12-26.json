@@ -898,5 +898,25 @@
    "origin": "BBC"
   },
   "story": "e006ed19d2d8"
+ },
+ {
+  "id": "f375d15d1351",
+  "title": "MahamaCares: After US aid cuts, Ghana looks within",
+  "summary": "President Mahama is urging African countries to take greater responsibility for healthcare funding.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/mahamacares-after-us-aid-cuts-ghana-looks-within?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798257251,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f375d15d1351"
  }
 ]
