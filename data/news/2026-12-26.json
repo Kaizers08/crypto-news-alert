@@ -474,6 +474,26 @@
   "story": "59f9eaca01b3"
  },
  {
+  "id": "b5ea3d488bfd",
+  "title": "Bruce Willis' wife calls for US dementia registry",
+  "summary": "Emma Heming Willis says it would increase research into the condition that has taken her husband's ability to say his famous movie line.",
+  "link": "https://www.bbc.co.uk/news/articles/cm4ggpd407ljo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798232464,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "b5ea3d488bfd"
+ },
+ {
   "id": "3e0d8a6fa54e",
   "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
   "summary": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
