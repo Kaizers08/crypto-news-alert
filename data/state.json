@@ -208,6 +208,30 @@
    ],
    "engine": "local",
    "time": 1798245081
+  },
+  "3e0d8a6fa54e": {
+   "what_happened": "Lido is exiting validators after a security breach. Onchain data shows validators stopped working two days before the announcement.",
+   "already_known": "The market has already priced in this news. ETH rose 1.3% in the last 24 hours despite the disclosure.",
+   "next_effects": "No immediate price movement is expected. The breach is contained to Lido's specific validators.",
+   "case_up": "A new, larger exploit or a regulatory crackdown on Lido would be required to move prices.",
+   "case_down": "If Lido's exit triggers a cascade of other validator failures, prices could drop.",
+   "would_prove_wrong": "If ETH drops significantly within 24 hours, the market is not yet priced in.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "3e0d8a6fa54e"
+   ],
+   "engine": "local",
+   "time": 1798251154
   }
  },
  "alerts": [],
@@ -1019,7 +1043,9 @@
    "depin": 1798230639,
    "storage": 1798230639,
    "oracle": 1798245258,
-   "zk": 1798245258
+   "zk": 1798245258,
+   "interop": 1798251197,
+   "modular": 1798251197
   },
   "coins": {
    "ai": [
@@ -3637,7 +3663,6 @@
     "AKT",
     "ALAB",
     "ALCH",
-    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -3843,7 +3868,6 @@
     "MAVIA",
     "MCD",
     "MDB",
-    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -3876,7 +3900,6 @@
     "NKE",
     "NOK",
     "NOW",
-    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -4033,8 +4056,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798216588,
-   "source": "own",
+   "at": 1798251197,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000000MOG",
@@ -4811,7 +4834,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798213881
+   "tried": 1798251197
   },
   "okx|spot": {
    "coins": [
@@ -5324,7 +5347,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6402,7 +6425,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "0G",
@@ -7514,7 +7537,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8604,7 +8627,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "0G",
@@ -12734,7 +12757,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "0G",
@@ -17250,7 +17273,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798245258,
+   "at": 1798251197,
    "source": "own",
    "known": [
     "0G",
@@ -20651,5 +20674,254 @@
    "new": {},
    "tried": 1798225458
   }
+ },
+ "dominance": {
+  "at": 1798251197,
+  "share": 0.54584,
+  "btc": 20122842,
+  "coins": [
+   [
+    "ETH",
+    122402300.0
+   ],
+   [
+    "BNB",
+    131512200.0
+   ],
+   [
+    "XRP",
+    63791800000.0
+   ],
+   [
+    "SOL",
+    597213700.0
+   ],
+   [
+    "TRX",
+    95021340000.0
+   ],
+   [
+    "HYPE",
+    235287200.0
+   ],
+   [
+    "ZEC",
+    17113430.0
+   ],
+   [
+    "DOGE",
+    157335300000.0
+   ],
+   [
+    "LINK",
+    779062800.0
+   ],
+   [
+    "ADA",
+    37697240000.0
+   ],
+   [
+    "XLM",
+    35783230000.0
+   ],
+   [
+    "BCH",
+    20143880.0
+   ],
+   [
+    "LTC",
+    78067290.0
+   ],
+   [
+    "NEAR",
+    1318984000.0
+   ],
+   [
+    "UNI",
+    606540500.0
+   ],
+   [
+    "AVAX",
+    447263200.0
+   ],
+   [
+    "SUI",
+    4168598000.0
+   ],
+   [
+    "GRAM",
+    2935367000.0
+   ],
+   [
+    "HBAR",
+    44383060000.0
+   ],
+   [
+    "TAO",
+    11752080.0
+   ],
+   [
+    "SHIB",
+    590216700000000.0
+   ],
+   [
+    "ENA",
+    13616880000.0
+   ],
+   [
+    "QNT",
+    14589670.0
+   ],
+   [
+    "PEPE",
+    421437500000000.0
+   ],
+   [
+    "AAVE",
+    15467710.0
+   ],
+   [
+    "JST",
+    8001137000.0
+   ],
+   [
+    "MORPHO",
+    710968800.0
+   ],
+   [
+    "PUMP",
+    347877100000.0
+   ],
+   [
+    "ASTER",
+    2531844000.0
+   ],
+   [
+    "WLD",
+    3866636000.0
+   ],
+   [
+    "SKY",
+    23137870000.0
+   ],
+   [
+    "ALGO",
+    9084151000.0
+   ],
+   [
+    "DOT",
+    1720897000.0
+   ],
+   [
+    "ICP",
+    561525400.0
+   ],
+   [
+    "ETC",
+    159781400.0
+   ],
+   [
+    "ARB",
+    7231538000.0
+   ],
+   [
+    "ONDO",
+    4888399000.0
+   ],
+   [
+    "JUP",
+    3401413000.0
+   ],
+   [
+    "NIGHT",
+    16625460000.0
+   ],
+   [
+    "POL",
+    10599940000.0
+   ],
+   [
+    "RENDER",
+    558374600.0
+   ],
+   [
+    "币安人生",
+    998550300.0
+   ],
+   [
+    "ATOM",
+    549180400.0
+   ],
+   [
+    "INJ",
+    100371500.0
+   ],
+   [
+    "CAKE",
+    348282200.0
+   ],
+   [
+    "NEXO",
+    998597400.0
+   ],
+   [
+    "STRK",
+    8101223000.0
+   ],
+   [
+    "ZRO",
+    657292800.0
+   ],
+   [
+    "DASH",
+    12891960.0
+   ],
+   [
+    "VET",
+    86118920000.0
+   ],
+   [
+    "FIL",
+    864761400.0
+   ],
+   [
+    "RAY",
+    269849300.0
+   ],
+   [
+    "ETHFI",
+    1000270000.0
+   ],
+   [
+    "STX",
+    1896178000.0
+   ],
+   [
+    "AERO",
+    796113000.0
+   ],
+   [
+    "PYTH",
+    7889065000.0
+   ],
+   [
+    "APT",
+    897194000.0
+   ],
+   [
+    "TRUMP",
+    369163300.0
+   ],
+   [
+    "SUN",
+    19200710000.0
+   ],
+   [
+    "TIA",
+    1005524000.0
+   ]
+  ],
+  "stable": 310322794124,
+  "rest": 79118405913
  }
 }

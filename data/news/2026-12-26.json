@@ -626,5 +626,110 @@
    "origin": "Al Jazeera"
   },
   "story": "90a9125620ae"
+ },
+ {
+  "id": "4e55ac9edb42",
+  "title": "King Charles warns of technology’s potential for harm in Christmas message",
+  "summary": "Britain’s King Charles III used his annual Christmas address to reflect on the potential harm that can be caused by tech",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/king-charles-warns-of-technologys-potential-for-harm-in-christmas-message?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798244366,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4e55ac9edb42"
+ },
+ {
+  "id": "68c5d8d60384",
+  "title": "Iraqi Christians mark Christmas in Qaraqosh a decade after ISIL",
+  "summary": "Christians gathered in Qaraqosh, Iraq, for Christmas Eve Mass and the lighting of the Christmas Flame.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_iraqi-christians-mark-christmas-decade-after-isil-251226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798244929,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "68c5d8d60384"
+ },
+ {
+  "id": "230c104eb0d0",
+  "title": "Iranians mark Christmas amid war and economic hardship",
+  "summary": "Iranians mark the Christmas season in Tehran, expressing hopes for peace and a better year ahead.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-msv-iranian-christmas?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798246863,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "230c104eb0d0"
+ },
+ {
+  "id": "6355cc46d112",
+  "title": "Israeli military officer tells class to shoot four-year-old children",
+  "summary": "An Israeli military reserve officer was filmed telling a class they must be prepared to shoot children as young as four.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/israeli-military-officer-tells-class-to-shoot-four-year-old-children?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798247312,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6355cc46d112"
+ },
+ {
+  "id": "a471a8a96a34",
+  "title": "Russian missile attack hits Kyiv after Christmas truce ends, says mayor",
+  "summary": "Ballistic missile attack hits infrastructure facility, Mayor Vitali Klitschko says after 48-hour ceasefire expires.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/russian-missile-attack-hits-kyiv-after-christmas-truce-ends-says-mayor?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798248447,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "93c2a75d138d"
  }
 ]
