@@ -87,12 +87,12 @@ const liveChange = (a, x) => h("span", { "data-c": a.class === "crypto" ? a.symb
 function signalRow(a, g) {
   const d = plan(a.symbol);
   if (!g) return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` }, h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
-    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, livePrice(a), " ", liveChange(a, a.change24))), h("span", { class: "sig-why" }, d.why), proof(d)));
+    h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, livePrice(a), " ", liveChange(a, a.change24))), h("span", { class: "sig-why" }, d.why), proof(d), helper(a, d)));
   const { p, s } = g.calls[0];
   return h("li", {}, h("a", { class: "signal", href: `#/asset/${a.symbol}` },
     h("span", { class: "sig-head" }, h("span", { class: "sig-sym" }, a.symbol), h("span", { class: "sig-dir" }, action(d))),
     h("span", { class: "sig-side" }, spark(a), h("span", { class: "num" }, livePrice(a), " ", liveChange(a, a.change24))),
-    d.direction ? [h("span", { class: "sig-why" }, d.why), proof(d)] : null,
+    d.direction ? [h("span", { class: "sig-why" }, d.why), proof(d), helper(a, d)] : null,
     h("span", { class: "sig-why" }, g.mixed ? `The news disagrees: ${g.up} up, ${g.down} down.` : ["News leans ", dir(g.direction), `: ${s.title}`]),
     h("span", { class: "muted small sig-meta" }, `${p.confidence === null ? "Still testing" : `${p.confidence}% of similar calls were right`}. ${p.confirmed ? "Confirmed" : "Not confirmed yet"}. Result due ${when(p.due)}.`)));
 }
@@ -137,7 +137,7 @@ function radarRow(r) {
     h("div", { class: "sig-side num" }, livePrice(r), h("br"), liveChange(r, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what(r)}.`),
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
-    r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol))] : null,
+    r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol)), helper(r, plan(r.symbol))] : null,
     r.suspicious && h("p", { class: "wide small mixed" }, "⚠ Small coin, sharp move and no news found. This can be a pump-and-dump."),
     h("p", { class: "wide" }, `${r.happened} ${r.why}`),
     h("details", { class: "wide" }, h("summary", {}, "Full explanation"),
@@ -246,7 +246,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
     scale = { W, H, L, T, B, X1, plot, t0, t1, lo, hi, x, y };
     const rough = (hi - lo) / Math.max(2, plot / 60), ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= rough), ticks = [];
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 1e6 ? 0 : v);
-    const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 115)) || 7776000, zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
+    const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 115)) || (t1 - t0 > 94608000 ? 31536000 * Math.ceil((t1 - t0) / 31536000 / ((X1 - L) / 85)) : 7776000), zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
     for (let t = Math.ceil((t0 - zone) / every) * every + zone; t <= t1; t += every) if (x(t) > 22 && x(t) < X1 - 20) times.push(t);
     const path = (pts) => curve(pts.map((p) => [x(p[0]), y(p[1])])), solid = series.filter((s) => !s.dash), fill = solid.length === 1 && !zero;
     /* The latest value of each line, in its color, on the scale. */
@@ -255,7 +255,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
     back.replaceChildren(
       h("defs", {}, h("clipPath", { id }, h("rect", { x: L, y: T, width: X1 - L, height: plot })), h("linearGradient", { id: `${id}f`, x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, "stop-color": "var(--s1)", "stop-opacity": 0.32 }), h("stop", { offset: 1, "stop-color": "var(--s1)", "stop-opacity": 0 }))),
       ...ticks.flatMap((v) => [h("line", { x1: L, x2: X1, y1: y(v), y2: y(v), stroke: "var(--grid)" }), !ends.some((e) => Math.abs(e.y - y(v)) < 17) && h("text", { x: X1 + 8, y: y(v) + 4 }, (axis || fmt)(v))].filter(Boolean)),
-      ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, { month: "short", day: "numeric" }))]),
+      ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, t1 - t0 > 34560000 ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" }))]),
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
         series.map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.dash ? 2 : large ? 3 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
@@ -268,7 +268,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
     const g = scale, [hx, hy] = hover || [-1, -1];
     if (!g || hx < g.L || hx > g.X1 || hy < g.T || hy > g.H - g.B) { tip.hidden = true; return front.replaceChildren(); }
     const t = g.t0 + ((hx - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0), p = near(main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1).length ? main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1) : main, t), px = g.x(p[0]), solid = series.filter((s) => !s.dash);
-    const day = daily ? { month: "short", day: "numeric" } : undefined, news = marks.filter((m) => Math.abs(m.t - p[0]) < (g.t1 - g.t0) / 40).slice(0, 2);
+    const day = daily ? { month: "short", day: "numeric" } : last - first > 34560000 ? { month: "short", day: "numeric", year: "numeric" } : undefined, news = marks.filter((m) => Math.abs(m.t - p[0]) < (g.t1 - g.t0) / 40).slice(0, 2);
     front.replaceChildren(h("path", { d: `M${px},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
       h("rect", { x: g.X1 + 4, y: hy - 10, width: 65, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo))),
       h("g", { "clip-path": `url(#${id})` }, solid.map((s) => { const q = near(s.points, p[0]); return h("circle", { cx: g.x(q[0]), cy: g.y(q[1]), r: 5, fill: "var(--surface)", stroke: s.color, "stroke-width": 2.5 }); })));
@@ -314,7 +314,7 @@ async function asset(sym) {
   const marks = d.predictions.map((p) => ({ t: p.created, text: `${app.labels[p.event] || "AI signal"}: ${p.direction > 0 ? "UP" : "DOWN"}` }));
   const out = [h("a", { class: "back", href: "#/" }, "Back to all signals"), h("h1", {}, a.name), h("div", { class: "big" }, livePrice(d), " ", h("span", { style: "font-size:17px" }, liveChange(d, d.change24))), h("p", { class: "muted small" }, `${d.provider}, change over 24 hours${d.class === "crypto" && catsOf(sym).length ? `. Category: ${catsOf(sym).join(", ")}` : ""}`), d.class === "crypto" && app.live.markets && h("p", { class: "muted small" }, `Available on: ${venues(sym)}.`),
     d.stale && h("p", { class: "note" }, "This price is old, so no new signals are made for it."),
-    h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym))),
+    h("section", { class: "panel" }, h("h2", { class: "sig-dir" }, action(plan(sym))), h("p", {}, plan(sym).why), proof(plan(sym)), helper(a, plan(sym))),
     g && h("section", { class: "panel" }, h("h2", {}, "News: ", verdict(g)),
       g.mixed && h("p", {}, `The news disagrees: ${g.up} up, ${g.down} down.`),
       g.calls.map(({ p, s }) => h("div", { class: "reason" }, h("p", {}, g.mixed && [dir(p.direction), " "], s.title),
@@ -344,7 +344,7 @@ async function get(url) {
 }
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, radar, correlation, spaghetti, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  const pages = { "": today, radar, correlation, spaghetti, dominance, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
@@ -354,6 +354,7 @@ async function render(top = false) {
   $("updated").textContent = `Updated ${ago(app.updated)}`;
   view.replaceChildren(...[old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
   follow(page);
+  fillHelpers();
   if (top) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
 async function load() {
@@ -369,7 +370,7 @@ setInterval(async () => {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
     app = next;
-    if (location.hash.startsWith("#/spaghetti") || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    if (/^#\/(spaghetti|dominance)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
     else await render();
   } catch { /* Offline: the page already shows how old it is. */ }
 }, 120000);

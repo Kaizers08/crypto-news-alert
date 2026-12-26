@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from . import alerts, analyst, calendar_events, categories, exchanges, feeds, predictor, prices, publish, pump_radar, scorer, tagger, trade
+from . import alerts, analyst, calendar_events, categories, dominance, exchanges, feeds, predictor, prices, publish, pump_radar, scorer, tagger, trade
 from .util import ROOT, config, day, load, save
 
 DATA, CACHE = ROOT / "data", ROOT / ".cache"
@@ -170,6 +170,7 @@ def finish(cfg, now):
     labels = {e["id"]: e["label"] for e in cfg["events"]}
     chosen = alerts.choose(preds, rows, state["alerts"], cfg, stats, headlines, labels, now, plans)
 
+    size = dominance.refresh(state, now)
     cats = categories.refresh(state, now)
     markets = exchanges.refresh(state, now)
     keep = set(stories)
@@ -179,7 +180,7 @@ def finish(cfg, now):
     write_days("radar", radar_log, "created")
     save(DATA / "state.json", state)
     save(CACHE / "outbox.json", chosen)
-    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, now)
+    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, size, now)
     print(f"Local analyses: {done}. New predictions: {len(new)}. Marked: {resolved}. Radar: {len(rows)}. Alerts chosen: {len(chosen)}.")
 
 

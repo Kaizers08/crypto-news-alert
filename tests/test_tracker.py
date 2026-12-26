@@ -2,8 +2,9 @@ import json
 import random
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, exchanges, feeds, predictor, prices, pump_radar, scorer, tagger, trade
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, predictor, prices, pump_radar, scorer, tagger, trade
 from tracker.util import HttpError, config
+from tools import study_dominance as study
 
 NOW = 1_800_000_000 - 1_800_000_000 % 3600
 CFG = config()
@@ -436,6 +437,55 @@ class Categories(unittest.TestCase):
         rows = {r["id"]: r["coins"] for r in categories.refresh(state, NOW, get)}
         self.assertEqual((rows["ai"], rows["agents"], len(asked)), (["FET"], ["PEPE"], 2))
         self.assertLess(state["categories"]["at"]["agents"], NOW - 10 * 3600)
+
+
+class Dominance(unittest.TestCase):
+    def coin(self, symbol, price, cap, move=9.0, rank=50):
+        return {"symbol": symbol, "current_price": price, "market_cap": cap, "market_cap_rank": rank, **{f"price_change_percentage_{k}_in_currency": move for k in ("24h", "7d", "30d")}}
+
+    def test_units_fixed_coins_and_shared_tickers(self):
+        live = {"BTC": 50000.0, "ETH": 2000.0, "1000SATS": .02, "AI": 1.0, "PAXG": 4000.0, "WBTC": 50000.0, "QUIET": 7.0}
+        rows = [self.coin("btc", 50000, 1e12, .1), self.coin("usdt", 1, 2e11, 0), self.coin("eth", 2000, 2e11), self.coin("wbtc", 50000, 1e10), self.coin("fund", 1.08, 5e9, .1), self.coin("paxg", 4000, 3e9),
+                self.coin("sats", .00002, 2e9), self.coin("ai", 40, 1e9), self.coin("quiet", 7, 7e8, .1), self.coin("ai", 1.01, 5e8), self.coin("none", 5, None)]
+        self.assertEqual(dominance.split(rows, live, {"USDT"}), {"btc": 20_000_000, "coins": [["ETH", 1e8], ["1000SATS", 1e11], ["QUIET", 1e8], ["AI", 5e8]], "stable": 208_000_000_000, "rest": 1_000_000_000})
+
+    def test_refresh_hourly_and_broken_answers_change_nothing(self):
+        coins, asked, broken = {"BTC": 50000.0, **{f"C{i}X": 2.0 + i for i in range(40)}}, [], []
+
+        def get(url):
+            asked.append(url)
+            if broken:
+                return broken[0]
+            if "global" in url:
+                return {"data": {"market_cap_percentage": {"btc": 53.6}}}
+            if "ticker" in url:
+                return [{"symbol": s + "USDT", "lastPrice": str(p), "count": 5, "closeTime": 9} for s, p in coins.items()]
+            return [self.coin(s, p, p * 1e6) for s, p in coins.items()] + [self.coin("usdt", 1, 1e9, 0)]
+        state = {}
+        first = dominance.refresh(state, NOW, get)
+        self.assertEqual((first["share"], first["btc"], len(first["coins"]), len(asked)), (.536, 1_000_000, 40, 3))
+        dominance.refresh(state, NOW + 1800, get)
+        self.assertEqual(len(asked), 3)
+        for bad in ([], {}, {"data": None}, None):
+            broken[:] = [bad]
+            self.assertEqual(dominance.refresh(state, NOW + 7200, get), first)
+        self.assertIsNone(dominance.refresh({}, NOW, get))
+
+    def test_every_pair_of_moves_finds_its_row(self):
+        want = {(1, 1): 0, (1, -1): 1, (1, 0): 2, (-1, 1): 3, (-1, -1): 4, (-1, 0): 5}
+        for d in (1, 0, -1):
+            for b in (1, 0, -1):
+                btc = [100 + (i % 2) + b * 20 * (i > 110) for i in range(120)]
+                share = [.5 + .001 * (i % 2) + d * .05 * (i > 110) for i in range(120)]
+                alts = [x / s - x for x, s in zip(btc, share)]
+                self.assertEqual(study.reading(btc, alts, 0)["row"], want.get((d, b)), (d, b))
+
+    def test_score_needs_enough_steady_cases(self):
+        good = [(0, -1), (3, 0)] * 40 + [(None, 1)] * 0
+        self.assertEqual(study.score(good)["strongest"], 0)
+        self.assertIsNone(study.score(good[:40])["strongest"])
+        self.assertIsNone(study.score([(0, -1), (3, 0)] * 30 + [(0, 1), (3, -1)] * 30)["strongest"])
+        self.assertTrue(study.fits(-1, -2) and study.fits(-2, -2) and study.fits(0, 0) and not study.fits(-2, -1) and not study.fits(0, 1))
 
 
 class Exchanges(unittest.TestCase):

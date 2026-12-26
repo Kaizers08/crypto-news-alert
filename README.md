@@ -76,3 +76,15 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 Pindutin ang **Category rotation** para maging isang linya ang bawat category (BTC, ETH, Altcoins, AI, Meme at iba pa). Ipinapakita ng table ang galaw ng presyo, kung lamang ang bumibili o nagbebenta, at kung lumalaki ang bahagi nito sa trading. Hindi nito nakikita kung institusyon ang bumibili. Sa test sa 330 araw, 51% lang ng "moving into" ang nakatalo sa ibang category kinabukasan, kaya pang-obserba lang ito.
 
 **Heatmap:** nasa ibaba ng Category rotation. Isang kahon bawat category, pinagsama ang lahat ng coin nito, may live na porsiyento at volume kumpara sa karaniwan. Pindutin ang kahon para makita ang mga coin. Puwedeng pumili ng oras mula 5 minuto hanggang 7 araw.
+
+## BTC.D (Bitcoin dominance)
+
+Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.
+
+- **NOW:** ang row ng cheat sheet na nangyayari ngayon. **WORKING:** ginagawa talaga ito ng altcoins ngayon.
+- **STRONGEST:** ang row na may pinakamalaking lamang sa karaniwan sa lumang data. Maliit ang mga lamang sa test, kaya puwedeng nagkataon lang.
+- **BTC dominance agrees o disagrees:** nasa tabi ng LONG o SHORT ng altcoin, batay sa 4h.
+- **Crowded coins:** mga coin na siksikan ang long o short sa Binance futures, batay sa funding rate at open interest. Babala ito, hindi signal.
+- Galing sa CoinGecko ang numero. Tinataya ang nakaraan mula sa presyo sa Binance at supply ngayon, kaya puwedeng may kaunting pagkakaiba sa TradingView.
+
+Para ulitin ang test: `python -m tools.study_dominance` (mga 4 na minuto).

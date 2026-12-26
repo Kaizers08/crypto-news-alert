@@ -18,7 +18,7 @@ def thin(bars, now, days=30, hours=4):
     return [[b[0], sig(b[4])] for b in keep]
 
 
-def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, now, out=OUT):
+def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, size, now, out=OUT):
     minimum = cfg["predict"]["min_samples_for_percent"]
     labels = {e["id"]: e["label"] for e in cfg["events"]}
 
@@ -73,6 +73,7 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
                   "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal"),
                   "rising": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("rising")},
         "live": {"exclude": cfg["radar"]["exclude_bases"], "names": {s: c["name"] for s, c in state.get("coins", {}).get("info", {}).items()}, "cats": cats, "markets": markets}, "plans": plans, "rotation": load(ROOT / "rotation_stats.json", None),
+        "dominance": size and {**size, "study": load(ROOT / "dominance_stats.json", None)},
         "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": symbols, "grid": grid},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
