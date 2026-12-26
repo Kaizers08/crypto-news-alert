@@ -112,5 +112,18 @@
   "due": 1798373489,
   "entry": 5.114,
   "result": null
+ },
+ {
+  "id": "1798290172-SUI",
+  "symbol": "SUI",
+  "class": "crypto",
+  "pair": "SUIUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798290172,
+  "due": 1798376572,
+  "entry": 0.5702,
+  "result": null
  }
 ]
