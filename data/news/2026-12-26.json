@@ -918,5 +918,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f375d15d1351"
+ },
+ {
+  "id": "053cc4dd09be",
+  "title": "New Zealand wildfire destroys 16 homes, forces hundreds to evacuate",
+  "summary": "More than 600 people forced to evacuate on Christmas Day, while almost 100 firefighters deployed to contain blaze.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/new-zealand-wildfire-destroys-16-homes-forces-hundreds-to-evacuate?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798258741,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "053cc4dd09be"
  }
 ]
