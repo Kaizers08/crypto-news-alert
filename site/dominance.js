@@ -257,6 +257,7 @@ function dominance() {
   dom.drawn = dom.shown = ""; dom.box = null;
   const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
   pickers.classList.add("frames");
+  for (const b of pickers.children) b.addEventListener("click", center);
   dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
     e.charts, e.tvButton, e.tv, e.days,
     h("details", {}, h("summary", {}, "Past test results"), e.tested),

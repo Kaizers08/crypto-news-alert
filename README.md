@@ -73,7 +73,7 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 
 ## Category rotation (Spaghetti Chart)
 
-Pindutin ang **Category rotation** para maging isang linya ang bawat category (BTC, ETH, Altcoins, AI, Meme at iba pa). Ipinapakita ng table ang galaw ng presyo, kung lamang ang bumibili o nagbebenta, at kung lumalaki ang bahagi nito sa trading. Hindi nito nakikita kung institusyon ang bumibili. Sa test sa 330 araw, 51% lang ng "moving into" ang nakatalo sa ibang category kinabukasan, kaya pang-obserba lang ito.
+Pindutin ang **Category rotation** (**Categories** sa phone) para maging isang linya ang bawat category (BTC, ETH, Altcoins, AI, Meme at iba pa). Ipinapakita ng table ang galaw ng presyo, kung lamang ang bumibili o nagbebenta, at kung lumalaki ang bahagi nito sa trading. Hindi nito nakikita kung institusyon ang bumibili. Sa test sa 330 araw, 51% lang ng "moving into" ang nakatalo sa ibang category kinabukasan, kaya pang-obserba lang ito.
 
 **Heatmap:** nasa ibaba ng Category rotation. Isang kahon bawat category, pinagsama ang lahat ng coin nito, may live na porsiyento at volume kumpara sa karaniwan. Pindutin ang kahon para makita ang mga coin. Puwedeng pumili ng oras mula 5 minuto hanggang 7 araw.
 

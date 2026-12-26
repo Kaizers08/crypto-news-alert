@@ -9,7 +9,7 @@
     root.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0f1312" : "#f4f6f5";
     const button = document.getElementById("theme");
-    if (button) button.textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    if (button) { button.title = theme === "dark" ? "Light mode" : "Dark mode"; button.setAttribute("aria-label", button.title); }
   };
   show();
   system.addEventListener("change", show);
