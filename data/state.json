@@ -1045,7 +1045,9 @@
    "oracle": 1798245258,
    "zk": 1798245258,
    "interop": 1798251197,
-   "modular": 1798251197
+   "modular": 1798251197,
+   "pay": 1798251236,
+   "pow": 1798251236
   },
   "coins": {
    "ai": [
@@ -18317,7 +18319,6 @@
     "ETHFI",
     "EUL",
     "F",
-    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -18696,7 +18697,6 @@
     "ELSA",
     "EQT",
     "ESPORTS",
-    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -19056,8 +19056,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798216588,
-   "source": "own",
+   "at": 1798251236,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000000MOG",
@@ -19908,7 +19908,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798215307
+   "tried": 1798251236
   },
   "bybit|spot": {
    "coins": [
