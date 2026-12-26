@@ -143,6 +143,7 @@ async function fillHelpers() {
   const put = (el, k, text) => { if (!text) return; let line = el.querySelector(`[data-k=${k}]`); if (!line) el.append(line = h("span", { "data-k": k })); line.textContent = text; el.hidden = false; };
   await Promise.all([
     (async () => { const alts = list.filter((el) => el.dataset.helper !== "BTC"); if (!alts.length || !app.dominance) return; const [r, above] = await Promise.all([dominanceNow("4h"), dominanceNow(ABOVE["4h"])]), c = confluence(r, above); for (const el of alts) put(el, "btcd", agreeText(c, +el.dataset.way)); })().catch(() => {}),
+    ...list.map(async (el) => { try { put(el, "ema", await emaNote(el.dataset.helper, +el.dataset.way)); } catch { /* No line. */ } }),
     (async () => { const rows = await funding(); await Promise.all(list.map(async (el) => { const r = futureOf(rows, el.dataset.helper, +el.dataset.at); if (r && crowdSide(r.rate)) put(el, "crowd", `⚠ ${crowdText(r.rate, await growth(r.symbol))}`); })); })().catch(() => {}),
   ]);
 }

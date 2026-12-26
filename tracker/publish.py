@@ -75,6 +75,7 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
                   "normal": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("normal"),
                   "rising": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("rising")},
         "live": {"exclude": cfg["radar"]["exclude_bases"], "names": {s: c["name"] for s, c in state.get("coins", {}).get("info", {}).items()}, "cats": cats, "markets": markets}, "plans": plans, "rotation": load(ROOT / "rotation_stats.json", None),
+        "setups": load(ROOT / "setups_stats.json", None),
         "dominance": size and {**size, "study": load(ROOT / "dominance_stats.json", None)},
         "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": every, "grid": grid, "through": max(closes.get("BTC") or [None])},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,

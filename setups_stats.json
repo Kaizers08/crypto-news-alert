@@ -1,0 +1,597 @@
+{
+ "made": "2026-12-26",
+ "look": 14,
+ "fee": 0.002,
+ "coins": 61,
+ "frames": {
+  "15m": {
+   "bounce": {
+    "1": {
+     "n": 4884,
+     "won": 0.364,
+     "avg": -0.00395,
+     "t": -5.0,
+     "gap": -9e-05,
+     "t_gap": -0.37,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 7568,
+     "won": 0.474,
+     "avg": -0.0009,
+     "t": -1.07,
+     "gap": -7e-05,
+     "t_gap": -0.45,
+     "proven": false,
+     "better": false
+    }
+   },
+   "momentum": {
+    "1": {
+     "n": 26937,
+     "won": 0.379,
+     "avg": -0.00295,
+     "t": -4.78,
+     "gap": 0.00019,
+     "t_gap": 1.1,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 41456,
+     "won": 0.43,
+     "avg": -0.00167,
+     "t": -1.77,
+     "gap": -0.00015,
+     "t_gap": -1.32,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pullback": {
+    "1": {
+     "n": 24004,
+     "won": 0.374,
+     "avg": -0.00376,
+     "t": -4.79,
+     "gap": -0.00021,
+     "t_gap": -1.34,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 34921,
+     "won": 0.475,
+     "avg": -0.00109,
+     "t": -1.23,
+     "gap": 4e-05,
+     "t_gap": 0.33,
+     "proven": false,
+     "better": false
+    }
+   },
+   "reversal": {
+    "1": {
+     "n": 21113,
+     "won": 0.395,
+     "avg": -0.00228,
+     "t": -2.75,
+     "gap": 8e-05,
+     "t_gap": 0.53,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 14998,
+     "won": 0.461,
+     "avg": -0.00061,
+     "t": -0.74,
+     "gap": 0.00027,
+     "t_gap": 1.64,
+     "proven": false,
+     "better": false
+    }
+   },
+   "divergence": {
+    "1": {
+     "n": 5588,
+     "won": 0.399,
+     "avg": -0.00329,
+     "t": -2.73,
+     "gap": -0.00014,
+     "t_gap": -0.73,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 4888,
+     "won": 0.481,
+     "avg": -0.00089,
+     "t": -1.38,
+     "gap": -0.00024,
+     "t_gap": -1.17,
+     "proven": false,
+     "better": false
+    }
+   },
+   "sweep": {
+    "1": {
+     "n": 14234,
+     "won": 0.387,
+     "avg": -0.00396,
+     "t": -5.35,
+     "gap": -0.00039,
+     "t_gap": -3.22,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 13689,
+     "won": 0.477,
+     "avg": -0.00113,
+     "t": -2.04,
+     "gap": 7e-05,
+     "t_gap": 0.58,
+     "proven": false,
+     "better": false
+    }
+   }
+  },
+  "1h": {
+   "bounce": {
+    "1": {
+     "n": 4956,
+     "won": 0.42,
+     "avg": -0.00289,
+     "t": -2.3,
+     "gap": 0.00019,
+     "t_gap": 0.34,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 7137,
+     "won": 0.455,
+     "avg": -0.0021,
+     "t": -1.74,
+     "gap": -0.00024,
+     "t_gap": -0.73,
+     "proven": false,
+     "better": false
+    }
+   },
+   "momentum": {
+    "1": {
+     "n": 27193,
+     "won": 0.422,
+     "avg": -0.00021,
+     "t": -0.13,
+     "gap": 0.00055,
+     "t_gap": 1.55,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 35846,
+     "won": 0.449,
+     "avg": -0.00204,
+     "t": -1.1,
+     "gap": 0.00048,
+     "t_gap": 2.02,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pullback": {
+    "1": {
+     "n": 24229,
+     "won": 0.414,
+     "avg": -0.00266,
+     "t": -2.18,
+     "gap": 0.00038,
+     "t_gap": 0.98,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 32417,
+     "won": 0.469,
+     "avg": -0.0026,
+     "t": -1.85,
+     "gap": 2e-05,
+     "t_gap": 0.09,
+     "proven": false,
+     "better": false
+    }
+   },
+   "reversal": {
+    "1": {
+     "n": 20147,
+     "won": 0.43,
+     "avg": -0.00181,
+     "t": -1.58,
+     "gap": 0.00031,
+     "t_gap": 1.16,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 14531,
+     "won": 0.488,
+     "avg": -0.00205,
+     "t": -1.81,
+     "gap": -0.00048,
+     "t_gap": -1.23,
+     "proven": false,
+     "better": false
+    }
+   },
+   "divergence": {
+    "1": {
+     "n": 5726,
+     "won": 0.469,
+     "avg": -0.00066,
+     "t": -0.49,
+     "gap": 3e-05,
+     "t_gap": 0.1,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 4973,
+     "won": 0.509,
+     "avg": -0.00212,
+     "t": -1.47,
+     "gap": 0.00017,
+     "t_gap": 0.36,
+     "proven": false,
+     "better": false
+    }
+   },
+   "sweep": {
+    "1": {
+     "n": 16151,
+     "won": 0.44,
+     "avg": -0.00305,
+     "t": -2.72,
+     "gap": -0.00026,
+     "t_gap": -1.35,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 15449,
+     "won": 0.5,
+     "avg": -0.00242,
+     "t": -2.38,
+     "gap": -0.00053,
+     "t_gap": -2.33,
+     "proven": false,
+     "better": false
+    }
+   }
+  },
+  "4h": {
+   "bounce": {
+    "1": {
+     "n": 4451,
+     "won": 0.46,
+     "avg": 0.00195,
+     "t": 0.56,
+     "gap": 0.00131,
+     "t_gap": 1.07,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6243,
+     "won": 0.512,
+     "avg": 0.00057,
+     "t": 0.19,
+     "gap": 0.00178,
+     "t_gap": 2.45,
+     "proven": false,
+     "better": false
+    }
+   },
+   "momentum": {
+    "1": {
+     "n": 22551,
+     "won": 0.484,
+     "avg": 0.00997,
+     "t": 2.82,
+     "gap": 0.00301,
+     "t_gap": 3.12,
+     "proven": false,
+     "better": true
+    },
+    "-1": {
+     "n": 28838,
+     "won": 0.448,
+     "avg": -0.00607,
+     "t": -1.79,
+     "gap": 0.00107,
+     "t_gap": 2.16,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pullback": {
+    "1": {
+     "n": 19736,
+     "won": 0.454,
+     "avg": 0.00133,
+     "t": 0.39,
+     "gap": 0.00091,
+     "t_gap": 1.03,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 30230,
+     "won": 0.514,
+     "avg": -1e-05,
+     "t": -0.0,
+     "gap": 0.0005,
+     "t_gap": 1.0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "reversal": {
+    "1": {
+     "n": 16935,
+     "won": 0.447,
+     "avg": -0.00266,
+     "t": -0.78,
+     "gap": -0.00051,
+     "t_gap": -0.77,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 12028,
+     "won": 0.519,
+     "avg": -0.00546,
+     "t": -1.76,
+     "gap": -0.00114,
+     "t_gap": -1.19,
+     "proven": false,
+     "better": false
+    }
+   },
+   "divergence": {
+    "1": {
+     "n": 5211,
+     "won": 0.473,
+     "avg": 4e-05,
+     "t": 0.01,
+     "gap": 1e-05,
+     "t_gap": 0.02,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 4829,
+     "won": 0.517,
+     "avg": -0.00367,
+     "t": -1.27,
+     "gap": 0.00011,
+     "t_gap": 0.09,
+     "proven": false,
+     "better": false
+    }
+   },
+   "sweep": {
+    "1": {
+     "n": 16358,
+     "won": 0.462,
+     "avg": -0.00294,
+     "t": -1.2,
+     "gap": -0.00082,
+     "t_gap": -2.25,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 14812,
+     "won": 0.517,
+     "avg": -0.00396,
+     "t": -1.73,
+     "gap": -3e-05,
+     "t_gap": -0.06,
+     "proven": false,
+     "better": false
+    }
+   }
+  },
+  "1d": {
+   "bounce": {
+    "1": {
+     "n": 728,
+     "won": 0.412,
+     "avg": 0.01247,
+     "t": 0.43,
+     "gap": 0.00695,
+     "t_gap": 0.63,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1183,
+     "won": 0.587,
+     "avg": 0.00935,
+     "t": 0.64,
+     "gap": 0.00572,
+     "t_gap": 1.39,
+     "proven": false,
+     "better": false
+    }
+   },
+   "momentum": {
+    "1": {
+     "n": 3574,
+     "won": 0.503,
+     "avg": 0.06155,
+     "t": 2.37,
+     "gap": 0.01293,
+     "t_gap": 1.99,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6575,
+     "won": 0.521,
+     "avg": 0.00076,
+     "t": 0.05,
+     "gap": 0.00096,
+     "t_gap": 0.47,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pullback": {
+    "1": {
+     "n": 3247,
+     "won": 0.395,
+     "avg": -0.00395,
+     "t": -0.19,
+     "gap": -0.00492,
+     "t_gap": -1.19,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 5957,
+     "won": 0.549,
+     "avg": -0.00227,
+     "t": -0.14,
+     "gap": 0.00039,
+     "t_gap": 0.17,
+     "proven": false,
+     "better": false
+    }
+   },
+   "reversal": {
+    "1": {
+     "n": 3427,
+     "won": 0.462,
+     "avg": 0.0152,
+     "t": 0.89,
+     "gap": -0.00049,
+     "t_gap": -0.13,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2017,
+     "won": 0.556,
+     "avg": 0.00369,
+     "t": 0.25,
+     "gap": 0.00833,
+     "t_gap": 1.81,
+     "proven": false,
+     "better": false
+    }
+   },
+   "divergence": {
+    "1": {
+     "n": 1125,
+     "won": 0.377,
+     "avg": -0.02779,
+     "t": -1.86,
+     "gap": -0.00154,
+     "t_gap": -0.43,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 808,
+     "won": 0.553,
+     "avg": -0.01985,
+     "t": -1.06,
+     "gap": -0.00474,
+     "t_gap": -0.55,
+     "proven": false,
+     "better": false
+    }
+   },
+   "sweep": {
+    "1": {
+     "n": 3331,
+     "won": 0.423,
+     "avg": -0.00737,
+     "t": -0.59,
+     "gap": 0.00018,
+     "t_gap": 0.06,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2802,
+     "won": 0.556,
+     "avg": -0.01202,
+     "t": -0.93,
+     "gap": -0.00074,
+     "t_gap": -0.26,
+     "proven": false,
+     "better": false
+    }
+   }
+  }
+ },
+ "aligned": {
+  "1": {
+   "n": 22446,
+   "won": 0.436,
+   "avg": 0.00346,
+   "t": 0.67,
+   "gap": 0.0015,
+   "t_gap": 1.57,
+   "proven": false,
+   "better": false
+  },
+  "-1": {
+   "n": 42541,
+   "won": 0.485,
+   "avg": -0.00234,
+   "t": -0.61,
+   "gap": 0.00111,
+   "t_gap": 2.12,
+   "proven": false,
+   "better": false
+  }
+ },
+ "range": {
+  "n": 64344,
+  "inside": 0.715,
+  "twice": 0.925,
+  "groups": {
+   "calm": {
+    "n": 13236,
+    "size": 0.581
+   },
+   "normal": {
+    "n": 42712,
+    "size": 0.748
+   },
+   "wild": {
+    "n": 8396,
+    "size": 0.958
+   }
+  }
+ },
+ "index": {
+  "BTC": {
+   "n": 998,
+   "inside": 0.779,
+   "twice": 0.948
+  },
+  "ETH": {
+   "n": 998,
+   "inside": 0.767,
+   "twice": 0.943
+  }
+ }
+}

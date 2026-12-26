@@ -1,5 +1,6 @@
 import json
 import random
+import math
 import unittest
 
 from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade
@@ -534,6 +535,29 @@ class Confluence(unittest.TestCase):
         rising, falling = [100 + i for i in range(60)], [200 - i for i in range(60)]
         self.assertEqual(votes(falling, rising, 3, 2, None), [1, 1, 0, 1, -1])  # Row 3: altcoins increase fast.
         self.assertEqual(votes(rising, falling, 4, -1, 0), [0, -1, -1, -1, 1])  # Row 4 says stable, so it has no side.
+
+
+class Setups(unittest.TestCase):
+    def bars(self, closes, half=0.5):
+        return [(c + half, c - half, c) for c in closes]
+
+    def test_bounce_needs_a_dip_below_the_ema_and_a_close_above_it_and_mirrors_for_shorts(self):
+        from tools import study_setups as z
+        rise = [100 + i for i in range(260)]
+        ema = z.lines(self.bars(rise))[1]["m"][-1]
+        bars = self.bars(rise) + [(359, ema - 2, 358), (360, ema - 2, 359)]
+        flipped = [(-low, -high, -close) for high, low, close in bars]
+        self.assertIn("bounce", z.setups(z.lines(bars)[1], 261))
+        self.assertIn("bounce", z.setups(z.lines(flipped)[-1], 261))
+        self.assertNotIn("bounce", z.setups(z.lines(bars)[-1], 261))
+        self.assertNotIn("bounce", z.setups(z.lines(self.bars(rise + [360, 361]))[1], 261))  # No dip.
+
+    def test_setups_do_not_read_later_candles(self):
+        from tools import study_setups as z
+        closes = [100 + 9 * math.sin(i / 7) + 4 * math.sin(i / 2.3) + i / 40 for i in range(400)]
+        for i in range(210, 340, 7):
+            for way in (1, -1):
+                self.assertEqual(z.setups(z.lines(self.bars(closes))[way], i), z.setups(z.lines(self.bars(closes[:i + 1]))[way], i))
 
 
 class Market(unittest.TestCase):

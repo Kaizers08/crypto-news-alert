@@ -85,6 +85,18 @@ Pindutin ang **Category rotation** (**Categories** sa phone) para maging isang l
 
 **Heatmap:** nasa ibaba ng Category rotation. Isang kahon bawat category, pinagsama ang lahat ng coin nito, may live na porsiyento at volume kumpara sa karaniwan. Pindutin ang kahon para makita ang mga coin. Puwedeng pumili ng oras mula 5 minuto hanggang 7 araw.
 
+## Tools (setups, EMA 36, pulse, volatility)
+
+Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at datos ang gamit (`site/tools.js`), at sumusunod sa live na presyo sa Binance. Hindi nito binabago ang LONG, SHORT, WAIT o ang alerts.
+
+- **Setups:** EMA 36 bounce, Momentum, Pullback, Reversal, RSI divergence at Sweep, para sa long at short, sa 15m, 1h, 4h at 1D. **Confirmed:** sarado na ang candle. **Forming:** bukas pa, kaya puwedeng mawala. **Weakening:** nasa huling saradong candle pero wala na ngayon.
+- **EMA 36:** kung nasa ibabaw o ilalim ng EMA 36 ang coin sa 1h, 4h at 1D. Nasa tabi rin ito ng LONG o SHORT ng crypto.
+- **Pulse:** ilang coin ang nasa uptrend, sideways o downtrend, ilan ang tumataas ngayon, at ang pinakamalakas at pinakamahina.
+- **Volatility:** gaano kalaki ang inaasahang galaw. Galing sa options ng Deribit ang sa BTC, ETH, SOL, XRP, HYPE, AVAX at TRX. Galing sa huling 7 araw ng candles ang sa bawat coin. Laki ng galaw lang ito, hindi direksyon.
+- **Pindutin ang coin** para sa chart, paliwanag, stop loss at position size.
+
+**Resulta ng test** (`py -m tools.study_setups`, mga 25 segundo kapag may naka-save nang candles): Momentum long sa 4h lang ang malinaw na nakatalo sa karaniwang coin (+0.30% bawat 14 candle). Hindi pumasa ang EMA 36 bounce at ang iba pa, kaya panghanap at pangkumpirma lang ang mga iyon. Nanatili ang presyo sa inaasahang 24-hour na galaw sa 72% ng mga kaso (78% sa BTC gamit ang Deribit).
+
 ## BTC.D (Bitcoin dominance)
 
 Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.

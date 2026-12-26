@@ -1,18 +1,17 @@
 "use strict";
 /* Loaded before the page is drawn, so the wrong colours never flash. */
 (() => {
-  const root = document.documentElement, system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement, start = "dark";
   let saved = null;
-  try { saved = localStorage.getItem("theme"); } catch { /* Private mode: follow the phone. */ }
+  try { saved = localStorage.getItem("theme"); } catch { /* Private mode: starts dark. */ }
   const show = () => {
-    const theme = saved === "light" || saved === "dark" ? saved : system.matches ? "dark" : "light";
+    const theme = saved === "light" || saved === "dark" ? saved : start;
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0f1312" : "#f4f6f5";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1118" : "#f5f7f9";
     const button = document.getElementById("theme");
     if (button) { button.title = theme === "dark" ? "Light mode" : "Dark mode"; button.setAttribute("aria-label", button.title); }
   };
   show();
-  system.addEventListener("change", show);
   document.addEventListener("DOMContentLoaded", () => {
     show();
     document.getElementById("theme").addEventListener("click", () => {

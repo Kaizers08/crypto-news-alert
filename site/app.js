@@ -116,7 +116,7 @@ function today() {
   const more = h("ul", { class: "lines" }, rest.slice(0, 6).map(quiet));
   const button = rest.length > 6 && h("button", { type: "button", class: "more", onclick: () => { const n = more.children.length; more.append(...rest.slice(6, 40).map(quiet)); button.remove(); more.children[n].querySelector("a").focus(); } }, `Show ${Math.min(rest.length, 40) - 6} more stories`);
   const title = [named(1) && `Long ${named(1)}`, named(-1) && `Short ${named(-1)}`].filter(Boolean).join(". ");
-  return [h("h1", {}, title || `Wait. No ${label} long or short now`),
+  return [marketStrip(), h("h1", {}, title || `Wait. No ${label} long or short now`),
     h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees."),
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
@@ -376,7 +376,7 @@ async function get(url) {
 }
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, radar, correlation, spaghetti, dominance, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  const pages = { "": today, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
@@ -399,7 +399,7 @@ async function load() {
     if (saved && Date.now() / 1000 - saved.updated < 5400) { app = saved; await render(); }
   } catch { /* No saved copy. */ }
   const old = app && app.updated;
-  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
+  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance|tools)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
     if (!app) return $("view").replaceChildren(h("p", { class: "note" }, "Could not load the data. Check your connection, then reopen the app."));
   }
   await render();
@@ -411,7 +411,7 @@ setInterval(async () => {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
     app = next;
-    if (/^#\/(spaghetti|dominance)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    if (/^#\/(spaghetti|dominance|tools)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
     else await render();
   } catch { /* Offline: the page already shows how old it is. */ }
 }, 120000);

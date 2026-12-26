@@ -48,11 +48,12 @@ function tick() {
   for (const el of document.querySelectorAll("[data-status]")) el.textContent = isLive() ? "● Live prices" : "Connecting to live prices…";
   if (sp.root && sp.root.isConnected) paint();
   moveDominance();
+  moveKit();
 }
 /* The whole market is about 45 MB an hour, so other pages only follow the coins they show. */
 function follow(page) {
   const shown = [...new Set([...document.querySelectorAll("#view [data-p]")].map((el) => el.dataset.p))].filter((s) => /^[A-Z0-9]+$/.test(s)).sort();
-  connect(page === "spaghetti" ? "!miniTicker@arr" : (page === "dominance" ? dominanceCoins().filter((s) => /^[A-Z0-9]+$/.test(s)) : shown).map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
+  connect(page === "spaghetti" ? "!miniTicker@arr" : (page === "dominance" ? dominanceCoins().filter((s) => /^[A-Z0-9]+$/.test(s)) : page === "tools" ? kitCoins() : shown).map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
   tick();
 }
 setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected) relist(); }, 5000);
