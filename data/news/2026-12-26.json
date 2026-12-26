@@ -1158,5 +1158,25 @@
    "origin": "Al Jazeera"
   },
   "story": "904d51db51ed"
+ },
+ {
+  "id": "ff354df96f48",
+  "title": "Are influencers changing the way we see car boot sales?",
+  "summary": "Three car boot experts explain why younger shoppers may be turning to second-hand finds.",
+  "link": "https://www.bbc.co.uk/news/articles/c6n9rnnzx3eeo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798269116,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ff354df96f48"
  }
 ]
