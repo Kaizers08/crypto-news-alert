@@ -1725,5 +1725,25 @@
    "origin": "MarketWatch"
   },
   "story": "58577426e266"
+ },
+ {
+  "id": "9baebd19ba84",
+  "title": "Israeli attacks on Gaza kill at least four Palestinians, wound girl",
+  "summary": "The number of people killed in Israeli attacks across Gaza since last year's 'ceasefire' has exceeded 1,830.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/israeli-attacks-on-gaza-kill-at-least-four-palestinians-wound-girl?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798290839,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9baebd19ba84"
  }
 ]
