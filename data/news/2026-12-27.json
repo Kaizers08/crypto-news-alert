@@ -513,6 +513,26 @@
   "story": "0c132e8addb2"
  },
  {
+  "id": "d0ae18f4548c",
+  "title": "Watch: Landslide captured on CCTV in Indonesia",
+  "summary": "The landslide in the Mandeh area caused power outages and damage to roads and vehicles.",
+  "link": "https://www.bbc.co.uk/news/videos/c32lldq57wppo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798317217,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d0ae18f4548c"
+ },
+ {
   "id": "c264839a3bed",
   "title": "Mexico announces seizure of 1.2 tonnes of cocaine off Pacific coast",
   "summary": "Mexican government has stepped up drug enforcement operations as Trump administration pushes for militarised approach.",
