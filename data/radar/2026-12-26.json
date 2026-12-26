@@ -151,5 +151,18 @@
   "due": 1798380079,
   "entry": 0.00771,
   "result": null
+ },
+ {
+  "id": "1798295966-ID",
+  "symbol": "ID",
+  "class": "crypto",
+  "pair": "IDUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798295966,
+  "due": 1798382366,
+  "entry": 0.0218,
+  "result": null
  }
 ]

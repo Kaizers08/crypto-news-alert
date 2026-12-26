@@ -1852,5 +1852,25 @@
    "origin": "MarketWatch"
   },
   "story": "6eaf51ce8670"
+ },
+ {
+  "id": "6af632f62111",
+  "title": "Kim Jong Un opens new ski resort aimed at boosting North Korea tourism",
+  "summary": "North Korea’s Kim Jong Un unveiled a new ski resort near the Chinese border.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kim-jong-un-opens-new-ski-resort-aimed-at-boosting-north-korea-tourism?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798295437,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6af632f62111"
  }
 ]
