@@ -1952,5 +1952,25 @@
    "origin": "MarketWatch"
   },
   "story": "b94b1dba9cd4"
+ },
+ {
+  "id": "d56106f15b0d",
+  "title": "Cars torched in Bangladesh as ousted PM Hasina expected to return",
+  "summary": "Supporters of Bangladesh’s ousted prime minister Sheikh Hasina have rallied ahead of her anticipated return from India.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/cars-torched-in-bangladesh-as-ousted-pm-hasina-expected-to-return?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798298018,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "38bad40a70cf"
  }
 ]
