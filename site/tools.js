@@ -15,14 +15,14 @@ const SETUPS = {
 /* The indicators that can be added to the chart and counted together. Hue and Hull use the settings of the TradingView scripts. */
 const GUIDES = {
   heuristic: ["Hue", "above the band", "below the band", "inside the band"],
-  hull: ["Hull", "rising", "falling", "flat"],
+  hull: ["Hull", "rising", "falling", "not enough candles"],
   ema36: ["EMA 36", "price above it", "price below it", ""],
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: Object.keys(GUIDES), agree: "all" };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, added: kit.on })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: Object.keys(GUIDES), agree: "all", setAt: 0 };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, added: kit.on, set: guideSet })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -61,15 +61,61 @@ function weightedLine(v, n) {
   let total = 0, heavy = 0, count = 0;
   return v.map((x, i) => { if (Number.isNaN(x)) return NaN; count++; heavy += Math.min(count, n) * x - (count > n ? total : 0); total += x - (count > n ? v[i - n] : 0); return count >= n ? heavy / ((n * (n + 1)) / 2) : NaN; });
 }
-/* Hull Suite by InSilico: Hma, close, 55. The band is between this line and the same line 2 candles earlier. */
-function hullLine(close, n = 55) { const half = weightedLine(close, Math.floor(n / 2)), all = weightedLine(close, n); return weightedLine(half.map((a, i) => 2 * a - all[i]), Math.round(Math.sqrt(n))); }
-/* Hue: EMA 34 of the highs and EMA 39 of the lows, with the EMA 36 of the close between them. */
-const heuristicBand = (high, low) => [emaLine(high, 34), emaLine(low, 39)];
-/* What each indicator says on every candle: 1 up, -1 down, 0 neither. */
-function guideSides({ high, low, close, m, s, l }) {
-  const [a, b] = heuristicBand(high, low), hull = hullLine(close), side = (line) => close.map((c, i) => (c > line[i] ? 1 : -1));
-  return { heuristic: close.map((c, i) => (c > Math.max(a[i], b[i]) ? 1 : c < Math.min(a[i], b[i]) ? -1 : 0)), hull: hull.map((v, i) => (i < 2 || Number.isNaN(hull[i - 2]) ? 0 : v > hull[i - 2] ? 1 : -1)), ema36: side(m), ema13: side(s), ma200: side(l) };
+/* The settings of Hue and Hull. The usual ones are those of the TradingView scripts. */
+const USUAL = { hue: { s1: "high", n1: 34, s2: "close", n2: 36, s3: "low", n3: 39 }, hull: { src: "close", kind: "Hma", n: 55, times: 1, big: false, bigFrame: "4h", trend: true, candles: false, band: true, thick: 1, clear: 40 } };
+const SOURCES = { open: ["Open", (b) => b[4]], high: ["High", (b) => b[1]], low: ["Low", (b) => b[2]], close: ["Close", (b) => b[3]], hl2: ["HL2", (b) => (b[1] + b[2]) / 2], hlc3: ["HLC3", (b) => (b[1] + b[2] + b[3]) / 3], ohlc4: ["OHLC4", (b) => (b[1] + b[2] + b[3] + b[4]) / 4] };
+const LONGEST = 400, CHART_BARS = 499;
+const guideSet = { hue: { ...USUAL.hue }, hull: { ...USUAL.hull } };
+/* Takes over only values that make sense, so a broken saved setting cannot break the page. */
+function takeSettings(which, from) {
+  const out = { ...USUAL[which] }, limits1 = { times: [0.1, 10], thick: [1, 4], clear: [0, 100] };
+  for (const [k, usual] of Object.entries(out)) {
+    const v = from?.[k];
+    if (typeof usual === "boolean") { if (typeof v === "boolean") out[k] = v; } else if (typeof usual === "number") { const [lo, hi] = limits1[k] || [k === "n" ? 4 : 1, LONGEST]; if (Number.isFinite(v) && v >= lo && v <= hi) out[k] = k === "times" ? v : Math.round(v); }
+    else if (k === "kind" ? ["Hma", "Thma", "Ehma"].includes(v) : k === "bigFrame" ? KIT_FRAMES[v] : SOURCES[v]) out[k] = v;
+  }
+  guideSet[which] = out;
 }
+const sourceLine = (bars, id) => bars.map(SOURCES[id][1]);
+const hullLength = () => Math.max(4, Math.min(LONGEST, Math.floor(guideSet.hull.n * guideSet.hull.times)));
+/* Hull Suite: Hma, Thma or Ehma. */
+function hullLine(v, n = 55, kind = "Hma") {
+  const root = Math.round(Math.sqrt(n)), part = (k) => Math.max(1, Math.floor(k));
+  if (kind === "Thma") { const m = part(n / 2), a = weightedLine(v, part(m / 3)), b = weightedLine(v, part(m / 2)), c = weightedLine(v, m); return weightedLine(a.map((x, i) => 3 * x - b[i] - c[i]), m); }
+  const f = kind === "Ehma" ? emaLine : weightedLine, half = f(v, part(n / 2)), all = f(v, n);
+  return f(half.map((a, i) => 2 * a - all[i]), root);
+}
+/* The larger timeframe Hull is read from, or "" for the timeframe of the chart. */
+const hullFrame = (frame) => (guideSet.hull.big && KIT_FRAMES[guideSet.hull.bigFrame] > KIT_FRAMES[frame] ? guideSet.hull.bigFrame : "");
+/* Hull and the same line 2 candles earlier. On a larger timeframe, a candle only sees larger candles that had closed by then. */
+function hullPair(bars, s, frame) {
+  const o = guideSet.hull, make = (list) => hullLine(sourceLine(list, o.src), hullLength(), o.kind), large = frame ? hullFrame(frame) : "", enough = o.kind === "Ehma" ? hullLength() : 0;
+  if (!large) { const v = make(bars).map((x, i) => (i < enough ? NaN : x)); return [v, v.map((_, i) => (i < 2 ? NaN : v[i - 2]))]; }
+  const more = barsNow(s, large), v = more.length ? make(more).map((x, i) => (i < enough ? NaN : x)) : [], a = [], b = [];
+  let j = -1;
+  bars.forEach((x, i) => { const end = closeOf(frame, x[0]); while (j + 1 < more.length && closeOf(large, more[j + 1][0]) <= end) j++; const k = i === bars.length - 1 ? more.length - 1 : j; a.push(v[k] ?? NaN); b.push(v[k - 2] ?? NaN); });
+  return [a, b];
+}
+/* Hue: an average of the highs and one of the lows, with one of the close between them. */
+const hueBand = (bars) => { const o = guideSet.hue; return [emaLine(sourceLine(bars, o.s1), o.n1), emaLine(sourceLine(bars, o.s3), o.n3)]; };
+const hueOwn = () => guideSet.hue.s2 !== "close" || guideSet.hue.n2 !== 36; // Its middle line is no longer the EMA 36.
+/* What each indicator says on every candle: 1 up, -1 down, 0 neither. */
+function guideSides(bars, { close, m, s, l }, coin, frame) {
+  const [a, b] = hueBand(bars), [now, then] = hullPair(bars, coin, frame), side = (line) => close.map((c, i) => (c > line[i] ? 1 : -1));
+  return { heuristic: close.map((c, i) => (c > Math.max(a[i], b[i]) ? 1 : c < Math.min(a[i], b[i]) ? -1 : 0)), hull: now.map((v, i) => (Number.isNaN(v) || Number.isNaN(then[i]) ? 0 : v > then[i] ? 1 : -1)), ema36: side(m), ema13: side(s), ma200: side(l) };
+}
+const isUsual = (which) => { const looks = ["trend", "candles", "band", "thick", "clear", "bigFrame"]; return Object.entries(USUAL[which]).every(([k, v]) => looks.includes(k) || guideSet[which][k] === v); };
+/* The name with its length, once that was changed. */
+function guideName(id) {
+  if (id === "heuristic") return isUsual("hue") ? "Hue" : `Hue ${guideSet.hue.n1}/${guideSet.hue.n2}/${guideSet.hue.n3}`;
+  if (id !== "hull" || isUsual("hull")) return GUIDES[id][0];
+  const o = guideSet.hull; return `Hull ${hullLength()}${o.kind === "Hma" ? "" : ` ${o.kind}`}${o.big ? ` from ${frameName(o.bigFrame)}` : ""}`;
+}
+/* Candles needed before Hue and Hull are steady, and to see when they last turned. */
+const barsNeeded = () => Math.min(CHART_BARS, Math.max(KIT_BARS, ...(kit.on.includes("hull") ? [hullLength() + Math.ceil(Math.sqrt(hullLength())) + 60] : []), ...(kit.on.includes("heuristic") ? [Math.max(guideSet.hue.n1, guideSet.hue.n2, guideSet.hue.n3) + 60] : [])));
+const largeJobs = (frame, names, n) => (kit.on.includes("hull") && hullFrame(frame) ? names.map((s) => [hullFrame(frame), s, n]) : []);
+/* The candles of one chart, and those of the larger timeframe when Hull uses one. */
+const readChart = (frame, s) => readJobs([[frame, s, CHART_BARS], ...largeJobs(frame, [s], CHART_BARS)], undefined, true);
 /* The order of the short, middle and long average. */
 const TRENDS = [["up", "Uptrend", "var(--k1)"], ["rest", "Uptrend, resting", "var(--k2)"], ["side", "Sideways, weakening", "var(--k3)"], ["turn", "Sideways, turning up", "var(--k4)"], ["down", "Downtrend", "var(--k5)"]];
 const trendType = (s, m, l) => (s > m ? (m > l ? 0 : 3) : l > m ? 4 : s > l ? 1 : 2);
@@ -131,10 +177,14 @@ function coinKit(s, frame) {
   entry.sign = sign;
   return entry.made = { s, candle: bars[i][0], open, p: bars[i][3], bars, x: x[1], found, atr: x[1].atr[i], ema: x[1].m[i], rsi: x[1].rsi[i], move: bars[i][3] / bars[i - LOOK][3] - 1 };
 }
+/* Changes when the settings change, or when the larger candles of Hull have moved. */
+const guideKey = (s, frame) => { const large = hullFrame(frame), b = large ? barsNow(s, large) : []; return `${kit.setAt}|${b.length}|${b.at(-1)?.[3]}`; };
 /* What the chosen indicators say about a coin now, and since which candle. r comes from coinKit. */
 function guidesOf(r, frame) {
-  const sides = r.sides ||= guideSides(r.x), i = r.bars.length - 1, done = r.open ? i - 1 : i;
-  const since = (at) => { const now = at(i); if (!now || at(done) !== now) return { now, at: 0 }; let from = done; while (from > MA_LONG && at(from - 1) === now) from--; return { now, at: closeOf(frame, r.bars[from][0]), older: from === MA_LONG, last: from === done }; };
+  const key = guideKey(r.s, frame);
+  if (r.sidesKey !== key) { r.sidesKey = key; r.sides = guideSides(r.bars, r.x, r.s, frame); }
+  const { sides } = r, i = r.bars.length - 1, done = r.open ? i - 1 : i;
+  const since = (at) => { const now = at(i); if (!now || at(done) !== now) return { now, at: 0 }; let from = done; while (from > MA_LONG && at(from - 1) === now) from--; if (!sides.hull[from - 1] && kit.on.includes("hull") && from > MA_LONG) return { now, at: closeOf(frame, r.bars[from][0]), older: true, last: false }; return { now, at: closeOf(frame, r.bars[from][0]), older: from === MA_LONG, last: from === done }; };
   const each = kit.on.map((id) => [id, since((k) => sides[id][k])]), both = (k) => (kit.on.length && kit.on.every((id) => sides[id][k] === sides[kit.on[0]][k]) ? sides[kit.on[0]][k] : 0);
   return { each, all: since(both), up: each.filter(([, x]) => x.now > 0).length, down: each.filter(([, x]) => x.now < 0).length };
 }
@@ -225,29 +275,57 @@ function kitSeries(s, frame) {
   const x = kitLines(bars)[1], first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length; // The whole history of a young coin.
   const line = (v, need) => v.map((y, i) => [bars[i][0], y]).slice(Math.max(first, whole1 || need === MA_LONG ? need - 1 : 0));
   const on = (id) => kit.on.includes(id);
-  return [["price", x.close, 1, true], ["ema36", x.m, 36, on("ema36") || on("heuristic")], ["ema13", x.s, 13, on("ema13")], ["ma200", x.l, MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v, need)]).filter(([, v]) => v.length > 1);
+  return [["price", x.close, 1, true], ["ema36", x.m, 36, on("ema36") || (on("heuristic") && !hueOwn())], ["hue", on("heuristic") && hueOwn() ? emaLine(sourceLine(bars, guideSet.hue.s2), guideSet.hue.n2) : [], guideSet.hue.n2, on("heuristic") && hueOwn()], ["ema13", x.s, 13, on("ema13")], ["ma200", x.l, MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v, need)]).filter(([, v]) => v.length > 1);
 }
+const hullColor = (now, then) => (!guideSet.hull.trend ? "var(--k2)" : now > then ? "var(--pos)" : "var(--neg)");
 /* The shaded bands of Hue and Hull. */
 function kitBands(s, frame) {
-  const bars = barsNow(s, frame), close = bars.map((b) => b[3]), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
+  const bars = barsNow(s, frame), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
   const points = (a, b, need) => bars.map((x, i) => [x[0], a[i], b[i]]).slice(Math.max(first, whole1 ? need : 0)).filter((p) => !Number.isNaN(p[1]) && !Number.isNaN(p[2]));
-  if (kit.on.includes("heuristic")) out.push({ id: "heuristic", points: points(...heuristicBand(bars.map((b) => b[1]), bars.map((b) => b[2])), 39), color: () => "var(--ink-2)", fill: 0.22, edge: 0.6 });
-  if (kit.on.includes("hull")) { const v = hullLine(close); out.push({ id: "hull", points: points(v, v.map((_, i) => (i < 2 ? NaN : v[i - 2])), 0), color: (p) => (p[1] > p[2] ? "var(--pos)" : "var(--neg)"), fill: 0.38, edge: 0.8 }); }
+  if (kit.on.includes("heuristic")) out.push({ id: "heuristic", points: points(...hueBand(bars), Math.max(guideSet.hue.n1, guideSet.hue.n3)), color: () => "var(--ink-2)", fill: 0.22, edge: 0.6 });
+  if (kit.on.includes("hull")) { const o = guideSet.hull; out.push({ id: "hull", points: points(...hullPair(bars, s, frame), 0), color: (p) => hullColor(p[1], p[2]), fill: 1 - o.clear / 100, edge: 0.8, single: !o.band, thick: o.thick + 0.5 }); }
   return out;
 }
-const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--s2)"], ema13: ["EMA 13", "var(--s3)"], ma200: ["MA 200", "var(--ink-2)", true] };
+const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--s2)"], ema13: ["EMA 13", "var(--s3)"], ma200: ["MA 200", "var(--ink-2)", true], hue: ["Hue middle", "var(--k3)"] };
 function kitChart(s, frame) {
   const name = frameName(frame), candle = kit.look === "candles", lists = kitSeries(s, frame);
   const was = kit.chart;
   kit.chart = null;
   if (!lists) return h("p", { class: "empty" }, kit.data.get(`${frame}|${s}`) ? `${s} is too new for a ${name} chart.` : paused() ? whyNot("") : "Loading the chart…");
   const series = lists.map(([id, points]) => ({ name: LINE_LOOKS[id][0], color: LINE_LOOKS[id][1], points, dash: Boolean(LINE_LOOKS[id][2]) })), bands = () => kitBands(s, frame), hull = bands().find((b) => b.id === "hull")?.points.at(-1);
-  const rows = () => barsNow(s, frame).slice(-KIT_SHOWN).map((b) => [b[0], b[4], b[1], b[2], b[3]]);
+  const rows = () => {
+    const bars = barsNow(s, frame), tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null, skip = Math.max(0, bars.length - KIT_SHOWN);
+    return bars.slice(-KIT_SHOWN).map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][skip + i]) ? hullColor(tint[0][skip + i], tint[1][skip + i]) : null]);
+  };
   const box = chart(series, { fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, innerWidth < 900 ? 45 : 90) : 0, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  return chartPanel(`${s}, ${name}`, candle ? "Green candles closed higher than they opened, red ones lower. The last one is still moving. Drag to see older candles." : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && ["Hue band", "var(--ink-2)", "band"], hull && ["Hull, green when rising and red when falling", hull[1] > hull[2] ? "var(--pos)" : "var(--neg)", "band"]].filter(Boolean)), box,
-    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1).map(price)])));
+  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are green while Hull rises and red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--ink-2)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", green when rising and red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])));
+}
+/* The settings window of Hue or Hull. Nothing changes until Ok. */
+function guideDialog(which, opener) {
+  const name = which === "hue" ? "Hue" : "Hull", now = guideSet[which], sources = Object.entries(SOURCES).map(([k, [n]]) => [k, n]), ids = {};
+  const row = (label, key, el) => { ids[key] = el; el.id = `set-${key}`; return h("div", { class: el.type === "checkbox" ? "set-row check" : "set-row" }, h("label", { for: el.id }, label), el); };
+  const pick = (label, key, options) => row(label, key, h("select", {}, options.map(([k, n]) => h("option", { value: k }, n))));
+  const number = (label, key, min, max, step = 1) => row(label, key, h("input", { type: "number", inputmode: step < 1 ? "decimal" : "numeric", min, max, step, required: true }));
+  const tick = (label, key) => row(label, key, h("input", { type: "checkbox" }));
+  const fill = (o) => { for (const [k, el] of Object.entries(ids)) if (el.type === "checkbox") el.checked = o[k]; else el.value = o[k]; };
+  const rows = which === "hue" ? [["High line", "1"], ["Middle line", "2"], ["Low line", "3"]].flatMap(([n, k]) => [number(`${n}, length`, `n${k}`, 1, LONGEST), pick(`${n}, source`, `s${k}`, sources)])
+    : [pick("Source", "src", sources), pick("Hull variation", "kind", ["Hma", "Thma", "Ehma"].map((k) => [k, k])), number("Length (180 to 200 for support and resistance, 55 for swing entry)", "n", 4, LONGEST), number("Length multiplier", "times", 0.1, 10, 0.1), tick("Show Hull from a larger timeframe", "big"), pick("Larger timeframe", "bigFrame", Object.keys(KIT_FRAMES).slice(1).map((f) => [f, frameName(f)])),
+      tick("Color Hull by its trend", "trend"), tick("Color candles by the trend of Hull", "candles"), tick("Show as a band", "band"), number("Line thickness", "thick", 1, 4), number("Band transparency (%)", "clear", 0, 100)];
+  const warn = h("p", { class: "note", role: "alert", hidden: true });
+  const save = (e) => {
+    e.preventDefault();
+    const o = Object.fromEntries(Object.entries(ids).map(([k, el]) => [k, el.type === "checkbox" ? el.checked : el.type === "number" ? +el.value : el.value]));
+    if (which === "hull" && o.n * o.times > LONGEST) { warn.textContent = `Length times multiplier can be at most ${LONGEST}. It is ${Math.round(o.n * o.times)} now.`; warn.hidden = false; ids.n.focus(); return; }
+    takeSettings(which, o); kit.setAt++; keepKit(); box.close();
+    if (kit.open && kit.holder?.isConnected) kit.holder.replaceChildren(kitChart(kit.open, kit.chartFrame));
+    paintKit(true); paintGuideRows(); loadKit(); if (kit.open) loadOpen(kit.open, true);
+  };
+  const box = h("dialog", { class: "settings", "aria-labelledby": "set-title", onclose: () => { box.remove(); (opener?.isConnected ? opener : document.querySelector(`[data-guide="set-${which === "hue" ? "heuristic" : "hull"}"]`))?.focus({ preventScroll: true }); }, onclick: (e) => { if (e.target === box) box.close(); } },
+    h("form", { onsubmit: save }, h("h2", { id: "set-title" }, `${name} settings`), h("div", { class: "set-rows" }, rows), warn, h("div", { class: "set-end" }, h("button", { type: "button", onclick: () => fill(USUAL[which]) }, "Defaults"), h("span", {}, h("button", { type: "button", onclick: () => box.close() }, "Cancel"), h("button", { type: "submit", class: "main" }, "Ok")))));
+  fill(now); document.body.append(box); box.showModal();
 }
 /* Add or remove indicators. The same choice is used by the chart, the Indicators list and the Setups list. */
 function guidePicker() {
@@ -255,14 +333,16 @@ function guidePicker() {
     kit.on = Object.keys(GUIDES).filter((g) => on.includes(g)); keepKit();
     for (const b of document.querySelectorAll("[data-guide]")) paintGuide(b);
     if (kit.holder?.isConnected && kit.open) kit.holder.replaceChildren(kitChart(kit.open, kit.chartFrame));
-    paintKit(true); paintGuideRows();
+    paintKit(true); paintGuideRows(); loadKit(); if (kit.open) loadOpen(kit.open);
   };
   const toggle = (g) => h("button", { type: "button", "data-guide": g, onclick: () => put(g === "all" ? (kit.on.length === Object.keys(GUIDES).length ? [] : Object.keys(GUIDES)) : kit.on.includes(g) ? kit.on.filter((x) => x !== g) : [...kit.on, g]) });
-  const box = h("div", { class: "guides", role: "group", "aria-label": "Indicators" }, [...Object.keys(GUIDES), "all"].map(toggle));
+  const setup = ([id, which]) => h("button", { type: "button", "data-guide": `set-${id}`, onclick: (e) => guideDialog(which, e.currentTarget) });
+  const box = h("div", { class: "guides", role: "group", "aria-label": "Indicators" }, [...Object.keys(GUIDES), "all"].map(toggle), [["heuristic", "hue"], ["hull", "hull"]].map(setup));
   for (const b of box.children) paintGuide(b);
   return box;
 }
 function paintGuide(b) {
+  if (b.dataset.guide.startsWith("set-")) { const id = b.dataset.guide.slice(4); b.textContent = `${GUIDES[id][0]} settings`; b.hidden = !kit.on.includes(id); return; }
   const g = b.dataset.guide, full = kit.on.length === Object.keys(GUIDES).length, on = g === "all" ? false : kit.on.includes(g);
   b.textContent = g === "all" ? (full ? "Remove all" : "Add all") : `${on ? "✓" : "+"} ${GUIDES[g][0]}`;
   if (g !== "all") { b.setAttribute("aria-pressed", String(on)); b.setAttribute("aria-label", GUIDES[g][0]); }
@@ -273,7 +353,7 @@ function paintGuideRows() {
   if (!box || !box.isConnected) return;
   const r = coinKit(box.coin, frame), g = r && guidesOf(r, frame);
   box.replaceChildren(h("h3", {}, `Indicators on ${frameName(frame)}`), !kit.on.length ? h("p", { class: "muted" }, "None added. Add them above the chart.") : !r ? h("p", { class: "muted" }, `${box.coin} is too new for this on ${frameName(frame)}, or still loading.`) :
-    h("div", {}, kit.on.length > 1 && h("p", {}, h("strong", { class: g.all.now > 0 ? "up" : g.all.now < 0 ? "down" : "mixed" }, agreeWords(g)), g.all.now ? ` ${sinceText(g.all, frame, r)}` : ""), h("ul", { class: "lines checks" }, g.each.map(([id, x]) => h("li", {}, h("span", {}, h("strong", {}, GUIDES[id][0]), h("span", { class: "small muted" }, sinceText(x, frame, r) || "No side now")), h("span", { class: x.now > 0 ? "up" : x.now < 0 ? "down" : "mixed" }, sideText(id, x.now)))))));
+    h("div", {}, kit.on.length > 1 && h("p", {}, h("strong", { class: g.all.now > 0 ? "up" : g.all.now < 0 ? "down" : "mixed" }, agreeWords(g)), g.all.now ? ` ${sinceText(g.all, frame, r)}` : ""), h("ul", { class: "lines checks" }, g.each.map(([id, x]) => h("li", {}, h("span", {}, h("strong", {}, guideName(id)), h("span", { class: "small muted" }, sinceText(x, frame, r) || "No side now")), h("span", { class: x.now > 0 ? "up" : x.now < 0 ? "down" : "mixed" }, sideText(id, x.now)))))));
 }
 const sideText = (id, w) => { const t = GUIDES[id][w > 0 ? 1 : w < 0 ? 2 : 3]; return `${w > 0 ? "▲" : w < 0 ? "▼" : "◆"} ${t[0].toUpperCase()}${t.slice(1)}`; };
 const agreeWords = (g) => { const n = g.each.length; return g.all.now ? `${wayMark(g.all.now)} ${n === 1 ? (g.all.now > 0 ? "Up" : "Down") : `${n === 2 ? "Both" : `All ${n}`} ${g.all.now > 0 ? "up" : "down"}`}` : `◆ ${g.up} up, ${g.down} down${n - g.up - g.down ? `, ${n - g.up - g.down} neither` : ""}`; };
@@ -281,7 +361,7 @@ const agreeWords = (g) => { const n = g.each.length; return g.all.now ? `${wayMa
 function coinDetail(s, frame) {
   const r = coinKit(s, frame), name = frameName(frame);
   const holder = kit.holder = h("div", {}, kitChart(s, kit.chartFrame)), swing = coinSwing(s), redraw = () => holder.replaceChildren(kitChart(s, kit.chartFrame));
-  const frames = button(Object.keys(KIT_FRAMES).map((f) => [f, frameName(f)]), kit.chartFrame, async (f) => { kit.chartFrame = f; if (!framed()) { kit.own = f; keepKit(); } center(); redraw(); paintGuideRows(); await readKit(f, [s], KIT_BARS); if (kit.chartFrame === f && holder.isConnected) { redraw(); paintGuideRows(); } }, "Chart timeframe");
+  const frames = button(Object.keys(KIT_FRAMES).map((f) => [f, frameName(f)]), kit.chartFrame, async (f) => { kit.chartFrame = f; if (!framed()) { kit.own = f; keepKit(); } center(); redraw(); paintGuideRows(); await readChart(f, s); if (kit.chartFrame === f && holder.isConnected) { redraw(); paintGuideRows(); } }, "Chart timeframe");
   const times = kit.times = { s, frame, lines: [] }, timeOf = (f) => { const el = h("strong", { class: "small" }); times.lines.push([f.key, el]); return el; };
   setTimeout(paintTimes);
   const guides = kit.guideRows = h("section", { class: "guide-rows" });
@@ -322,7 +402,7 @@ function openCoin(s) {
 /* The chart, the 24-hour swing and the EMA 36 rows of the open coin need more candles than the list. */
 async function loadOpen(s, fresh = false) {
   const own = kit.chartFrame, here = () => kit.open === s && kit.root?.isConnected;
-  await Promise.all([readKit(own, [s], KIT_BARS), readKit("4h", [s], KIT_BARS)]);
+  await Promise.all([readChart(own, s), readKit("4h", [s], KIT_BARS)]);
   if (here() && (fresh || !kit.chart) && kit.chartFrame === own) { kit.detail = null; paintKit(true); center(); }
   await Promise.all(Object.keys(KIT_FRAMES).map((f) => readKit(f, [s], 99)));
   if (here()) { paintEmaRows(); paintGuideRows(); }
@@ -385,14 +465,14 @@ function guidesView() {
   e.top = h("div", {}); e.list = h("ul", { class: "list coins" });
   return [frameButtons(), h("p", { class: "small muted" }, "Tap to add or remove. The chart of each coin uses the same choice."), guidePicker(), e.top,
     h("div", { class: "coin-tools" }, button([["all", "All"], ["up", "All up"], ["down", "All down"], ["new", "New"]], kit.agree, (k) => { kit.agree = k; paintKit(true); }, "Which coins"), finder()), e.list,
-    h("details", {}, h("summary", {}, "What each indicator means"), h("dl", {}, [["Hue", "A band from the EMA 34 of the highs to the EMA 39 of the lows, with the EMA 36 in the middle. Up means the price is above the band, down means below it. Inside the band there is no side."],
-      ["Hull", "A fast average that follows the price closely (Hma 55). Up means it is higher than 2 candles ago, down means lower."], ["EMA 13, EMA 36 and MA 200", "Up means the price is above the average. EMA 13 is short, MA 200 is long."],
+    h("details", {}, h("summary", {}, "What each indicator means"), h("dl", {}, [["Hue", "A band from an average of the highs to an average of the lows, with an average of the close in the middle. The usual lengths are 34, 39 and 36. Up means the price is above the band, down means below it. Inside the band there is no side."],
+      ["Hull", "A fast average that follows the price closely. The usual length is 55. Up means it is higher than 2 candles ago, down means lower."], ["EMA 13, EMA 36 and MA 200", "Up means the price is above the average. EMA 13 is short, MA 200 is long."],
       ["Confirmed", "The time the candle closed when this side began."], ["Forming", "The candle is still open, so the side can still change."], ["New", "The chosen indicators started to agree on the last closed candle, or are doing so now."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 /* The past test of exactly this choice, if it was tested. */
 function guideTest(frame) {
-  const key = kit.on.length === 1 ? { heuristic: "heuristic", hull: "hull" }[kit.on[0]] : kit.on.length === 5 ? "all" : kit.on.join() === "heuristic,hull" ? "both" : "", t = key && app.setups?.indicators?.[frame]?.[key], name = frameName(frame);
-  if (!t) return `We have not tested this choice on ${name}, so there is no past result for it.`;
+  const key = kit.on.length === 1 ? { heuristic: "heuristic", hull: "hull" }[kit.on[0]] : kit.on.length === 5 ? "all" : kit.on.join() === "heuristic,hull" ? "both" : "", hull = kit.on.includes("hull"), long = hull && hullLength() === 200 && !guideSet.hull.big && guideSet.hull.kind === "Hma" && guideSet.hull.src === "close", fits = (!kit.on.includes("heuristic") || isUsual("hue")) && (!hull || long || isUsual("hull")), t = key && fits && app.setups?.indicators?.[frame]?.[key + (long ? "200" : "")], name = frameName(frame);
+  if (!t) return `We have not tested this choice${fits ? "" : " with your settings"} on ${name}, so there is no past result for it.`;
   const say = (w, k) => (w.avg === null ? `${k} had too few cases` : `${k} ${w.avg > 0 ? "made" : "lost"} ${pct(Math.abs(w.avg), 2).replace("+", "")} on average (${whole(w.won)} won)`), good = [t[1].proven && "long", t[-1].proven && "short"].filter(Boolean);
   return `Past test on ${name}, ${app.setups.look} candles after a new side, after fees: ${say(t[1], "longs")} and ${say(t[-1], "shorts")}. ${good.length ? `Only ${good.join(" and ")} clearly made money.` : "Neither clearly made money, so use this to confirm a trade, not to start one."}`;
 }
@@ -403,10 +483,10 @@ function paintGuides(force) {
   const all = rows.map((r) => ({ s: r.s, r, g: guidesOf(r, frame) })), fresh = ({ g }) => Boolean(g.all.now && (!g.all.at || g.all.last)), up = all.filter((x) => x.g.all.now > 0).length, down = all.filter((x) => x.g.all.now < 0).length;
   const list = all.filter((x) => ({ all: true, up: x.g.all.now > 0, down: x.g.all.now < 0, new: fresh(x) })[kit.agree] && sought(x.s)), rank = (x) => (x.g.all.now ? (x.g.all.at || Date.now() / 1000) : 0);
   list.sort((a, b) => rank(b) - rank(a) || Math.abs(b.g.up - b.g.down) - Math.abs(a.g.up - a.g.down) || Math.abs(b.r.move) - Math.abs(a.r.move));
-  const text = (x) => (x.g.all.now ? sinceText(x.g.all, frame, x.r) : ""), key = ["guides", frame, kit.on, kit.agree, kit.query, kit.open, kit.limit, kit.waiting > 0, rows.length, up, down, list.length, list.slice(0, kit.limit).map((x) => x.s + x.g.each.map(([, y]) => y.now) + text(x))].join();
+  const text = (x) => (x.g.all.now ? sinceText(x.g.all, frame, x.r) : ""), key = ["guides", frame, kit.on, kit.agree, kit.setAt, kit.query, kit.open, kit.limit, kit.waiting > 0, rows.length, up, down, list.length, list.slice(0, kit.limit).map((x) => x.s + x.g.each.map(([, y]) => y.now) + text(x))].join();
   if (!force && key === kit.key) return;
   kit.key = key;
-  const names = kit.on.map((id) => GUIDES[id][0]), said = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
+  const names = kit.on.map(guideName), said = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${said} on ${name}`), h("p", {}, h("strong", { class: "up" }, `▲ ${up} up`), "  ", h("strong", { class: "down" }, `▼ ${down} down`), `  ${rows.length - up - down} ${names.length > 1 ? "do not agree" : "no side"}`), h("p", { class: "small muted" }, guideTest(frame))));
   putList(e.list, list, (x) => coinItem(x.s, frame, "guides", nameCell(x.s, x.r.p),
     h("span", { class: "guide-marks" }, x.g.each.map(([id, y]) => h("span", { class: "small" }, h("span", { class: y.now > 0 ? "up" : y.now < 0 ? "down" : "mixed" }, y.now > 0 ? "▲" : y.now < 0 ? "▼" : "◆"), ` ${GUIDES[id][0]}`))),
@@ -593,7 +673,7 @@ function moveKit() {
   if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v));
 }
 async function loadKit() {
-  const view = kit.view, sign = [view, kit.frame, feed.run, feed.top].join();
+  const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
   const run = ++kit.run, here = () => run === kit.run && kit.root?.isConnected;
@@ -601,7 +681,7 @@ async function loadKit() {
   try {
     try { await openFeed(); } catch { if (here()) { kit.problem = whyNot(`Could not load the coins of ${feedName()}. It will try again by itself.`, gateOf()); paintKit(true); setTimeout(() => { if (here() && !document.hidden) loadKit(); }, 10000); } return; }
     if (!here()) return;
-    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, KIT_BARS]), slow = names.length > 200 ? 2500 : 700;
+    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, false, here);
     if (!here()) return;

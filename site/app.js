@@ -292,8 +292,8 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
         bands && bands().flatMap((b) => bandShapes(b, x, y, t0, t1)),
-        candles && candles().filter((c) => c[0] >= t0 - size && c[0] <= t1 + size).map(([t, o, top, low, c]) => { // Green closed higher than it opened, red lower.
-          const color = c >= o ? "var(--pos)" : "var(--neg)", w = Math.max(1, (x(t0 + size) - x(t0)) * 0.7);
+        candles && candles().filter((c) => c[0] >= t0 - size && c[0] <= t1 + size).map(([t, o, top, low, c, tint]) => { // Green closed higher than it opened, red lower.
+          const color = tint || (c >= o ? "var(--pos)" : "var(--neg)"), w = Math.max(1, (x(t0 + size) - x(t0)) * 0.7);
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
         }),
         series.filter((s) => !candles || s !== series[0]).map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.dash ? 2 : large ? 3 : 2.5, "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
@@ -339,7 +339,8 @@ function bandShapes(b, x, y, t0, t1) {
     const color = b.color(pts[i]), run = [pts[i - 1]];
     while (i < pts.length && b.color(pts[i]) === color) run.push(pts[i++]);
     const side = (k) => run.map((p) => `${x(p[0]).toFixed(1)},${y(p[k]).toFixed(1)}`), top = side(1), low = side(2);
-    out.push(h("path", { d: `M${top.join("L")}L${low.reverse().join("L")}Z`, fill: color, "fill-opacity": b.fill }), ...[top, low].map((l) => h("path", { d: `M${l.join("L")}`, fill: "none", stroke: color, "stroke-opacity": b.edge, "stroke-width": 1.5 })));
+    if (!b.single) out.push(h("path", { d: `M${top.join("L")}L${low.reverse().join("L")}Z`, fill: color, "fill-opacity": b.fill }));
+    out.push(...(b.single ? [top] : [top, low]).map((l) => h("path", { d: `M${l.join("L")}`, fill: "none", stroke: color, "stroke-opacity": b.edge, "stroke-width": b.thick || 1.5 })));
   }
   return out;
 }

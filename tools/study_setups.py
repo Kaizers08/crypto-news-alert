@@ -20,7 +20,7 @@ from tracker.util import ROOT, day, load, save
 FRAMES = {"15m": (900, 8000), "1h": (3600, 8000), "4h": (14400, 8000), "1d": (86400, 2000)}
 FOLD = {"30m": ("15m", 2), "45m": ("15m", 3), "2h": ("1h", 2), "3h": ("1h", 3)}  # Made from smaller candles. 1m, 3m, 5m, 1W and 1M are not tested.
 SETUPS = ["bounce", "momentum", "pullback", "reversal", "divergence", "sweep"]
-GUIDES = ["heuristic", "hull", "both", "all"]  # The Indicators view: a new side of one, of the two together, and of all five.
+GUIDES = ["heuristic", "hull", "both", "all", "hull200", "both200", "all200"]  # The Indicators view: a new side of one, of the two together, and of all five. 200: with the longer Hull.
 START, FEE, PASS = 200, 0.002, 3.0  # Many setups are tested at once, so a result needs to be clearer than usual.
 
 
@@ -108,6 +108,10 @@ def hull(v, n=55):
     return wma([2 * a - b for a, b in zip(wma(v, n // 2), wma(v, n))], int(math.sqrt(n) + 0.5))
 
 
+def rising(h):
+    return [0 if i < 2 or h[i - 2] != h[i - 2] else 1 if h[i] > h[i - 2] else -1 for i in range(len(h))]
+
+
 def guides(bars):
     """What each indicator says on every candle: 1 up, -1 down, 0 neither. The same as guideSides in site/tools.js."""
     high, low, close = ([b[k] for b in bars] for k in range(3))
@@ -115,7 +119,7 @@ def guides(bars):
     side = lambda line: [1 if c > m else -1 for c, m in zip(close, line)]
     return {
         "heuristic": [1 if c > max(a, b) else -1 if c < min(a, b) else 0 for c, a, b in zip(close, top, bottom)],
-        "hull": [0 if i < 2 or h[i - 2] != h[i - 2] else 1 if h[i] > h[i - 2] else -1 for i in range(len(h))],
+        "hull": rising(h),
         "ema36": side(ema(close, 36)), "ema13": side(ema(close, 13)), "ma200": side(sma(close, 200))}
 
 
@@ -200,6 +204,8 @@ def one(job):
             continue
         both, g = lines(bars), guides(bars)
         says = {"heuristic": g["heuristic"], "hull": g["hull"], "both": together([g["heuristic"], g["hull"]]), "all": together(g.values())}
+        g["hull"] = rising(hull([b[2] for b in bars], 200))
+        says.update({"hull200": g["hull"], "both200": together([g["heuristic"], g["hull"]]), "all200": together(g.values())})
         for i in range(START, len(bars) - LOOK):
             if rows[i + LOOK][0] - rows[i][0] != LOOK * step:
                 continue  # Trading was paused.
@@ -209,7 +215,7 @@ def one(job):
             total[1] += move
             for way in (1, -1):
                 found.extend((name, way, t, move) for name in setups(both[way], i))
-            turns.extend((name, v[i], t, move) for name, v in says.items() if v[i] and v[i] != v[i - 1])  # Only the candle where it starts.
+            turns.extend((name, v[i], t, move) for name, v in says.items() if v[i] and v[i] != v[i - 1] and (i > START + 20 or not name.endswith("200")))  # Only the candle where it starts.
     out = [{}, {}]
     for part, names, cases in ((out[0], SETUPS, found), (out[1], GUIDES, turns)):
         for name in names:
