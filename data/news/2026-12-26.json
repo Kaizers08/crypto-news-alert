@@ -1098,5 +1098,65 @@
    "origin": "Al Jazeera"
   },
   "story": "92ec11514b0c"
+ },
+ {
+  "id": "21a7f9b24a1c",
+  "title": "Government versus Hezbollah: Can Lebanon’s political system change?",
+  "summary": "The Lebanese political system could once again be in a period of transition, analysts say.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/government-versus-hezbollah-can-lebanons-political-system-change?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798265351,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "21a7f9b24a1c"
+ },
+ {
+  "id": "5f5400330da9",
+  "title": "17 people killed in landslides and floods in Ecuador",
+  "summary": "At least 17 people have been killed in northern Ecuador amid a national emergency over El Nino.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/17-people-killed-in-landslides-and-floods-in-ecuador?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798265634,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ce042711b8d0"
+ },
+ {
+  "id": "904d51db51ed",
+  "title": "War and inflation define uncertain future prospects for Iranians",
+  "summary": "Job losses, energy crises, and food shortages amplify hardships for Iranians caught in a cycle of economic instability.",
+  "link": "https://www.aljazeera.com/news-analysis/2026/12/26/war-and-inflation-define-uncertain-future-prospects-for-iranians?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798266405,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "904d51db51ed"
  }
 ]
