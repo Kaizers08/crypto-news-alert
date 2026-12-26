@@ -1892,5 +1892,65 @@
    "origin": "Decrypt"
   },
   "story": "97a1d923ddc7"
+ },
+ {
+  "id": "f11740f7b339",
+  "title": "South Sudanese refugee honoured as ‘Poet of the Year’ in Kenya",
+  "summary": "A South Sudanese poet living in one of the world’s largest refugee camps has been recognised as ‘Poet of the Year'.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-sudanese-refugee-honoured-as-poet-of-the-year-in-kenya?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798297460,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f11740f7b339"
+ },
+ {
+  "id": "b6e894e07802",
+  "title": "Jerusalem Daily: Israeli officer tells class to shoot Palestinian children",
+  "summary": "An Israeli reservist is filmed telling trainees they must be willing to shoot Palestinian children as young as four.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/jerusalem-daily-israeli-officer-tells-class-to-shoot-palestinian-children?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798297529,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6355cc46d112"
+ },
+ {
+  "id": "b94b1dba9cd4",
+  "title": "‘Should I retire to become a babysitting grandma?’ was our most popular retirement question this year",
+  "summary": "One woman’s daughter asked her to leave her job to take on a caregiving role for a future grandchild.",
+  "link": "https://www.marketwatch.com/story/should-i-retire-to-become-a-babysitting-grandma-was-our-most-popular-retirement-question-this-year-40f5587e?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798297800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "b94b1dba9cd4"
  }
 ]
