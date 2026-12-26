@@ -133,7 +133,7 @@ function newsRow(e) {
 function newsPanel(first) {
   const list = bigNews(), s = app.bigNews?.study;
   if (!app.bigNews) return null;
-  return [h("h2", { class: first ? "first" : "" }, "Big news ahead"), list.length ? h("ul", { class: "lines" }, list.slice(0, 4).map(newsRow)) : h("p", { class: "muted" }, "Nothing big is scheduled in the next weeks."),
+  return [h("h2", { class: first ? "first" : "" }, "Big news ahead"), list.length ? h("ul", { class: "lines" }, list.slice(0, 3).map(newsRow)) : h("p", { class: "muted" }, "Nothing big is scheduled in the next weeks."), h("p", {}, h("a", { href: "#/calendar" }, "Open the calendar")),
     s?.kinds && h("details", {}, h("summary", {}, "How hard does it move crypto?"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["News", "BTC", "ETH", "SOL", "Back to normal"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, Object.values(s.kinds).map((k) => h("tr", {}, h("td", {}, k.name), ["BTC", "ETH", "SOL"].map((c) => h("td", {}, `${share1(k.coins[c].move)}, ${k.coins[c].times.toFixed(1)}x`)), h("td", {}, `after ${k.calm / 60} hr`)))))),
       h("p", { class: "small muted" }, `The usual distance between the highest and lowest price in the hour after the news, and how many times bigger that is than the same hour on other weekdays. From ${Object.values(s.kinds).map((k) => `${k.n} ${k.name}`).join(", ")} releases since ${s.since}. It does not say up or down, and a surprise can move the price for much longer.`))];
 }
@@ -452,7 +452,7 @@ function board() {
   const moves = app.radar.rows.filter((r) => r.direction).length, [a, b] = ["BTC", "ETH"].map((s) => app.corr.symbols.indexOf(s)), link = app.corr.grid[a]?.[b], o = app.track.overall;
   const n = newsNow();
   paintNewsBar();
-  const says = { today: n ? (n.inside ? "No trade now" : `News ${hourOf(n.e.time)}`) : up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
+  const says = { today: n ? (n.inside ? "No trade now" : `News ${hourOf(n.e.time)}`) : up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", calendar: ((e) => (e ? `${effectOf(e) ? NEWS_IS[e.kind][0] : "News"} ${/^To/.test(dayOf(e.time)) ? dayOf(e.time).toLowerCase() : when(e.time, { month: "short", day: "numeric" })}` : "No big news"))(bigNews().find((e) => e.crypto)), radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
     spaghetti: "Strong vs weak", dominance: app.dominance ? `${(latestShare().v * 100).toFixed(1)}%` : "Dominance", tools: `${Object.keys(SETUPS).length} setups`, record: o.n ? `${Math.round(o.rate * 100)}% right` : `${app.track.open} running` };
   for (const a of document.querySelectorAll("nav a")) { const s = a.querySelector(".read"); if (s.textContent !== says[a.dataset.tab]) s.textContent = says[a.dataset.tab]; }
 }
@@ -467,7 +467,7 @@ new ResizeObserver(() => slide(true)).observe(document.querySelector("nav"));
 setInterval(() => { if (!document.hidden) board(); }, 5000);
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  const pages = { "": today, calendar, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   board(); slide(!top);
   let body;
@@ -504,7 +504,7 @@ setInterval(async () => {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
     app = next;
-    if (/^#\/(spaghetti|dominance|tools)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    if (/^#\/(spaghetti|dominance|tools|calendar)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
     else await render();
   } catch { /* Offline: the page already shows how old it is. */ }
 }, 120000);

@@ -29,6 +29,8 @@ May alert lang kung kumpirmado ang balita (opisyal o dalawang magkahiwalay na so
 
 Lalabas lang ang porsiyento ng confidence kapag may 50 nang natapos na magkakatulad na hula.
 
+**Calendar:** sariling page na may buwan at ang araw na pinili mo, oras-oras: CPI, jobs report, Fed (opisyal na petsa hanggang 2027), monthly options expiry, funding, pagsara ng daily candle at pagbukas ng US stock market. Sinukat sa BTC mula 2023: 2 beses ang galaw sa pagbukas ng US market, at halos karaniwan lang (1.07 beses) sa options expiry. Lumalabas lang ang ibang balita, gaya ng PPI at PCE, sa mismong linggo nila. Kailangang idagdag ang mga holiday ng US market sa 2028 (`site/calendar.js`).
+
 **Malaking balita (CPI, jobs report, Fed):** nasa Today ang petsa, oras at kung gaano nito ginagalaw ang crypto. Kapag wala nang 24 oras, may babala sa itaas ng bawat page, at nagiging "No trade time now" ito mula 30 minuto bago ang balita hanggang humupa ang galaw (1 oras sa CPI at jobs report, 4 na oras sa Fed). Dalawa ang alert sa phone: isa sa loob ng 24 oras bago nito (8 AM hanggang 10 PM lang) at isa sa huling 75 minuto. Hiwalay ito sa 8 alerts bawat araw. Ang mga petsa hanggang 2027 ay galing sa BLS at Federal Reserve (`tools/study_news.py`). Idagdag doon ang 2028 at patakbuhin ang `python -m tools.study_news`.
 
 **Radar:** nagsasabi ng UP o DOWN batay sa kung ano ang mas madalas nangyari pagkatapos ng magkakatulad na galaw (mga 11 buwan ng presyo). Maliit lang ang lamang, kaya marami pa ring mali at walang alerts mula rito. Ulitin ang pagsukat gamit ang `python tools/study_radar.py`.
