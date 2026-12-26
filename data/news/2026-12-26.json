@@ -1318,5 +1318,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f5acfa6b25a4"
+ },
+ {
+  "id": "d3dceb6b63ff",
+  "title": "Sudan says Ethiopian ‘aggression’ through RSF is a ‘declaration of war’",
+  "summary": "Sudan's foreign minister calls for immediate international intervention to prevent further escalation.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/sudan-says-ethiopian-aggression-through-rsf-is-a-declaration-of?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798271715,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d3dceb6b63ff"
  }
 ]
