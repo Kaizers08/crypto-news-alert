@@ -408,10 +408,29 @@ async function get(url) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
+/* The menu is a small board: under each page's name is what that page says now. */
+function board() {
+  if (!app) return;
+  const plans = Object.values(app.plans || {}), up = plans.filter((p) => p.direction > 0).length, down = plans.filter((p) => p.direction < 0).length;
+  const moves = app.radar.rows.filter((r) => r.direction).length, [a, b] = ["BTC", "ETH"].map((s) => app.corr.symbols.indexOf(s)), link = app.corr.grid[a]?.[b], o = app.track.overall;
+  const says = { today: up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
+    spaghetti: "Strong vs weak", dominance: app.dominance ? `${(latestShare().v * 100).toFixed(1)}%` : "Dominance", tools: `${Object.keys(SETUPS).length} setups`, record: o.n ? `${Math.round(o.rate * 100)}% right` : `${app.track.open} running` };
+  for (const a of document.querySelectorAll("nav a")) { const s = a.querySelector(".read"); if (s.textContent !== says[a.dataset.tab]) s.textContent = says[a.dataset.tab]; }
+}
+/* Moves the lit tab behind the page that is open. It only slides after a click, never while the page loads. */
+function slide(still) {
+  const on = document.querySelector("nav a[aria-current]"), slab = document.querySelector(".slab");
+  if (!on) return;
+  slab.classList.toggle("still", Boolean(still));
+  slab.style.setProperty("--x", `${on.offsetLeft}px`); slab.style.setProperty("--w", `${on.offsetWidth}px`);
+}
+new ResizeObserver(() => slide(true)).observe(document.querySelector("nav"));
+setInterval(() => { if (!document.hidden) board(); }, 5000);
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
   const pages = { "": today, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  board(); slide(!top);
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
   if (id !== drawn) return;

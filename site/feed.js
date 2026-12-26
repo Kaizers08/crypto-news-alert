@@ -130,7 +130,9 @@ function dropdown(options, current, pick, label) {
 }
 /* The same look for a choice of several things at once. */
 function dropPanel(label, chosen, ...parts) {
-  return h("div", { class: "pick" }, h("span", { class: "small muted", "aria-hidden": "true" }, label), h("details", { class: "drop" }, h("summary", {}, h("span", { class: "sr" }, `${label}: `), chosen), h("div", { class: "drop-body" }, parts)));
+  return h("div", { class: "pick" }, h("span", { class: "small muted", "aria-hidden": "true" }, label), h("details", { class: "drop", ontoggle: (e) => { // Near the right edge it opens to the left.
+    const b = e.currentTarget.querySelector(".drop-body"); b.classList.remove("flip"); if (e.currentTarget.open && b.getBoundingClientRect().right > document.documentElement.clientWidth) b.classList.add("flip");
+  } }, h("summary", {}, h("span", { class: "sr" }, `${label}: `), chosen), h("div", { class: "drop-body" }, parts)));
 }
 const closeDrops = (but) => { for (const d of document.querySelectorAll("details.drop[open]")) if (!but || !d.contains(but)) d.open = false; };
 document.addEventListener("pointerdown", (e) => { if (!e.target.closest?.("dialog")) closeDrops(e.target); });
