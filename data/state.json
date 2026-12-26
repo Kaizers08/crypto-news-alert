@@ -20167,7 +20167,6 @@
    "rest": [
     "AAPLX",
     "ACS",
-    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -20289,7 +20288,6 @@
     "TRIA",
     "TSLAX",
     "USAT",
-    "USDG",
     "USDTB",
     "USDY",
     "VELO",
@@ -20307,8 +20305,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798216588,
-   "source": "own",
+   "at": 1798264548,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000CAT",
@@ -20688,7 +20686,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798242787
+   "tried": 1798264548
   }
  },
  "dominance": {
