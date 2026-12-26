@@ -30,11 +30,12 @@ function resume() {
   if (dom.root?.isConnected) paintDominance();
   if (sp.root?.isConnected) start();
 }
+/* rush "front": the coins that make the chart appear. They may use half as much again as the usual share, which is still under the limit of Binance. */
 async function room(g, units, rush) {
   for (;;) {
     const now = Date.now();
     g.spent = g.spent.filter(([t]) => now - t < g.span);
-    if (rush || g.spent.reduce((t, [, u]) => t + u, 0) + units <= g.budget) return g.spent.push([now, units]);
+    if (rush === true || g.spent.reduce((t, [, u]) => t + u, 0) + units <= g.budget * (rush ? 1.5 : 1)) return g.spent.push([now, units]);
     await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }
@@ -242,7 +243,7 @@ let starts = 0;
 async function start() {
   const mine = ++starts;
   try {
-    const rows = await get(`${REST}/ticker/24hr?type=MINI`);
+    const rows = await get(`${REST}/ticker/24hr?type=MINI`, "front");
     for (const r of rows) {
       if (!r.symbol.endsWith("USDT")) continue;
       const s = r.symbol.slice(0, -4);
@@ -267,15 +268,18 @@ async function series() {
   const good = (d) => d && (!turn || d.tick === tick0) && Date.now() - d.at < Math.max(step, 300) * 1000, key = (s) => `${span}|${s}`;
   const show = () => { if (run !== sp.run || !sp.root || !sp.root.isConnected) return; sp.data = new Map([...want].filter((s) => (turn ? sp.saved.get(key(s))?.tick === tick0 : sp.saved.has(key(s)))).map((s) => [s, sp.saved.get(key(s))])); sp.sorted = sp.drawn = 0; paint(); };
   const queue = [...want].filter((s) => !good(sp.saved.get(key(s))));
-  let failed = 0, last = Date.now();
+  /* The coins with the most trading come first. The lines appear with those, and the rest join while you look. */
+  const total = queue.length, enough = turn ? 100 : 10, begun = () => total - queue.length >= enough;
+  let failed = 0, last = 0;
   sp.waiting = queue.length;
-  if (!turn || !queue.length) show(); // Half-loaded categories would show wrong lines, so those wait.
+  if (!turn || !queue.length) show();
   else if (sp.tag !== tag) { sp.data = new Map(); sp.rows = []; sp.drawn = sp.sorted = 0; paint(); }
   sp.tag = tag;
-  await Promise.all(Array.from({ length: turn ? 16 : 8 }, async () => {
+  await Promise.all(Array.from({ length: 16 }, async () => {
     for (let s; run === sp.run && (s = queue.shift());) {
+      const first = total - queue.length <= 100;
       try {
-        const rows = await get(`${REST}/klines?symbol=${encodeURIComponent(s)}USDT&interval=${interval}&limit=${n}&startTime=${from * 1000}`), points = [];
+        const rows = await get(`${REST}/klines?symbol=${encodeURIComponent(s)}USDT&interval=${interval}&limit=${n}&startTime=${from * 1000}`, first ? "front" : false), points = [];
         let base = +rows[0][1];
         for (const r of rows) {
           const open = r[0] / 1000;
@@ -286,7 +290,7 @@ async function series() {
         sp.saved.set(key(s), { at: Date.now(), tick: tick0, flow: rows.filter((r) => r[0] / 1000 >= today).map((r) => [+r[7], +r[10]]), base, points, closes: [+rows[0][1], ...rows.slice(0, -1).map((r) => +r[4])], whole: rows[0][0] / 1000 < from + step });
       } catch { failed++; }
       sp.waiting = queue.length;
-      if (!turn && Date.now() - last > 1500) { last = Date.now(); show(); }
+      if (queue.length && begun() && Date.now() - last > (total > 60 ? 2000 : 400)) { last = Date.now(); show(); }
     }
   }));
   if (run !== sp.run) return;
@@ -402,9 +406,16 @@ function spaghetti() {
   sp.big = false;
   show(sp.mode);
   showTable(sp.table);
+  if (live.full) setTimeout(() => { if (sp.root?.isConnected) series(); }); // What is already here shows at once. New prices follow.
   start();
   return sp.root;
 }
+/* Reads the coins of the chart ahead, once another page has settled, so the chart is ready when it is opened. */
+function readAhead() {
+  if (live.full || document.hidden || paused() || navigator.connection?.saveData || sp.root?.isConnected || rotating()) return;
+  start();
+}
+setTimeout(readAhead, 3500);
 setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected && Date.now() - sp.loaded > 300000 && !sp.waiting) start(); }, 30000);
 
 async function pick(s, stay) {
@@ -448,7 +459,7 @@ function paint() {
     const every = tradable(), own = inCat(sp.cat), name = catName(sp.cat);
     const scores = new Map([...e.chips].map(([id, b]) => { const mine = inCat(id), list = every.filter(([s]) => mine(s)), v = middle(list); b.disabled = !list.length; b.lastChild.replaceChildren(v === null ? "" : change(v)); return [id, list.length > 4 ? v : null]; }));
     const ranked = cats().map((c) => [c.name, scores.get(c.id)]).filter((x) => x[1] !== null).sort((a, b) => b[1] - a[1]);
-    e.catLine.textContent = rotating() ? (rows.length ? rotation(rows) : "") : ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
+    e.catLine.textContent = rotating() ? (sp.waiting ? "The lines still move a little while the rest of the coins load." : rows.length ? rotation(rows) : "") : ranked.length > 1 ? `Strongest category: ${ranked[0][0]} ${pct(ranked[0][1])}. Weakest: ${ranked.at(-1)[0]} ${pct(ranked.at(-1)[1])}. Last 24 hours.` : "";
     e.title.textContent = `${name}${home() ? "" : ` on ${marketName()}`}, last 24 hours`;
     marketNote();
     const q = sp.query.trim().toUpperCase(), all = every.filter(([s]) => own(s)), fresh = [...live.coins].filter(([s, c]) => c.fresh && c.q > 0 && !app.live.exclude.includes(s));
@@ -506,7 +517,7 @@ async function opens(win) {
 }
 async function warm() {
   const place = `${market.ex}|${market.kind}`, win = heat.win, key = `${place}|${win}`, week = `${place}|7d`, old = (k, ms) => !heat.from.has(k) || Date.now() - heat.from.get(k).at > ms;
-  if (heat.busy === key || !live.full || !(old(key, 180000) || old(week, 3600000)) || Date.now() < (heat.again || 0)) return;
+  if (heat.busy === key || !live.full || sp.waiting /* The chart goes first. */ || !(old(key, 180000) || old(week, 3600000)) || Date.now() < (heat.again || 0)) return;
   heat.busy = key;
   try {
     const [now, usual] = await Promise.all([old(key, 180000) ? opens(win) : null, win !== "7d" && old(week, 3600000) ? opens("7d") : null]);

@@ -403,8 +403,8 @@ async function asset(sym) {
   return out;
 }
 
-async function get(url) {
-  const r = url.startsWith(REST) ? await ask(gate, url, unitsOf(url)) : await fetch(url, { cache: "no-cache" });
+async function get(url, rush) {
+  const r = url.startsWith(REST) ? await ask(gate, url, unitsOf(url), rush) : await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
