@@ -328,7 +328,7 @@ function spaghetti() {
   const choose = (k) => {
     if (k !== sp.cat) { sp.cat = k; sp.picked = null; sp.view = sp.range = null; sp.limit = 30; }
     for (const [id, b] of e.chips) b.setAttribute("aria-pressed", String(id === k));
-    e.catButton.replaceChildren(h("span", { class: "long" }, "Category: "), `${catName(k)} ▾`);
+    e.catButton.replaceChildren(h("span", { class: "long" }, "Category: "), catName(k));
   };
   e.choose = choose;
   const open = (on) => { e.cats.hidden = !on; e.catButton.setAttribute("aria-expanded", String(on));
@@ -376,21 +376,21 @@ function spaghetti() {
   /* A phone keeps the less used buttons behind Options, so the chart starts higher. */
   const options = h("button", { type: "button", class: "options", "aria-expanded": "false", onclick: () => { const on = e.stage.classList.toggle("options-open"); options.setAttribute("aria-expanded", String(on)); center(); redraw(); } }, "Options");
   e.show = show;
-  e.sizes = button(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Coins in the chart");
+  e.sizes = dropdown(SIZES, sp.size, (k) => { sp.size = k; series(); }, "Lines");
   if (!LINE_SETS().some(([k]) => k === sp.set)) sp.set = "all";
-  e.sets = button(LINE_SETS(), sp.set, (k) => { sp.set = k; sp.picked = null; sp.view = sp.range = null; heat.drawn = 0; series(); }, "Categories in the chart");
+  e.sets = dropdown(LINE_SETS(), sp.set, (k) => { sp.set = k; sp.picked = null; sp.view = sp.range = null; heat.drawn = 0; series(); }, "Lines");
   const r = app.radar.rising;
   sp.root = h("div", {}, h("h1", {}, "Spaghetti Chart"), e.status, e.problem, e.summary, e.catLine,
     e.stage = h("div", { class: "stage" }, h("div", { class: "toolbar" }, h("div", { class: "pair" }, h("div", { class: "chips seg", role: "group", "aria-label": "What the lines are" }, modes.map(([, b]) => b)), e.catButton),
       h("div", { class: "pair" }, where, h("div", { class: "chips seg", role: "group", "aria-label": "Type of market" }, kinds.map(([, b]) => b)), options),
-      button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
-      h("div", { class: "extra" }, e.sizes, e.sets, button(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Line colors")),
-      h("div", { class: "chips", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
+      h("div", { class: "chips tools", role: "group", "aria-label": "View" }, tool("+", () => zoom(0.7), "Zoom in"), tool("−", () => zoom(1.4), "Zoom out"), tool("Reset", reset),
         e.tableButton = h("button", { type: "button", onclick: () => showTable(!sp.table) }, "Table"), e.full = tool("Full screen", () => fullScreen(e.stage, e.full, (on) => {
           /* Full screen starts with the chart alone. The table comes back afterwards. */
           if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
           sp.big = on; redraw();
-        })))),
+        }))),
+      button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
+      h("div", { class: "extra" }, e.sizes, e.sets, dropdown(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Colors"))),
       e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box, e.wait = h("p", { class: "wait", role: "status" }, "Loading the chart…")), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, head), e.body)))), e.note, e.detail, e.heat = heatmap(), e.market,
     h("details", {}, h("summary", {}, "What do the words and numbers mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Category rotation", `Each line is one category: the average of all its coins together, without the most extreme tenth on each side, so one wild coin does not bend it. When one line climbs while others fall, traders may be moving between them.`], ["Buyers", "How far buying is ahead of selling on Binance spot in this view, counting trades that took the offered price. Above 0% means more buying."], ["Volume", "How much the category's share of all trading changed in the last quarter of this view, compared with the rest of it."], ["Heatmap", "One box is one category. Green rose and red fell since the start of the chosen time, and stronger color means a bigger move. A category's number is the average of all its coins, without the top and bottom tenth. Tap a box for its coins. The volume number compares trading with the usual pace of the last 7 days. In the coin list, a bold outline means at least 3 times the usual volume: somebody is trading much more than normal, but nobody can see who."], ["Moving into, out of", "Into: the line is above the average, buyers lead and its share of trading is growing. Out of: the line is below the average and sellers lead. It describes what already happened and is not a forecast."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
       ["RSI", "Speed of recent moves, from 0 to 100, over 14 candles. Above 70 is often called overbought, below 30 oversold. Neither one means the price must turn."], ["β", "Beta. 1.5 means it usually moves 1.5 times as much as the average, in both directions."], ["Bars beside the chart", "How many coins are at each level."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)]))),

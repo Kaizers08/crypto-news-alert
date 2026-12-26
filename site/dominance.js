@@ -303,9 +303,7 @@ function dominance() {
     if (open) tradingView(); else e.tv.replaceChildren();
   } }, "Show BTC.D chart from TradingView"), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), scan: h("div", { class: "trio scan" }), verdict: h("section", { class: "panel confluence" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
   dom.drawn = dom.shown = ""; dom.box = null;
-  const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
-  pickers.classList.add("frames");
-  for (const b of pickers.children) b.addEventListener("click", center);
+  const pickers = h("div", { class: "picks frame-bar" }, framePicker(Object.keys(FRAMES).filter((f) => f !== "day"), () => dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }));
   dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, h("h2", {}, "Confluence on the main timeframes"), e.scan, h("h2", {}, "What is moving"), e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
     e.charts, e.tvButton, e.tv, e.days,
     h("details", {}, h("summary", {}, "Past test results"), e.tested),

@@ -7,7 +7,7 @@
   const show = () => {
     const theme = saved === "light" || saved === "dark" ? saved : start;
     root.dataset.theme = theme;
-    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0b1118" : "#f5f7f9";
+    document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#141517" : "#f1f2f3";
     const button = document.getElementById("theme");
     if (button) { button.title = theme === "dark" ? "Light mode" : "Dark mode"; button.setAttribute("aria-label", button.title); }
   };

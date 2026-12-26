@@ -105,7 +105,7 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 
 Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.
 
-- **Timeframe:** nasa itaas. Sumusunod dito ang buong page.
+- **Timeframe:** nasa itaas, at kasama mo habang nag-i-scroll. Buttons ang mga naka-★, at nasa dropdown ang 13 lahat. Pareho ang ★ dito at sa Tools. Sumusunod dito ang buong page.
 - **Malaking sagot:** kung tumataas, bumababa o hindi gumagalaw ang altcoins ngayon, at kung alin ang mas malakas, Bitcoin o altcoins. Live ito at hindi hula.
 - **Green na nagbi-blink:** ang row ng cheat sheet na nangyayari at tumatama ngayon. **Dilaw:** nangyayari, pero hindi tumatama ang altcoins. **CLOSEST NOW:** pinakamalapit na row, pero halos hindi gumagalaw ang BTC.D.
 - **BTC.D chart:** galing mismo sa TradingView. Pindutin ang "Show BTC.D chart from TradingView" para lumabas. Hindi nababasa ng app ang numero nito, kaya Binance at CoinGecko ang gamit sa kuwenta.
