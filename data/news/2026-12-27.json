@@ -615,5 +615,30 @@
    "origin": "Al Jazeera"
   },
   "story": "728052d70eca"
+ },
+ {
+  "id": "4d129d150bff",
+  "title": "Hezbollah's top military commander targeted in air strike, Israel says",
+  "summary": "It marks the most significant Israeli attack on Hezbollah since Gadi Eisenkot became prime minister earlier this month.",
+  "link": "https://www.bbc.co.uk/news/articles/cw5yy4l24873o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798321090,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "4d129d150bff"
  }
 ]
