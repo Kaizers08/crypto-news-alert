@@ -12,10 +12,10 @@ const SETUPS = {
   divergence: ["RSI divergence", "The price made a lower low while the RSI made a higher low, so the selling is getting weaker.", "The price made a higher high while the RSI made a lower high, so the buying is getting weaker."],
   sweep: ["Sweep", "The price went below an earlier low and closed back above it. Stop losses below that low were probably hit.", "The price went above an earlier high and closed back below it. Stop losses above that high were probably hit."],
 };
-/* The indicators that can be added to the chart and counted together. Heuristic and Hull Suite use the settings of the TradingView scripts. */
+/* The indicators that can be added to the chart and counted together. Hue and Hull use the settings of the TradingView scripts. */
 const GUIDES = {
-  heuristic: ["Heuristic", "above the band", "below the band", "inside the band"],
-  hull: ["Hull Suite", "rising", "falling", "flat"],
+  heuristic: ["Hue", "above the band", "below the band", "inside the band"],
+  hull: ["Hull", "rising", "falling", "flat"],
   ema36: ["EMA 36", "price above it", "price below it", ""],
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
@@ -63,7 +63,7 @@ function weightedLine(v, n) {
 }
 /* Hull Suite by InSilico: Hma, close, 55. The band is between this line and the same line 2 candles earlier. */
 function hullLine(close, n = 55) { const half = weightedLine(close, Math.floor(n / 2)), all = weightedLine(close, n); return weightedLine(half.map((a, i) => 2 * a - all[i]), Math.round(Math.sqrt(n))); }
-/* Heuristic: EMA 34 of the highs and EMA 39 of the lows, with the EMA 36 of the close between them. */
+/* Hue: EMA 34 of the highs and EMA 39 of the lows, with the EMA 36 of the close between them. */
 const heuristicBand = (high, low) => [emaLine(high, 34), emaLine(low, 39)];
 /* What each indicator says on every candle: 1 up, -1 down, 0 neither. */
 function guideSides({ high, low, close, m, s, l }) {
@@ -227,7 +227,7 @@ function kitSeries(s, frame) {
   const on = (id) => kit.on.includes(id);
   return [["price", x.close, 1, true], ["ema36", x.m, 36, on("ema36") || on("heuristic")], ["ema13", x.s, 13, on("ema13")], ["ma200", x.l, MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v, need)]).filter(([, v]) => v.length > 1);
 }
-/* The shaded bands of Heuristic and Hull Suite. */
+/* The shaded bands of Hue and Hull. */
 function kitBands(s, frame) {
   const bars = barsNow(s, frame), close = bars.map((b) => b[3]), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
   const points = (a, b, need) => bars.map((x, i) => [x[0], a[i], b[i]]).slice(Math.max(first, whole1 ? need : 0)).filter((p) => !Number.isNaN(p[1]) && !Number.isNaN(p[2]));
@@ -246,7 +246,7 @@ function kitChart(s, frame) {
   const box = chart(series, { fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, innerWidth < 900 ? 45 : 90) : 0, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  return chartPanel(`${s}, ${name}`, candle ? "Green candles closed higher than they opened, red ones lower. The last one is still moving. Drag to see older candles." : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && ["Heuristic band", "var(--ink-2)", "band"], hull && ["Hull Suite, green when rising and red when falling", hull[1] > hull[2] ? "var(--pos)" : "var(--neg)", "band"]].filter(Boolean)), box,
+  return chartPanel(`${s}, ${name}`, candle ? "Green candles closed higher than they opened, red ones lower. The last one is still moving. Drag to see older candles." : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && ["Hue band", "var(--ink-2)", "band"], hull && ["Hull, green when rising and red when falling", hull[1] > hull[2] ? "var(--pos)" : "var(--neg)", "band"]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1).map(price)])));
 }
 /* Add or remove indicators. The same choice is used by the chart, the Indicators list and the Setups list. */
@@ -385,8 +385,8 @@ function guidesView() {
   e.top = h("div", {}); e.list = h("ul", { class: "list coins" });
   return [frameButtons(), h("p", { class: "small muted" }, "Tap to add or remove. The chart of each coin uses the same choice."), guidePicker(), e.top,
     h("div", { class: "coin-tools" }, button([["all", "All"], ["up", "All up"], ["down", "All down"], ["new", "New"]], kit.agree, (k) => { kit.agree = k; paintKit(true); }, "Which coins"), finder()), e.list,
-    h("details", {}, h("summary", {}, "What each indicator means"), h("dl", {}, [["Heuristic", "A band from the EMA 34 of the highs to the EMA 39 of the lows, with the EMA 36 in the middle. Up means the price is above the band, down means below it. Inside the band there is no side."],
-      ["Hull Suite", "A fast average that follows the price closely (Hma 55). Up means it is higher than 2 candles ago, down means lower."], ["EMA 13, EMA 36 and MA 200", "Up means the price is above the average. EMA 13 is short, MA 200 is long."],
+    h("details", {}, h("summary", {}, "What each indicator means"), h("dl", {}, [["Hue", "A band from the EMA 34 of the highs to the EMA 39 of the lows, with the EMA 36 in the middle. Up means the price is above the band, down means below it. Inside the band there is no side."],
+      ["Hull", "A fast average that follows the price closely (Hma 55). Up means it is higher than 2 candles ago, down means lower."], ["EMA 13, EMA 36 and MA 200", "Up means the price is above the average. EMA 13 is short, MA 200 is long."],
       ["Confirmed", "The time the candle closed when this side began."], ["Forming", "The candle is still open, so the side can still change."], ["New", "The chosen indicators started to agree on the last closed candle, or are doing so now."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 /* The past test of exactly this choice, if it was tested. */
