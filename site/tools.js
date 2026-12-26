@@ -62,7 +62,7 @@ function weightedLine(v, n) {
   return v.map((x, i) => { if (Number.isNaN(x)) return NaN; count++; heavy += Math.min(count, n) * x - (count > n ? total : 0); total += x - (count > n ? v[i - n] : 0); return count >= n ? heavy / ((n * (n + 1)) / 2) : NaN; });
 }
 /* The settings of Hue and Hull. The usual ones are those of the TradingView scripts. */
-const USUAL = { hue: { s1: "high", n1: 34, s2: "close", n2: 36, s3: "low", n3: 39 }, hull: { src: "close", kind: "Hma", n: 55, times: 1, big: false, bigFrame: "4h", trend: true, candles: false, band: true, thick: 1, clear: 40 } };
+const USUAL = { hue: { s1: "high", n1: 34, s2: "close", n2: 36, s3: "low", n3: 39, thick: 1, clear: 88 }, hull: { src: "close", kind: "Hma", n: 55, times: 1, big: false, bigFrame: "4h", trend: true, candles: false, band: true, thick: 1, clear: 40 } };
 const SOURCES = { open: ["Open", (b) => b[4]], high: ["High", (b) => b[1]], low: ["Low", (b) => b[2]], close: ["Close", (b) => b[3]], hl2: ["HL2", (b) => (b[1] + b[2]) / 2], hlc3: ["HLC3", (b) => (b[1] + b[2] + b[3]) / 3], ohlc4: ["OHLC4", (b) => (b[1] + b[2] + b[3] + b[4]) / 4] };
 const LONGEST = 400, CHART_BARS = 499;
 const guideSet = { hue: { ...USUAL.hue }, hull: { ...USUAL.hull } };
@@ -282,17 +282,17 @@ const hullColor = (now, then) => (!guideSet.hull.trend ? "var(--k2)" : now > the
 function kitBands(s, frame) {
   const bars = barsNow(s, frame), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
   const points = (a, b, need) => bars.map((x, i) => [x[0], a[i], b[i]]).slice(Math.max(first, whole1 ? need : 0)).filter((p) => !Number.isNaN(p[1]) && !Number.isNaN(p[2]));
-  if (kit.on.includes("heuristic")) out.push({ id: "heuristic", points: points(...hueBand(bars), Math.max(guideSet.hue.n1, guideSet.hue.n3)), color: () => "var(--ink-2)", fill: 0.22, edge: 0.6 });
+  if (kit.on.includes("heuristic")) out.push({ id: "heuristic", points: points(...hueBand(bars), Math.max(guideSet.hue.n1, guideSet.hue.n3)), color: () => "var(--hue)", fill: 1 - guideSet.hue.clear / 100, edge: 0.35, thick: guideSet.hue.thick });
   if (kit.on.includes("hull")) { const o = guideSet.hull; out.push({ id: "hull", points: points(...hullPair(bars, s, frame), 0), color: (p) => hullColor(p[1], p[2]), fill: 1 - o.clear / 100, edge: 0.8, single: !o.band, thick: o.thick + 0.5 }); }
   return out;
 }
-const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--s2)"], ema13: ["EMA 13", "var(--s3)"], ma200: ["MA 200", "var(--ink-2)", true], hue: ["Hue middle", "var(--k3)"] };
+const LINE_LOOKS = { price: ["Price", "var(--s1)"], ema36: ["EMA 36", "var(--hue-mid)"], ema13: ["EMA 13", "var(--s3)"], ma200: ["MA 200", "var(--ink-2)", true], hue: ["Hue middle", "var(--hue)"] };
 function kitChart(s, frame) {
   const name = frameName(frame), candle = kit.look === "candles", lists = kitSeries(s, frame);
   const was = kit.chart;
   kit.chart = null;
   if (!lists) return h("p", { class: "empty" }, kit.data.get(`${frame}|${s}`) ? `${s} is too new for a ${name} chart.` : paused() ? whyNot("") : "Loading the chart…");
-  const series = lists.map(([id, points]) => ({ name: LINE_LOOKS[id][0], color: LINE_LOOKS[id][1], points, dash: Boolean(LINE_LOOKS[id][2]) })), bands = () => kitBands(s, frame), hull = bands().find((b) => b.id === "hull")?.points.at(-1);
+  const series = lists.map(([id, points]) => ({ name: LINE_LOOKS[id][0], color: LINE_LOOKS[id][1], points, dash: Boolean(LINE_LOOKS[id][2]), width: id === "price" ? 0 : id === "hue" || (id === "ema36" && kit.on.includes("heuristic")) ? guideSet.hue.thick + 0.5 : 1.5 })), bands = () => kitBands(s, frame), hull = bands().find((b) => b.id === "hull")?.points.at(-1);
   const rows = () => {
     const bars = barsNow(s, frame), tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null, skip = Math.max(0, bars.length - KIT_SHOWN);
     return bars.slice(-KIT_SHOWN).map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][skip + i]) ? hullColor(tint[0][skip + i], tint[1][skip + i]) : null]);
@@ -300,7 +300,7 @@ function kitChart(s, frame) {
   const box = chart(series, { fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, innerWidth < 900 ? 45 : 90) : 0, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--ink-2)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])));
 }
 /* The settings window of Hue or Hull. Nothing changes until Ok. */
@@ -311,7 +311,7 @@ function guideDialog(which, opener) {
   const number = (label, key, min, max, step = 1) => row(label, key, h("input", { type: "number", inputmode: step < 1 ? "decimal" : "numeric", min, max, step, required: true }));
   const tick = (label, key) => row(label, key, h("input", { type: "checkbox" }));
   const fill = (o) => { for (const [k, el] of Object.entries(ids)) if (el.type === "checkbox") el.checked = o[k]; else el.value = o[k]; };
-  const rows = which === "hue" ? [["High line", "1"], ["Middle line", "2"], ["Low line", "3"]].flatMap(([n, k]) => [number(`${n}, length`, `n${k}`, 1, LONGEST), pick(`${n}, source`, `s${k}`, sources)])
+  const rows = which === "hue" ? [["High line", "1"], ["Middle line", "2"], ["Low line", "3"]].flatMap(([n, k]) => [number(`${n}, length`, `n${k}`, 1, LONGEST), pick(`${n}, source`, `s${k}`, sources)]).concat([number("Line thickness", "thick", 1, 4), number("Band transparency (%)", "clear", 0, 100)])
     : [pick("Source", "src", sources), pick("Hull variation", "kind", ["Hma", "Thma", "Ehma"].map((k) => [k, k])), number("Length (180 to 200 for support and resistance, 55 for swing entry)", "n", 4, LONGEST), number("Length multiplier", "times", 0.1, 10, 0.1), tick("Show Hull from a larger timeframe", "big"), pick("Larger timeframe", "bigFrame", Object.keys(KIT_FRAMES).slice(1).map((f) => [f, frameName(f)])),
       tick("Color Hull by its trend", "trend"), tick("Color candles by the trend of Hull", "candles"), tick("Show as a band", "band"), number("Line thickness", "thick", 1, 4), number("Band transparency (%)", "clear", 0, 100)];
   const warn = h("p", { class: "note", role: "alert", hidden: true });
