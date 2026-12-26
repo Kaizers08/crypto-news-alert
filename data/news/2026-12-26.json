@@ -1380,5 +1380,25 @@
    "origin": "Al Jazeera"
   },
   "story": "b038c47954c0"
+ },
+ {
+  "id": "e1c7815be54d",
+  "title": "Chad says 56 soldiers killed in Boko Haram attack",
+  "summary": "The army says 200 Boko Haram fighters also killed during attack on soldiers on patrol.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/chad-says-56-soldiers-killed-in-boko-haram-attack?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798276108,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fb21c022ad6b"
  }
 ]
