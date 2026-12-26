@@ -20,6 +20,7 @@ from tracker.util import ROOT, day, load, save
 FRAMES = {"15m": (900, 8000), "1h": (3600, 8000), "4h": (14400, 8000), "1d": (86400, 2000)}
 FOLD = {"30m": ("15m", 2), "45m": ("15m", 3), "2h": ("1h", 2), "3h": ("1h", 3)}  # Made from smaller candles. 1m, 3m, 5m, 1W and 1M are not tested.
 SETUPS = ["bounce", "momentum", "pullback", "reversal", "divergence", "sweep"]
+GUIDES = ["heuristic", "hull", "both", "all"]  # The Indicators view: a new side of one, of the two together, and of all five.
 START, FEE, PASS = 200, 0.002, 3.0  # Many setups are tested at once, so a result needs to be clearer than usual.
 
 
@@ -86,6 +87,41 @@ def setups(x, i):
             break
         floor = min(floor, low[j])
     return out
+
+
+def wma(v, n):
+    """Weighted average where the newest value counts n times. nan until there are n values."""
+    out, total, heavy, count = [], 0.0, 0.0, 0
+    for i, x in enumerate(v):
+        if x != x:
+            out.append(math.nan)
+            continue
+        count += 1
+        heavy += min(count, n) * x - (total if count > n else 0)
+        total += x - (v[i - n] if count > n else 0)
+        out.append(heavy / (n * (n + 1) / 2) if count >= n else math.nan)
+    return out
+
+
+def hull(v, n=55):
+    """Hull Suite by InSilico with its usual settings: Hma, close, 55."""
+    return wma([2 * a - b for a, b in zip(wma(v, n // 2), wma(v, n))], int(math.sqrt(n) + 0.5))
+
+
+def guides(bars):
+    """What each indicator says on every candle: 1 up, -1 down, 0 neither. The same as guideSides in site/tools.js."""
+    high, low, close = ([b[k] for b in bars] for k in range(3))
+    top, bottom, h = ema(high, 34), ema(low, 39), hull(close)
+    side = lambda line: [1 if c > m else -1 for c, m in zip(close, line)]
+    return {
+        "heuristic": [1 if c > max(a, b) else -1 if c < min(a, b) else 0 for c, a, b in zip(close, top, bottom)],
+        "hull": [0 if i < 2 or h[i - 2] != h[i - 2] else 1 if h[i] > h[i - 2] else -1 for i in range(len(h))],
+        "ema36": side(ema(close, 36)), "ema13": side(ema(close, 13)), "ma200": side(sma(close, 200))}
+
+
+def together(sides):
+    """1 or -1 where all of them say the same, otherwise 0."""
+    return [a[0] if len(set(a)) == 1 else 0 for a in zip(*sides)]
 
 
 def candles(sym, interval, count, end):
@@ -156,13 +192,14 @@ def one(job):
     if many > 1:
         data = {s: fold(rows, step, many) for s, rows in data.items()}
         step *= many
-    after, found = {}, []
+    after, found, turns = {}, [], []
     for s, rows in data.items():
         rows = rows[-count:]
         bars = [b for _, b in rows]
         if len(bars) < START + LOOK + 1:
             continue
-        both = lines(bars)
+        both, g = lines(bars), guides(bars)
+        says = {"heuristic": g["heuristic"], "hull": g["hull"], "both": together([g["heuristic"], g["hull"]]), "all": together(g.values())}
         for i in range(START, len(bars) - LOOK):
             if rows[i + LOOK][0] - rows[i][0] != LOOK * step:
                 continue  # Trading was paused.
@@ -172,11 +209,13 @@ def one(job):
             total[1] += move
             for way in (1, -1):
                 found.extend((name, way, t, move) for name in setups(both[way], i))
-    out = {}
-    for name in SETUPS:
-        for way in (1, -1):
-            mine = [(t, way * move, way * (move - after[t][1] / after[t][0])) for n, w, t, move in found if n == name and w == way and after[t][0] >= 10]
-            out.setdefault(name, {})[way] = result(mine, step)
+            turns.extend((name, v[i], t, move) for name, v in says.items() if v[i] and v[i] != v[i - 1])  # Only the candle where it starts.
+    out = [{}, {}]
+    for part, names, cases in ((out[0], SETUPS, found), (out[1], GUIDES, turns)):
+        for name in names:
+            for way in (1, -1):
+                mine = [(t, way * move, way * (move - after[t][1] / after[t][0])) for n, w, t, move in cases if n == name and w == way and after[t][0] >= 10]
+                part.setdefault(name, {})[way] = result(mine, step)
     return frame, out
 
 
@@ -251,11 +290,12 @@ def main():
                 save(kept(f, end), dict(zip(names, pool.map(lambda s: candles(s, f, FRAMES[f][1], end), names))), compact=True)
     with ProcessPoolExecutor(6) as pool:
         ranges, same, frames = pool.submit(spread, end), pool.submit(aligned, end), pool.map(one, [(f, end) for f in ("15m", "30m", "45m", "1h", "2h", "3h", "4h", "1d")])
-        out = {"made": day(time.time()), "look": LOOK, "fee": FEE, "coins": len(load(kept("1d", end), {})), "frames": dict(frames), "aligned": same.result(), "range": ranges.result(), "index": index(end)}
+        frames = dict(frames)
+        out = {"made": day(time.time()), "look": LOOK, "fee": FEE, "coins": len(load(kept("1d", end), {})), "frames": {f: a for f, (a, _) in frames.items()}, "indicators": {f: b for f, (_, b) in frames.items()}, "aligned": same.result(), "range": ranges.result(), "index": index(end)}
     save(ROOT / "setups_stats.json", out)
     for f, r in out["frames"].items():
         print(f)
-        for name, sides in r.items():
+        for name, sides in {**r, **out["indicators"][f]}.items():
             for way, x in sides.items():
                 print(f"  {name:>10} {'long ' if way == 1 else 'short'} n {x['n']:>6} won {x['won'] or 0:.1%} after fees {x['avg'] or 0:+.2%} t {x['t']:>6} | vs coins {x['gap'] or 0:+.2%} t {x['t_gap']:>6}{'  PROVEN' if x['proven'] else ''}{'  BETTER' if x['better'] else ''}")
     print(out["aligned"])

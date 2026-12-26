@@ -244,9 +244,10 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
   h("span", { class: "small muted" }, `${app.labels[p.event] || "AI only"} · ${when(p.created)}`), h("span", { class: "r small" }, p.result ? change(p.result.move) : `Due ${when(p.due)}`)))));
 
 /* Line chart on one shared axis. series: [{name, color, points:[[t, v]], dash}]. It redraws itself at any size.
-   candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first. */
+   candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first.
+   bands gives [{ points: [[t, one edge, other edge], ...], color, fill, edge }], shaded areas behind the candles. */
 let charts = 0;
-function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, step: size = 0, recent = 0, label }) {
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, step: size = 0, recent = 0, label }) {
   const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
@@ -266,6 +267,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     else {
       const seen = series.flatMap((s) => [...s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => p[1]), level(s.points, t0), level(s.points, t1)]);
       if (candles) for (const c of candles()) if (c[0] >= t0 && c[0] <= t1) seen.push(c[2], c[3]);
+      if (bands) for (const b of bands()) for (const [t, a, z] of b.points) if (t >= t0 && t <= t1) seen.push(a, z);
       lo = Math.min(...seen); hi = Math.max(...seen);
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;
     }
@@ -275,7 +277,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 1e6 ? 0 : v);
     const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 115)) || (t1 - t0 > 94608000 ? 31536000 * Math.ceil((t1 - t0) / 31536000 / ((X1 - L) / 85)) : 7776000), zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
     for (let t = Math.ceil((t0 - zone) / every) * every + zone; t <= t1; t += every) if (x(t) > 22 && x(t) < X1 - 20) times.push(t);
-    const path = (pts) => curve(pts.map((p) => [x(p[0]), y(p[1])])), solid = series.filter((s) => !s.dash), fill = solid.length === 1 && !zero;
+    const path = (pts) => curve(pts.map((p) => [x(p[0]), y(p[1])])), solid = series.filter((s) => !s.dash), fill = solid.length === 1 && !zero && !candles && !bands;
     /* The latest value of each line, in its color, on the scale. */
     const ends = solid.map((s) => ({ color: s.color, v: s.points.at(-1)[1], y: Math.min(H - B - 9, Math.max(T + 9, y(s.points.at(-1)[1]))) })).sort((a, b) => a.y - b.y);
     if (ends.length === 2 && ends[1].y - ends[0].y < 20) { const mid = Math.min(H - B - 19, Math.max(T + 19, (ends[0].y + ends[1].y) / 2)); ends[0].y = mid - 10; ends[1].y = mid + 10; }
@@ -289,6 +291,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, t1 - t0 > 34560000 ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" }))]),
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
+        bands && bands().flatMap((b) => bandShapes(b, x, y, t0, t1)),
         candles && candles().filter((c) => c[0] >= t0 - size && c[0] <= t1 + size).map(([t, o, top, low, c]) => { // Green closed higher than it opened, red lower.
           const color = c >= o ? "var(--pos)" : "var(--neg)", w = Math.max(1, (x(t0 + size) - x(t0)) * 0.7);
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
@@ -316,7 +319,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
   const again = () => { if (!frame) frame = requestAnimationFrame(draw); };
   const show = (t0, t1) => { const w = Math.max((last - first) / 40, t1 - t0), end = Math.max(first + w, Math.min(last, t1)); view = w >= (last - first) * 0.995 ? null : [end - w, end]; again(); };
   const c = box.control = {
-    get scale() { return scale; }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = manual = null; again(); }, draw: again,
+    get scale() { return scale; }, get zoomed() { return [view, manual]; }, set zoomed(z) { [view, manual] = z; again(); }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = manual = null; again(); }, draw: again,
     /* The newest price becomes the last point of the line. */
     live(v) { const p = [Date.now() / 1000, v], end = view && view[1] >= last - 1; if (following) main.pop(); following = true; main.push(p); last = p[0]; if (end) view = [last - (view[1] - view[0]), last]; again(); },
     /* New points for every line. The zoom stays, and moves along when it shows the newest price. */
@@ -328,6 +331,17 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
   gestures(box, svg, c);
   new ResizeObserver(again).observe(box);
   return box;
+}
+/* Neighbouring pieces of a band with the same color become one shape. color: (point) => css color. */
+function bandShapes(b, x, y, t0, t1) {
+  const from = Math.max(0, b.points.findIndex((p) => p[0] >= t0) - 1), last = b.points.findIndex((p) => p[0] > t1), pts = b.points.slice(from, last < 0 ? undefined : last + 1), out = [];
+  for (let i = 1; i < pts.length;) {
+    const color = b.color(pts[i]), run = [pts[i - 1]];
+    while (i < pts.length && b.color(pts[i]) === color) run.push(pts[i++]);
+    const side = (k) => run.map((p) => `${x(p[0]).toFixed(1)},${y(p[k]).toFixed(1)}`), top = side(1), low = side(2);
+    out.push(h("path", { d: `M${top.join("L")}L${low.reverse().join("L")}Z`, fill: color, "fill-opacity": b.fill }), ...[top, low].map((l) => h("path", { d: `M${l.join("L")}`, fill: "none", stroke: color, "stroke-opacity": b.edge, "stroke-width": 1.5 })));
+  }
+  return out;
 }
 /* A chart with its title and its own zoom and full screen buttons. */
 function chartPanel(title, about, lines, box, table) {

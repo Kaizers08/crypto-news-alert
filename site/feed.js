@@ -4,7 +4,7 @@
 const USDT_END = /^(.+?)[-_]?USDT$/;
 /* rush is read at the moment of the call. */
 async function getFrom(g, url, units = 1, rush = feed.rush) { const r = await ask(g, url, units, rush); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-const limits = { futures: newGate("futuresPause", 1700, 60000), okx: newGate("okxPause", 30, 2000, "OKX"), bybit: newGate("bybitPause", 250, 5000, "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "Bitget"), gate: newGate("gatePause", 140, 10000, "Gate") };
+const limits = { futures: newGate("futuresPause", 1100, 60000) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "OKX"), bybit: newGate("bybitPause", 250, 5000, "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "Bitget"), gate: newGate("gatePause", 140, 10000, "Gate") };
 const table1 = (o) => (f) => o[f];
 const listRow = (id, s, p, q) => ({ id, s, p: +p, q: +q || 0 });
 /* BTC-USDT-270326 and BTCUSDT_270326 are contracts that end on 26 March 2027. */
@@ -50,6 +50,9 @@ const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "per
 try { const [ex, kind, top] = (localStorage.getItem("toolsMarket") || "").split("|"); if (PLATFORMS[ex]?.kinds.includes(kind)) Object.assign(feed, { ex, kind }); if (top === "100") feed.top = top; } catch { /* Starts on Binance perpetual. */ }
 const feedName = () => `${PLATFORMS[feed.ex].name} ${{ perp: "perpetual", futures: "futures", spot: "spot" }[feed.kind]}`;
 const byVolume = (rows) => new Map([...rows].sort((a, b) => b.q - a.q).map((r) => [r.s, r]));
+const sourceOf = (src, kind) => `${PLATFORMS[src].name} ${{ perp: "futures", futures: "futures", spot: "spot" }[kind]}`;
+/* One lost request is common on a phone, so it is tried once more right away. */
+async function twice(read) { try { return await read(); } catch { await new Promise((done) => setTimeout(done, 1500)); return read(); } }
 /* Reads the coin list of the chosen platform. A new listing appears here within 10 minutes. */
 function openFeed() {
   if (feed.opening) return feed.opening;
@@ -57,14 +60,20 @@ function openFeed() {
   const run = feed.run, { ex, kind } = feed, own = PLATFORMS[ex], skip = new Set(app.live.exclude);
   const job = (async () => {
     let rows = null, src = ex, srcKind = kind, missing = [], note = "";
-    if (own.list) try { rows = await own.list(kind); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
+    if (own.list) try { rows = await twice(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
+    if (!rows && ex === "binance" && kind === "perp") {
+      const all = app.live.markets?.find((x) => x.id === ex)?.perp || [];
+      rows = await PLATFORMS.binance.list("spot"); srcKind = "spot"; missing = all.filter((s) => !rows.some((r) => bare(r.s)[0] === bare(s)[0])).sort();
+      note = "Binance futures did not answer, so the coins, prices and candles here come from Binance spot. The app will try futures again in 2 minutes.";
+    }
     if (!rows && ex !== "binance") {
-      [rows, missing] = await throughBinance(ex, kind); src = "binance"; srcKind = "perp";
-      note = own.list ? `${own.name} did not answer. Many company and phone networks block it. These are the coins ${own.name} lists, but the prices and candles come from Binance futures.` : `${own.name} does not let websites read its data. These are the coins it lists, but the prices and candles come from Binance futures.`;
+      [rows, missing, srcKind] = await throughBinance(ex, kind); src = "binance";
+      note = own.list ? `${own.name} did not answer. Many company and phone networks block it. These are the coins ${own.name} lists, but the prices and candles come from ${sourceOf(src, srcKind)}.` : `${own.name} does not let websites read its data. These are the coins it lists, but the prices and candles come from ${sourceOf(src, srcKind)}.`;
     }
     if (run !== feed.run) return;
     if (!rows) throw new Error("no list");
-    Object.assign(feed, { src, srcKind, missing, note, at: Date.now(), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
+    if (feed.at && (src !== feed.src || srcKind !== feed.srcKind)) { feed.run++; feed.prices = new Map(); kit.data = new Map(); } // Candles of two sources are never mixed.
+    Object.assign(feed, { src, srcKind, missing, note, at: Date.now() - (srcKind !== kind && ex === "binance" ? 480000 : 0), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
     for (const r of feed.list.values()) feed.prices.set(r.s, r.p);
     feed.priced = Date.now();
   })().finally(() => { if (feed.opening === job) feed.opening = null; });
@@ -72,15 +81,17 @@ function openFeed() {
 }
 /* Coins with the same name can be different coins, so the price has to agree within 10%. */
 async function throughBinance(ex, kind) {
-  const here = await PLATFORMS.binance.list("perp"), by = new Map(), put = (k, r, p) => by.set(k, [...(by.get(k) || []), [r, p]]);
+  let kindHere = "perp", here = null;
+  try { here = await twice(() => PLATFORMS.binance.list("perp")); } catch { here = await PLATFORMS.binance.list("spot"); kindHere = "spot"; }
+  const by = new Map(), put = (k, r, p) => by.set(k, [...(by.get(k) || []), [r, p]]);
   for (const r of here) { const [coin, size] = bare(r.s); put(coin, r, r.p / size); if (size > 1) put(r.s, r, r.p); }
   const m = (app.live.markets || []).find((x) => x.id === ex) || {}, rows = new Map(), missing = [];
   let found = null;
   if (kind === "perp" && GECKO[ex]) try { found = new Map((await get(`https://api.coingecko.com/api/v3/derivatives/exchanges/${GECKO[ex]}?include_tickers=unexpired`)).tickers.filter((r) => r.contract_type === "perpetual" && r.target === "USDT" && +(r.converted_last?.usd || 0)).map((r) => [r.base.toUpperCase(), +r.converted_last.usd])); } catch { /* The tracker's list below. */ }
-  if (kind === "futures") return [[], []];
+  if (kind === "futures") return [[], [], kindHere];
   if (found && found.size > 50) for (const [s, p] of found) { const [coin, size] = bare(s), hit = [[coin, p / size], [s, p]].flatMap(([k, q]) => (by.get(k) || []).filter(([, b]) => q / b > 0.9 && q / b < 1.1))[0]; if (hit) rows.set(hit[0].s, hit[0]); else missing.push(s); }
   else { for (const s of m[kind] || []) { const hit = (by.get(bare(s)[0]) || [])[0]; if (hit) rows.set(hit[0].s, hit[0]); else missing.push(s); } missing.push(...(m[`${kind}Rest`] || [])); }
-  return [[...rows.values()], [...new Set(missing)].sort()];
+  return [[...rows.values()], [...new Set(missing)].sort(), kindHere];
 }
 async function pollPrices() {
   if (!feed.list.size || paused(gateOf())) return false;

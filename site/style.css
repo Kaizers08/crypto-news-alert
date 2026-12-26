@@ -201,3 +201,5 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 .feed-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; } .feed-bar .chips { margin: 0; } .more-row { padding: 0 14px 14px; } .kit .note { overflow-wrap: anywhere; }
 @media (max-width: 899px) { .feed-bar .chips.seg button { padding: 0 9px; } }
 @media (min-width: 900px) { .setup-tags { display: flex; flex-wrap: wrap; gap: 4px 26px; } }
+.guides { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; } .guides button { min-height: 44px; padding: 0 14px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--ink-2); font-size: 14px; } .guides button[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); font-weight: 630; }
+.guide-marks { display: flex; flex-wrap: wrap; gap: 2px 14px; } .legend .band::before { height: 10px; border: 0; background: var(--c); opacity: 0.55; border-radius: 2px; }

@@ -559,6 +559,22 @@ class Setups(unittest.TestCase):
             for way in (1, -1):
                 self.assertEqual(z.setups(z.lines(self.bars(closes))[way], i), z.setups(z.lines(self.bars(closes[:i + 1]))[way], i))
 
+    def test_hull_follows_the_plain_formula_and_indicators_do_not_read_later_candles(self):
+        from tools import study_setups as z
+        closes = [100 + 9 * math.sin(i / 7) + 4 * math.sin(i / 2.3) + i / 40 for i in range(400)]
+        plain = lambda v, n, i: sum(v[i - j] * (n - j) for j in range(n)) / (n * (n + 1) / 2)
+        raw = [0] * 54 + [2 * plain(closes, 27, i) - plain(closes, 55, i) for i in range(54, 400)]
+        for i in (60, 200, 399):
+            self.assertAlmostEqual(z.hull(closes)[i], plain(raw, 7, i), 9)
+        self.assertTrue(math.isnan(z.hull(closes)[59]))
+        whole = z.guides(self.bars(closes))
+        for i in range(210, 340, 7):
+            part = z.guides(self.bars(closes[:i + 1]))
+            self.assertEqual({k: v[i] for k, v in whole.items()}, {k: v[i] for k, v in part.items()})
+        self.assertEqual({v[-1] for v in z.guides(self.bars([100 + i for i in range(260)])).values()}, {1})
+        self.assertEqual({v[-1] for v in z.guides(self.bars([400 - i for i in range(260)])).values()}, {-1})
+        self.assertEqual(z.together([[1, 1, -1], [1, 0, -1]]), [1, 0, -1])
+
 
 class Market(unittest.TestCase):
     def test_shares_add_up_and_missing_history_follows_the_other_altcoins(self):
