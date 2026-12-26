@@ -328,6 +328,45 @@
    ],
    "engine": "local",
    "time": 1798308798
+  },
+  "b7740f332162": {
+   "what_happened": "Ukraine claims Russia fired North Korean missiles at a Kyiv power plant.",
+   "already_known": "The market has seen no price drops from similar war news recently.",
+   "next_effects": "Prices are unlikely to move significantly.",
+   "case_up": "No clear reason for prices to rise.",
+   "case_down": "No clear reason for prices to fall.",
+   "would_prove_wrong": "A confirmed massive strike on Kyiv infrastructure.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "b7740f332162"
+   ],
+   "engine": "local",
+   "time": 1798312885
+  },
+  "303868726016": {
+   "what_happened": "North Korean hackers breached Binance executives' computers and stole $6.3 billion.",
+   "already_known": "The theft amount and the specific companies breached are confirmed in the report.",
+   "next_effects": "This is a major security failure for a top exchange. It will likely cause a sharp sell-off in crypto assets.",
+   "case_up": "The market has not yet reacted to this specific headline. The price changes shown are from the last 24 hours, not this event.",
+   "case_down": "If the stolen funds are recovered quickly or if regulators issue a calm statement, the crash could be limited.",
+   "would_prove_wrong": "If the stolen money is already gone and the market has already priced in the loss, the price might not drop further.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "303868726016"
+   ],
+   "engine": "local",
+   "time": 1798312885
   }
  },
  "alerts": [
@@ -5566,7 +5605,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6644,7 +6683,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "0G",
@@ -7756,7 +7795,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8841,7 +8880,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "0G",
@@ -12971,7 +13010,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "0G",
@@ -17487,7 +17526,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798312100,
+   "at": 1798312965,
    "source": "own",
    "known": [
     "0G",
@@ -20502,7 +20541,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798288253,
+   "at": 1798312965,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20883,7 +20922,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798290749
+   "tried": 1798312965
   }
  },
  "dominance": {

@@ -344,5 +344,90 @@
    "origin": "MarketWatch"
   },
   "story": "3d8f0abecd13"
+ },
+ {
+  "id": "b7740f332162",
+  "title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant",
+  "summary": "Zelenskyy warns that Moscow is stockpiling missiles for a new 'massive' strike before the end of the year.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/ukraine-accuses-russia-of-firing-north-korean-missiles-at-kyiv-power-plant?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798310652,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "b7740f332162"
+ },
+ {
+  "id": "a352e7acf2eb",
+  "title": "Turkey put Hamas chief under protection over Israel assassination fears, Palestinian official tells BBC",
+  "summary": "The official claims Turkey told Khalil al-Hayya they had tracked secret messages indicating an Israeli plot to kill Hamas leaders there.",
+  "link": "https://www.bbc.co.uk/news/articles/crz99gl7dpdzo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798311839,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "a352e7acf2eb"
+ },
+ {
+  "id": "303868726016",
+  "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
+  "summary": "The hackers also accessed sensitive data from investors, founders, and staff of other crypto companies, including Tether.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-26-north-korean-hackers-breached-two-binance-executives-computers-before-separate-group-stole-6-3-billion-wsj-457856",
+  "source": "The Block",
+  "official": false,
+  "time": 1798312196,
+  "tags": {
+   "assets": [],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "303868726016"
+ },
+ {
+  "id": "ba40e9c4d076",
+  "title": "I retired at 45 with $5 million and no debt. Why can I only justify splurging on business-class travel?",
+  "summary": "“I cannot get my head around spending.”",
+  "link": "https://www.marketwatch.com/story/i-cannot-get-my-head-around-spending-i-retired-at-45-with-5-million-and-no-kids-yet-i-only-splurge-on-business-class-flights-06fc8d3b?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798312500,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "ba40e9c4d076"
  }
 ]

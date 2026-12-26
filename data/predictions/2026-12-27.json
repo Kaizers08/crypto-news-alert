@@ -55,7 +55,10 @@
   "news_time": 1798308759,
   "due": 1798395249,
   "entry": 49568.13,
-  "result": null
+  "result": null,
+  "also": [
+   "303868726016"
+  ]
  },
  {
   "id": "f84106785c95-ETH",
@@ -84,7 +87,10 @@
   "news_time": 1798308759,
   "due": 1798395249,
   "entry": 1584.2,
-  "result": null
+  "result": null,
+  "also": [
+   "303868726016"
+  ]
  },
  {
   "id": "f84106785c95-SP500",
@@ -113,6 +119,120 @@
   "news_time": 1798308759,
   "due": 1798395249,
   "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "b7740f332162-BTC",
+  "story": "b7740f332162",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798312965,
+  "news_time": 1798310652,
+  "due": 1798399365,
+  "entry": 49481.07,
+  "result": null
+ },
+ {
+  "id": "b7740f332162-SP500",
+  "story": "b7740f332162",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798312965,
+  "news_time": 1798310652,
+  "due": 1798399365,
+  "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "b7740f332162-OIL",
+  "story": "b7740f332162",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798312965,
+  "news_time": 1798310652,
+  "due": 1798399365,
+  "entry": 80.93000030517578,
+  "result": null
+ },
+ {
+  "id": "b7740f332162-GOLD",
+  "story": "b7740f332162",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798312965,
+  "news_time": 1798310652,
+  "due": 1798399365,
+  "entry": 3646.699951171875,
   "result": null
  }
 ]
