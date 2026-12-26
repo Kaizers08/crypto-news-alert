@@ -702,6 +702,26 @@
   "story": "a8b99b2bf65a"
  },
  {
+  "id": "4a0e31df69d9",
+  "title": "Korean food is having a global moment - but is struggling at home",
+  "summary": "The unique culinary traditions that have long defined Korean food are becoming harder to keep alive.",
+  "link": "https://www.bbc.co.uk/news/articles/ck987736p3v4o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798326352,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "4a0e31df69d9"
+ },
+ {
   "id": "ed0635b9e854",
   "title": "How Europe’s security organisation narrowly avoided a breakdown",
   "summary": "An eleventh-hour diplomatic compromise in Vienna has pulled the OSCE back from the brink of institutional paralysis.",
@@ -720,5 +740,45 @@
    "origin": "Al Jazeera"
   },
   "story": "ed0635b9e854"
+ },
+ {
+  "id": "cf3ff3fda492",
+  "title": "Watch: Korean food is disappearing across the country - the BBC cooks some to find out why",
+  "summary": "The BBC's Jake Kwon makes Korean dishes, as he explains why traditional restaurants are slowly disappearing across the country.",
+  "link": "https://www.bbc.co.uk/news/videos/c62kkdd52l3go?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798326403,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "cf3ff3fda492"
+ },
+ {
+  "id": "b03ba00b9d2f",
+  "title": "Pro-Netanyahu protesters clash with Israeli police leaving 13 officers injured",
+  "summary": "Riot police use stun grenades as hundreds of demonstrators break through barricades onto Tel Aviv's main highway.",
+  "link": "https://www.bbc.co.uk/news/articles/c50mmvep8xwzo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798327171,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "b03ba00b9d2f"
  }
 ]
