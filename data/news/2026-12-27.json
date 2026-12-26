@@ -284,5 +284,65 @@
    "origin": "BBC"
   },
   "story": "d83244c8f50b"
+ },
+ {
+  "id": "ed986084592e",
+  "title": "Hezbollah protests hit airport again after Christmas pause in Beirut",
+  "summary": "Travellers once again have to drag their cases as roads are blocked in the worst showdown between Hezbollah and the government in years.",
+  "link": "https://www.bbc.co.uk/news/articles/c6y44ped40gzo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798309667,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ed986084592e"
+ },
+ {
+  "id": "6b148e771c51",
+  "title": "My friend of 35 years is obsessed with other people’s mortgages and homes. Should I end the friendship?",
+  "summary": "“We’re both married, and over the decades we’ve raised children.”",
+  "link": "https://www.marketwatch.com/story/my-friend-of-35-years-is-obsessed-with-other-peoples-mortgages-and-house-values-is-it-time-to-end-the-friendship-403157cf?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798309800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "6b148e771c51"
+ },
+ {
+  "id": "3d8f0abecd13",
+  "title": "It pays to book your spring-break flight now — yes, during the holidays — if you use this travel hack",
+  "summary": "Locking in a spring 2027 flight now might feel premature, but peak routes can get pricier fast. Here’s how to protect yourself if airfares drop.",
+  "link": "https://www.marketwatch.com/story/it-pays-to-book-your-spring-break-flight-now-yes-during-the-holidays-if-you-use-this-travel-hack-b4ee5961?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798310280,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "3d8f0abecd13"
  }
 ]
