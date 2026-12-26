@@ -20,6 +20,7 @@ from tracker.util import ROOT, day, load, save
 FRAMES = {"15m": (900, 8000), "1h": (3600, 8000), "4h": (14400, 8000), "1d": (86400, 2000)}
 FOLD = {"30m": ("15m", 2), "45m": ("15m", 3), "2h": ("1h", 2), "3h": ("1h", 3)}  # Made from smaller candles. 1m, 3m, 5m, 1W and 1M are not tested.
 SETUPS = ["bounce", "momentum", "pullback", "reversal", "divergence", "sweep"]
+MORE = ["ema13", "ema20", "ema50", "ma200", "supertrend", "breakout", "fvg"]
 GUIDES = ["heuristic", "hull", "both", "all", "hull200", "both200", "all200"]  # The Indicators view: a new side of one, of the two together, and of all five. 200: with the longer Hull.
 START, FEE, PASS = 200, 0.002, 3.0  # Many setups are tested at once, so a result needs to be clearer than usual.
 
@@ -49,17 +50,63 @@ def rsi(v, n=14):
     return out
 
 
+def supertrend(high, low, close, n=10, k=3):
+    """The Supertrend line while it is below the price, otherwise nan."""
+    out, atr, floor, roof, up = [], 0.0, 0.0, 0.0, True
+    for i, c in enumerate(close):
+        true = max(high[i], close[i - 1]) - min(low[i], close[i - 1]) if i else high[i] - low[i]
+        atr += (true - atr) / min(i + 1, n)
+        mid = (high[i] + low[i]) / 2
+        a, b = mid - k * atr, mid + k * atr
+        floor = a if not i or a > floor or close[i - 1] < floor else floor
+        roof = b if not i or b < roof or close[i - 1] > roof else roof
+        up = c >= floor if up else c > roof
+        out.append(floor if up else math.nan)
+    return out
+
+
 def lines(bars):
     """bars: [(high, low, close, ...)] oldest first. The same, turned upside down, gives the short side."""
     high, low, close = ([b[k] for b in bars] for k in range(3))
     true = [high[0] - low[0]] + [max(high[i], close[i - 1]) - min(low[i], close[i - 1]) for i in range(1, len(bars))]
-    x = {"high": high, "low": low, "close": close, "s": ema(close, 13), "m": ema(close, 36), "l": sma(close, 200), "rsi": rsi(close), "atr": sma(true, 14)}
-    flip = {k: [-a for a in x[k]] for k in ("close", "s", "m", "l")}
+    x = {"high": high, "low": low, "close": close, "s": ema(close, 13), "e20": ema(close, 20), "e50": ema(close, 50), "st": supertrend(high, low, close), "m": ema(close, 36), "l": sma(close, 200), "rsi": rsi(close), "atr": sma(true, 14)}
+    flip = {k: [-a for a in x[k]] for k in ("close", "s", "m", "l", "e20", "e50")}
+    flip["st"] = supertrend([-a for a in low], [-a for a in high], flip["close"])
     return {1: x, -1: {**flip, "high": [-a for a in low], "low": [-a for a in high], "rsi": [100 - a for a in x["rsi"]], "atr": x["atr"]}}
 
 
 def swing(low, i):
     return low[i] < low[i - 1] and low[i] < low[i - 2] and low[i] < low[i + 1] and low[i] < low[i + 2]
+
+
+def bounces(x, line, i):
+    """The price dipped below a rising line it was above for most of the last 10 candles, and closed higher, back above it."""
+    c = x["close"]
+    return x["low"][i] < line[i] < c[i] and c[i] > c[i - 1] and line[i] > line[i - 10] and sum(c[j] > line[j] for j in range(i - 10, i)) >= 8
+
+
+def in_gap(x, i):
+    """Candle i dipped into a gap between candles (Fair Value Gap) that was not yet filled."""
+    floor = math.inf  # The lowest price between the gap and candle i.
+    for k in range(i - 1, i - 51, -1):
+        bottom, top = x["high"][k - 2], x["low"][k]
+        if top - bottom >= x["atr"][k] / 4 and floor > bottom and x["low"][i] < top and x["close"][i] > bottom:
+            return True
+        floor = min(floor, x["low"][k])
+    return False
+
+
+def breaks(x, i):
+    """The first close above the latest swing high, at least 5 candles old, with the price above its averages."""
+    c, high = x["close"], x["high"]
+    if not (c[i] > x["e20"][i] > x["e50"][i] and c[i] > x["l"][i]):
+        return False
+    roof = max(c[i - 4:i])
+    for j in range(i - 5, i - 51, -1):
+        if high[j] >= roof and high[j] > max(high[j - 2], high[j - 1], high[j + 1], high[j + 2]):
+            return c[i] >= high[j] + x["atr"][i] / 10
+        roof = max(roof, c[j])
+    return False
 
 
 def setups(x, i):
@@ -84,8 +131,23 @@ def setups(x, i):
         if low[j] < floor and j <= i - 3 and swing(low, j):
             if low[i] < low[j] < c[i]:
                 out.append("sweep")
+                if in_gap(x, i):
+                    out.append("fvg")
             break
         floor = min(floor, low[j])
+    e20, e50, st = x["e20"], x["e50"], x["st"]
+    if s[i] > m[i] > long[i] and bounces(x, s, i):
+        out.append("ema13")
+    if e20[i] > e50[i] > long[i] and bounces(x, e20, i):
+        out.append("ema20")
+    if e20[i] > e50[i] > long[i] and bounces(x, e50, i):
+        out.append("ema50")
+    if bounces(x, long, i):
+        out.append("ma200")
+    if all(st[j] == st[j] for j in range(i - 10, i + 1)) and low[i] <= st[i] + x["atr"][i] / 4 and c[i] > c[i - 1]:
+        out.append("supertrend")
+    if breaks(x, i):
+        out.append("breakout")
     return out
 
 
@@ -216,8 +278,8 @@ def one(job):
             for way in (1, -1):
                 found.extend((name, way, t, move) for name in setups(both[way], i))
             turns.extend((name, v[i], t, move) for name, v in says.items() if v[i] and v[i] != v[i - 1] and (i > START + 20 or not name.endswith("200")))  # Only the candle where it starts.
-    out = [{}, {}]
-    for part, names, cases in ((out[0], SETUPS, found), (out[1], GUIDES, turns)):
+    out = [{}, {}, {}]
+    for part, names, cases in ((out[0], SETUPS, found), (out[1], GUIDES, turns), (out[2], MORE, found)):
         for name in names:
             for way in (1, -1):
                 mine = [(t, way * move, way * (move - after[t][1] / after[t][0])) for n, w, t, move in cases if n == name and w == way and after[t][0] >= 10]
@@ -297,11 +359,11 @@ def main():
     with ProcessPoolExecutor(6) as pool:
         ranges, same, frames = pool.submit(spread, end), pool.submit(aligned, end), pool.map(one, [(f, end) for f in ("15m", "30m", "45m", "1h", "2h", "3h", "4h", "1d")])
         frames = dict(frames)
-        out = {"made": day(time.time()), "look": LOOK, "fee": FEE, "coins": len(load(kept("1d", end), {})), "frames": {f: a for f, (a, _) in frames.items()}, "indicators": {f: b for f, (_, b) in frames.items()}, "aligned": same.result(), "range": ranges.result(), "index": index(end)}
+        out = {"made": day(time.time()), "look": LOOK, "fee": FEE, "coins": len(load(kept("1d", end), {})), "frames": {f: a for f, (a, _, _) in frames.items()}, "indicators": {f: b for f, (_, b, _) in frames.items()}, "more": {f: c for f, (_, _, c) in frames.items()}, "aligned": same.result(), "range": ranges.result(), "index": index(end)}
     save(ROOT / "setups_stats.json", out)
     for f, r in out["frames"].items():
         print(f)
-        for name, sides in {**r, **out["indicators"][f]}.items():
+        for name, sides in {**r, **out["more"][f], **out["indicators"][f]}.items():
             for way, x in sides.items():
                 print(f"  {name:>10} {'long ' if way == 1 else 'short'} n {x['n']:>6} won {x['won'] or 0:.1%} after fees {x['avg'] or 0:+.2%} t {x['t']:>6} | vs coins {x['gap'] or 0:+.2%} t {x['t_gap']:>6}{'  PROVEN' if x['proven'] else ''}{'  BETTER' if x['better'] else ''}")
     print(out["aligned"])

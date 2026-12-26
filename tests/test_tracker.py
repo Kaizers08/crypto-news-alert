@@ -559,6 +559,17 @@ class Setups(unittest.TestCase):
             for way in (1, -1):
                 self.assertEqual(z.setups(z.lines(self.bars(closes))[way], i), z.setups(z.lines(self.bars(closes[:i + 1]))[way], i))
 
+    def test_breakout_and_sweep_in_a_gap_and_their_mirrors(self):
+        from tools import study_setups as z
+        rise = self.bars([100 + i / 10 for i in range(240)])
+        top = [(125.5, 123.5, 124.5)] + [(124.3, 123.4, 124)] * 8
+        broken, held = rise + top + [(126.5, 124, 126.3)], rise + top + [(125.6, 124, 125.2)]
+        gap = rise + [(124.5, 123.4, 124.4), (128, 124.4, 127.8), (129, 126.5, 128.5), (130, 128, 129.5), (130, 127.5, 129), (129, 127, 128), (130, 127.6, 129.5), (131, 128.5, 130.5), (131, 129, 130.5)]
+        flip = lambda bars: [(-low, -high, -close) for high, low, close in bars]
+        for bars, name, want in ((broken, "breakout", True), (held, "breakout", False), (gap + [(130, 126, 129)], "fvg", True), (gap + [(130, 126.8, 129)], "fvg", False), (gap + [(130, 128, 129)], "fvg", False)):
+            for way, side in ((1, bars), (-1, flip(bars))):
+                self.assertEqual(name in z.setups(z.lines(side)[way], len(bars) - 1), want, (name, way, bars[-1]))
+
     def test_hull_follows_the_plain_formula_and_indicators_do_not_read_later_candles(self):
         from tools import study_setups as z
         closes = [100 + 9 * math.sin(i / 7) + 4 * math.sin(i / 2.3) + i / 40 for i in range(400)]

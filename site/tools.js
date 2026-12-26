@@ -3,15 +3,25 @@
 const KIT_VIEWS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]];
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
-/* id: name, and what it means for a long. A short is the same thing upside down. */
+/* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
+const SETUP_KINDS = { indicator: "Indicators", strategy: "Strategy", price: "Price action" };
+const dips = (line, more) => [`In an uptrend, the price dipped below the ${line} and closed back above it.${more}`, `In a downtrend, the price rose above the ${line} and closed back below it.${more}`];
 const SETUPS = {
-  bounce: ["EMA 36 bounce", "In an uptrend, the price dipped below the EMA 36 and closed back above it.", "In a downtrend, the price rose above the EMA 36 and closed back below it."],
-  momentum: ["Momentum", "The price is above all of its averages, with RSI at 60 or more, and it is at or near its highest price of the last 20 candles.", "The price is below all of its averages, with RSI at 40 or less, and it is at or near its lowest price of the last 20 candles."],
-  pullback: ["Pullback", "In an uptrend, the price rested below its short average (EMA 13) but stayed above the EMA 36.", "In a downtrend, the price rose above its short average (EMA 13) but stayed below the EMA 36."],
-  reversal: ["Reversal", "The price is still below its long average (MA 200) but has just climbed above the EMA 36.", "The price is still above its long average (MA 200) but has just dropped below the EMA 36."],
-  divergence: ["RSI divergence", "The price made a lower low while the RSI made a higher low, so the selling is getting weaker.", "The price made a higher high while the RSI made a lower high, so the buying is getting weaker."],
-  sweep: ["Sweep", "The price went below an earlier low and closed back above it. Stop losses below that low were probably hit.", "The price went above an earlier high and closed back below it. Stop losses above that high were probably hit."],
+  bounce: ["EMA 36 bounce", ...dips("EMA 36", ""), "indicator"],
+  ema13: ["EMA 13 bounce", ...dips("EMA 13", " This is a quick one, for strong trends."), "indicator"],
+  ema20: ["EMA 20 bounce", ...dips("EMA 20", " This is a quick one, for strong trends."), "indicator"],
+  ema50: ["EMA 50 bounce", ...dips("EMA 50", " This is a deeper pullback than the EMA 36."), "indicator"],
+  ma200: ["MA 200 bounce", "The price dipped below its rising long average (MA 200) and closed back above it.", "The price rose above its falling long average (MA 200) and closed back below it.", "indicator"],
+  supertrend: ["Supertrend bounce", "The Supertrend line has been under the price for at least 10 candles. The price came down close to it and closed higher.", "The Supertrend line has been above the price for at least 10 candles. The price came up close to it and closed lower.", "indicator"],
+  divergence: ["RSI divergence", "The price made a lower low while the RSI made a higher low, so the selling is getting weaker.", "The price made a higher high while the RSI made a lower high, so the buying is getting weaker.", "indicator"],
+  momentum: ["Momentum", "The price is above all of its averages, with RSI at 60 or more, and it is at or near its highest price of the last 20 candles.", "The price is below all of its averages, with RSI at 40 or less, and it is at or near its lowest price of the last 20 candles.", "strategy"],
+  pullback: ["Pullback", "In an uptrend, the price rested below its short average (EMA 13) but stayed above the EMA 36.", "In a downtrend, the price rose above its short average (EMA 13) but stayed below the EMA 36.", "strategy"],
+  reversal: ["Reversal", "The price is still below its long average (MA 200) but has just climbed above the EMA 36.", "The price is still above its long average (MA 200) but has just dropped below the EMA 36.", "strategy"],
+  breakout: ["Breakout", "The first close above the latest swing high, with the price above its averages. It is stronger after the price has moved sideways for a while.", "The first close below the latest swing low, with the price below its averages. It is stronger after the price has moved sideways for a while.", "price", "Breakdown"],
+  sweep: ["Sweep", "The price went below an earlier low and closed back above it. Stop losses below that low were probably hit.", "The price went above an earlier high and closed back below it. Stop losses above that high were probably hit.", "price"],
+  fvg: ["Sweep in FVG", "A sweep of an earlier low that also dipped into a Fair Value Gap, a price jump between candles that was not filled yet.", "A sweep of an earlier high that also rose into a Fair Value Gap, a price drop between candles that was not filled yet.", "price"],
 };
+const setupName = (id, way) => (way < 0 && SETUPS[id][4]) || SETUPS[id][0];
 /* The indicators that can be added to the chart and counted together. Hue and Hull use the settings of the TradingView scripts. */
 const GUIDES = {
   heuristic: ["Hue", "above the band", "below the band", "inside the band"],
@@ -20,9 +30,9 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: Object.keys(GUIDES), agree: "all", setAt: 0 };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, added: kit.on, set: guideSet })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", setup: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, on: Object.keys(GUIDES), agree: "all", setAt: 0 };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ frame: kit.frame, own: kit.own, look: kit.look, added: kit.on, set: guideSet, off: kit.off })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -31,14 +41,54 @@ function rsiLine(v, n = 14) {
   let up = 0, down = 0;
   return v.map((x, i) => { if (!i) return 50; const d = x - v[i - 1], k = 1 / Math.min(i, n); up += k * (Math.max(d, 0) - up); down += k * (Math.max(-d, 0) - down); return up + down ? (100 * up) / (up + down) : 50; });
 }
+/* The Supertrend line (10, 3) while it is below the price, otherwise NaN. */
+function supertrendLine(high, low, close, n = 10, k = 3) {
+  let atr = 0, floor = 0, roof = 0, up = true;
+  return close.map((c, i) => {
+    const range = i ? Math.max(high[i], close[i - 1]) - Math.min(low[i], close[i - 1]) : high[i] - low[i];
+    atr += (range - atr) / Math.min(i + 1, n);
+    const mid = (high[i] + low[i]) / 2, a = mid - k * atr, b = mid + k * atr;
+    if (!i || a > floor || close[i - 1] < floor) floor = a;
+    if (!i || b < roof || close[i - 1] > roof) roof = b;
+    up = up ? c >= floor : c > roof;
+    return up ? floor : NaN;
+  });
+}
 /* bars: [time, high, low, close, open], oldest first. The same candles upside down give the short side. */
 function kitLines(bars) {
   const high = bars.map((b) => b[1]), low = bars.map((b) => b[2]), close = bars.map((b) => b[3]), minus = (v) => v.map((x) => -x);
   const range = bars.map((b, i) => (i ? Math.max(b[1], close[i - 1]) - Math.min(b[2], close[i - 1]) : b[1] - b[2]));
-  const x = { high, low, close, s: emaLine(close, 13), m: emaLine(close, 36), l: averageLine(close, MA_LONG), rsi: rsiLine(close), atr: averageLine(range, 14) };
-  return { "1": x, "-1": { high: minus(low), low: minus(high), close: minus(close), s: minus(x.s), m: minus(x.m), l: minus(x.l), rsi: x.rsi.map((r) => 100 - r), atr: x.atr } };
+  const x = { high, low, close, s: emaLine(close, 13), e20: emaLine(close, 20), e50: emaLine(close, 50), st: supertrendLine(high, low, close), m: emaLine(close, 36), l: averageLine(close, MA_LONG), rsi: rsiLine(close), atr: averageLine(range, 14) };
+  return { "1": x, "-1": { high: minus(low), low: minus(high), close: minus(close), e20: minus(x.e20), e50: minus(x.e50), st: supertrendLine(minus(low), minus(high), minus(close)), s: minus(x.s), m: minus(x.m), l: minus(x.l), rsi: x.rsi.map((r) => 100 - r), atr: x.atr } };
 }
 const swingLow = (v, i) => v[i] < v[i - 1] && v[i] < v[i - 2] && v[i] < v[i + 1] && v[i] < v[i + 2];
+/* The price dipped below a rising line it was above for most of the last 10 candles, and closed higher, back above it. */
+function bounceAt({ close: c, low }, line, i) {
+  if (!(low[i] < line[i] && line[i] < c[i] && c[i] > c[i - 1] && line[i] > line[i - 10])) return false;
+  let above = 0;
+  for (let j = i - 10; j < i; j++) if (c[j] > line[j]) above++;
+  return above >= 8;
+}
+/* Candle i dipped into a Fair Value Gap that was not yet filled. */
+function inGap({ high, low, close, atr }, i) {
+  let floor = Infinity;
+  for (let k = i - 1; k > i - 51; k--) {
+    const bottom = high[k - 2], top = low[k];
+    if (top - bottom >= atr[k] / 4 && floor > bottom && low[i] < top && close[i] > bottom) return true;
+    floor = Math.min(floor, low[k]);
+  }
+  return false;
+}
+/* The first close above the latest swing high, at least 5 candles old, with the price above its averages. */
+function breaksAt({ close: c, high, e20, e50, l, atr }, i) {
+  if (!(c[i] > e20[i] && e20[i] > e50[i] && c[i] > l[i])) return false;
+  let roof = Math.max(...c.slice(i - 4, i));
+  for (let j = i - 5; j > i - 51; j--) {
+    if (high[j] >= roof && high[j] > Math.max(high[j - 2], high[j - 1], high[j + 1], high[j + 2])) return c[i] >= high[j] + atr[i] / 10;
+    roof = Math.max(roof, c[j]);
+  }
+  return false;
+}
 function setupsAt(x, i) {
   const { close: c, s, m, l, low, rsi: r } = x, out = [];
   let above = 0;
@@ -51,9 +101,15 @@ function setupsAt(x, i) {
   if (swingLow(low, p)) for (let j = p - 5; j > p - 41; j--) if (swingLow(low, j)) { if (low[p] < low[j] && r[p] > r[j]) out.push("divergence"); break; }
   let floor = low[i - 1];
   for (let j = i - 2; j > i - 51; j--) { // The latest swing low that no candle has gone below since.
-    if (low[j] < floor && j <= i - 3 && swingLow(low, j)) { if (low[i] < low[j] && low[j] < c[i]) out.push("sweep"); break; }
+    if (low[j] < floor && j <= i - 3 && swingLow(low, j)) { if (low[i] < low[j] && low[j] < c[i]) { out.push("sweep"); if (inGap(x, i)) out.push("fvg"); } break; }
     floor = Math.min(floor, low[j]);
   }
+  const { e20, e50, st } = x;
+  if (s[i] > m[i] && m[i] > l[i] && bounceAt(x, s, i)) out.push("ema13");
+  if (e20[i] > e50[i] && e50[i] > l[i]) { if (bounceAt(x, e20, i)) out.push("ema20"); if (bounceAt(x, e50, i)) out.push("ema50"); }
+  if (bounceAt(x, l, i)) out.push("ma200");
+  if (low[i] <= st[i] + x.atr[i] / 4 && c[i] > c[i - 1] && st.slice(i - 10, i).every((v) => !Number.isNaN(v))) out.push("supertrend");
+  if (breaksAt(x, i)) out.push("breakout");
   return out;
 }
 /* Weighted average where the newest value counts n times. NaN until there are n values. */
@@ -245,7 +301,11 @@ function paintTimes() {
 }
 /* The past test covers Bitcoin and the largest altcoins only. */
 const wasTested = (s) => s === "BTC" || Boolean(app.dominance?.coins.some(([c]) => c === s));
-const testOf = (frame, id, way) => app.setups?.frames[frame]?.[id]?.[way] || null;
+const testsOf = (frame) => (app.setups?.frames[frame] ? { ...app.setups.frames[frame], ...app.setups.more?.[frame] } : null);
+const testOf = (frame, id, way) => testsOf(frame)?.[id]?.[way] || null;
+/* Clearly better than the average coin, and not a loss after fees. */
+const passed = (t) => Boolean(t && t.better && t.avg > 0);
+const added = (f) => !kit.off.includes(f.id);
 /* Above or below the EMA 36 of each timeframe. */
 function emaSides(s) {
   const sides = EMA_FRAMES.map((f) => { const bars = barsNow(s, f); if (bars.length < 72) return null; const c = bars.map((b) => b[3]), m = emaLine(c, 36).at(-1); return c.at(-1) / m - 1; });
@@ -264,7 +324,7 @@ function testText(f, frame) {
   const t = f.test, name = frameName(frame);
   if (!t) return `We have not tested ${name}, so there is no past result for it.`;
   if (t.avg === null) return "There are too few past cases to judge it.";
-  return `In ${t.n.toLocaleString("en-US")} past cases on ${name}, ${whole(t.won)} made money after ${app.setups.look} candles, averaging ${pct(t.avg, 2)} after fees. ${f.tested ? "" : `This coin was not one of the ${app.setups.coins} we tested. `}${t.better ? "It did clearly better than the average coin." : "That is not clearly better than the average coin, so do not enter because of this alone."}`;
+  return `In ${t.n.toLocaleString("en-US")} past cases on ${name}, ${whole(t.won)} made money after ${app.setups.look} candles, averaging ${pct(t.avg, 2)} after fees. ${f.tested ? "" : `This coin was not one of the ${app.setups.coins} we tested. `}${passed(t) ? "It did clearly better than the average coin." : t.better ? "It did better than the average coin, but still lost money after fees." : "That is not clearly better than the average coin, so do not enter because of this alone."}`;
 }
 /* The chart of one coin, as candles or as a line. */
 const KIT_SHOWN = 120;
@@ -370,7 +430,7 @@ function coinDetail(s, frame) {
   ema.coin = s; paintEmaRows();
   return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: "kit-stage" }, h("div", { class: "kit-bar" }, button([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart type"), frames, guidePicker()), holder),
     h("div", { class: "coin-parts" }, guides, h("section", {},
-      r ? [h("h3", {}, `${s} on ${name}`), r.found.length ? h("ul", { class: "lines checks" }, r.found.map((f) => h("li", {}, h("span", {}, h("strong", {}, SETUPS[f.id][0]), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
+      r ? [h("h3", {}, `${s} on ${name}`), r.found.some(added) ? h("ul", { class: "lines checks" }, r.found.filter(added).map((f) => h("li", {}, h("span", {}, h("strong", {}, setupName(f.id, f.way)), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),
       h("section", {}, h("h3", {}, "EMA 36 on every timeframe"), ema,
       swing && h("p", { class: "small" }, `Normal 24-hour swing: ±${plain1(swing.day)}, or ${round4(r.p * Math.exp(-swing.day))} to ${round4(r.p * Math.exp(swing.day))}. A stop loss inside this range is easy to hit.`))),
@@ -425,31 +485,55 @@ function putList(ul, list, make, none) {
 }
 
 /* ---- Setups ---- */
+/* All setups by category, to add or remove. The list behind it follows at once. */
+function setupDialog(opener) {
+  let kind = kit.kind, query = "";
+  const list = h("ul", { class: "library" }), all = h("button", { type: "button", onclick: () => { const ids = shown(), full = ids.every((id) => !kit.off.includes(id)); put(full ? [...kit.off, ...ids] : kit.off.filter((id) => !ids.includes(id))); } });
+  const shown = () => Object.keys(SETUPS).filter((id) => (kind === "all" || SETUPS[id][3] === kind) && `${SETUPS[id][0]} ${SETUPS[id][4] || ""} ${SETUPS[id][1]}`.toLowerCase().includes(query.trim().toLowerCase()));
+  const put = (off) => { kit.off = Object.keys(SETUPS).filter((id) => off.includes(id)); if (kit.off.includes(kit.setup)) kit.setup = "all"; keepKit(); draw(); kit.detail = null; paintKit(true); };
+  const draw = () => {
+    const ids = shown(), focus = list.contains(document.activeElement) && document.activeElement.dataset.setup;
+    all.textContent = ids.every((id) => !kit.off.includes(id)) ? "Remove all shown" : "Add all shown"; all.hidden = !ids.length;
+    list.replaceChildren(...(ids.length ? ids.map((id) => { const [n, long, short, k, other] = SETUPS[id], on = !kit.off.includes(id);
+      return h("li", {}, h("div", {}, h("h3", {}, other ? `${n} and ${other}` : n), h("p", { class: "small" }, h("span", { class: "up" }, "▲ Long: "), long), h("p", { class: "small" }, h("span", { class: "down" }, "▼ Short: "), short), kind === "all" && h("span", { class: "small muted" }, SETUP_KINDS[k])),
+        h("button", { type: "button", "data-setup": id, "aria-pressed": String(on), "aria-label": n, onclick: () => put(on ? [...kit.off, id] : kit.off.filter((x) => x !== id)) }, on ? "✓ Added" : "+ Add")); }) : [h("li", { class: "empty" }, "No setup with that name.")]));
+    if (focus) list.querySelector(`[data-setup="${focus}"]`)?.focus({ preventScroll: true });
+  };
+  const box = h("dialog", { class: "settings wide", "aria-labelledby": "lib-title", onclose: () => { box.remove(); (opener.isConnected ? opener : kit.el.choose)?.focus({ preventScroll: true }); }, onclick: (e) => { if (e.target === box) box.close(); } },
+    h("div", { class: "lib" }, h("div", { class: "lib-top" }, h("h2", { id: "lib-title" }, "Setups"), h("label", { class: "search" }, h("span", { class: "sr" }, "Search a setup"), h("input", { type: "search", placeholder: "Search a setup", autocomplete: "off", oninput: (e) => { query = e.target.value; draw(); } })),
+      button([["all", "All setups"], ...Object.entries(SETUP_KINDS)], kind, (k) => { kind = k; draw(); list.scrollTop = 0; }, "Category")), list, h("div", { class: "set-end" }, all, h("button", { type: "button", class: "main", autofocus: true, onclick: () => box.close() }, "Done"))));
+  draw(); document.body.append(box); box.showModal();
+}
 function setupsView() {
   const e = kit.el;
   e.top = h("div", {}); e.list = h("ul", { class: "list coins" });
-  const picker = button([["all", "All"], ...Object.entries(SETUPS).map(([id, [n]]) => [id, n])], kit.setup, (k) => { kit.setup = k; paintKit(true); center(); }, "Setup");
-  return [frameButtons(), e.top, h("p", { class: "small muted" }, "Indicators that confirm a setup"), guidePicker(), h("div", { class: "coin-tools" }, picker, button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction"), finder()), e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  const picker = button([["all", "All setups"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; kit.setup = "all"; paintKit(true); center(); }, "Category");
+  e.choose = h("button", { type: "button", class: "choose", onclick: (ev) => setupDialog(ev.currentTarget) });
+  return [frameButtons(), h("div", { class: "coin-tools" }, picker, e.choose), e.top, h("p", { class: "small muted" }, "Indicators that confirm a setup"), guidePicker(), h("div", { class: "coin-tools" }, button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction"), finder()), e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 function paintSetups(force) {
   const e = kit.el, frame = kit.frame, coins = kitCoins(), rows = coins.map((s) => coinKit(s, frame)).filter(Boolean);
   if (rows.length < Math.min(10, coins.length) && (kit.waiting || !rows.length)) { kit.key = ""; e.top.replaceChildren(); return e.list.replaceChildren(h("li", { class: "empty" }, loadingText())); }
   const agrees = (r, f) => { if (!kit.on.length) return ""; const g = guidesOf(r, frame); return `${f.way > 0 ? g.up : g.down} of ${g.each.length} indicators agree`; };
-  const wanted = (f) => (kit.setup === "all" || f.id === kit.setup) && (!kit.way || f.way === kit.way), good = (f) => Boolean(f.test?.better && f.tested && f.closed && f.still);
+  const inKind = (f) => added(f) && (kit.kind === "all" || SETUPS[f.id][3] === kit.kind), ids = Object.keys(SETUPS).filter((id) => inKind({ id }));
+  e.choose.textContent = `Choose setups (${Object.keys(SETUPS).length - kit.off.length} of ${Object.keys(SETUPS).length})`;
+  const wanted = (f) => inKind(f) && (kit.setup === "all" || f.id === kit.setup) && (!kit.way || f.way === kit.way), good = (f) => Boolean(inKind(f) && passed(f.test) && f.tested && f.closed && f.still);
   const list = rows.map((r) => ({ ...r, mine: r.found.filter(wanted) })).filter((r) => r.mine.length && sought(r.s));
   const rank = (r) => (r.mine.some(good) ? 100 : 0) + (r.mine.some((f) => f.id === "bounce") ? 20 : 0) + (r.mine.some((f) => f.closed) ? 10 : 0) + r.mine.length;
   list.sort((a, b) => rank(b) - rank(a) || Math.abs(b.move) - Math.abs(a.move));
-  const all = rows.flatMap((r) => r.found), key = [frame, kit.setup, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
+  const all = rows.flatMap((r) => r.found.filter(inKind)), key = [frame, kit.kind, kit.off, kit.setup, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   const count = (id, w) => all.filter((f) => f.id === id && f.way === w).length, name = frameName(frame), best = rows.filter((r) => r.found.some(good));
-  const proven = Object.entries(app.setups?.frames[frame] || {}).flatMap(([id, w]) => Object.entries(w).filter(([, t]) => t.better).map(([k]) => `${SETUPS[id][0]} ${+k > 0 ? "long" : "short"}`));
+  const proven = Object.entries(testsOf(frame) || {}).filter(([id]) => ids.includes(id)).flatMap(([id, w]) => Object.entries(w).filter(([, t]) => passed(t)).map(([k]) => `${setupName(id, +k)} ${+k > 0 ? "long" : "short"}`));
+  const tile = document.activeElement?.dataset?.tile;
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, best.length ? `${best.slice(0, 5).map((r) => r.s).join(", ")}${best.length > 5 ? ` and ${best.length - 5} more` : ""}: ${proven.join(", ")} on ${name}` : proven.length ? `No setup that passed our test on ${name} right now` : `${all.length} setup${all.length === 1 ? "" : "s"} on ${name}, ${app.setups?.frames[frame] ? "none that passed our test" : "not tested"}`),
-    h("p", { class: "small muted" }, `${proven.length ? `Only ${proven.join(" and ")} did better than the average coin on ${name} in our past test${testOf(frame, "momentum", 1)?.better ? `, by ${pct(testOf(frame, "momentum", 1).gap, 2)} per ${app.setups.look} candles` : ""}.` : `${app.setups?.frames[frame] ? `None of the six setups did better than the average coin on ${name} in our past test.` : `We have not tested ${name}.`}`} Use the rest to find coins to look at, not as a reason to enter.${proven.length || !testOf("4h", "momentum", 1)?.better ? "" : " On 4h, Momentum long did."}`),
-    h("div", { class: "metrics" }, Object.entries(SETUPS).map(([id, [n]]) => h("div", {}, h("span", { class: "small muted" }, n), h("span", { class: "num" }, h("span", { class: "up" }, `▲ ${count(id, 1)}`), "  ", h("span", { class: "down" }, `▼ ${count(id, -1)}`)))))));
+    h("p", { class: "small muted" }, `${proven.length ? `Only ${proven.join(" and ")} did clearly better than the average coin on ${name} in our past test${proven.length === 1 && proven[0] === "Momentum long" ? `, by ${pct(testOf(frame, "momentum", 1).gap, 2)} per ${app.setups.look} candles` : ""}.` : `${app.setups?.frames[frame] ? `None of these setups did clearly better than the average coin on ${name} and made money after fees in our past test.` : `We have not tested ${name}.`}`} Use the rest to find coins to look at, not as a reason to enter.${proven.length || !ids.includes("momentum") || !passed(testOf("4h", "momentum", 1)) ? "" : " On 4h, Momentum long did."}`),
+    !ids.length ? h("p", {}, "No setup is added here. Tap Choose setups.") : h("div", { class: "metrics tiles", role: "group", "aria-label": "Show one setup" }, ids.map((id) => h("button", { type: "button", "data-tile": id, "aria-pressed": String(kit.setup === id), onclick: () => { kit.setup = kit.setup === id ? "all" : id; paintKit(true); } }, h("span", { class: "small muted" }, SETUPS[id][4] ? `${SETUPS[id][0]}, ${SETUPS[id][4].toLowerCase()}` : SETUPS[id][0]), h("span", { class: "num" }, h("span", { class: "up" }, `▲ ${count(id, 1)}`), "  ", h("span", { class: "down" }, `▼ ${count(id, -1)}`)))))));
+  if (tile) e.top.querySelector(`[data-tile="${tile}"]`)?.focus({ preventScroll: true });
   findTimes(list.slice(0, kit.limit), frame);
-  putList(e.list, list, (r) => coinItem(r.s, frame, r.found.map((f) => f.id + f.way), nameCell(r.s, r.p),
-    h("span", { class: "setup-tags" }, r.mine.map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${SETUPS[f.id][0]}`), h("span", { class: "small muted" }, [stateText(r, frame, f), agrees(r, f)].filter(Boolean).join(" · "))))),
+  putList(e.list, list, (r) => coinItem(r.s, frame, r.found.filter(added).map((f) => f.id + f.way), nameCell(r.s, r.p),
+    h("span", { class: "setup-tags" }, r.mine.map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, [stateText(r, frame, f), agrees(r, f)].filter(Boolean).join(" · "))))),
     h("span", { class: "coin-side small" }, r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"))), kit.query ? "No coin with that name has this setup now." : "No coin has this setup now.");
   if (!e.tested.firstChild) e.tested.replaceChildren(...setupTests());
 }
@@ -457,9 +541,9 @@ function setupTests() {
   const t = app.setups;
   if (!t) return [h("p", { class: "muted" }, "The test results come with the next update.")];
   return [h("dl", {}, [["Confirmed", "The candle that made the setup has closed."], ["Forming", "The candle is still open, so the setup can disappear before it closes."], ["Weakening", "The last closed candle had the setup, but the price now does not."], ["Times", "Confirmed is the moment the candle closed. Forming and weakening times are close to the minute on small timeframes, and within 5 minutes on 2h to 4h, 15 minutes on 1D and 4 hours on 1W. They are in your own time zone."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])),
-    h("p", {}, `We checked ${t.coins} coins on past candles of Binance spot, and looked at the price ${t.look} candles after each setup. “Against the average coin” removes what the whole market did. Coins that have disappeared are not in the test, so real results may be worse.`), !t.frames[kit.frame] && h("p", {}, `${frameName(kit.frame)} is not in the test. The tested ones are ${Object.keys(t.frames).map(frameName).join(", ")}.`),
-    ...Object.entries(t.frames).filter(([f]) => f === kit.frame).map(([f, r]) => [h("h3", { class: "gap" }, frameName(f)), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Setup", "Cases", "Won", "Average after fees", "Against the average coin", "Passed"].map((x) => h("th", { scope: "col" }, x)))),
-      h("tbody", {}, Object.entries(r).flatMap(([id, w]) => [1, -1].map((k) => h("tr", {}, h("td", {}, SETUPS[id][0], " ", wayWord(k)), h("td", {}, w[k].n.toLocaleString("en-US")), h("td", {}, w[k].won === null ? "–" : whole(w[k].won)), h("td", {}, pct(w[k].avg, 2)), h("td", {}, pct(w[k].gap, 2)), h("td", {}, w[k].better ? "Yes" : "No")))))))]).flat()].filter(Boolean);
+    h("p", {}, `We checked ${t.coins} coins on past candles of Binance spot, and looked at the price ${t.look} candles after each setup. “Against the average coin” removes what the whole market did. Coins that have disappeared are not in the test, so real results may be worse. “Passed” means clearly better than the average coin and not a loss after fees. With this many tests, one or two can still pass by luck.`), !t.frames[kit.frame] && h("p", {}, `${frameName(kit.frame)} is not in the test. The tested ones are ${Object.keys(t.frames).map(frameName).join(", ")}.`),
+    ...[[kit.frame, testsOf(kit.frame)]].filter(([, x]) => x).map(([f, r]) => [h("h3", { class: "gap" }, frameName(f)), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Setup", "Cases", "Won", "Average after fees", "Against the average coin", "Passed"].map((x) => h("th", { scope: "col" }, x)))),
+      h("tbody", {}, Object.entries(r).flatMap(([id, w]) => [1, -1].map((k) => h("tr", {}, h("td", {}, setupName(id, k), " ", wayWord(k)), h("td", {}, w[k].n.toLocaleString("en-US")), h("td", {}, w[k].won === null ? "–" : whole(w[k].won)), h("td", {}, pct(w[k].avg, 2)), h("td", {}, pct(w[k].gap, 2)), h("td", {}, passed(w[k]) ? "Yes" : "No")))))))]).flat()].filter(Boolean);
 }
 
 /* ---- Indicators ---- */
