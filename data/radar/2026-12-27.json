@@ -1,0 +1,14 @@
+[
+ {
+  "id": "1798304888-ID-big",
+  "symbol": "ID",
+  "class": "crypto",
+  "pair": "IDUSDT",
+  "kind": "big",
+  "p": 0.752,
+  "created": 1798304888,
+  "due": 1798391288,
+  "entry": 0.0204,
+  "result": null
+ }
+]
