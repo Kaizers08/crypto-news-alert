@@ -6,10 +6,10 @@ const SHEET = [[1, 1, -1, "Decrease", "altcoins fall while Bitcoin rises"], [1, 
   [-1, 1, 2, "Increase fast (alt season)", "altcoins rise fast, alt season"], [-1, -1, 0, "Stable", "altcoins hold steady while Bitcoin falls"], [-1, 0, 1, "Increase", "altcoins rise"]];
 /* name: Binance candle, how many make one, seconds, candles */
 const FRAMES = { "1m": ["1m", 1, 60, 120], "3m": ["3m", 1, 180, 120], "5m": ["5m", 1, 300, 120], "15m": ["15m", 1, 900, 120], "30m": ["30m", 1, 1800, 120], "45m": ["15m", 3, 2700, 120], "1h": ["1h", 1, 3600, 120], "2h": ["2h", 1, 7200, 120],
-  "3h": ["1h", 3, 10800, 120], "4h": ["4h", 1, 14400, 120], "1d": ["1d", 1, 86400, 120], "1w": ["1w", 1, 604800, 120], "1M": ["1M", 1, 2592000, 60] };
+  "3h": ["1h", 3, 10800, 120], "4h": ["4h", 1, 14400, 120], "1d": ["1d", 1, 86400, 120], "1w": ["1w", 1, 604800, 120], "1M": ["1M", 1, 2592000, 60], day: ["1h", 1, 3600, 240] }; // "day" is for the daily winner and has no button.
 const frameName = (f) => ({ "1d": "1D", "1w": "1W" })[f] || f;
 const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, run: 0, drawn: "" };
-try { const f = localStorage.getItem("dominance"); if (FRAMES[f]) dom.frame = f; } catch { /* Starts on 4h. */ }
+try { const f = localStorage.getItem("dominance"); if (FRAMES[f] && f !== "day") dom.frame = f; } catch { /* Starts on 4h. */ }
 
 const sizeOf = (move, usual) => (!usual || Math.abs(move) < STILL * usual ? 0 : (move > 0 ? 1 : -1) * (Math.abs(move) > FAST * usual ? 2 : 1));
 function wayOf(v) {
@@ -97,21 +97,52 @@ async function fillHelpers() {
 
 const wayText = (w, fast) => h("span", { class: w > 0 ? "up" : w < 0 ? "down" : "muted" }, `${w > 0 ? "▲ Increases" : w < 0 ? "▼ Decreases" : "■ Stable"}${fast && Math.abs(w) === 2 ? " fast" : ""}`);
 const studyOf = (frame) => (app.dominance.study && app.dominance.study.frames[frame]) || null;
-function sheet(r) {
-  const s = studyOf(r.frame), min = app.dominance.study ? app.dominance.study.min : 30;
-  return h("table", { class: "sheet" }, h("thead", {}, h("tr", {}, ["If BTC.D", "and BTC", "then altcoins"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, SHEET.map(([d, b, a, text], i) => {
-    const now = i === r.row, p = s && s.rows[i], ok = now && fits(a, r.a.way);
-    return h("tr", { class: now ? "now" : null, "aria-current": now ? "true" : null }, h("td", {}, wayText(d)), h("td", {}, wayText(b)), h("td", {}, h("strong", { class: a > 0 ? "up" : a < 0 ? "down" : "muted" }, `${a > 0 ? "▲" : a < 0 ? "▼" : "■"} ${text}`),
-      (now || (s && s.strongest === i)) && h("span", { class: "tags" }, now && h("span", { class: "badge solid" }, "NOW"), now && h("span", { class: "badge" }, ok ? "✓ WORKING" : "✕ NOT WORKING"), s && s.strongest === i && h("span", { class: "badge" }, "★ STRONGEST")),
-      h("span", { class: "small muted past" }, !p ? "Not tested yet" : p.n < min ? `Too few cases (${p.n})` : `Came true ${whole(p.rate)} of ${p.n} times. Usual: ${whole(p.usual)}`)));
-  })));
+/* For each day, the row that was right for the most hours: BTC.D, BTC and the altcoins all did what it says. Less than a quarter of the day is not a signal. */
+const ENOUGH = 0.25;
+function daily(r, today = new Date()) {
+  const ways = (v) => { const m = v.slice(LOOK).map((x, i) => x / v[i] - 1), usual = Math.sqrt(m.reduce((t, x) => t + x * x, 0) / m.length); return m.map((x) => sizeOf(x, usual)); };
+  const d = ways(r.share), b = ways(r.btc), a = ways(r.alts), days = new Map();
+  d.forEach((w, i) => {
+    const key = new Date(r.ts[i + LOOK] * 1000).toDateString(), day = days.get(key) || { t: r.ts[i + LOOK], hours: 0, wins: SHEET.map(() => 0), seen: SHEET.map(() => 0), now: null, from: i + LOOK };
+    const row = SHEET.findIndex((x) => x[0] === Math.sign(w) && x[1] === Math.sign(b[i])), ok = row >= 0 && fits(SHEET[row][2], a[i]);
+    day.hours++; day.to = i + LOOK; if (row >= 0) day.seen[row]++; if (ok) day.wins[row]++;
+    day.now = ok ? row : null;
+    days.set(key, day);
+  });
+  const list = [...days].map(([key, x]) => { const most = Math.max(...x.wins); return { ...x, today: key === today.toDateString(), best: most && most >= x.hours * ENOUGH ? (x.now !== null && x.wins[x.now] === most ? x.now : x.wins.indexOf(most)) : null, most, active: Math.max(...x.seen) ? x.seen.indexOf(Math.max(...x.seen)) : null, btc: r.btc[x.to] / r.btc[Math.max(0, x.from - 1)] - 1, alts: r.alts[x.to] / r.alts[Math.max(0, x.from - 1)] - 1 }; });
+  return { today: list.find((x) => x.today) || null, past: list.filter((x) => !x.today && x.hours >= 20).slice(-7).reverse() };
 }
-function verdictOf(r) {
-  const s = studyOf(r.frame), name = frameName(r.frame), row = r.row === null ? null : SHEET[r.row], best = s && s.strongest !== null ? s.rows[s.strongest] : null;
-  const strong = !s ? "" : best ? `Strongest row on ${name}: BTC.D ${SHEET[s.strongest][0] > 0 ? "increases" : "decreases"}, BTC ${["decreases", "is stable", "increases"][SHEET[s.strongest][1] + 1]}. It came true ${whole(best.rate)} of the time, against ${whole(best.usual)} usually.${best.z < 2 ? " That lead is small enough to be luck." : ""}` : `No row has proven strong on ${name}.`;
-  return [h("h2", { class: "sig-dir" }, row ? `Cheat sheet: ${row[4]}` : "No clear signal"),
-    h("p", {}, row ? (fits(row[2], r.a.way) ? `The cheat sheet is working on ${name}: altcoins are doing this now.` : `The cheat sheet is not working on ${name}: altcoins ${r.a.way > 0 ? "are rising" : r.a.way < 0 ? "are falling" : "are stable"}${Math.abs(r.a.way) === 2 ? " fast" : Math.abs(row[2]) === 2 && Math.sign(row[2]) === r.a.way ? ", but not fast" : ""}.`) : `BTC.D is stable on ${name}, and the cheat sheet has no row for that.`),
-    s && s.strongest !== null && s.strongest === r.row && h("p", {}, h("strong", {}, "★ The strongest row is active now.")), strong && h("p", { class: "small muted" }, strong)];
+const hoursText = (n, all) => `${n} of ${all} hour${all === 1 ? "" : "s"}`;
+const rowName = (i) => h("span", { class: "row-name" }, `BTC.D ${arrow(SHEET[i][0])}  BTC ${arrow(SHEET[i][1])}  `, h("strong", {}, `Altcoins ${SHEET[i][3].toLowerCase()}`));
+const arrow = (w) => (w > 0 ? "▲" : w < 0 ? "▼" : "■");
+function sheet(r, d) {
+  const t = d && d.today, win = t ? t.best : null, off = t && win === null ? t.active : null;
+  return h("table", { class: "sheet" }, h("thead", {}, h("tr", {}, ["If BTC.D", "and BTC", "then altcoins"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, SHEET.map(([x, b, a, text], i) =>
+    h("tr", { class: i === win ? "win" : i === off ? "off" : null }, h("td", {}, wayText(x)), h("td", {}, wayText(b)), h("td", {}, h("strong", { class: a > 0 ? "up" : a < 0 ? "down" : "muted" }, `${arrow(a)} ${text}`),
+      i === win && h("span", { class: "tags" }, h("span", { class: "badge green" }, "✓ WORKING TODAY"), h("span", { class: "small" }, hoursText(t.most, t.hours))),
+      i === off && h("span", { class: "tags" }, h("span", { class: "badge" }, "✕ NOT WORKING TODAY")))))));
+}
+/* One clear answer. WAIT unless a row worked for enough of today and is still right now. */
+function answer(d) {
+  const t = d && d.today;
+  return t && t.best !== null && t.now === t.best ? ["ALTCOINS FLAT", "ALTCOINS UP", "ALTCOINS DOWN"][Math.sign(SHEET[t.best][2]) + (SHEET[t.best][2] < 0 ? 3 : 0)] : "WAIT";
+}
+function todayText(d) {
+  const t = d && d.today, word = answer(d), so = t && `Today so far: BTC ${pct(t.btc)}, altcoins ${pct(t.alts)}.`;
+  const why = !d ? "We could not check today. It will try again by itself." : !t ? "The day has just started." : t.best === null ? "No clear signal. The altcoins are not following the cheat sheet today." : word === "WAIT" ? `The green row was right for ${hoursText(t.most, t.hours)} today, but not at this moment.` : `The green row is right now, and was right for ${hoursText(t.most, t.hours)} today.`;
+  return [h("p", { class: "small muted" }, "Cheat sheet signal today"), h("p", { class: `answer ${word === "ALTCOINS UP" ? "up" : word === "ALTCOINS DOWN" ? "down" : ""}` }, `${{ "ALTCOINS UP": "▲ ", "ALTCOINS DOWN": "▼ ", "ALTCOINS FLAT": "■ " }[word] || ""}${word}`), h("p", {}, why), so && h("p", {}, so)].filter(Boolean);
+}
+const eachDay = (d) => (d && d.past.length ? [h("h2", {}, "Strongest row each day"), h("ul", { class: "lines days" }, d.past.map((x) => h("li", {}, h("span", { class: "muted" }, when(x.t, { weekday: "short", month: "short", day: "numeric" })), x.best === null ? h("span", { class: "muted" }, "No clear signal") : rowName(x.best), h("span", { class: "num small muted" }, x.best === null ? "" : hoursText(x.most, x.hours)))))] : []);
+/* The long test, for those who want the numbers. */
+function tested(frame) {
+  const s = studyOf(frame), min = app.dominance.study ? app.dominance.study.min : 30, name = frameName(frame);
+  return s ? [h("p", { class: "small" }, `How often each row came true in the next 14 candles of ${name}, and how often that happens at any time. ${s.strongest === null ? `No row has proven strong on ${name}.` : s.rows[s.strongest].z < 2 ? "Even the best lead here is small enough to be luck." : ""}`),
+    h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Row", "Came true", "Usual", "Cases"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, s.rows.map((p, i) => h("tr", {}, h("td", {}, rowName(i), s.strongest === i && " ★"), h("td", {}, p.n < min ? "Too few" : whole(p.rate)), h("td", {}, p.n < min ? "–" : whole(p.usual)), h("td", {}, p.n))))))] : [h("p", { class: "small muted" }, "Not tested yet.")];
+}
+/* One sentence about the chosen timeframe. */
+function frameText(r) {
+  const name = frameName(r.frame), row = r.row === null ? null : SHEET[r.row], alts = r.a.way > 0 ? "rising" : r.a.way < 0 ? "falling" : "stable";
+  return row ? `On ${name}, the cheat sheet expects altcoins to ${["decrease fast", "decrease", "stay stable", "increase", "increase fast"][row[2] + 2]}. They are ${alts}${Math.abs(r.a.way) === 2 ? " fast" : ""}, so it is ${fits(row[2], r.a.way) ? "working" : "not working"}.` : `On ${name}, BTC.D is stable, so the cheat sheet gives no signal.`;
 }
 const share2 = (v) => `${(v * 100).toFixed(2)}%`;
 const busy = (box) => Boolean(box.querySelector(".filled, details[open], .live-chart:hover, .live-chart:focus") || [...box.querySelectorAll(".live-chart")].some((c) => !c.control.idle()));
@@ -120,18 +151,21 @@ async function paintDominance() {
   if (!app.dominance) return e.problem.replaceChildren(h("p", { class: "note" }, "The BTC.D data is not ready yet. It comes with the next update, in about 15 minutes."));
   const head = () => { const s = latestShare(); e.big.textContent = share2(s.v); e.age.textContent = `BTC.D from CoinGecko, ${ago(s.at)}`; };
   head();
-  let r;
-  try { await shareNow(); head(); r = await dominanceNow(frame); } catch {
-    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) for (const k of ["stats", "verdict", "sheet", "charts"]) e[k].replaceChildren(); }
+  let r, d = null;
+  try { await shareNow(); head(); r = await dominanceNow(frame); d = await dominanceNow("day").then((x) => daily(x)).catch(() => null); } catch {
+    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) for (const k of ["stats", "verdict", "sheet", "days", "charts"]) e[k].replaceChildren(); }
     return;
   }
   if (run !== dom.run || !dom.root.isConnected) return;
   const name = frameName(frame), [, , step] = FRAMES[frame], at = r.ts.map((t, i) => (i === r.ts.length - 1 ? Date.now() / 1000 : r.ts[i + 1])), line = (v) => v.map((x, i) => [at[i], x]), from = (v) => line(v.map((x) => x / v[0] - 1));
   e.problem.replaceChildren();
   e.stats.replaceChildren(...[["BTC.D", r.d, `${r.share.at(-1) - r.share.at(-1 - LOOK) < 0 ? "−" : "+"}${Math.abs((r.share.at(-1) - r.share.at(-1 - LOOK)) * 100).toFixed(2)} points`], ["BTC", r.b, pct(r.b.move, 2)], ["Altcoins", r.a, pct(r.a.move, 2)]].map(([t, x, v]) => h("div", {}, h("span", { class: "small muted" }, t), wayText(x.way, true), h("span", { class: "num" }, v))));
-  e.over.textContent = `Change over the last ${LOOK} candles of ${name}. Stable means less than half of the usual move.`;
-  e.verdict.replaceChildren(...verdictOf(r).flat().filter(Boolean));
-  e.sheet.replaceChildren(sheet(r));
+  e.over.textContent = `Change over the last ${LOOK} candles of ${name}. Stable means less than half of the usual move. ${frameText(r)}`;
+  e.verdict.replaceChildren(...todayText(d));
+  e.verdict.classList.toggle("good", answer(d) !== "WAIT");
+  e.sheet.replaceChildren(sheet(r, d));
+  e.days.replaceChildren(...eachDay(d));
+  e.tested.replaceChildren(...tested(frame));
   if (dom.drawn === frame && busy(e.charts)) return; // Someone is reading the chart.
   dom.drawn = frame;
   const pick = r.ts.map((_, i) => i).filter((i) => (r.ts.length - 1 - i) % 6 === 0), day = (i) => when(at[i], step >= 86400 ? { year: "numeric", month: "short", day: "numeric" } : undefined), b = from(r.btc), a = from(r.alts);
@@ -141,12 +175,13 @@ async function paintDominance() {
 }
 async function paintCrowd() { const kids = await crowdPanel(); if (dom.root.isConnected) dom.el.crowd.replaceChildren(...kids); }
 function dominance() {
-  const e = dom.el = { big: h("div", { class: "big" }, "–"), age: h("p", { class: "small muted" }), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), charts: h("div", { class: "pair" }), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
+  const e = dom.el = { big: h("div", { class: "big" }, "–"), age: h("p", { class: "small muted" }), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", { class: "pair" }), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
   dom.drawn = "";
-  const pickers = button(Object.keys(FRAMES).map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
+  const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
   pickers.classList.add("frames");
-  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), e.big, e.age, pickers, e.problem, e.stats, e.over, e.verdict, h("h2", {}, "Cheat sheet"), e.sheet,
-    h("p", { class: "small muted" }, "Working means the altcoins are doing it now. Came true means they did it in the next 14 candles. Usual is how often that happens at any time."), e.charts,
+  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), e.big, e.age, e.problem, e.verdict, h("h2", {}, "Cheat sheet"), e.sheet,
+    h("p", { class: "small muted" }, "The blinking green row was right for the most hours today, and at least a quarter of them. It shows what is happening, not what comes next."), e.days,
+    h("details", {}, h("summary", {}, "Past test results"), e.tested), h("h2", {}, "Charts"), pickers, e.stats, e.over, e.charts,
     h("p", { class: "small muted" }, "BTC.D is Bitcoin's share of the value of all crypto. The number at the top is CoinGecko's. We build the past of the line from Binance prices and today's coin supply, so it can differ a little from TradingView, most of all on 1W and 1M. Use this page to support a decision, not as a long or short signal."), e.crowd);
   setTimeout(() => { paintDominance(); paintCrowd(); });
   return dom.root;
