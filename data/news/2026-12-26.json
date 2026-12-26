@@ -1200,6 +1200,26 @@
   "story": "784ade438481"
  },
  {
+  "id": "9e347a3528fe",
+  "title": "Wembanyama inspires Spurs win as LeBron and son Bronny make NBA history",
+  "summary": "Wembanyama scores 41 of San Antonio's 93 points as the Jameses become first father and son to face off in NBA.",
+  "link": "https://www.aljazeera.com/sports/2026/12/26/lebron-james-bronny-father-son-lakers-76ers-wembanyama-spurs-nba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798268662,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9e347a3528fe"
+ },
+ {
   "id": "5238595e4669",
   "title": "Al Jazeera network banned from operating in Pakistan",
   "summary": "The broadcaster says the move, made in part because of its coverage of a militant attack, undermines press freedom.",
@@ -1220,6 +1240,26 @@
   "story": "5238595e4669"
  },
  {
+  "id": "061ceae9a902",
+  "title": "What the Middle East needs in 2027",
+  "summary": "The region needs states that protect their people, not governments that prioritise their own survival.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/26/what-the-middle-east-needs-in-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798268809,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "061ceae9a902"
+ },
+ {
   "id": "ff354df96f48",
   "title": "Are influencers changing the way we see car boot sales?",
   "summary": "Three car boot experts explain why younger shoppers may be turning to second-hand finds.",
@@ -1238,5 +1278,45 @@
    "origin": "BBC"
   },
   "story": "ff354df96f48"
+ },
+ {
+  "id": "8c4f3ae3fedc",
+  "title": "Hezbollah supporters clash with security forces in Beirut after Christmas",
+  "summary": "Hezbollah supporters clashed with Lebanese security forces near government headquarters in Beirut.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/hezbollah-supporters-clash-with-security-forces-in-beirut-after-christmas?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798269756,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8c4f3ae3fedc"
+ },
+ {
+  "id": "7fad31505ab7",
+  "title": "At least 14 people killed in retirement home fire in southern Brazil",
+  "summary": "At least eight others were injured and brought to different hospitals in the state of Santa Catarina to recover.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/at-least-14-people-killed-in-retirement-home-fire-in-southern-brazil?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798270235,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f5acfa6b25a4"
  }
 ]
