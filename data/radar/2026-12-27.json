@@ -10,5 +10,18 @@
   "due": 1798391288,
   "entry": 0.0204,
   "result": null
+ },
+ {
+  "id": "1798306477-SAHARA",
+  "symbol": "SAHARA",
+  "class": "crypto",
+  "pair": "SAHARAUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798306477,
+  "due": 1798392877,
+  "entry": 0.00408,
+  "result": null
  }
 ]
