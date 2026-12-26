@@ -391,6 +391,28 @@
   "story": "a352e7acf2eb"
  },
  {
+  "id": "594d12daf8ae",
+  "title": "Can the US block China’s access to AI chips?",
+  "summary": "Trump says he will sign a bill tightening export controls.",
+  "link": "https://www.aljazeera.com/video/inside-story/2026/12/26/can-the-us-block-chinas-access-to-ai-chips?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798311840,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "594d12daf8ae"
+ },
+ {
   "id": "303868726016",
   "title": "North Korean hackers breached two Binance executives’ computers before separate group stole $6.3 billion: WSJ",
   "summary": "The hackers also accessed sensitive data from investors, founders, and staff of other crypto companies, including Tether.",
