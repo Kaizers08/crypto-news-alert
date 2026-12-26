@@ -263,7 +263,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     const [t0, t1] = view || [first, last];
     let lo, hi;
     if (manual) [lo, hi] = manual;
-    else if (range) [lo, hi] = range;
+    else if (range) [lo, hi] = typeof range === "function" ? range() : range;
     else {
       const seen = series.flatMap((s) => [...s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => p[1]), level(s.points, t0), level(s.points, t1)]);
       if (candles) for (const c of candles()) if (c[0] >= t0 && c[0] <= t1) seen.push(c[2], c[3]);
@@ -297,6 +297,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
         }),
         series.filter((s) => !candles || s !== series[0]).map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
+        series.filter((s) => s.dots).flatMap((s) => s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 2.2, fill: s.color }))),
         strip && strip().filter((b) => b.to >= t0 && b.from <= t1).map((b) => h("rect", { x: x(b.from), y: H - B - 10, width: Math.max(0.5, x(b.to) - x(b.from) + 0.4), height: 10, fill: b.v > 0 ? "var(--pos)" : b.v < 0 ? "var(--neg)" : "var(--axis)" })),
         marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
       ...solid.map((s) => s.points.at(-1)).map((p, i) => [p, solid[i].color]).filter(([p], i) => !(candles && !i) && p[0] <= t1 && p[1] >= lo && p[1] <= hi).map(([p, color]) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 4.5, fill: color, stroke: "var(--surface)", "stroke-width": 2 })),
