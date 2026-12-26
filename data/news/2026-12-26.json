@@ -858,5 +858,45 @@
    "origin": "Al Jazeera"
   },
   "story": "ce042711b8d0"
+ },
+ {
+  "id": "2930d52553e8",
+  "title": "How Ron DeSantis is using Florida law to target Muslim civil rights groups",
+  "summary": "Florida Gov. Ron DeSantis backed a state designation of Muslim civil rights group CAIR as a domestic terrorist org.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-reported-shamahi-desantis?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798256382,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2930d52553e8"
+ },
+ {
+  "id": "e006ed19d2d8",
+  "title": "Rescuers search for survivors after deadly Ecuador landslides",
+  "summary": "At least 17 people have been killed in Esmeraldas province following landslides caused by torrential rain, the country's government says.",
+  "link": "https://www.bbc.co.uk/news/videos/cklyyvr00yvpo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798257018,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "e006ed19d2d8"
  }
 ]
