@@ -277,7 +277,7 @@ function kitSeries(s, frame) {
   const on = (id) => kit.on.includes(id);
   return [["price", x.close, 1, true], ["ema36", x.m, 36, on("ema36") || (on("heuristic") && !hueOwn())], ["hue", on("heuristic") && hueOwn() ? emaLine(sourceLine(bars, guideSet.hue.s2), guideSet.hue.n2) : [], guideSet.hue.n2, on("heuristic") && hueOwn()], ["ema13", x.s, 13, on("ema13")], ["ma200", x.l, MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v, need)]).filter(([, v]) => v.length > 1);
 }
-const hullColor = (now, then) => (!guideSet.hull.trend ? "var(--k2)" : now > then ? "var(--pos)" : "var(--neg)");
+const hullColor = (now, then) => (!guideSet.hull.trend ? "var(--k2)" : now > then ? "var(--hull-up)" : "var(--hull-down)");
 /* The shaded bands of Hue and Hull. */
 function kitBands(s, frame) {
   const bars = barsNow(s, frame), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
@@ -300,7 +300,7 @@ function kitChart(s, frame) {
   const box = chart(series, { fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, innerWidth < 900 ? 45 : 90) : 0, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are green while Hull rises and red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--ink-2)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", green when rising and red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--ink-2)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])));
 }
 /* The settings window of Hue or Hull. Nothing changes until Ok. */
