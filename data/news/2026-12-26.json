@@ -978,5 +978,25 @@
    "origin": "Al Jazeera"
   },
   "story": "6bbc4476fe17"
+ },
+ {
+  "id": "550d8ff206df",
+  "title": "US warship spotted near Cuba as military tensions escalate",
+  "summary": "US Navy warship Hershel \"Woody\" Williams was spotted off the Cuban coast as tensions rise amid fears of a US strike.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-us-warship-cuba-military-tensions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798262198,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "550d8ff206df"
  }
 ]
