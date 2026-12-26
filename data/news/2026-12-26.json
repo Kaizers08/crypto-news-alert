@@ -1542,5 +1542,45 @@
    "origin": "Al Jazeera"
   },
   "story": "6bcf15c75dc8"
+ },
+ {
+  "id": "13fce2a501ac",
+  "title": "India’s women Gen Z protesters fighting for change",
+  "summary": "As protests against India’s government continue, 101 East meets the young female leaders defying a severe crackdown.",
+  "link": "https://www.aljazeera.com/video/101-east/2026/12/26/indias-women-gen-z-protesters-fighting-for-change?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798284600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "13fce2a501ac"
+ },
+ {
+  "id": "bcb995df37c5",
+  "title": "Ebola death toll surpasses 7,000 in DR Congo",
+  "summary": "Fatality ratio tops 50 percent as WHO warns ongoing fighting in the east is hampering Ebola containment efforts.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/ebola-death-toll-surpasses-7000-in-dr-congo?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798284949,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bcb995df37c5"
  }
 ]
