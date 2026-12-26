@@ -68,6 +68,8 @@ def choose(preds, radar_rows, log, cfg, groups, headlines, labels, now, plans=No
 
 
 def message(alert, topic, site_url):
+    if alert.get("news"):
+        return {"topic": topic, "title": alert["title"], "message": alert["why"], "priority": alert["priority"], **({"click": f"{site_url.rstrip('/')}/"} if site_url else {})}
     if alert.get("action"):
         label = f"{alert['confidence']}% of past cases won"
     else:

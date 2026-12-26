@@ -103,6 +103,42 @@ const priceRow = (a) => h("li", {}, h("a", { class: "price", href: `#/asset/${a.
   h("span", {}, h("span", { class: "sym" }, a.symbol), h("span", { class: "muted small name" }, a.name === a.symbol ? "" : a.name)), spark(a),
   h("span", { class: "num" }, a.price === undefined ? "No price" : livePrice(a), h("br"), h("span", { class: "small" }, a.price === undefined ? "" : a.stale ? "Old price" : liveChange(a, a.change24)))));
 
+/* ---- Big news: CPI, the jobs report, the Fed. The times and the measured effect come from the tracker. ---- */
+const hourOf = (t) => when(t, { hour: "numeric", minute: "2-digit" }), dayOf = (t) => { const d = new Date(t * 1000), gap = Math.round((new Date(d).setHours(0, 0, 0, 0) - new Date().setHours(0, 0, 0, 0)) / 86400000); return gap === 0 ? "Today" : gap === 1 ? "Tomorrow" : when(t, { weekday: "short", month: "short", day: "numeric" }); };
+function until(t) { const m = Math.max(1, Math.ceil(t - Date.now() / 1000) / 60); return m < 60 ? `${Math.ceil(m)} min` : m < 2880 ? `${Math.floor(m / 60)} hr${m < 720 && Math.floor(m % 60) ? ` ${Math.floor(m % 60)} min` : ""}` : `${Math.round(m / 1440)} days`; }
+const bigNews = () => (app.bigNews?.list || []).filter((e) => (e.until || e.time + 3600) > Date.now() / 1000);
+const effectOf = (e) => app.bigNews?.study?.kinds?.[e.kind];
+const share1 = (x) => `${(x * 100).toFixed(1)}%`;
+/* What to watch now: news that moves crypto, within a day. inside: the time to stay out has started. */
+function newsNow() { const now = Date.now() / 1000, e = bigNews().find((x) => x.crypto && x.time - now < 86400); return e && { e, inside: Boolean(e.from) && now >= e.from && now < e.until, out: now >= e.time }; }
+/* The line above every page. */
+function paintNewsBar() {
+  const box = $("news-bar"), n = app && newsNow();
+  if (!box) return;
+  box.hidden = !n;
+  if (!n) return;
+  const { e, inside, out } = n, k = effectOf(e);
+  box.classList.toggle("stop", inside);
+  const text = inside ? ["No trade time now. ", `${e.name} ${out ? "came out" : "comes out"} at ${hourOf(e.time)}. Better to wait until ${hourOf(e.until)}, when moves are usually back to normal.`]
+    : [`${e.name}: ${dayOf(e.time).toLowerCase()} at ${hourOf(e.time)}${out ? "" : `, in ${until(e.time)}`}. `, k ? `Better not to open a trade from ${hourOf(e.from)} to ${hourOf(e.until)}.` : "Rated high impact for crypto."];
+  if (box.dataset.text !== text.join("")) { box.dataset.text = text.join(""); box.replaceChildren(h("strong", {}, text[0]), text[1]); }
+}
+function newsRow(e) {
+  const k = effectOf(e), f = e.figures;
+  return h("li", { class: "event big-event" }, h("span", { class: "big-when" }, h("strong", {}, `${dayOf(e.time)}, ${hourOf(e.time)}`), h("span", { class: "small muted" }, Date.now() / 1000 < e.time ? `in ${until(e.time)}` : "Already out")),
+    h("span", { class: "big-what" }, h("strong", {}, e.name), k ? h("span", { class: "small" }, `Moves crypto: BTC about ${share1(k.coins.BTC.move)} in the hour after, ${k.coins.BTC.times.toFixed(1)} times normal.`) : h("span", { class: "small muted" }, e.crypto ? "Rated high impact for crypto. We have not measured it." : "Important for the US dollar. We have not measured its effect on crypto."),
+      e.from && h("span", { class: "small mixed" }, `Better not to open a trade from ${hourOf(e.from)} to ${hourOf(e.until)}.`),
+      f && h("span", { class: "small muted num" }, `${f.title}: ${[f.forecast && `forecast ${f.forecast}`, f.previous && `previous ${f.previous}`].filter(Boolean).join(", ")}`)));
+}
+function newsPanel(first) {
+  const list = bigNews(), s = app.bigNews?.study;
+  if (!app.bigNews) return null;
+  return [h("h2", { class: first ? "first" : "" }, "Big news ahead"), list.length ? h("ul", { class: "lines" }, list.slice(0, 4).map(newsRow)) : h("p", { class: "muted" }, "Nothing big is scheduled in the next weeks."),
+    s?.kinds && h("details", {}, h("summary", {}, "How hard does it move crypto?"), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["News", "BTC", "ETH", "SOL", "Back to normal"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, Object.values(s.kinds).map((k) => h("tr", {}, h("td", {}, k.name), ["BTC", "ETH", "SOL"].map((c) => h("td", {}, `${share1(k.coins[c].move)}, ${k.coins[c].times.toFixed(1)}x`)), h("td", {}, `after ${k.calm / 60} hr`)))))),
+      h("p", { class: "small muted" }, `The usual distance between the highest and lowest price in the hour after the news, and how many times bigger that is than the same hour on other weekdays. From ${Object.values(s.kinds).map((k) => `${k.n} ${k.name}`).join(", ")} releases since ${s.since}. It does not say up or down, and a surprise can move the price for much longer.`))];
+}
+const newsAlerts = () => (app.bigNews?.sent || []).map((a) => ({ time: a.time, text: `${a.name}, ${when(a.at)}` }));
+
 function today() {
   const of = (c) => app.assets.filter((a) => a.class === c).map((a) => [a, signal(a.symbol)]), rows = of(group), names = new Set(rows.map(([a]) => a.symbol));
   // A coin outside the watch list still belongs here when it gets a LONG or SHORT.
@@ -118,13 +154,14 @@ function today() {
   const title = [named(1) && `Long ${named(1)}`, named(-1) && `Short ${named(-1)}`].filter(Boolean).join(". ");
   return [marketStrip(), h("h1", {}, title || `Wait. No ${label} long or short now`),
     h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees."),
+    !newsNow() && bigNews().some((e) => e.crypto) && h("p", { class: "next-news" }, ((e) => ["Next big news: ", h("strong", {}, `${e.name}, ${dayOf(e.time)}, ${hourOf(e.time)}`)])(bigNews().find((e) => e.crypto))),
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
       h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),
         off.length > 0 && [h("h2", {}, "No signal now"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours."), group === "crypto" && h("p", { class: "muted small", "data-status": true })),
-      h("section", {}, soon.length > 0 && [h("h2", { class: "first" }, "Coming up"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
-        called.length > 0 && [h("h2", { class: soon.length ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
-        h("h2", { class: soon.length || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
+      h("section", {}, newsPanel(true), group === "forex" && soon.length > 0 && [h("h2", {}, "Coming up for forex"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
+        called.length > 0 && [h("h2", { class: app.bigNews ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
+        h("h2", { class: app.bigNews || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
         missed.length > 0 && h("p", { class: "muted small" }, `Could not read ${missed.join(" and ")} on the last update.`)))];
 }
 
@@ -236,7 +273,7 @@ function record() {
     done.length > 0 && h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN. For big move warnings it is how often any coin moves that much."),
     t.trades && t.trades.n > 0 && h("p", {}, `LONG and SHORT calls averaged ${pct(t.trades.avg_net)} per trade after estimated fees.`)),
     h("section", {}, running.length > 0 && [h("h2", { class: "first" }, "Next results"), results(running.slice(0, 6))],
-    h("h2", { class: running.length ? "" : "first" }, "Alerts sent"), app.alerts.length ? h("ul", { class: "list" }, app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
+    h("h2", { class: running.length ? "" : "first" }, "Alerts sent"), app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
     h("h2", {}, "Finished predictions"), app.history.length ? results(app.history) : h("p", { class: "empty" }, "Nothing finished yet.")))];
 }
 const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
@@ -413,7 +450,9 @@ function board() {
   if (!app) return;
   const plans = Object.values(app.plans || {}), up = plans.filter((p) => p.direction > 0).length, down = plans.filter((p) => p.direction < 0).length;
   const moves = app.radar.rows.filter((r) => r.direction).length, [a, b] = ["BTC", "ETH"].map((s) => app.corr.symbols.indexOf(s)), link = app.corr.grid[a]?.[b], o = app.track.overall;
-  const says = { today: up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
+  const n = newsNow();
+  paintNewsBar();
+  const says = { today: n ? (n.inside ? "No trade now" : `News ${hourOf(n.e.time)}`) : up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
     spaghetti: "Strong vs weak", dominance: app.dominance ? `${(latestShare().v * 100).toFixed(1)}%` : "Dominance", tools: `${Object.keys(SETUPS).length} setups`, record: o.n ? `${Math.round(o.rate * 100)}% right` : `${app.track.open} running` };
   for (const a of document.querySelectorAll("nav a")) { const s = a.querySelector(".read"); if (s.textContent !== says[a.dataset.tab]) s.textContent = says[a.dataset.tab]; }
 }
@@ -438,7 +477,8 @@ async function render(top = false) {
   document.body.dataset.page = page;
   const old = Date.now() / 1000 - app.updated;
   $("updated").textContent = `Updated ${ago(app.updated)}`;
-  view.replaceChildren(...[old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
+  view.replaceChildren(...[h("p", { id: "news-bar", class: "note news-bar", role: "status", hidden: true }), old > 5400 && h("p", { class: "note" }, `The last update was ${ago(app.updated)}. Signals here may be out of date.`), body].flat(3).filter(Boolean));
+  paintNewsBar();
   center();
   follow(page);
   fillHelpers();

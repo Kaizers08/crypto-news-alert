@@ -170,6 +170,11 @@ def finish(cfg, now):
     labels = {e["id"]: e["label"] for e in cfg["events"]}
     chosen = alerts.choose(preds, rows, state["alerts"], cfg, stats, headlines, labels, now, plans)
 
+    # Big news has its own alerts, outside the daily limit for signals.
+    effects = load(ROOT / "news_events.json", {"kinds": {}, "events": []})
+    big_news = calendar_events.big_news(events, now, effects)
+    chosen = calendar_events.news_alerts(big_news, state.setdefault("news_alerts", []), effects, now) + chosen
+
     size = dominance.refresh(state, now)
     gauges = market.refresh(state, now)
     cats = categories.refresh(state, now)
@@ -181,7 +186,7 @@ def finish(cfg, now):
     write_days("radar", radar_log, "created")
     save(DATA / "state.json", state)
     save(CACHE / "outbox.json", chosen)
-    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, size, gauges, now)
+    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, size, gauges, now, big_news)
     print(f"Local analyses: {done}. New predictions: {len(new)}. Marked: {resolved}. Radar: {len(rows)}. Alerts chosen: {len(chosen)}.")
 
 

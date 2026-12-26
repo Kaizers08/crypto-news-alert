@@ -115,6 +115,48 @@ class Feeds(unittest.TestCase):
         self.assertEqual(calendar_events.refresh(CFG, state, NOW + 99 * 3600, fail), ev)
 
 
+class BigNews(unittest.TestCase):
+    known = {"kinds": {"cpi": {"name": "US CPI", "calm": 60, "coins": {"BTC": {"move": 0.015, "times": 2.4}}}, "fed": {"name": "Fed rate decision", "calm": 240, "coins": {"BTC": {"move": 0.017, "times": 2.7}}}}}
+    at = 1799847000  # Wed Jan 13 2027, 9:30 PM in Manila
+
+    def event(self, title, time, country="USD", impact="High", source="Forex Factory"):
+        return {"time": time, "title": title, "country": country, "impact": impact, "forecast": "0.3%", "previous": "0.2%", "sources": [source], "high": [source] if impact == "High" else []}
+
+    def test_official_date_and_calendar_are_one(self):
+        known = {**self.known, "events": [[self.at, "cpi"]]}
+        parts = [self.event("CPI m/m", self.at), self.event("Core CPI m/m", self.at), self.event("CPI y/y", self.at, "GBP")]
+        rows = calendar_events.big_news(parts, self.at - 86400, known)
+        self.assertEqual([(r["kind"], r["time"], r["from"], r["until"]) for r in rows], [("cpi", self.at, self.at - 1800, self.at + 3600)])
+        self.assertEqual(rows[0]["figures"]["title"], "CPI m/m")
+
+    def test_moved_release_and_end(self):
+        known, later = {**self.known, "events": [[self.at, "cpi"]]}, self.at + 2 * 86400
+        self.assertEqual([r["time"] for r in calendar_events.big_news([self.event("CPI m/m", later)], self.at - 86400, known)], [later])
+        self.assertEqual(len(calendar_events.big_news([], self.at + 3599, known)), 1)
+        self.assertEqual(calendar_events.big_news([], self.at + 3601, known), [])
+
+    def test_fed_parts_and_other_news(self):
+        known = {**self.known, "events": []}
+        rows = calendar_events.big_news([self.event("Federal Funds Rate", self.at), self.event("FOMC Press Conference", self.at + 1800), self.event("ISM Services PMI", self.at + 7200), self.event("Bank Holiday", self.at, "JPY")], self.at - 3600, known)
+        self.assertEqual([(r["kind"], r["crypto"]) for r in rows], [("fed", True), (None, False)])
+
+    def test_alerts_once_per_stage_and_not_at_night(self):
+        known, log = {**self.known, "events": [[self.at, "cpi"]]}, []
+
+        def run(now):
+            return [(a["stage"], a["title"]) for a in calendar_events.news_alerts(calendar_events.big_news([], now, known), log, known, now)]
+        self.assertEqual(run(self.at - 23.4 * 3600), [])  # 10:06 PM the day before
+        self.assertEqual(run(self.at - 13 * 3600), [("day", "US CPI today, 9:30 PM")])
+        self.assertEqual(run(self.at - 12 * 3600), [])
+        self.assertEqual(run(self.at - 45 * 60), [("soon", "US CPI in 45 min, 9:30 PM")])
+        self.assertEqual(run(self.at - 30 * 60), [])
+        self.assertEqual(run(self.at + 60), [])
+        a = calendar_events.news_alerts(calendar_events.big_news([], self.at - 2700, known), [], known, self.at - 2700)[0]
+        m = alerts.message(a, "t", "https://x.test/")
+        self.assertIn("from 9:00 PM to 10:30 PM", m["message"])
+        self.assertEqual((m["click"], m["priority"]), ("https://x.test/", 4))
+
+
 class Prices(unittest.TestCase):
     def test_coinbase_backup(self):
         def get(url):

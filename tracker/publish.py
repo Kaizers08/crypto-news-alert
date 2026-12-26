@@ -18,7 +18,7 @@ def thin(bars, now, days=30, hours=4):
     return [[b[0], sig(b[4])] for b in keep]
 
 
-def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, size, gauges, now, out=OUT):
+def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, size, gauges, now, big_news=(), out=OUT):
     minimum = cfg["predict"]["min_samples_for_percent"]
     labels = {e["id"]: e["label"] for e in cfg["events"]}
 
@@ -82,4 +82,6 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
         "history": [view(p) for p in sorted((p for p in preds if p["result"]), key=lambda p: -p["due"])[:100]],
         "alerts": sorted(state["alerts"], key=lambda a: -a["time"])[:30],
+        "bigNews": {"list": list(big_news)[:12], "study": {k: v for k, v in load(ROOT / "news_events.json", {}).items() if k != "events"},
+                    "sent": [{"name": a["symbol"], "at": a["at"], "stage": a["stage"], "time": a["time"]} for a in sorted(state.get("news_alerts", []), key=lambda a: -a["time"])[:10]]},
     }, compact=True)
