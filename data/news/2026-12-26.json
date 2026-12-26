@@ -731,5 +731,67 @@
    "origin": "Al Jazeera"
   },
   "story": "93c2a75d138d"
+ },
+ {
+  "id": "d012a897c80c",
+  "title": "US warship spotted off Cuban coast as fears of strike grow",
+  "summary": "Tensions between Washington and Havana have been mounting for months, and President Trump has not ruled out an attack.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/us-warship-spotted-off-cuban-coast-as-fears-of-strike-grow?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798252696,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d012a897c80c"
+ },
+ {
+  "id": "b6b830fc5428",
+  "title": "Cockroaches, memes and cricket: What got India talking in 2026",
+  "summary": "Here are some of the memes, personalities and moments that defined the Indian internet this year.",
+  "link": "https://www.bbc.co.uk/news/articles/c6x22n1gle1do?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798253184,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "b6b830fc5428"
+ },
+ {
+  "id": "2fda99e46637",
+  "title": "Families in DR Congo grieve over Christmas after deadly floods",
+  "summary": "Families in Kinshasa spent Christmas Day mourning loved ones killed in floods triggered by torrential rains.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/families-in-dr-congo-grieve-over-christmas-after-deadly-floods?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798253295,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2fda99e46637"
  }
 ]
