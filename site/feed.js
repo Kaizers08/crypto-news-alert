@@ -123,12 +123,24 @@ async function feedCandles(s, frame, n, end = 0, rush = false) {
   }
   return out;
 }
+/* A dropdown with its name above it. options: [[id, text]], the same as for button(). */
+function dropdown(options, current, pick, label) {
+  const box = h("select", { "aria-label": label, onchange: () => pick(options[box.selectedIndex][0]) }, options.map(([id, text]) => h("option", { selected: id === current }, text)));
+  return h("label", { class: "pick" }, h("span", { class: "small muted" }, label), box);
+}
+/* The same look for a choice of several things at once. */
+function dropPanel(label, chosen, ...parts) {
+  return h("div", { class: "pick" }, h("span", { class: "small muted", "aria-hidden": "true" }, label), h("details", { class: "drop" }, h("summary", {}, h("span", { class: "sr" }, `${label}: `), chosen), h("div", { class: "drop-body" }, parts)));
+}
+const closeDrops = (but) => { for (const d of document.querySelectorAll("details.drop[open]")) if (!but || !d.contains(but)) d.open = false; };
+document.addEventListener("pointerdown", (e) => { if (!e.target.closest?.("dialog")) closeDrops(e.target); });
+document.addEventListener("keydown", (e) => { const d = document.querySelector("details.drop[open]"); if (e.key === "Escape" && d && !document.querySelector("dialog[open]")) { e.stopPropagation(); d.open = false; d.firstChild.focus(); } });
 /* The choice of platform, kind and number of coins. */
 function feedPicker(changed) {
   const keep = () => { try { localStorage.setItem("toolsMarket", `${feed.ex}|${feed.kind}|${feed.top}`); } catch { /* Lasts until the app is closed. */ } };
-  const box = h("div", { class: "feed-bar" }), set = (o) => { const list = o.ex || o.kind; Object.assign(feed, o); if (list) { feed.run++; feed.opening = null; feed.list = new Map(); feed.prices = new Map(); feed.missing = []; feed.note = ""; feed.at = 0; } keep(); draw(); changed(Boolean(list)); };
-  const draw = () => box.replaceChildren(h("select", { "aria-label": "Platform", onchange: (e) => { const ex = e.target.value; set({ ex, kind: PLATFORMS[ex].kinds.includes(feed.kind) ? feed.kind : "perp" }); box.firstChild.focus(); } }, Object.entries(PLATFORMS).map(([id, p]) => h("option", { value: id, selected: id === feed.ex }, p.name))),
-    button(PLATFORMS[feed.ex].kinds.map((k) => [k, FEED_KINDS[k]]), feed.kind, (kind) => set({ kind }), "Market"), button([["100", "Top 100"], ["all", "All coins"]], feed.top, (top) => set({ top }), "How many coins"));
+  const box = h("div", { class: "picks" }), set = (o, name) => { const list = o.ex || o.kind; Object.assign(feed, o); if (list) { feed.run++; feed.opening = null; feed.list = new Map(); feed.prices = new Map(); feed.missing = []; feed.note = ""; feed.at = 0; } keep(); draw(); box.querySelector(`[aria-label="${name}"]`).focus(); changed(Boolean(list)); };
+  const draw = () => box.replaceChildren(dropdown(Object.entries(PLATFORMS).map(([id, p]) => [id, p.name]), feed.ex, (ex) => set({ ex, kind: PLATFORMS[ex].kinds.includes(feed.kind) ? feed.kind : "perp" }, "Platform"), "Platform"),
+    dropdown(PLATFORMS[feed.ex].kinds.map((k) => [k, FEED_KINDS[k]]), feed.kind, (kind) => set({ kind }, "Market"), "Market"), dropdown([["100", "Top 100"], ["all", "All coins"]], feed.top, (top) => set({ top }, "Coins"), "Coins"));
   draw();
   return box;
 }
