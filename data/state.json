@@ -403,7 +403,7 @@
   "3e0d8a6fa54e": 1
  },
  "calendar": {
-  "fetched": 1798296729,
+  "fetched": 1798319065,
   "events": [
    {
     "time": 1797813000,
@@ -1251,6 +1251,10 @@
    "SAHARA": {
     "name": "Sahara AI",
     "rank": 702
+   },
+   "DYM": {
+    "name": "Dymension",
+    "rank": 1224
    }
   },
   "unknown": [],
@@ -5605,7 +5609,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6683,7 +6687,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "0G",
@@ -7795,7 +7799,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8880,7 +8884,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "0G",
@@ -13010,7 +13014,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "0G",
@@ -17526,7 +17530,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798318307,
+   "at": 1798319071,
    "source": "own",
    "known": [
     "0G",

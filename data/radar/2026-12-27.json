@@ -23,5 +23,18 @@
   "due": 1798392877,
   "entry": 0.00408,
   "result": null
+ },
+ {
+  "id": "1798319071-DYM",
+  "symbol": "DYM",
+  "class": "crypto",
+  "pair": "DYMUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798319071,
+  "due": 1798405471,
+  "entry": 0.00907,
+  "result": null
  }
 ]
