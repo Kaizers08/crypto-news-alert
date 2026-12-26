@@ -376,7 +376,7 @@ async function get(url) {
 }
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, radar, correlation, spaghetti, dominance, coins, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
+  const pages = { "": today, radar, correlation, spaghetti, dominance, record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
   document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
@@ -399,7 +399,7 @@ async function load() {
     if (saved && Date.now() / 1000 - saved.updated < 5400) { app = saved; await render(); }
   } catch { /* No saved copy. */ }
   const old = app && app.updated;
-  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance|coins)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
+  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
     if (!app) return $("view").replaceChildren(h("p", { class: "note" }, "Could not load the data. Check your connection, then reopen the app."));
   }
   await render();
@@ -411,7 +411,7 @@ setInterval(async () => {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
     app = next;
-    if (/^#\/(spaghetti|dominance|coins)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    if (/^#\/(spaghetti|dominance)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
     else await render();
   } catch { /* Offline: the page already shows how old it is. */ }
 }, 120000);

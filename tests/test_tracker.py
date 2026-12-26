@@ -527,18 +527,6 @@ class Exchanges(unittest.TestCase):
         self.assertEqual(rows["okx"]["spotNew"], [])
 
 
-class Coins(unittest.TestCase):
-    def test_a_coin_that_beats_bitcoin_with_more_buyers_is_strong(self):
-        from tools import study_coins as c
-        grow = [100 * 1.001 ** (i + max(0, i - 105) * 3) for i in range(120)]
-        bars = [(p * 1.001, p * .999, p, 10.0, 7.0 if i > 105 else 5.0) for i, p in enumerate(grow)]
-        got = c.checks(bars, [50.0] * 120, grow[-50:])
-        self.assertEqual((got, c.side(got)), ([1, 1, 1, 1, 1, 1], 2))
-        falling = [(p * 1.001, p * .999, p, 10.0, 3.0 if i > 105 else 5.0) for i, p in enumerate(200 - x for x in grow)]
-        self.assertEqual(c.side(c.checks(falling, [50.0] * 120, None)), -2)
-        self.assertEqual([c.side(v) for v in ([1, 1, 0, -1, 0], [1, 1, 1, 0, 0], [1, 1, 1, 1, -1], [0, 0, 0, 0, 0, 1])], [0, 1, 1, 0])
-
-
 class Confluence(unittest.TestCase):
     def test_a_side_needs_four_checks_and_no_opposite_one(self):
         from tools.study_dominance import verdict, votes
