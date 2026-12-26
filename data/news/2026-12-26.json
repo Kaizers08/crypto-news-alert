@@ -793,5 +793,70 @@
    "origin": "Al Jazeera"
   },
   "story": "2fda99e46637"
+ },
+ {
+  "id": "5be8909a33e0",
+  "title": "Kyiv attacked by missiles as Christmas ceasefire ends",
+  "summary": "Kyiv came under missile attack shortly after a 48-hour Christmas ceasefire between Russia and Ukraine ended.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/kyiv-attacked-by-missiles-as-christmas-ceasefire-ends?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798255591,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "93c2a75d138d"
+ },
+ {
+  "id": "1f919313bd72",
+  "title": "Fire engulfs commercial stores in the Philippines as fireworks explode",
+  "summary": "A fire engulfed several commercial establishments in Sogod, Southern Leyte, in the Philippines on Christmas Day.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/26-12-clip-philippines-sogod-market-fire?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798255833,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1f919313bd72"
+ },
+ {
+  "id": "ce042711b8d0",
+  "title": "17 dead in Ecuador after El Nino-linked floods and landslides",
+  "summary": "Ecuadorian minister says the deaths occurred in two cantons in Esmeraldas province.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/17-dead-in-ecuador-after-el-nino-linked-floods-and-landslides?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798255871,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ce042711b8d0"
  }
 ]
