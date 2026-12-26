@@ -56,7 +56,8 @@ const kitCoins = () => (app.dominance ? [...new Set(["BTC", ...app.dominance.coi
 const kitCandles = async (s, frame, n) => (await get(`${REST}/klines?symbol=${s}USDT&interval=${frame}&limit=${n}`)).map((r) => [r[0] / 1000, +r[2], +r[3], +r[4]]);
 /* The first read takes the whole history. After that only the newest candles are read. */
 async function readKit(frame, names, n, step = () => {}) {
-  const queue = names.filter((s) => { const old = kit.data.get(`${frame}|${s}`); return !old || old.n < n || Date.now() - old.at > 55000; });
+  /* The live stream keeps the open candle current, so candles are read again only when a new one has opened, or after 10 minutes. */
+  const queue = names.filter((s) => { const old = kit.data.get(`${frame}|${s}`), last = old && old.bars.at(-1); return !old || old.n < n || Date.now() - old.at > (kitPrice(s) ? 600000 : 120000) || (last && Date.now() / 1000 >= last[0] + KIT_FRAMES[frame] + 2 && Date.now() - old.at > 20000); });
   let failed = 0;
   await Promise.all(Array.from({ length: 16 }, async () => {
     for (let s; (s = queue.shift());) {
@@ -79,7 +80,8 @@ const kitPrice = (s) => { const c = live.coins.get(s); return c && Date.now() - 
 function barsNow(s, frame) {
   const d = kit.data.get(`${frame}|${s}`), p = kitPrice(s), b = d && d.bars.at(-1);
   if (!b) return [];
-  return p && Date.now() / 1000 < b[0] + KIT_FRAMES[frame] ? [...d.bars.slice(0, -1), [b[0], Math.max(b[1], p), Math.min(b[2], p), p]] : d.bars;
+  if (p && Date.now() / 1000 < b[0] + KIT_FRAMES[frame]) d.bars[d.bars.length - 1] = [b[0], Math.max(b[1], p), Math.min(b[2], p), p];
+  return d.bars;
 }
 /* Everything about one coin on one timeframe. null for coins too new to have a 200 average. */
 function coinKit(s, frame) {
@@ -389,7 +391,7 @@ async function loadKit() {
     failed += await readKit(f, names, n, (left) => { if (run === kit.run) { kit.waiting = left; if (Date.now() - kit.painted > 700) paintKit(); } });
     if (run !== kit.run) return;
   }
-  kit.waiting = 0; kit.problem = failed > 5 ? `Could not load ${failed} coins from Binance. Some networks block it. It will try again by itself.` : "";
+  kit.waiting = 0; kit.problem = failed > 5 ? whyNot(`Could not load ${failed} coins from Binance. Some networks block it. It will try again by itself.`) : "";
   paintKit();
   await options;
   return !optionsDown;

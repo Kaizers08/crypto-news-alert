@@ -3,6 +3,56 @@
 const REST = "https://data-api.binance.vision/api/v3", STREAM = "wss://data-stream.binance.vision/stream?streams=";
 const live = { coins: new Map(), full: false, socket: null, want: "", at: 0, tries: 0, timer: 0 };
 
+/* Every request to Binance goes through here. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
+   So we stay under half of that, and after a refusal we stop and then try with one request. */
+const BUDGET = 3000, gate = { ok: false, probe: null, fails: 0, until: 0, wait: 60, spent: [] };
+try { gate.until = Math.min(+localStorage.getItem("binancePause") || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
+if (gate.until > Date.now()) setTimeout(resume, gate.until - Date.now() + 300);
+const unitsOf = (url) => (url.includes("windowSize=") ? 200 : url.includes("/ticker/24hr") ? 80 : url.includes("/ticker/price") ? 4 : 2);
+const paused = () => Date.now() < gate.until;
+const whyNot = (text) => (paused() ? `Binance is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(gate.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
+function pause() {
+  gate.ok = false; gate.fails = 0;
+  if (paused()) return;
+  gate.until = Date.now() + gate.wait * 1000;
+  gate.wait = Math.min(300, gate.wait * 2);
+  try { localStorage.setItem("binancePause", gate.until); } catch { /* Only this page waits. */ }
+  setTimeout(resume, gate.until - Date.now() + 300);
+}
+/* The open page loads again as soon as the pause is over. */
+function resume() {
+  if (paused() || document.hidden || !app) return;
+  if (kit.root?.isConnected) loadKit();
+  if (dom.root?.isConnected) paintDominance();
+  if (sp.root?.isConnected) start();
+}
+async function room(units) {
+  for (;;) {
+    const now = Date.now();
+    gate.spent = gate.spent.filter(([t]) => now - t < 60000);
+    if (gate.spent.reduce((t, [, u]) => t + u, 0) + units <= BUDGET) return gate.spent.push([now, units]);
+    await new Promise((done) => setTimeout(done, 1000));
+  }
+}
+async function askBinance(url) {
+  while (!gate.ok && gate.probe) await gate.probe;
+  if (paused()) throw new Error("Waiting for Binance");
+  let done = null;
+  if (!gate.ok) gate.probe = new Promise((r) => { done = r; });
+  try {
+    await room(unitsOf(url));
+    if (paused()) throw new Error("Waiting for Binance");
+    let r = null;
+    try { r = await fetch(url, { cache: "no-cache" }); } catch { /* A refusal from Binance cannot be read by a page, so it looks like a lost connection. */ }
+    if (!r || r.status === 429 || r.status === 418 || r.status >= 500) {
+      if (navigator.onLine && ++gate.fails >= (gate.ok ? 3 : 2)) pause();
+      throw new Error("Binance did not answer");
+    }
+    if (!paused()) { gate.ok = true; gate.fails = 0; gate.wait = 60; }
+    return r;
+  } finally { if (done) { gate.probe = null; done(); } }
+}
+
 function connect(streams) {
   if (streams === live.want && live.socket) return;
   live.want = streams;
@@ -196,7 +246,7 @@ async function start() {
       live.coins.set(s, { p: +r.lastPrice, o: +r.openPrice, q: +r.quoteVolume, fresh: r.firstId === 0 || Boolean(live.coins.get(s)?.fresh) }); // Trade number 0 within the last 24 hours.
     }
     live.full = true; sp.problem = "";
-  } catch { sp.problem = "Could not reach Binance. Some networks block it. Try another connection."; }
+  } catch { sp.problem = whyNot("Could not reach Binance. Some networks block it. Try another connection."); }
   if (mine === starts) await series(); // Also when a button was pressed while the coins were still loading.
 }
 /* Candles for the charted coins, as change since the start of the period. */
@@ -237,7 +287,7 @@ async function series() {
   }));
   if (run !== sp.run) return;
   sp.loaded = Date.now(); sp.waiting = 0;
-  sp.problem = failed ? `Could not load ${failed} coin${failed > 1 ? "s" : ""}. It will try again by itself.` : sp.problem.startsWith("Could not load") ? "" : sp.problem;
+  sp.problem = failed ? whyNot(`Could not load ${failed} coin${failed > 1 ? "s" : ""}. It will try again by itself.`) : /^(Could not load|Binance is not)/.test(sp.problem) ? "" : sp.problem;
   show();
 }
 
@@ -452,14 +502,14 @@ async function opens(win) {
 }
 async function warm() {
   const place = `${market.ex}|${market.kind}`, win = heat.win, key = `${place}|${win}`, week = `${place}|7d`, old = (k, ms) => !heat.from.has(k) || Date.now() - heat.from.get(k).at > ms;
-  if (heat.busy === key || !live.full || !(old(key, 60000) || old(week, 3600000)) || Date.now() < (heat.again || 0)) return;
+  if (heat.busy === key || !live.full || !(old(key, 180000) || old(week, 3600000)) || Date.now() < (heat.again || 0)) return;
   heat.busy = key;
   try {
-    const [now, usual] = await Promise.all([old(key, 60000) ? opens(win) : null, win !== "7d" && old(week, 3600000) ? opens("7d") : null]);
+    const [now, usual] = await Promise.all([old(key, 180000) ? opens(win) : null, win !== "7d" && old(week, 3600000) ? opens("7d") : null]);
     if (now) heat.from.set(key, { at: Date.now(), m: now });
     if (usual) heat.from.set(week, { at: Date.now(), m: usual });
     heat.problem = "";
-  } catch { heat.problem = "Could not load the start prices. Trying again in 20 seconds."; heat.again = Date.now() + 20000; }
+  } catch { heat.problem = whyNot("Could not load the start prices. Trying again in 20 seconds."); heat.again = Math.max(Date.now() + 20000, gate.until); }
   if (heat.busy === key) heat.busy = "";
   heat.drawn = 0;
 }

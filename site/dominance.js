@@ -274,7 +274,7 @@ async function paintDominance() {
   let r, d = null;
   shareNow(); // Not waited for: the tracker's number is good enough to start with.
   try { r = await dominanceNow(frame); } catch {
-    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) { dom.drawn = ""; dom.shown = ""; for (const k of ["stats", "charts", "sheet", "verdict", "scan"]) e[k].replaceChildren(); e.over.textContent = ""; } }
+    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, whyNot("Could not load the candles. Some networks block Binance. It will try again by itself."))); if (dom.drawn !== frame) { dom.drawn = ""; dom.shown = ""; for (const k of ["stats", "charts", "sheet", "verdict", "scan"]) e[k].replaceChildren(); e.over.textContent = ""; } }
     return;
   }
   if (run !== dom.run || !dom.root.isConnected) return;
