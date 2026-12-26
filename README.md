@@ -87,9 +87,11 @@ Pindutin ang **Category rotation** (**Categories** sa phone) para maging isang l
 
 ## Tools (setups, EMA 36, pulse, volatility)
 
-Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at datos ang gamit (`site/tools.js`), at sumusunod sa live na presyo sa Binance. Hindi nito binabago ang LONG, SHORT, WAIT o ang alerts.
+Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at datos ang gamit (`site/tools.js`), at sumusunod sa live na presyo ng platform na pinili mo. Hindi nito binabago ang LONG, SHORT, WAIT o ang alerts.
 
 - **Setups:** EMA 36 bounce, Momentum, Pullback, Reversal, RSI divergence at Sweep, para sa long at short, mula 1m hanggang 1W (hanggang 1M ang chart). Nasubukan sa lumang data ang 15m hanggang 1D. **Confirmed:** sarado na ang candle. **Forming:** bukas pa, kaya puwedeng mawala. **Weakening:** nasa huling saradong candle pero wala na ngayon.
+- **Oras ng bawat setup:** kung kailan nag-forming, na-confirm at nag-weakening, sa oras ng phone o computer mo. Ang Confirmed ay ang pagsara ng candle. Tinataya mula sa mas maliliit na candle ang Forming at Weakening kapag nangyari bago mo binuksan ang page.
+- **Platform at market:** Binance, OKX, Bybit, Bitget, Gate o BingX; Perpetual, Futures with end date o Spot; Top 100 o lahat ng coin na nakalista roon (`site/feed.js`). Kapag hindi mabasa ang platform (naka-block sa network, o BingX na hindi nagpapabasa sa website), mga coin pa rin ng platform ang lalabas pero presyo at candles ng Binance futures ang gamit. Nakalista sa page ang mga coin na walang candles.
 - **EMA 36:** kung nasa ibabaw o ilalim ng EMA 36 ang coin sa 1h, 4h at 1D. Nasa tabi rin ito ng LONG o SHORT ng crypto.
 - **Pulse:** ilang coin ang nasa uptrend, sideways o downtrend, ilan ang tumataas ngayon, at ang pinakamalakas at pinakamahina.
 - **Volatility:** gaano kalaki ang inaasahang galaw. Galing sa options ng Deribit ang sa BTC, ETH, SOL, XRP, HYPE, AVAX at TRX. Galing sa huling 7 araw ng candles ang sa bawat coin. Laki ng galaw lang ito, hindi direksyon.

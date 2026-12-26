@@ -257,7 +257,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     frame = 0;
     const W = box.clientWidth;
     if (!W) return;
-    const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)), L = 2, R = 70, T = 14, B = 28, X1 = W - R, plot = H - T - B;
+    const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)), L = 2, R = Math.max(70, 18 + 8 * Math.max(...series.map((s) => (axis || fmt)(s.points.at(-1)[1]).length))), T = 14, B = 28, X1 = W - R, plot = H - T - B;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const [t0, t1] = view || [first, last];
     let lo, hi;
@@ -306,7 +306,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     const t = g.t0 + ((hx - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0), p = near(main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1).length ? main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1) : main, t), px = g.x(p[0]), solid = series.filter((s) => !s.dash);
     const day = daily ? { month: "short", day: "numeric" } : last - first > 34560000 ? { month: "short", day: "numeric", year: "numeric" } : undefined, news = marks.filter((m) => Math.abs(m.t - p[0]) < (g.t1 - g.t0) / 40).slice(0, 2);
     front.replaceChildren(h("path", { d: `M${px},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
-      h("rect", { x: g.X1 + 4, y: hy - 10, width: 65, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo))),
+      h("rect", { x: g.X1 + 4, y: hy - 10, width: g.W - g.X1 - 5, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo))),
       h("g", { "clip-path": `url(#${id})` }, solid.slice(candles ? 1 : 0).map((s) => { const q = near(s.points, p[0]); return h("circle", { cx: g.x(q[0]), cy: g.y(q[1]), r: 5, fill: "var(--surface)", stroke: s.color, "stroke-width": 2.5 }); })));
     const k = candles && candles().find((c) => c[0] === p[0]);
     tip.replaceChildren(h("div", {}, when(p[0], day)), ...(k ? ["Open", "High", "Low", "Close"].map((n, i) => h("div", {}, `${n}: ${fmt(k[i + 1])}`)) : []), ...solid.slice(k ? 1 : 0).map((s) => h("div", {}, `${s.name}: ${fmt(near(s.points, p[0])[1])}`)), ...news.map((m) => h("div", {}, m.text)));
@@ -377,7 +377,7 @@ async function asset(sym) {
 }
 
 async function get(url) {
-  const r = url.startsWith(REST) ? await askBinance(url) : await fetch(url, { cache: "no-cache" });
+  const r = url.startsWith(REST) ? await ask(gate, url, unitsOf(url)) : await fetch(url, { cache: "no-cache" });
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }

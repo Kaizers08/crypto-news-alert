@@ -3,21 +3,25 @@
 const REST = "https://data-api.binance.vision/api/v3", STREAM = "wss://data-stream.binance.vision/stream?streams=";
 const live = { coins: new Map(), full: false, socket: null, want: "", at: 0, tries: 0, timer: 0 };
 
-/* Every request to Binance goes through here. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
-   So we stay under half of that, and after a refusal we stop and then try with one request. */
-const BUDGET = 3000, gate = { ok: false, probe: null, fails: 0, until: 0, wait: 60, spent: [] };
-try { gate.until = Math.min(+localStorage.getItem("binancePause") || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
-if (gate.until > Date.now()) setTimeout(resume, gate.until - Date.now() + 300);
+/* Requests to an exchange go through a guard. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
+   So we stay well under the limit of each exchange, and after a refusal we stop and then try with one request. */
+function newGate(key, budget, span, name = "Binance") {
+  const g = { key, budget, span, name, ok: false, probe: null, fails: 0, until: 0, wait: 60, spent: [] };
+  try { g.until = Math.min(+localStorage.getItem(key) || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
+  if (g.until > Date.now()) setTimeout(resume, g.until - Date.now() + 300);
+  return g;
+}
+const gate = newGate("binancePause", 3000, 60000);
 const unitsOf = (url) => (url.includes("windowSize=") ? 200 : url.includes("/ticker/24hr") ? 80 : url.includes("/ticker/price") ? 4 : 2);
-const paused = () => Date.now() < gate.until;
-const whyNot = (text) => (paused() ? `Binance is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(gate.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
-function pause() {
-  gate.ok = false; gate.fails = 0;
-  if (paused()) return;
-  gate.until = Date.now() + gate.wait * 1000;
-  gate.wait = Math.min(300, gate.wait * 2);
-  try { localStorage.setItem("binancePause", gate.until); } catch { /* Only this page waits. */ }
-  setTimeout(resume, gate.until - Date.now() + 300);
+const paused = (g = gate) => Date.now() < g.until;
+const whyNot = (text, g = gate) => (paused(g) ? `${g.name} is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(g.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
+function pause(g) {
+  g.ok = false; g.fails = 0;
+  if (paused(g)) return;
+  g.until = Date.now() + g.wait * 1000;
+  g.wait = Math.min(300, g.wait * 2);
+  try { localStorage.setItem(g.key, g.until); } catch { /* Only this page waits. */ }
+  setTimeout(resume, g.until - Date.now() + 300);
 }
 /* The open page loads again as soon as the pause is over. */
 function resume() {
@@ -26,31 +30,32 @@ function resume() {
   if (dom.root?.isConnected) paintDominance();
   if (sp.root?.isConnected) start();
 }
-async function room(units) {
+async function room(g, units, rush) {
   for (;;) {
     const now = Date.now();
-    gate.spent = gate.spent.filter(([t]) => now - t < 60000);
-    if (gate.spent.reduce((t, [, u]) => t + u, 0) + units <= BUDGET) return gate.spent.push([now, units]);
-    await new Promise((done) => setTimeout(done, 1000));
+    g.spent = g.spent.filter(([t]) => now - t < g.span);
+    if (rush || g.spent.reduce((t, [, u]) => t + u, 0) + units <= g.budget) return g.spent.push([now, units]);
+    await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }
-async function askBinance(url) {
-  while (!gate.ok && gate.probe) await gate.probe;
-  if (paused()) throw new Error("Waiting for Binance");
+/* rush: does not wait in line, for prices and for the coin that is open. */
+async function ask(g, url, units, rush = false) {
+  while (!g.ok && g.probe) await g.probe;
+  if (paused(g)) throw new Error("Waiting for the exchange");
   let done = null;
-  if (!gate.ok) gate.probe = new Promise((r) => { done = r; });
+  if (!g.ok) g.probe = new Promise((r) => { done = r; });
   try {
-    await room(unitsOf(url));
-    if (paused()) throw new Error("Waiting for Binance");
+    await room(g, units, rush);
+    if (paused(g)) throw new Error("Waiting for the exchange");
     let r = null;
     try { r = await fetch(url, { cache: "no-cache" }); } catch { /* A refusal from Binance cannot be read by a page, so it looks like a lost connection. */ }
-    if (!r || r.status === 429 || r.status === 418 || r.status >= 500) {
-      if (navigator.onLine && ++gate.fails >= (gate.ok ? 3 : 2)) pause();
-      throw new Error("Binance did not answer");
+    if (!r || r.status === 429 || r.status === 418 || r.status === 403 || r.status >= 500) {
+      if (navigator.onLine && ++g.fails >= (g.ok ? 3 : 2)) pause(g);
+      throw new Error("The exchange did not answer");
     }
-    if (!paused()) { gate.ok = true; gate.fails = 0; gate.wait = 60; }
+    if (!paused(g)) { g.ok = true; g.fails = 0; g.wait = 60; }
     return r;
-  } finally { if (done) { gate.probe = null; done(); } }
+  } finally { if (done) { g.probe = null; done(); } }
 }
 
 function connect(streams) {
@@ -98,12 +103,11 @@ function tick() {
   for (const el of document.querySelectorAll("[data-status]")) el.textContent = isLive() ? "● Live prices" : "Connecting to live prices…";
   if (sp.root && sp.root.isConnected) paint();
   moveDominance();
-  moveKit();
 }
 /* The whole market is about 45 MB an hour, so other pages only follow the coins they show. */
 function follow(page) {
   const shown = [...new Set([...document.querySelectorAll("#view [data-p]")].map((el) => el.dataset.p))].filter((s) => /^[A-Z0-9]+$/.test(s)).sort();
-  connect(page === "spaghetti" ? "!miniTicker@arr" : (page === "dominance" ? dominanceCoins().filter((s) => /^[A-Z0-9]+$/.test(s)) : page === "tools" ? kitCoins() : shown).map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
+  connect(page === "spaghetti" ? "!miniTicker@arr" : (page === "dominance" ? dominanceCoins().filter((s) => /^[A-Z0-9]+$/.test(s)) : shown).map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
   tick();
 }
 setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected) relist(); }, 5000);
