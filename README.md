@@ -93,7 +93,7 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 - **EMA 36:** kung nasa ibabaw o ilalim ng EMA 36 ang coin sa 1h, 4h at 1D. Nasa tabi rin ito ng LONG o SHORT ng crypto.
 - **Pulse:** ilang coin ang nasa uptrend, sideways o downtrend, ilan ang tumataas ngayon, at ang pinakamalakas at pinakamahina.
 - **Volatility:** gaano kalaki ang inaasahang galaw. Galing sa options ng Deribit ang sa BTC, ETH, SOL, XRP, HYPE, AVAX at TRX. Galing sa huling 7 araw ng candles ang sa bawat coin. Laki ng galaw lang ito, hindi direksyon.
-- **Pindutin ang coin** para sa chart, paliwanag, stop loss at position size.
+- **Pindutin ang coin** para sa chart (Candles o Line), paliwanag, EMA 36 at normal na galaw.
 
 **Resulta ng test** (`py -m tools.study_setups`, mga 25 segundo kapag may naka-save nang candles): Momentum long sa 4h lang ang malinaw na nakatalo sa karaniwang coin (+0.30% bawat 14 candle). Hindi pumasa ang EMA 36 bounce at ang iba pa, kaya panghanap at pangkumpirma lang ang mga iyon. Nanatili ang presyo sa inaasahang 24-hour na galaw sa 72% ng mga kaso (78% sa BTC gamit ang Deribit).
 
