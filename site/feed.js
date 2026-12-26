@@ -14,17 +14,17 @@ const ok1 = (r) => { if (r.code !== undefined && !/^0+$/.test(String(r.code)) ||
 const rowsOf = (rows, kind, id, p, q) => rows.map((r) => { const s = named(kind)(r[id]); return s && +r[p] > 0 ? listRow(r[id], s, r[p], typeof q === "function" ? q(r) : r[q]) : null; }).filter(Boolean);
 /* native: the candle sizes the platform has, in its own words. The rest are joined from smaller ones. max: candles in one answer. Every candle becomes [time, high, low, close, open]. */
 const PLATFORMS = {
-  binance: { name: "Binance", kinds: ["perp", "futures", "spot"], max: 1000,
+  binance: { name: "Binance", kinds: ["perp", "spot"], max: 1000,
     native: (f) => (f === "45m" || f === "3h" ? null : f),
     list: async (kind) => (kind === "spot" ? rowsOf((await getFrom(gate, `${REST}/ticker/24hr?type=MINI`, 80)).filter((r) => r.count && Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")
       : rowsOf((await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/24hr`, 40)).filter((r) => Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")),
     prices: async (kind) => (kind === "spot" ? await getFrom(gate, `${REST}/ticker/price`, 4, true) : await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/price`, 2, true)).map((r) => [r.symbol, +r.price]),
     candles: async (id, kind, f, n, end) => (await getFrom(kind === "spot" ? gate : limits.futures, `${kind === "spot" ? REST : `${FUTURES}/fapi/v1`}/klines?symbol=${encodeURIComponent(id)}&interval=${f}&limit=${n}${end ? `&endTime=${end * 1000 - 1}` : ""}`, kind === "spot" ? 2 : n < 100 ? 1 : n < 500 ? 2 : 5)).map((r) => [r[0] / 1000, +r[2], +r[3], +r[4], +r[1]]) },
-  okx: { name: "OKX", kinds: ["perp", "futures", "spot"], max: 300,
+  okx: { name: "OKX", kinds: ["perp", "spot"], max: 300,
     native: table1({ "1m": "1m", "3m": "3m", "5m": "5m", "15m": "15m", "30m": "30m", "1h": "1H", "2h": "2H", "4h": "4H", "1d": "1Dutc", "1w": "1Wutc", "1M": "1Mutc" }),
     list: async (kind) => rowsOf(ok1(await getFrom(limits.okx, `https://www.okx.com/api/v5/market/tickers?instType=${{ perp: "SWAP", futures: "FUTURES", spot: "SPOT" }[kind]}`)).data.map((r) => ({ ...r, key: kind === "perp" ? r.instId.replace(/-SWAP$/, "") : r.instId })), kind, "key", "last", (r) => (kind === "spot" ? r.volCcy24h : r.volCcy24h * r.last)).map((r) => (kind === "perp" ? { ...r, id: `${r.id}-SWAP` } : r)),
     candles: async (id, kind, f, n, end) => ok1(await getFrom(limits.okx, `https://www.okx.com/api/v5/market/${end ? "history-" : ""}candles?instId=${id}&bar=${f}&limit=${end ? Math.min(n, 100) : n}${end ? `&after=${end * 1000}` : ""}`)).data.map((r) => [r[0] / 1000, +r[2], +r[3], +r[4], +r[1]]).reverse() },
-  bybit: { name: "Bybit", kinds: ["perp", "futures", "spot"], max: 1000,
+  bybit: { name: "Bybit", kinds: ["perp", "spot"], max: 1000,
     native: table1({ "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "1h": "60", "2h": "120", "4h": "240", "1d": "D", "1w": "W", "1M": "M" }),
     list: async (kind) => { // Dated ones are named BTCUSDT-26MAR27.
       const rows = ok1(await getFrom(limits.bybit, `https://api.bybit.com/v5/market/tickers?category=${kind === "spot" ? "spot" : "linear"}`)).result.list;
@@ -45,9 +45,10 @@ const PLATFORMS = {
 };
 /* Seconds between two price updates. Some platforms send a large answer each time, so they are asked less often. */
 const EVERY = { binance: 3, okx: 5, bybit: 10, bitget: 10, gate: 10 };
+/* Futures with an end date can still be read, but no platform offers them now: too few have enough candles. To bring them back, add "futures" to its kinds. */
 const FEED_KINDS = { perp: "Perpetual", futures: "Futures with end date", spot: "Spot" };
 const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "perp", list: new Map(), prices: new Map(), priced: 0, missing: [], at: 0, run: 0, note: "", opening: null, rush: false };
-try { const [ex, kind, top] = (localStorage.getItem("toolsMarket") || "").split("|"); if (PLATFORMS[ex]?.kinds.includes(kind)) Object.assign(feed, { ex, kind }); if (top === "100") feed.top = top; } catch { /* Starts on Binance perpetual. */ }
+try { const [ex, kind, top] = (localStorage.getItem("toolsMarket") || "").split("|"); if (PLATFORMS[ex]) Object.assign(feed, { ex, kind: PLATFORMS[ex].kinds.includes(kind) ? kind : "perp" }); if (top === "100") feed.top = top; } catch { /* Starts on Binance perpetual. */ }
 const feedName = () => `${PLATFORMS[feed.ex].name} ${{ perp: "perpetual", futures: "futures", spot: "spot" }[feed.kind]}`;
 const byVolume = (rows) => new Map([...rows].sort((a, b) => b.q - a.q).map((r) => [r.s, r]));
 const sourceOf = (src, kind) => `${PLATFORMS[src].name} ${{ perp: "futures", futures: "futures", spot: "spot" }[kind]}`;
