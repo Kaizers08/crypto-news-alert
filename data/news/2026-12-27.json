@@ -164,6 +164,26 @@
   "story": "1bdee64da37d"
  },
  {
+  "id": "c8e74c04bae8",
+  "title": "Missile debris kills two women in Riyadh as Yemen fighting intensifies",
+  "summary": "First conflict-related deaths in Riyadh since October come as renewed fighting deepens Yemen’s humanitarian crisis.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798307687,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c8e74c04bae8"
+ },
+ {
   "id": "0a71c49e1fea",
   "title": "Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way",
   "summary": "Giving annual cash gifts is a common part of retirement planning, but proceed with caution.",
@@ -204,6 +224,26 @@
   "story": "327c0dea2752"
  },
  {
+  "id": "ac3c29e11566",
+  "title": "‘I’m so stressed’: My wife wants to buy a $450,000 home, but we have three children and only $80,000 in cash. Who’s right?",
+  "summary": "“She makes $40,000 a year, and I make close to $150,000.”",
+  "link": "https://www.marketwatch.com/story/im-so-stressed-my-wife-wants-to-buy-a-450-000-home-but-we-have-three-children-and-only-80-000-in-cash-whos-right-1efa0ef6?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798308720,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "ac3c29e11566"
+ },
+ {
   "id": "f84106785c95",
   "title": "Coinbase loses $86 million, more than last quarter’s operating income, to Christmas Day hack: onchain data",
   "summary": "The withdrawals from Coinbase exhibited a peculiar pattern and may have been rehearsed days prior to the Christmas Day theft.",
@@ -224,5 +264,25 @@
    "origin": "The Block"
   },
   "story": "f84106785c95"
+ },
+ {
+  "id": "d83244c8f50b",
+  "title": "Crowd crush kills 21 people waiting for food and Christmas gifts in Nigeria",
+  "summary": "The incident comes a day after at least 19 people died in a similar crush in southern Nigeria.",
+  "link": "https://www.bbc.co.uk/news/articles/cwp883p2qeg5o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798309123,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d83244c8f50b"
  }
 ]
