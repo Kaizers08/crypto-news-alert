@@ -86,5 +86,18 @@
   "due": 1798361851,
   "entry": 0.00566,
   "result": null
+ },
+ {
+  "id": "1798276211-ORCA",
+  "symbol": "ORCA",
+  "class": "crypto",
+  "pair": "ORCAUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798276211,
+  "due": 1798362611,
+  "entry": 1.106,
+  "result": null
  }
 ]
