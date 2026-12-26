@@ -1338,5 +1338,25 @@
    "origin": "Al Jazeera"
   },
   "story": "d3dceb6b63ff"
+ },
+ {
+  "id": "fb21c022ad6b",
+  "title": "Boko Haram kills 56 Chad soldiers near Niger border, army says",
+  "summary": "The attack, in the Lake Chad region, comes amid a resurgence of jihadist violence affecting several West African nations.",
+  "link": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798274060,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "fb21c022ad6b"
  }
 ]
