@@ -1358,5 +1358,27 @@
    "origin": "BBC"
   },
   "story": "fb21c022ad6b"
+ },
+ {
+  "id": "b038c47954c0",
+  "title": "Dutch court bans sales of Meta smart glasses amid growing privacy concerns",
+  "summary": "Empty display shelves were seen in stores in the Netherlands after a court banned the sale of Meta’s smart glasses.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/dutch-court-bans-sales-of-meta-smart-glasses-amid-growing-privacy-concerns?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798274801,
+  "tags": {
+   "assets": [
+    "META"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "b038c47954c0"
  }
 ]

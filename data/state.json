@@ -232,6 +232,26 @@
    ],
    "engine": "local",
    "time": 1798251154
+  },
+  "b038c47954c0": {
+   "what_happened": "A Dutch court banned Meta smart glasses sales due to privacy concerns.",
+   "already_known": "The ban is confirmed by a court ruling.",
+   "next_effects": "Retail shelves in the Netherlands are already empty.",
+   "case_up": "The news is specific to one country and one product line.",
+   "case_down": "Meta's broader business is unaffected by this local ban.",
+   "would_prove_wrong": "If Meta releases a new product or expands elsewhere, the ban remains isolated.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "META",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "b038c47954c0"
+   ],
+   "engine": "local",
+   "time": 1798275411
   }
  },
  "alerts": [],
@@ -1011,6 +1031,14 @@
    "AT": {
     "name": "Apro",
     "rank": 825
+   },
+   "MOVE": {
+    "name": "Movement",
+    "rank": 548
+   },
+   "ME": {
+    "name": "Magic Eden",
+    "rank": 640
    }
   },
   "unknown": [],
@@ -5365,7 +5393,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6443,7 +6471,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "0G",
@@ -7555,7 +7583,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8640,7 +8668,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "0G",
@@ -12770,7 +12798,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "0G",
@@ -17286,7 +17314,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798274613,
+   "at": 1798275451,
    "source": "own",
    "known": [
     "0G",
