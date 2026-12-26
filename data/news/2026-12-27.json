@@ -18,5 +18,25 @@
    "origin": "BBC"
   },
   "story": "e456ae32e70b"
+ },
+ {
+  "id": "8abaefa631e5",
+  "title": "Watch: Are Boxing Day sales as popular as they used to be?",
+  "summary": "BBC business reporter Ben King looks at what's affecting this year's Boxing Day sales, against the backdrop of lower high street sales predictions.",
+  "link": "https://www.bbc.co.uk/news/videos/c39wwl2kqvyqo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798303535,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "8abaefa631e5"
  }
 ]
