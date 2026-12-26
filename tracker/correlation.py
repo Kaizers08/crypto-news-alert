@@ -5,9 +5,21 @@ from datetime import datetime, timezone
 WINDOW = 30
 
 
-def daily_returns(bars):
-    """{date: (previous date, close)}; the last bar of a UTC date wins."""
-    return {datetime.fromtimestamp(b[0], timezone.utc).date().isoformat(): b[4] for b in bars}
+def daily_returns(bars, now=None, weekdays=False):
+    """{UTC date: close}; the last bar of a date wins. With `now`, only days that have ended."""
+    days = ((datetime.fromtimestamp(b[0], timezone.utc).date(), b[4]) for b in bars)
+    out = {d.isoformat(): v for d, v in days if not weekdays or d.weekday() < 5}
+    today = datetime.fromtimestamp(now, timezone.utc).date().isoformat() if now else "9"
+    return {d: v for d, v in out.items() if d < today}
+
+
+def asset_closes(price, kind, now):
+    """Yahoo's daily "close" of a forex pair is really the price at the start of that day, one day late.
+
+    So markets that trade around the clock use the last hourly price of each weekday, the same moment a crypto day ends."""
+    if kind in ("forex", "commodity"):
+        return daily_returns(price["h"], now, weekdays=True)
+    return daily_returns(price["d"], now)
 
 
 def aligned(a, b):
@@ -33,7 +45,7 @@ def matrix(closes, symbols):
         row = []
         for b in symbols:
             _, x, y = aligned(closes[a], closes[b])
-            c = 1.0 if a == b else pearson(x[-WINDOW:], y[-WINDOW:])
+            c = 1.0 if a == b else pearson(x[-WINDOW:], y[-WINDOW:]) if len(x) >= WINDOW else None
             row.append(None if c is None else round(c, 2))
         out.append(row)
     return out

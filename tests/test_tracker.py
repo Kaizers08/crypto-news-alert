@@ -2,7 +2,7 @@ import json
 import random
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, predictor, prices, pump_radar, scorer, tagger, trade
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade
 from tracker.util import HttpError, config
 from tools import study_dominance as study
 
@@ -527,7 +527,41 @@ class Exchanges(unittest.TestCase):
         self.assertEqual(rows["okx"]["spotNew"], [])
 
 
+class Market(unittest.TestCase):
+    def test_shares_add_up_and_missing_history_follows_the_other_altcoins(self):
+        size = {"btc": 10, "coins": [["ETH", 100], ["NEW", 50]], "stable": 500, "rest": 100}
+        closes = {"BTC": {"2026-01-01": 100, "2026-01-02": 50}, "ETH": {"2026-01-01": 20, "2026-01-02": 10}, "NEW": {"2026-01-02": 2}}
+        start = 1767225600  # 2026-01-01 00:00 UTC
+        out = gauges.shares(size, closes, [(start + 86400, 300), (start + 2 * 86400, 400), (start + 2 * 86400 + 5000, 400)])
+        # Altcoins: 1000 + 100 + 100 now, and twice that a day before. Other stablecoins: 100.
+        self.assertEqual(out["ALTS"], {"2026-01-01": 2400, "2026-01-02": 1200})
+        self.assertAlmostEqual(out["USDT.D"]["2026-01-01"], 300 / 3800, 6)
+        self.assertAlmostEqual(out["USDT.D"]["2026-01-02"], 400 / 2200, 6)
+        self.assertAlmostEqual(out["BTC.D"]["2026-01-02"], 500 / 2200, 6)
+
+    def test_broken_answers_keep_saved_days_until_they_are_old(self):
+        saved = {"at": int(NOW - 4 * 3600), "closes": {"DXY": {gauges.day(NOW - 86400): 100.0}, "VIX": {gauges.day(NOW - 9 * 86400): 15.0}}}
+        state = {"market": dict(saved), "dominance": {"btc": 1, "coins": [["ETH", 1]], "stable": 1, "rest": 1}}
+        for bad in ({}, [], None, {"chart": None}):
+            self.assertEqual(list(gauges.refresh(state, NOW, lambda url: bad)), ["DXY"])
+            self.assertEqual(state["market"], saved)
+
+
 class Correlation(unittest.TestCase):
+    def test_only_finished_days_and_forex_uses_the_last_hour_of_each_weekday(self):
+        t = 1782777600  # Tuesday 2026-06-30 00:00 UTC
+        bar = lambda at, v: (at, v, v, v, v, 0)
+        hours = [bar(t - 2 * 86400, 9.0), bar(t - 3600, 1.0), bar(t, 1.5), bar(t + 82800, 2.0), bar(t + 86400, 3.0)]  # The first one is a Sunday.
+        price = {"h": hours, "d": [bar(t - 86400, 7.0), bar(t, 8.0)]}
+        self.assertEqual(correlation.asset_closes(price, "forex", t + 90000), {"2026-06-29": 1.0, "2026-06-30": 2.0})
+        self.assertEqual(correlation.asset_closes(price, "stock", t + 3600), {"2026-06-29": 7.0})
+
+    def test_fewer_than_30_shared_days_gives_no_number(self):
+        days = {f"2026-01-{i:02d}": 1 + i * i % 7 for i in range(1, 31)}
+        self.assertEqual(correlation.matrix({"A": days, "B": days}, ["A", "B"]), [[1.0, None], [None, 1.0]])
+        days["2026-01-31"] = 5
+        self.assertEqual(correlation.matrix({"A": days, "B": days}, ["A", "B"])[0][1], 1.0)
+
     def test_weekends_line_up(self):
         a = {f"2027-01-{d:02}": 100.0 + d * d for d in range(1, 29)}
         b = {k: v * 2 for k, v in a.items() if int(k[-2:]) % 7 not in (0, 6)}

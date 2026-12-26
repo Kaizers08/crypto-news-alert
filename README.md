@@ -71,6 +71,10 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 - **Bagong coin:** sa Binance spot, lumalabas agad. Sa Perpetual ng lahat ng exchange, tinitingnan ng app bawat 10 minuto habang bukas ang Spaghetti Chart. Ang Spot ng ibang exchange ay ina-update sa bawat takbo ng GitHub.
 - **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
 
+## Correlation
+
+Green ang magkasabay gumalaw, red ang magkasalungat. Kasama ang USDT.D, BTC.D, ALTS, NASDAQ, DXY at VIX (`tracker/market.py`). Huling 30 tapos na araw ang gamit. Hourly prices ang basehan ng forex, DXY at commodities, dahil presyo sa simula ng araw ang "close" ng forex sa daily data ng Yahoo.
+
 ## Category rotation (Spaghetti Chart)
 
 Pindutin ang **Category rotation** (**Categories** sa phone) para maging isang linya ang bawat category (BTC, ETH, Altcoins, AI, Meme at iba pa). Ipinapakita ng table ang galaw ng presyo, kung lamang ang bumibili o nagbebenta, at kung lumalaki ang bahagi nito sa trading. Hindi nito nakikita kung institusyon ang bumibili. Sa test sa 330 araw, 51% lang ng "moving into" ang nakatalo sa ibang category kinabukasan, kaya pang-obserba lang ito.

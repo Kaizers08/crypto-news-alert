@@ -18,7 +18,7 @@ def thin(bars, now, days=30, hours=4):
     return [[b[0], sig(b[4])] for b in keep]
 
 
-def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, size, now, out=OUT):
+def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar_log, prices, price_errors, feed_status, events, groups, state, cats, markets, size, gauges, now, out=OUT):
     minimum = cfg["predict"]["min_samples_for_percent"]
     labels = {e["id"]: e["label"] for e in cfg["events"]}
 
@@ -41,16 +41,18 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
                      "analysis": state["analyses"].get(sid)})
     news.sort(key=lambda s: -s["time"])
 
-    closes = {s: correlation.daily_returns(p["d"]) for s, p in prices.items()}
+    closes = {a["symbol"]: correlation.asset_closes(prices[a["symbol"]], a["class"], now) for a in cfg["assets"] if a["symbol"] in prices}
     symbols = [a["symbol"] for a in cfg["assets"] if a["symbol"] in closes]
-    grid = correlation.matrix(closes, symbols)
+    closes.update(gauges)  # USDT.D, DXY and others have no page of their own, so they are never a peer below.
+    every = symbols + list(gauges)
+    grid = correlation.matrix(closes, every)
     assets = []
     for a in cfg["assets"]:
         sym = a["symbol"]
         row = {"symbol": sym, "name": a["name"], "class": a["class"], "error": price_errors.get(sym)}
         if sym in prices:
             p, i = prices[sym], symbols.index(sym)
-            peers = sorted(((abs(c), symbols[j], c) for j, c in enumerate(grid[i]) if j != i and c is not None), reverse=True)
+            peers = sorted(((abs(c), symbols[j], c) for j, c in enumerate(grid[i][:len(symbols)]) if j != i and c is not None), reverse=True)
             series = thin(p["h"], now)
             line = correlation.trendline(series)
             then = [b for b in p["h"] if b[0] <= now - 86400]
@@ -74,7 +76,7 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
                   "rising": load(ROOT / "radar_stats.json", {"patterns": {}})["patterns"].get("rising")},
         "live": {"exclude": cfg["radar"]["exclude_bases"], "names": {s: c["name"] for s, c in state.get("coins", {}).get("info", {}).items()}, "cats": cats, "markets": markets}, "plans": plans, "rotation": load(ROOT / "rotation_stats.json", None),
         "dominance": size and {**size, "study": load(ROOT / "dominance_stats.json", None)},
-        "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": symbols, "grid": grid},
+        "big": {"rows": big, **{k: model.get(k) for k in ("usual", "test_days", "coins")}}, "corr": {"symbols": every, "grid": grid, "through": max(closes.get("BTC") or [None])},
         "track": scorer.summary(preds, radar_log), "feeds": feed_status,
         "calendar": [e for e in events if now - 6 * 3600 <= e["time"] <= now + 7 * 86400 and e["impact"] in ("High", "Medium")][:40],
         "history": [view(p) for p in sorted((p for p in preds if p["result"]), key=lambda p: -p["due"])[:100]],

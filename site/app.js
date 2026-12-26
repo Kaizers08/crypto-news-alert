@@ -2,7 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const CLASSES = [["crypto", "Crypto"], ["forex", "Forex"], ["stock", "Stocks"], ["commodity", "Commodities"]];
 const NS = "http://www.w3.org/2000/svg";
-let app = null, group = "crypto", grid = "crypto", drawn = 0;
+let app = null, group = "crypto", grid = "market", drawn = 0;
 
 /* Every string from a feed or the AI goes in as text, never as HTML. */
 function h(tag, attrs, ...kids) {
@@ -182,25 +182,35 @@ function radar() {
     h("p", { class: "muted small" }, "Coins that have since disappeared are not in the study, which makes UP calls look better than they really are. Trading fees are not included in the UP and DOWN percentages, but they are included when we decide LONG or SHORT. Radar UP and DOWN calls do not send alerts.")];
 }
 
-const SETS = { crypto: (a) => a.class === "crypto", forex: (a) => a.class === "forex", mix: (a) => ["BTC", "ETH", "SP500", "GOLD", "OIL", "EURUSD", "USDJPY"].includes(a.symbol) };
+/* What each view of the Correlation page compares. The gauges have no page of their own. */
+const GAUGES = ["USDT.D", "BTC.D", "ALTS", "NASDAQ", "DXY", "VIX"], kind = (c) => () => app.assets.filter((a) => a.class === c).map((a) => a.symbol);
+const SETS = { market: () => ["BTC", "ETH", "ALTS", "USDT.D", "BTC.D", "SP500", "NASDAQ", "VIX", "DXY", "GOLD", "OIL"], crypto: () => [...kind("crypto")(), "ALTS", "USDT.D", "BTC.D"],
+  stock: () => ["BTC", "ETH", "SP500", "NASDAQ", "VIX", "COIN", "MSTR", "NVDA", "TSLA", "AAPL", "MSFT"], forex: () => ["BTC", "DXY", ...kind("forex")()], commodity: () => ["BTC", "DXY", "SP500", ...kind("commodity")()] };
+const MEANS = [["USDT.D", "The share of the whole crypto market that is in USDT. It usually rises when traders sell coins and falls when they buy. We use this because the price of USDT itself stays near $1, so its correlation would mean nothing."],
+  ["BTC.D", "The share of the whole crypto market that is in Bitcoin."], ["ALTS", "The total value of the altcoins, without stablecoins."], ["NASDAQ and SP500", "The two main US stock indexes."],
+  ["VIX", "How much traders expect US stocks to swing. It usually rises when stocks fall."], ["DXY", "The strength of the US dollar against six other currencies."]];
+const WEAK = 0.36; // With 30 days, smaller links often appear by chance.
 function correlation() {
-  const syms = app.assets.filter((a) => SETS[grid](a) && app.corr.symbols.includes(a.symbol)).map((a) => a.symbol), at = (s) => app.corr.symbols.indexOf(s);
+  const syms = SETS[grid]().filter((s) => app.corr.symbols.includes(s)), at = (s) => app.corr.symbols.indexOf(s);
   const of = (a, b) => app.corr.grid[at(a)][at(b)], two = (c) => c.toFixed(2).replace("-", "−");
-  const pairs = syms.flatMap((a, i) => syms.slice(i + 1).map((b) => [a, b, of(a, b)])).filter((p) => p[2] !== null).sort((x, y) => y[2] - x[2]), n = Math.min(4, Math.floor(pairs.length / 2));
-  const fold = (s) => (s.length === 6 ? [s.slice(0, 3), h("wbr"), s.slice(3)] : s); // EURUSD takes two lines on a phone.
-  const list = (title, about, rows) => [h("h2", {}, title), h("p", { class: "small muted" }, about), h("ul", { class: "lines pairs" }, rows.map(([a, b, c]) => h("li", {}, h("span", {}, h("a", { class: "sym", href: `#/asset/${a}` }, a), " and ", h("a", { class: "sym", href: `#/asset/${b}` }, b)), h("span", { class: "num" }, two(c)))))];
-  return [h("h1", {}, "Correlation"), h("p", { class: "muted" }, "How closely daily moves matched over the last 30 shared trading days. It does not show that one causes the other."),
-    chips([["crypto", "Crypto"], ["forex", "Forex"], ["mix", "Crypto and others"]], grid, (g) => { grid = g; render(); }),
-    h("div", { class: "match" }, h("section", {}, h("table", { class: "heat" }, h("thead", {}, h("tr", {}, h("th", {}), syms.map((s) => h("th", { scope: "col" }, fold(s))))),
-      h("tbody", {}, syms.map((a) => h("tr", {}, h("th", { scope: "row" }, h("a", { href: `#/asset/${a}` }, h("span", {}, fold(a)))), syms.map((b) => {
+  const pairs = syms.flatMap((a, i) => syms.slice(i + 1).map((b) => [a, b, of(a, b)])).filter((p) => p[2] !== null).sort((x, y) => y[2] - x[2]);
+  const same = pairs.filter((p) => p[2] >= WEAK).slice(0, 5), opposite = pairs.filter((p) => p[2] <= -WEAK).reverse().slice(0, 5), name = (s) => (GAUGES.includes(s) ? h("span", { class: "sym" }, s) : h("a", { class: "sym", href: `#/asset/${s}` }, s));
+  const fold = (s) => (/^[A-Z]{6}$/.test(s) ? [s.slice(0, 3), h("wbr"), s.slice(3)] : s); // EURUSD takes two lines on a phone.
+  const list = (title, about, rows) => [h("h2", {}, title), h("p", { class: "small muted" }, about), h("ul", { class: "lines pairs" }, rows.map(([a, b, c]) => h("li", {}, h("span", {}, name(a), " and ", name(b)), h("span", { class: `num ${c < 0 ? "down" : "up"}` }, two(c)))))];
+  return [h("h1", {}, "Correlation"), h("p", { class: "muted" }, `How closely daily moves matched over the last 30 finished days that both traded${app.corr.through ? `, through ${when(Date.parse(app.corr.through) / 1000, { month: "short", day: "numeric", timeZone: "UTC" })}` : ""}. Green means they moved together, red means opposite.`),
+    chips([["market", "Market"], ["crypto", "Crypto"], ["stock", "Stocks"], ["forex", "Forex"], ["commodity", "Commodities"]], grid, (g) => { grid = g; render(); }),
+    h("div", { class: "match" }, h("section", {}, h("div", { class: "heat-scroll", tabindex: 0, role: "region", "aria-label": "Correlation table" }, h("table", { class: "heat", style: `--n:${syms.length}` }, h("thead", {}, h("tr", {}, h("th", {}), syms.map((s) => h("th", { scope: "col" }, fold(s))))),
+      h("tbody", {}, syms.map((a) => h("tr", {}, h("th", { scope: "row" }, GAUGES.includes(a) ? fold(a) : h("a", { href: `#/asset/${a}` }, h("span", {}, fold(a)))), syms.map((b) => {
         const c = of(a, b);
         if (a === b || c === null) return h("td", { class: "self" }, a === b ? "" : "–");
         const m = Math.round(Math.abs(c) ** 3 * 72); // Steeper than the number, so 0.95 and 0.80 look different, and pale enough to read.
         return h("td", { title: `${a} and ${b}: ${two(c)}`, style: `background:color-mix(in oklab, var(${c < 0 ? "--neg" : "--pos"}) ${m}%, var(--mid))` }, two(c));
-      }))))),
+      })))))),
       h("div", { class: "scale" }, h("span", {}, "−1 opposite"), h("span", { class: "ramp", "aria-hidden": "true" }), h("span", {}, "1 together")),
       h("p", { class: "small muted" }, "Tap a name on the left to see its trendline.")),
-    n > 0 && h("section", {}, list("Move most alike", "The highest numbers in the table.", pairs.slice(0, n)), list("Move least alike", "The lowest numbers. Below 0 means they often moved in opposite directions.", pairs.slice(-n).reverse()))), averages()];
+    h("section", {}, same.length > 0 && list("Move together", "The strongest links in the same direction.", same), opposite.length > 0 && list("Move opposite", "When one rises, the other usually falls.", opposite),
+      h("p", { class: "small muted" }, "Numbers between −0.36 and 0.36 are weak and can be chance. Each day ends at midnight UTC, or at the close for stocks, so sites that end the day at another hour can show different numbers. A link can change, and it does not show that one causes the other."),
+      h("details", {}, h("summary", {}, "What do these names mean?"), h("dl", {}, MEANS.map(([t, d]) => [h("dt", {}, t), h("dd", {}, d)]))))), averages()];
 }
 function averages() {
   const rows = Object.entries(app.track.groups).filter(([, g]) => g.n >= 3).sort((a, b) => b[1].n - a[1].n);
