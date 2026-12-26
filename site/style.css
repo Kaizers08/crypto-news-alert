@@ -227,5 +227,6 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 @media (max-height: 520px) { .drop-list { max-height: 46dvh; } }
 .frames { display: contents; } .stars { margin: 0; } .stars[hidden] { display: none; } .in-two { columns: 2; column-gap: 6px; } .in-two .drop-row { break-inside: avoid; gap: 0; padding: 0; } .in-two button[aria-current="true"] { background: var(--grid); font-weight: 700; } p.drop-end { margin: 0; padding: 10px 16px; }
 .drop-row > button.star { flex: none; width: 44px; padding: 0; font-size: 20px; text-align: center; text-decoration: none; } .drop-row > button.star::before { content: none; } .drop-row > button.star[aria-pressed="true"] { color: var(--ink); }
-@media (max-width: 899px) { .picks .stars { grid-column: 1 / -1; } }
+@media (max-width: 899px) { .picks .stars { grid-column: 1 / -1; } .pick.wide { grid-column: span 2; } }
 .drop-top { margin: 0; padding: 12px 16px 10px; border-bottom: 1px solid var(--line); } .drop-row [data-tile] { min-height: 54px; } .drop-row:has(.num) { padding-right: 0; gap: 4px; } .drop-end p { margin: 4px 10px 0; } .liked { margin: 0 0 12px; } .liked .num { opacity: .7; font-weight: 500; } .drop-row [data-tile] .small { display: block; } .drop-row.none [data-tile] > span:first-child { color: var(--ink-2); }
+.pick .seg { margin: 0; }
