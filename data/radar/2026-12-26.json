@@ -164,5 +164,31 @@
   "due": 1798382366,
   "entry": 0.0218,
   "result": null
+ },
+ {
+  "id": "1798297504-CATI",
+  "symbol": "CATI",
+  "class": "crypto",
+  "pair": "CATIUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798297504,
+  "due": 1798383904,
+  "entry": 0.04612,
+  "result": null
+ },
+ {
+  "id": "1798297504-CATI-trade",
+  "symbol": "CATI",
+  "class": "crypto",
+  "pair": "CATIUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798297504,
+  "due": 1798383904,
+  "entry": 0.04612,
+  "result": null
  }
 ]

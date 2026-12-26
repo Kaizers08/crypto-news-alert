@@ -1872,5 +1872,25 @@
    "origin": "Al Jazeera"
   },
   "story": "6af632f62111"
+ },
+ {
+  "id": "97a1d923ddc7",
+  "title": "Every AI Tool You Need in 2027",
+  "summary": "From autonomous agents that learn your habits to software that runs AI models without an internet connection, these five tools could change how you work, create, and learn in 2027.",
+  "link": "https://decrypt.co/385526/every-ai-tool-you-need-2027",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798297263,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "97a1d923ddc7"
  }
 ]

@@ -290,6 +290,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798293679
+  },
+  {
+   "symbol": "CATI",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798297504
   }
  ],
  "gemini": {
@@ -1186,8 +1198,8 @@
    "eth": 1798276968,
    "sol": 1798296733,
    "bsc": 1798256971,
-   "base": 1798253035,
-   "arb": 1798253035,
+   "base": 1798297504,
+   "arb": 1798257904,
    "op": 1798253330,
    "matic": 1798253330,
    "avax": 1798254106,
@@ -5498,7 +5510,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6576,7 +6588,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "0G",
@@ -7688,7 +7700,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8773,7 +8785,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "0G",
@@ -12903,7 +12915,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "0G",
@@ -17419,7 +17431,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798296733,
+   "at": 1798297504,
    "source": "own",
    "known": [
     "0G",

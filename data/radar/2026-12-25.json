@@ -10,7 +10,11 @@
   "created": 1798208204,
   "due": 1798294604,
   "entry": 0.1022,
-  "result": null
+  "result": {
+   "move": -0.00881,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798208204-CATI",
@@ -23,7 +27,11 @@
   "created": 1798208204,
   "due": 1798294604,
   "entry": 0.05666,
-  "result": null
+  "result": {
+   "move": -0.17579,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798208204-ZIL",
@@ -36,7 +44,11 @@
   "created": 1798208204,
   "due": 1798294604,
   "entry": 0.001104,
-  "result": null
+  "result": {
+   "move": -0.07428,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798211005-AT",
