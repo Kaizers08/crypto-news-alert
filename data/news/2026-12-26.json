@@ -1582,5 +1582,45 @@
    "origin": "Al Jazeera"
   },
   "story": "bcb995df37c5"
+ },
+ {
+  "id": "01f7c7c8e4ac",
+  "title": "PSL’s overseas spending spree driven by market reality, says Sultans owner",
+  "summary": "There is heated rivalry between the Pakistan Super League and the Indian Premier League for top international players.",
+  "link": "https://www.aljazeera.com/sports/2026/12/26/pakistan-super-league-psl-mitchell-marsh-travis-head-steve-smith-multan-sultans?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798285813,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "01f7c7c8e4ac"
+ },
+ {
+  "id": "ac944e3d2f3f",
+  "title": "EU’s MiCA crypto register shows cracks 2 years after rollout",
+  "summary": "ESMA’s MiCA register faces scrutiny over broken white paper links, duplicate provider records and missing firms as the regulator prepares a new system for 2027.",
+  "link": "https://cointelegraph.com/magazine/eu-mica-register-cracks-two-years-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798286400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "ac944e3d2f3f"
  }
 ]

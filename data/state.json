@@ -3458,6 +3458,7 @@
     "FLOKI",
     "FLOW",
     "FLUX",
+    "FOGO",
     "FORM",
     "FRAX",
     "G",
@@ -3839,7 +3840,6 @@
     "FLNC",
     "FLOCK",
     "FLUID",
-    "FOGO",
     "FOLKS",
     "FOXCONN",
     "FRHC",
@@ -4106,7 +4106,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798282322,
+   "at": 1798287089,
    "source": "coingecko",
    "known": [
     "0G",
@@ -4884,7 +4884,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798282322
+   "tried": 1798287089
   },
   "okx|spot": {
    "coins": [
@@ -5397,7 +5397,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6475,7 +6475,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "0G",
@@ -7587,7 +7587,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8672,7 +8672,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "0G",
@@ -12802,7 +12802,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "0G",
@@ -17318,7 +17318,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798286313,
+   "at": 1798287089,
    "source": "own",
    "known": [
     "0G",

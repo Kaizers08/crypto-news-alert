@@ -99,5 +99,18 @@
   "due": 1798362611,
   "entry": 1.106,
   "result": null
+ },
+ {
+  "id": "1798287089-INJ",
+  "symbol": "INJ",
+  "class": "crypto",
+  "pair": "INJUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798287089,
+  "due": 1798373489,
+  "entry": 5.114,
+  "result": null
  }
 ]
