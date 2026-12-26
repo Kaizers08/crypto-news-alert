@@ -527,6 +527,15 @@ class Exchanges(unittest.TestCase):
         self.assertEqual(rows["okx"]["spotNew"], [])
 
 
+class Confluence(unittest.TestCase):
+    def test_a_side_needs_four_checks_and_no_opposite_one(self):
+        from tools.study_dominance import verdict, votes
+        self.assertEqual([verdict(v) for v in ([1] * 5, [1, 1, 1, 1, 0], [1, 1, 1, 1, -1], [-1, -1, -1, -1, 0], [1, 1, 0, -1, 0], [0, -1, 0, -1, 0], [0] * 5)], [2, 2, 1, -2, 0, -1, 0])
+        rising, falling = [100 + i for i in range(60)], [200 - i for i in range(60)]
+        self.assertEqual(votes(falling, rising, 3, 2, None), [1, 1, 0, 1, -1])  # Row 3: altcoins increase fast.
+        self.assertEqual(votes(rising, falling, 4, -1, 0), [0, -1, -1, -1, 1])  # Row 4 says stable, so it has no side.
+
+
 class Market(unittest.TestCase):
     def test_shares_add_up_and_missing_history_follows_the_other_altcoins(self):
         size = {"btc": 10, "coins": [["ETH", 100], ["NEW", 50]], "stable": 500, "rest": 100}

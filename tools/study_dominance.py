@@ -7,6 +7,7 @@ import json
 import sys
 import time
 import urllib.request
+from bisect import bisect_right
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
 
@@ -20,6 +21,9 @@ FRAMES = {"1m": ("1m", 1, 60, 120, 8000), "3m": ("3m", 1, 180, 120, 8000), "5m":
           "1h": ("1h", 1, 3600, 120, 8000), "2h": ("1h", 2, 7200, 120, 8000), "3h": ("1h", 3, 10800, 120, 8000), "4h": ("4h", 1, 14400, 120, 8000), "1d": ("1d", 1, 86400, 120, 4000), "1w": ("1w", 1, 604800, 120, 1000), "1M": ("1M", 1, 2592000, 60, 1000)}
 COINS = 30  # The largest ones. They hold nearly all of the altcoin value and keep the test short.
 MIN_CASES = 30
+TREND = 50
+# The longer timeframe that is checked together with each one.
+ABOVE = {"1m": "5m", "3m": "15m", "5m": "15m", "15m": "1h", "30m": "2h", "45m": "3h", "1h": "4h", "2h": "1d", "3h": "1d", "4h": "1d", "1d": "1w", "1w": "1M"}
 
 
 def way(moves):
@@ -53,6 +57,22 @@ def sign(x):
 def fits(expected, got):
     """Fast rows need a fast move. The other rows need the direction only."""
     return got == expected if expected in (-2, 0, 2) else sign(got) == expected
+
+
+def votes(btc, alts, row, moving, above):
+    """The five checks of the confluence indicator, 1 for altcoins up, -1 for down, 0 for neither:
+    the cheat sheet, the altcoins' own move, the cheat sheet on the longer timeframe, the altcoin trend and the BTC trend."""
+    trend = lambda v: sign(v[-1] - sum(v[-TREND:]) / len(v[-TREND:]))
+    call = lambda i: 0 if i is None else sign(ROWS[i][2])
+    return [call(row), sign(moving), call(above), trend(alts), trend(btc)]
+
+
+def verdict(v):
+    """2 or -2: at least four checks agree and none disagrees. 1 or -1: two more checks for one side. 0: mixed."""
+    up, down = v.count(1), v.count(-1)
+    if max(up, down) >= 4 and min(up, down) == 0:
+        return 2 if up else -2
+    return sign(up - down) if abs(up - down) >= 2 else 0
 
 
 def candles(sym, interval, count, end):
@@ -90,6 +110,10 @@ def cases(frame, series, info):
     now = {s: data[s][max(data[s])] for s in data}
     btc_now = info["btc"] * now["BTC"]
     alts_now, found = btc_now / info["share"] - btc_now - info["stable"], []
+    longer = FRAMES.get(ABOVE.get(frame))
+    if longer:
+        high = {s: fold(r, longer[2]) if longer[1] > 1 else r for s, r in series[longer[0]].items()}
+        high_ts = sorted(high["BTC"])
     for i in range(window - 1, len(ts) - LOOK, LOOK):
         span, later = ts[i - window + 1:i + 1], ts[i + LOOK]
         own = [s for s in units if all(t in data[s] for t in (span[0], span[len(span) // 2], span[-1], later)) and all(t in data[s] for t in span)]
@@ -99,7 +123,16 @@ def cases(frame, series, info):
         alts = [scale * sum(units[s] * data[s][t] for s in own) for t in span]
         r = reading([info["btc"] * data["BTC"][t] for t in span], alts, info["stable"])
         after = scale * sum(units[s] * data[s][later] for s in own) / alts[-1] - 1
-        found.append((r["row"], size(after, r["usual"]), after * sign(r["a"])))
+        above = None
+        if longer:  # Closed candles, then the open one at the price of this moment, as the app sees it.
+            opened = high_ts[max(0, bisect_right(high_ts, span[-1]) - longer[3]):bisect_right(high_ts, span[-1])]
+            mine = [s for s in own if all(t in high[s] for t in opened)]
+            if len(opened) == longer[3] and len(mine) >= 3:
+                at = lambda s, t: data[s][span[-1]] if t == opened[-1] else high[s][t]
+                scale_high = alts[-1] / sum(units[s] * data[s][span[-1]] for s in mine)
+                above = reading([info["btc"] * at("BTC", t) for t in opened], [scale_high * sum(units[s] * at(s, t) for s in mine) for t in opened], info["stable"])["row"]
+        call = verdict(votes([info["btc"] * data["BTC"][t] for t in span], alts, r["row"], r["a"], above))
+        found.append((r["row"], size(after, r["usual"]), after * sign(r["a"]), call, after))
     return found
 
 
@@ -115,7 +148,13 @@ def score(found):
                      "steady": all(m and rate(m, want) > rate(p, want) for p, m in parts)})
     good = [i for i, r in enumerate(rows) if r["n"] >= MIN_CASES and r["steady"] and r["rate"] > r["usual"]]
     went = [f[2] for f in found if len(f) > 2 and f[2]]  # Did altcoins that were already moving keep going the same way?
-    return {"cases": len(found), "goes_on": {"n": len(went), "rate": round(sum(x > 0 for x in went) / len(went), 3) if went else None}, "rows": rows, "strongest": max(good, key=lambda i: rows[i]["rate"] - rows[i]["usual"]) if good else None}
+    calls = [f for f in found if len(f) > 3]
+    share = lambda part, side: round(sum(f[4] * side > 0 for f in part) / len(part), 3) if part else None
+    checks = {}
+    for name, side, least in (("up", 1, 2), ("down", -1, 2), ("lean_up", 1, 1), ("lean_down", -1, 1)):
+        mine = [f for f in calls if f[3] == side * least]
+        checks[name] = {"n": len(mine), "rate": share(mine, side), "usual": share(calls, side), "avg": round(sum(f[4] for f in mine) * side / len(mine), 5) if mine else None}
+    return {"cases": len(found), "confluence": checks, "goes_on": {"n": len(went), "rate": round(sum(x > 0 for x in went) / len(went), 3) if went else None}, "rows": rows, "strongest": max(good, key=lambda i: rows[i]["rate"] - rows[i]["usual"]) if good else None}
 
 
 def main():
@@ -139,6 +178,7 @@ def main():
     save(ROOT / "dominance_stats.json", out)
     for f, r in out["frames"].items():
         print(f"{f:>4} cases {r['cases']:>4} strongest {r['strongest']}  " + "  ".join(f"{x['n']}:{x['rate']:.0%}/{x['usual']:.0%} z{x['z']}{'*' if x['steady'] else ''}" for x in r["rows"]))
+        print("      confluence  " + "  ".join(f"{k} {x['n']}: {x['rate'] or 0:.0%} against {x['usual'] or 0:.0%}, {x['avg'] or 0:+.2%}" for k, x in r["confluence"].items()))
 
 
 if __name__ == "__main__":

@@ -71,6 +71,10 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 - **Bagong coin:** sa Binance spot, lumalabas agad. Sa Perpetual ng lahat ng exchange, tinitingnan ng app bawat 10 minuto habang bukas ang Spaghetti Chart. Ang Spot ng ibang exchange ay ina-update sa bawat takbo ng GitHub.
 - **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
 
+## Confluence indicator (BTC.D)
+
+Limang check para sa altcoins: cheat sheet, galaw ng altcoins ngayon, cheat sheet sa mas mahabang timeframe, trend ng altcoins, at trend ng BTC. Bullish o Bearish kapag 4 o higit ang magkakasundo at walang kontra. "Leans" kapag lamang ng 2. Mixed kapag hindi. Hindi pa ito napatunayang nakakahula: malapit sa 50% ang resulta sa past test (`py -m tools.study_dominance`).
+
 ## Correlation
 
 Green ang magkasabay gumalaw, red ang magkasalungat. Kasama ang USDT.D, BTC.D, ALTS, NASDAQ, DXY at VIX (`tracker/market.py`). Huling 30 tapos na araw ang gamit. Hourly prices ang basehan ng forex, DXY at commodities, dahil presyo sa simula ng araw ang "close" ng forex sa daily data ng Yahoo.

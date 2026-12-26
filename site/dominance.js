@@ -9,7 +9,7 @@ const SHEET = [[1, 1, -1, "Decrease", "altcoins fall while Bitcoin rises"], [1, 
 const FRAMES = { "1m": ["1m", 1, 60, 120], "3m": ["3m", 1, 180, 120], "5m": ["5m", 1, 300, 120], "15m": ["15m", 1, 900, 120], "30m": ["30m", 1, 1800, 120], "45m": ["15m", 3, 2700, 120], "1h": ["1h", 1, 3600, 120], "2h": ["2h", 1, 7200, 120],
   "3h": ["1h", 3, 10800, 120], "4h": ["4h", 1, 14400, 120], "1d": ["1d", 1, 86400, 120], "1w": ["1w", 1, 604800, 120], "1M": ["1M", 1, 2592000, 60], day: ["1h", 1, 3600, 240] }; // "day" is for the daily winner and has no button.
 const frameName = (f) => ({ "1d": "1D", "1w": "1W" })[f] || f;
-const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, prices: new Map(), polled: 0, scale: null, moved: 0, box: null, shown: "", works: new Map(), tv: "", run: 0, drawn: "" };
+const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, prices: new Map(), polled: 0, scale: null, moved: 0, box: null, shown: "", works: new Map(), calls: new Map(), strip: [], scanned: 0, tv: "", run: 0, drawn: "" };
 try { const f = localStorage.getItem("dominance"); if (FRAMES[f] && f !== "day") dom.frame = f; } catch { /* Starts on 4h. */ }
 
 const sizeOf = (move, usual) => (!usual || Math.abs(move) < STILL * usual ? 0 : (move > 0 ? 1 : -1) * (Math.abs(move) > FAST * usual ? 2 : 1));
@@ -25,6 +25,21 @@ function reading(btc, alts, stable) {
 }
 /* Fast rows need a fast move. The other rows need the direction only. */
 const fits = (want, got) => (Math.abs(want) === 1 ? Math.sign(got) === want : got === want);
+
+/* The confluence indicator: five checks for the altcoins, 1 is up and -1 is down. The same rules as votes() and verdict() in the study. */
+const ABOVE = { "1m": "5m", "3m": "15m", "5m": "15m", "15m": "1h", "30m": "2h", "45m": "3h", "1h": "4h", "2h": "1d", "3h": "1d", "4h": "1d", "1d": "1w", "1w": "1M" }, TREND = 50;
+const callOf = (row) => (row === null ? 0 : Math.sign(SHEET[row][2]));
+function confluence(r, above) {
+  const trend = (v) => { const last = v.slice(-TREND); return Math.sign(v.at(-1) - last.reduce((t, x) => t + x, 0) / last.length); };
+  const checks = [callOf(r.row), Math.sign(r.a.way), above ? callOf(above.row) : 0, trend(r.alts), trend(r.btc)], up = checks.filter((x) => x > 0).length, down = checks.filter((x) => x < 0).length;
+  const side = Math.max(up, down) >= 4 && Math.min(up, down) === 0 ? (up ? 2 : -2) : Math.abs(up - down) >= 2 ? Math.sign(up - down) : 0;
+  return { checks, up, down, side, above: above || null };
+}
+/* What the cheat sheet said at each candle, from the candles up to that one only. */
+function callsOver(r) {
+  const at = (v, i) => { const m = []; for (let k = LOOK; k <= i; k++) m.push(v[k] / v[k - LOOK] - 1); return Math.sign(sizeOf(m.at(-1), Math.sqrt(m.reduce((t, x) => t + x * x, 0) / m.length))); };
+  return r.ts.map((_, i) => { if (i < LOOK + 20) return null; const d = at(r.share, i), b = at(r.btc, i), row = SHEET.findIndex((x) => x[0] === d && x[1] === b); return callOf(row < 0 ? null : row); });
+}
 
 /* Today's BTC.D straight from CoinGecko. The tracker's last number is the reserve. */
 async function shareNow() {
@@ -106,21 +121,28 @@ async function dominanceNow(frame) {
   if (!app.dominance) throw new Error("no sizes yet");
   return work(await closes(frame), frame);
 }
+/* The reading of the longer timeframe, from candles that are already loaded. */
+function aboveNow(frame) {
+  const f = ABOVE[frame], c = f && dom.saved.get(f);
+  if (!c || !c.series) return null;
+  freshen(c, f);
+  return work(c, f);
+}
 /* The largest coins are followed live. They hold nearly all of the altcoin value; the small ones are read once a minute. */
 const dominanceCoins = () => (app.dominance ? ["BTC", ...app.dominance.coins.slice(0, 20).map(([s]) => s)] : []);
 
 /* A small note beside each crypto LONG or SHORT. It never changes the decision. */
 const helper = (a, d) => (d.direction && a.class === "crypto" && a.price ? h("span", { class: "sig-why wide small helper", "data-helper": a.symbol, "data-way": d.direction, "data-at": a.price, hidden: true }) : null);
-function agreeText(row, way) {
-  const want = row === null ? 0 : Math.sign(SHEET[row][2]);
-  return !want ? "BTC dominance is neutral (4h)." : want === way ? "✓ BTC dominance agrees (4h)." : "✕ BTC dominance disagrees (4h).";
+function agreeText(c, way) {
+  const n = way > 0 ? c.up : c.down, want = Math.sign(c.side);
+  return !want ? "BTC.D confluence is mixed (4h)." : `${want === way ? "✓ BTC.D confluence agrees" : "✕ BTC.D confluence disagrees"}: ${n} of 5 checks (4h).`;
 }
 async function fillHelpers() {
   const list = [...document.querySelectorAll("#view [data-helper]")];
   if (!list.length) return;
   const put = (el, k, text) => { if (!text) return; let line = el.querySelector(`[data-k=${k}]`); if (!line) el.append(line = h("span", { "data-k": k })); line.textContent = text; el.hidden = false; };
   await Promise.all([
-    (async () => { const alts = list.filter((el) => el.dataset.helper !== "BTC"); if (!alts.length || !app.dominance) return; const { row } = await dominanceNow("4h"); for (const el of alts) put(el, "btcd", agreeText(row, +el.dataset.way)); })().catch(() => {}),
+    (async () => { const alts = list.filter((el) => el.dataset.helper !== "BTC"); if (!alts.length || !app.dominance) return; const [r, above] = await Promise.all([dominanceNow("4h"), dominanceNow(ABOVE["4h"])]), c = confluence(r, above); for (const el of alts) put(el, "btcd", agreeText(c, +el.dataset.way)); })().catch(() => {}),
     (async () => { const rows = await funding(); await Promise.all(list.map(async (el) => { const r = futureOf(rows, el.dataset.helper, +el.dataset.at); if (r && crowdSide(r.rate)) put(el, "crowd", `⚠ ${crowdText(r.rate, await growth(r.symbol))}`); })); })().catch(() => {}),
   ]);
 }
@@ -168,12 +190,26 @@ function ahead(r) {
   const side = way > 0 ? "longs" : "shorts", better = d * way > 0 ? ["BTC", "altcoin"] : ["altcoin", "BTC"];
   return d ? `${side[0].toUpperCase()}${side.slice(1)} are ahead. ${better[0] === "BTC" ? "BTC" : "Altcoin"} ${side} are doing better than ${better[1]} ${side}.` : `${side[0].toUpperCase()}${side.slice(1)} are ahead, with BTC and altcoins about equal.`;
 }
-function altsWord(r) { return `${r.a.way > 0 ? "▲ ALTCOINS RISING" : r.a.way < 0 ? "▼ ALTCOINS FALLING" : "■ ALTCOINS FLAT"}${Math.abs(r.a.way) === 2 ? " FAST" : ""}`; }
-function nowText(r) {
-  const s = studyOf(r.frame), g = s && s.goes_on, name = frameName(r.frame);
-  return [h("p", { class: "small muted" }, `Right now on ${name}`), h("p", { class: `answer ${r.a.way > 0 ? "up" : r.a.way < 0 ? "down" : ""}` }, altsWord(r)), h("p", { class: "leader" }, leader(r)), h("p", {}, ahead(r)),
-    h("p", { class: "small muted" }, `${g && g.n >= 30 ? `This is not a forecast. In our test on ${name}, altcoins kept going the same way ${whole(g.rate)} of ${g.n} times.` : `This is not a forecast, and there are too few past cases on ${name} to test it.`} Check the coin's own LONG or SHORT, and set your stop loss before you enter.`)];
+const SIDES = { "2": ["up", "▲ BULLISH"], "1": ["up", "▲ LEANS BULLISH"], "0": ["mixed", "◆ MIXED"], "-1": ["down", "▼ LEANS BEARISH"], "-2": ["down", "▼ BEARISH"] };
+const saysRow = (row) => (row === null ? "BTC.D is barely moving, so no row fits" : `BTC.D ${arrow(SHEET[row][0])} and BTC ${arrow(SHEET[row][1])}: altcoins ${SHEET[row][3].toLowerCase()}`);
+/* How often this result came true before. The test decides the words, also when the answer is "no better than chance". */
+function testedText(c, frame) {
+  const s = studyOf(frame), key = { "2": "up", "1": "lean_up", "-1": "lean_down", "-2": "down" }[c.side], x = key && s && s.confluence && s.confluence[key], name = frameName(frame);
+  if (!c.side) return "The checks do not agree, so there is no side to follow right now.";
+  if (!x || x.n < 30) return `Not proven: there are too few past cases like this on ${name}.`;
+  const gap = (x.rate - x.usual) / Math.sqrt((x.usual * (1 - x.usual)) / x.n);
+  return `Past test on ${name}: after this result, altcoins ${c.side > 0 ? "rose" : "fell"} over the next ${LOOK} candles in ${whole(x.rate)} of ${x.n} cases. At any time it is ${whole(x.usual)}. ${gap >= 2 ? "That is better than usual, but it can still lose." : gap > 0 ? "The difference is small enough to be luck." : "That is no better than usual."}`;
 }
+function nowText(r, c) {
+  const name = frameName(r.frame), up = ABOVE[r.frame], [tone, title] = SIDES[c.side];
+  const rows = [["Cheat sheet", saysRow(r.row)], ["Altcoins now", `They are ${doing(r.a.way)}`], up ? [`Cheat sheet on ${frameName(up)}`, c.above ? saysRow(c.above.row) : "Loading…"] : ["Longer timeframe", "There is none above 1M"],
+    ["Altcoin trend", `${c.checks[3] > 0 ? "Above" : "Below"} the average of the last ${TREND} candles`], ["BTC trend", `${c.checks[4] > 0 ? "Above" : "Below"} the average of the last ${TREND} candles`]];
+  return [h("div", {}, h("p", { class: "small muted" }, `Altcoin confluence on ${name}`), h("p", { class: `answer ${tone}` }, title), h("p", { class: "leader" }, `${c.up} of 5 checks point up, ${c.down} point down.`), h("p", {}, `${leader(r)} ${ahead(r)}`),
+    h("p", { class: "small muted" }, `${testedText(c, r.frame)} Check the coin's own LONG or SHORT, and set your stop loss before you enter.`)),
+    h("ul", { class: "lines checks" }, rows.map(([t, text], i) => h("li", {}, h("span", {}, h("strong", {}, t), h("span", { class: "small muted" }, text)), h("span", { class: c.checks[i] > 0 ? "up" : c.checks[i] < 0 ? "down" : "muted" }, c.checks[i] > 0 ? "▲ Up" : c.checks[i] < 0 ? "▼ Down" : "– None"))))];
+}
+/* The same indicator on the main timeframes, side by side. */
+const scanText = () => SCAN.map((f) => { const c = dom.calls.get(f), way = c ? Math.sign(c.side) : 0; return h("div", {}, h("span", { class: "small muted" }, frameName(f)), h("strong", { class: !c ? "muted" : way > 0 ? "up" : way < 0 ? "down" : "mixed" }, !c ? "…" : way > 0 ? "▲ Bullish" : way < 0 ? "▼ Bearish" : "◆ Mixed"), h("span", { class: "small num" }, c ? `${c.up} up, ${c.down} down` : "")); });
 /* TradingView's own chart. The app can show it but is not allowed to read its numbers. */
 const TV = { "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "45m": "45", "1h": "60", "2h": "120", "3h": "180", "4h": "240", "1d": "D", "1w": "W", "1M": "M" };
 function tradingView() {
@@ -195,24 +231,34 @@ function leader(r) {
 }
 const SCAN = ["15m", "1h", "4h", "1d"];
 const LINES = [["BTC.D", "var(--s1)"], ["BTC", "var(--s2)"], ["Altcoins", "var(--s3)"]];
+/* Works out the main timeframes again from the live prices. */
+function scanNow() {
+  dom.scanned = Date.now();
+  for (const f of SCAN) { const c = dom.saved.get(f), above = aboveNow(f); if (c && c.series && above) { freshen(c, f); const x = work(c, f); dom.calls.set(f, confluence(x, above)); if (dom.works.has(f)) dom.works.set(f, rowNow(x)); } }
+}
 /* Everything that follows the price: the number, the three moves and the lines. */
 function paintLive(r) {
   const e = dom.el, name = frameName(r.frame), last = r.ts.length - 1, at = r.ts.map((_, i) => (i === last ? Date.now() / 1000 : r.ts[i + 1])), lines = [r.share, r.btc, r.alts].map((v) => v.map((x, i) => [at[i], x / v[0] - 1]));
   const points = (r.share[last] - r.share[last - LOOK]) * 100;
   e.stats.replaceChildren(...[["BTC.D", r.d, `${points < 0 ? "−" : "+"}${Math.abs(points).toFixed(2)} points`], ["BTC", r.b, pct(r.b.move, 2)], ["Altcoins", r.a, pct(r.a.move, 2)]].map(([t, x, v]) => h("div", {}, h("span", { class: "small muted" }, t), wayText(x.way, true), h("span", { class: "num" }, v))));
   e.over.textContent = `Change over the last ${LOOK} candles of ${name}. Stable means less than half of the usual move.`;
-  const now = rowNow(r), key = [r.frame, now.i, now.works, now.weak, r.a.way, r.b.way, r.d.way, [...dom.works].map(([f, x]) => `${f}${x.i}${x.works}`)].join();
-  if (key !== dom.shown) { dom.shown = key; e.verdict.replaceChildren(...nowText(r)); e.sheet.replaceChildren(sheet(r)); } // Only on a change, so the blinking stays smooth.
+  if (Date.now() - dom.scanned > 3000) scanNow();
+  const now = rowNow(r), c = confluence(r, aboveNow(r.frame));
+  if (SCAN.includes(r.frame) && c.above) dom.calls.set(r.frame, c);
+  const key = [r.frame, now.i, now.works, now.weak, r.row, r.a.way, r.b.way, r.d.way, c.checks, c.above ? c.above.row : "", Boolean(c.above), [...dom.works].map(([f, x]) => `${f}${x.i}${x.works}`), [...dom.calls].map(([f, x]) => `${f}${x.up}${x.down}`)].join();
+  dom.over = callsOver(r);
+  dom.strip = dom.over.map((v, i) => ({ v, from: at[i - 1], to: at[i] })).filter((x) => x.v !== null);
+  if (key !== dom.shown) { dom.shown = key; e.verdict.replaceChildren(...nowText(r, c)); e.scan.replaceChildren(...scanText()); e.sheet.replaceChildren(sheet(r)); } // Only on a change, so the blinking stays smooth.
   if (dom.drawn === r.frame && dom.box) return dom.box.control.update(lines);
   dom.drawn = r.frame;
   const digits = r.frame.endsWith("m") ? 2 : 1;
-  dom.box = chart(LINES.map(([n, color], i) => ({ name: n, color, points: lines[i] })), { fmt: (v) => pct(v, digits), zero: true, label: `BTC.D, BTC and altcoins, change on ${name} candles` });
-  e.charts.replaceChildren(chartPanel(`Compare BTC.D, BTC and altcoins, ${name}`, "All lines start at 0%. When BTC.D rises, Bitcoin is doing better than the altcoins.", legend(LINES), dom.box, e.table = h("div", {})));
+  dom.box = chart(LINES.map(([n, color], i) => ({ name: n, color, points: lines[i] })), { fmt: (v) => pct(v, digits), zero: true, strip: () => dom.strip, label: `BTC.D, BTC and altcoins, change on ${name} candles` });
+  e.charts.replaceChildren(chartPanel(`Compare BTC.D, BTC and altcoins, ${name}`, "All lines start at 0%. When BTC.D rises, Bitcoin is doing better than the altcoins. The bar at the bottom is the cheat sheet at that time: green for altcoins up, red for down, gray for neither.", legend(LINES), dom.box, e.table = h("div", {})));
 }
 function paintTable(r) {
   if (dom.el.table.querySelector("details[open]")) return;
   const last = r.ts.length - 1, long = FRAMES[r.frame][2] >= 86400, day = (i) => when(i === last ? Date.now() / 1000 : r.ts[i + 1], long ? { year: "numeric", month: "short", day: "numeric" } : undefined);
-  dom.el.table.replaceChildren(asTable(["Time", "BTC.D", "BTC", "Altcoins"], r.ts.map((_, i) => i).filter((i) => (last - i) % 6 === 0).map((i) => [day(i), pct(r.share[i] / r.share[0] - 1), pct(r.btc[i] / r.btc[0] - 1), pct(r.alts[i] / r.alts[0] - 1)])));
+  dom.el.table.replaceChildren(asTable(["Time", "BTC.D", "BTC", "Altcoins", "Cheat sheet"], r.ts.map((_, i) => i).filter((i) => (last - i) % 6 === 0).map((i) => [day(i), pct(r.share[i] / r.share[0] - 1), pct(r.btc[i] / r.btc[0] - 1), pct(r.alts[i] / r.alts[0] - 1), dom.over[i] > 0 ? "▲ Up" : dom.over[i] < 0 ? "▼ Down" : "–"])));
 }
 /* Called for every message of the live stream. */
 function moveDominance() {
@@ -227,7 +273,7 @@ async function paintDominance() {
   let r, d = null;
   shareNow(); // Not waited for: the tracker's number is good enough to start with.
   try { r = await dominanceNow(frame); } catch {
-    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) { dom.drawn = ""; dom.shown = ""; for (const k of ["stats", "charts", "sheet", "verdict"]) e[k].replaceChildren(); e.over.textContent = ""; } }
+    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) { dom.drawn = ""; dom.shown = ""; for (const k of ["stats", "charts", "sheet", "verdict", "scan"]) e[k].replaceChildren(); e.over.textContent = ""; } }
     return;
   }
   if (run !== dom.run || !dom.root.isConnected) return;
@@ -236,8 +282,9 @@ async function paintDominance() {
   if (!e.tv.hidden && (dom.tv !== frame || !e.tv.firstChild)) { dom.tv = frame; tradingView(); } // After our own chart, because it is heavy.
   e.tested.replaceChildren(...tested(frame));
   /* The other main timeframes come after the chart is on screen. This also makes switching quick. */
-  for (const f of [frame, ...SCAN]) {
-    try { const c = await closes(f); await c.rest; const x = work(c, f), now = rowNow(x); if (SCAN.includes(f)) dom.works.set(f, now); if (f === frame) r = x; } catch { dom.works.delete(f); }
+  for (const f of new Set([frame, ABOVE[frame], ...SCAN, ...SCAN.map((x) => ABOVE[x])].filter(Boolean))) {
+    try { const c = await closes(f); await c.rest; if (SCAN.includes(f)) dom.works.set(f, rowNow(work(c, f))); } catch { dom.works.delete(f); dom.calls.delete(f); }
+    scanNow();
     if (run !== dom.run || !dom.root.isConnected) return;
     if (dom.saved.get(frame)?.series) paintLive(work(dom.saved.get(frame), frame));
   }
@@ -253,12 +300,12 @@ function dominance() {
     e.tvButton.setAttribute("aria-expanded", String(open));
     e.tvButton.textContent = open ? "Hide TradingView chart" : "Show BTC.D chart from TradingView";
     if (open) tradingView(); else e.tv.replaceChildren();
-  } }, "Show BTC.D chart from TradingView"), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
+  } }, "Show BTC.D chart from TradingView"), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), scan: h("div", { class: "trio scan" }), verdict: h("section", { class: "panel confluence" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
   dom.drawn = dom.shown = ""; dom.box = null;
   const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
   pickers.classList.add("frames");
   for (const b of pickers.children) b.addEventListener("click", center);
-  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
+  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, h("h2", {}, "Confluence on the main timeframes"), e.scan, h("h2", {}, "What is moving"), e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
     e.charts, e.tvButton, e.tv, e.days,
     h("details", {}, h("summary", {}, "Past test results"), e.tested),
     h("p", { class: "small muted" }, "The BTC.D chart comes straight from TradingView. TradingView does not let apps read its numbers, so the words, the cheat sheet and the comparison chart use live Binance prices with coin sizes from CoinGecko. The direction is nearly always the same, but the BTC.D percentage differs because each site counts different coins."), e.crowd);

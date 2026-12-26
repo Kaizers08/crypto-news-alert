@@ -173,3 +173,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 }
 @media (min-width: 900px) { .chips.seg { flex-wrap: wrap; } .split .panel.first { margin-top: 10px; } .split:has(> section > .panel.first) h2.first { margin-top: 10px; } .match { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 56px; align-items: start; } .match h2:first-child { margin-top: 6px; } .heat th, .heat td, .heat a { height: 54px; } .heat td { font-size: 15px; } .heat thead th, .heat th { font-size: 13px; } }
 @media (max-height: 520px) { .stage.filled .toolbar > * { width: auto; } }
+.checks li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 10px 0; } .checks li > :first-child { display: grid; gap: 1px; min-width: 0; } .checks li > :last-child { flex: none; }
+.scan { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 8px; }
+@media (max-width: 899px) { .checks { margin-top: 12px; border-top: 1px solid var(--line); } .scan { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .confluence { padding: 22px; display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 40px; align-items: center; } .confluence:has(> :only-child) { display: block; } .confluence .answer { font-size: 40px; } }
