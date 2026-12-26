@@ -1522,5 +1522,25 @@
    "origin": "Al Jazeera"
   },
   "story": "38bad40a70cf"
+ },
+ {
+  "id": "6bcf15c75dc8",
+  "title": "‘The fish almost disappeared’: At the Aral Sea’s edge, a fight for survival",
+  "summary": "Kazakh fishing communities hope the reconstruction of Kokaral Dam will help restore their livelihoods.",
+  "link": "https://www.aljazeera.com/features/2026/12/26/the-fish-almost-disappeared-at-the-aral-seas-edge-a-fight-for-survival?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798281099,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6bcf15c75dc8"
  }
 ]
