@@ -344,10 +344,11 @@ function bandShapes(b, x, y, t0, t1) {
   }
   return out;
 }
-/* A chart with its title and its own zoom and full screen buttons. */
-function chartPanel(title, about, lines, box, table) {
+/* A chart with its title and its own zoom and full screen buttons. stage() gives a larger part to fill the screen with, which stays when the chart in it is replaced. */
+function chartPanel(title, about, lines, box, table, stage) {
   const c = box.control, panel = h("section", { class: "panel chart-panel" });
-  const full = tool("Full screen", () => fullScreen(panel, full, c.draw));
+  const full = tool("Full screen", () => fullScreen(stage ? stage() : panel, full, c.draw));
+  if (stage && bigger && bigger.part === stage()) { full.textContent = "Exit full screen"; Object.assign(bigger, { button: full, after: c.draw }); }
   panel.append(h("div", { class: "chart-head" }, h("div", {}, h("h2", {}, title), about && h("p", { class: "small muted" }, about)), h("div", { class: "chips", role: "group", "aria-label": `View of ${title}` }, tool("+", () => c.zoom(0.7), "Zoom in"), tool("−", () => c.zoom(1.4), "Zoom out"), tool("Reset", c.reset), full)), ...(lines ? [lines] : []), box, table);
   return panel;
 }

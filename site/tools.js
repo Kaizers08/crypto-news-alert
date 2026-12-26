@@ -301,7 +301,7 @@ function kitChart(s, frame) {
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
   return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
-    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])));
+    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage);
 }
 /* The settings window of Hue or Hull. Nothing changes until Ok. */
 function guideDialog(which, opener) {
@@ -368,7 +368,7 @@ function coinDetail(s, frame) {
   guides.coin = s; setTimeout(paintGuideRows);
   const ema = kit.emaRows = h("ul", { class: "lines checks" });
   ema.coin = s; paintEmaRows();
-  return h("div", { class: "coin-detail" }, button([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart type"), frames, guidePicker(), holder,
+  return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: "kit-stage" }, h("div", { class: "kit-bar" }, button([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart type"), frames, guidePicker()), holder),
     h("div", { class: "coin-parts" }, guides, h("section", {},
       r ? [h("h3", {}, `${s} on ${name}`), r.found.length ? h("ul", { class: "lines checks" }, r.found.map((f) => h("li", {}, h("span", {}, h("strong", {}, SETUPS[f.id][0]), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),
@@ -403,7 +403,8 @@ function openCoin(s) {
 async function loadOpen(s, fresh = false) {
   const own = kit.chartFrame, here = () => kit.open === s && kit.root?.isConnected;
   await Promise.all([readChart(own, s), readKit("4h", [s], KIT_BARS)]);
-  if (here() && (fresh || !kit.chart) && kit.chartFrame === own) { kit.detail = null; paintKit(true); center(); }
+  if (here() && (fresh || !kit.chart) && kit.chartFrame === own && kitFull()) { kit.holder.replaceChildren(kitChart(s, own)); paintGuideRows(); }
+  else if (here() && (fresh || !kit.chart) && kit.chartFrame === own) { kit.detail = null; paintKit(true); center(); }
   await Promise.all(Object.keys(KIT_FRAMES).map((f) => readKit(f, [s], 99)));
   if (here()) { paintEmaRows(); paintGuideRows(); }
 }
@@ -411,8 +412,10 @@ const nameCell = (s, p) => h("span", { class: "coin-name" }, h("span", { class: 
 const finder = () => h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: kit.query, oninput: (e) => { kit.query = e.target.value; paintKit(true); } }));
 const sought = (s) => s.includes(kit.query.trim().toUpperCase());
 const loadingText = () => (kit.problem ? "" : !kit.waiting ? "No coin here has enough candles on this timeframe yet." : `Loading the coins…${kit.waiting > 1 ? ` ${kit.waiting} left.` : ""}`);
+const kitFull = () => Boolean(bigger && kit.stage && bigger.part === kit.stage && kit.stage.isConnected);
 /* Changes the list only when something in it changed. */
 function putList(ul, list, make, none) {
+  if (kitFull()) { kit.key = ""; return; } // Moving the chart would close the full screen. The list catches up afterwards.
   const rows = list.filter((r, i) => i < kit.limit || r.s === kit.open).map(make), left = list.length - kit.limit;
   if (left > 0) rows.push(h("li", { class: "more-row" }, h("button", { type: "button", class: "more", onclick: () => { kit.limit += 60; paintKit(true); } }, `Show ${Math.min(60, left)} more of ${left}`)));
   const at = ul.contains(document.activeElement) && document.activeElement.dataset.coin, bars = kit.detail ? [...kit.detail.querySelectorAll(".seg")].map((b) => [b, b.scrollLeft]) : [];

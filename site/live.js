@@ -749,7 +749,7 @@ function leaveFull() {
   after(false);
 }
 document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) leaveFull(); });
-addEventListener("keydown", (e) => { if (e.key === "Escape") leaveFull(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !document.querySelector("dialog[open]")) leaveFull(); });
 addEventListener("hashchange", leaveFull);
 function reset() { sp.view = sp.range = null; redraw(); }
 
