@@ -28,7 +28,7 @@ function connect(streams) {
   };
 }
 function take(x) {
-  const s = x.s.slice(0, -4), c = live.coins.get(s), now = { p: +x.c, o: +x.o, q: +x.q };
+  const s = x.s.slice(0, -4), c = live.coins.get(s), now = { p: +x.c, o: +x.o, q: +x.q, at: Date.now() };
   if (c) return Object.assign(c, now);
   live.coins.set(s, { ...now, fresh: false });
   if (live.full) newcomer(s);
@@ -47,11 +47,12 @@ function tick() {
   if (isLive()) for (const el of document.querySelectorAll("[data-line]")) { const c = live.coins.get(el.dataset.line); if (c) el.control.live(c.p); }
   for (const el of document.querySelectorAll("[data-status]")) el.textContent = isLive() ? "● Live prices" : "Connecting to live prices…";
   if (sp.root && sp.root.isConnected) paint();
+  moveDominance();
 }
 /* The whole market is about 45 MB an hour, so other pages only follow the coins they show. */
 function follow(page) {
   const shown = [...new Set([...document.querySelectorAll("#view [data-p]")].map((el) => el.dataset.p))].filter((s) => /^[A-Z0-9]+$/.test(s)).sort();
-  connect(page === "spaghetti" ? "!miniTicker@arr" : shown.map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
+  connect(page === "spaghetti" ? "!miniTicker@arr" : (page === "dominance" ? dominanceCoins().filter((s) => /^[A-Z0-9]+$/.test(s)) : shown).map((s) => `${s.toLowerCase()}usdt@miniTicker`).join("/"));
   tick();
 }
 setInterval(() => { if (!document.hidden && sp.root && sp.root.isConnected) relist(); }, 5000);

@@ -221,10 +221,10 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
 /* Line chart on one shared axis. series: [{name, color, points:[[t, v]], dash}]. It redraws itself at any size. */
 let charts = 0;
 function chart(series, { fmt, axis, marks = [], range = null, zero = false, label }) {
-  const id = `chart${++charts}`, all = series.flatMap((s) => s.points), first = Math.min(...all.map((p) => p[0])), main = series[0].points, daily = label.includes("Correlation");
+  const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
-  let last = Math.max(...all.map((p) => p[0])), following = false, view = null, manual = null, scale = null, hover = null, frame = 0;
+  let first = Math.min(...all.map((p) => p[0])), last = Math.max(...all.map((p) => p[0])), following = false, moving = false, view = null, manual = null, scale = null, hover = null, frame = 0;
   const near = (pts, t) => pts.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
   const level = (pts, t) => { const i = Math.max(1, pts.findIndex((p) => p[0] >= t)), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
   function draw() {
@@ -251,7 +251,11 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
     const path = (pts) => curve(pts.map((p) => [x(p[0]), y(p[1])])), solid = series.filter((s) => !s.dash), fill = solid.length === 1 && !zero;
     /* The latest value of each line, in its color, on the scale. */
     const ends = solid.map((s) => ({ color: s.color, v: s.points.at(-1)[1], y: Math.min(H - B - 9, Math.max(T + 9, y(s.points.at(-1)[1]))) })).sort((a, b) => a.y - b.y);
-    if (ends[1] && ends[1].y - ends[0].y < 20) { const mid = Math.min(H - B - 19, Math.max(T + 19, (ends[0].y + ends[1].y) / 2)); ends[0].y = mid - 10; ends[1].y = mid + 10; }
+    if (ends.length === 2 && ends[1].y - ends[0].y < 20) { const mid = Math.min(H - B - 19, Math.max(T + 19, (ends[0].y + ends[1].y) / 2)); ends[0].y = mid - 10; ends[1].y = mid + 10; }
+    if (ends.length > 2) { // Push labels down where they touch, then back up from the bottom.
+      ends.forEach((e, i) => { if (i) e.y = Math.max(e.y, ends[i - 1].y + 21); });
+      for (let i = ends.length - 1, floor = H - B - 9; i >= 0; i--) { ends[i].y = Math.min(ends[i].y, floor); floor = ends[i].y - 21; }
+    }
     back.replaceChildren(
       h("defs", {}, h("clipPath", { id }, h("rect", { x: L, y: T, width: X1 - L, height: plot })), h("linearGradient", { id: `${id}f`, x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, "stop-color": "var(--s1)", "stop-opacity": 0.32 }), h("stop", { offset: 1, "stop-color": "var(--s1)", "stop-opacity": 0 }))),
       ...ticks.flatMap((v) => [h("line", { x1: L, x2: X1, y1: y(v), y2: y(v), stroke: "var(--grid)" }), !ends.some((e) => Math.abs(e.y - y(v)) < 17) && h("text", { x: X1 + 8, y: y(v) + 4 }, (axis || fmt)(v))].filter(Boolean)),
@@ -282,7 +286,9 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, labe
     get scale() { return scale; }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = manual = null; again(); }, draw: again,
     /* The newest price becomes the last point of the line. */
     live(v) { const p = [Date.now() / 1000, v], end = view && view[1] >= last - 1; if (following) main.pop(); following = true; main.push(p); last = p[0]; if (end) view = [last - (view[1] - view[0]), last]; again(); },
-    zoom(f, at) { if (!scale) return; const [a, b] = view || [first, last], m = at ?? (a + b) / 2; show(m - (m - a) * f, m + (b - m) * f); },
+    /* New points for every line. The zoom stays, and moves along when it shows the newest price. */
+    update(lists) { const end = view && view[1] >= last - 1; series.forEach((s, i) => s.points.splice(0, s.points.length, ...lists[i])); first = main[0][0]; last = main.at(-1)[0]; moving = true; if (end) view = [last - (view[1] - view[0]), last]; again(); },
+    zoom(f, at) { if (!scale) return; const [a, b] = view || [first, last], m = at ?? (moving && b >= last - 1 ? b : (a + b) / 2); show(m - (m - a) * f, m + (b - m) * f); },
     zoomY(f, at) { if (!scale) return; const { lo, hi } = scale, m = at ?? (lo + hi) / 2; manual = [m - (m - lo) * f, m + (hi - m) * f]; again(); },
     drag(seconds, pixels) { if (manual) { const up = (pixels / scale.plot) * (scale.hi - scale.lo); manual = [scale.lo + up, scale.hi + up]; } if (view) show(view[0] - seconds, view[1] - seconds); again(); },
   };

@@ -86,6 +86,7 @@ Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mu
 - **Past test results:** resulta sa lumang data. Maliit ang mga lamang, kaya puwedeng nagkataon lang.
 - **BTC dominance agrees o disagrees:** nasa tabi ng LONG o SHORT ng altcoin, batay sa 4h.
 - **Crowded coins:** mga coin na siksikan ang long o short sa Binance futures, batay sa funding rate at open interest. Babala ito, hindi signal.
-- Galing sa CoinGecko ang numero. Tinataya ang nakaraan mula sa presyo sa Binance at supply ngayon, kaya puwedeng may kaunting pagkakaiba sa TradingView.
+- **Chart:** magkakasama ang BTC.D, BTC at altcoins, at gumagalaw kasabay ng live na presyo sa Binance.
+- Galing sa CoinGecko ang numero, tapos sumasabay sa live na presyo. Tinataya ang nakaraan mula sa presyo sa Binance at supply ngayon, kaya puwedeng may kaunting pagkakaiba sa TradingView.
 
 Para ulitin ang test: `python -m tools.study_dominance` (mga 4 na minuto).

@@ -8,7 +8,7 @@ const SHEET = [[1, 1, -1, "Decrease", "altcoins fall while Bitcoin rises"], [1, 
 const FRAMES = { "1m": ["1m", 1, 60, 120], "3m": ["3m", 1, 180, 120], "5m": ["5m", 1, 300, 120], "15m": ["15m", 1, 900, 120], "30m": ["30m", 1, 1800, 120], "45m": ["15m", 3, 2700, 120], "1h": ["1h", 1, 3600, 120], "2h": ["2h", 1, 7200, 120],
   "3h": ["1h", 3, 10800, 120], "4h": ["4h", 1, 14400, 120], "1d": ["1d", 1, 86400, 120], "1w": ["1w", 1, 604800, 120], "1M": ["1M", 1, 2592000, 60], day: ["1h", 1, 3600, 240] }; // "day" is for the daily winner and has no button.
 const frameName = (f) => ({ "1d": "1D", "1w": "1W" })[f] || f;
-const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, run: 0, drawn: "" };
+const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, prices: new Map(), polled: 0, scale: null, moved: 0, box: null, run: 0, drawn: "" };
 try { const f = localStorage.getItem("dominance"); if (FRAMES[f] && f !== "day") dom.frame = f; } catch { /* Starts on 4h. */ }
 
 const sizeOf = (move, usual) => (!usual || Math.abs(move) < STILL * usual ? 0 : (move > 0 ? 1 : -1) * (Math.abs(move) > FAST * usual ? 2 : 1));
@@ -39,19 +39,35 @@ function fold(rows, times, step) {
   for (const r of rows) by.set(times > 1 ? Math.floor(r[0] / 1000 / step) * step : r[0] / 1000, +r[4]);
   return by;
 }
+/* The newest price we know: from the live stream if it is fresh, else from the last request. */
+function priceNow(s) { const c = live.coins.get(s); return c && Date.now() - c.at < 60000 ? c.p : dom.prices.get(s); }
+/* Candles that started since the last one we have. */
+function newer(frame, t) {
+  const now = Date.now() / 1000;
+  if (frame !== "1M") return Math.floor((now - t) / FRAMES[frame][2]);
+  const a = new Date(t * 1000), b = new Date();
+  return (b.getUTCFullYear() - a.getUTCFullYear()) * 12 + b.getUTCMonth() - a.getUTCMonth();
+}
+/* Move the last candle to the newest price, or start the next candle. False: too much was missed, so read the candles again. */
+function freshen(c, frame) {
+  const n = newer(frame, c.ts.at(-1));
+  if (n > 1 || (n === 1 && (frame === "1M" || Date.now() - c.seen > 150000))) return false;
+  if (n === 1) c.ts.push(c.ts.at(-1) + FRAMES[frame][2]), c.ts.shift();
+  for (const [s, v] of c.series) { const p = priceNow(s) || v.at(-1); if (n === 1) { v.push(p); v.shift(); } else v[v.length - 1] = p; }
+  c.seen = Date.now();
+  return true;
+}
 async function closes(frame) {
   const [interval, times, step, n] = FRAMES[frame], old = dom.saved.get(frame), size = app.dominance, names = ["BTC", ...size.coins.map(([s]) => s)];
-  if (old && Date.now() - old.at < 50000) return old;
-  if (old && old.series && Date.now() / 1000 < old.ts.at(-1) + step) { // Same candle: one small request instead of sixty.
-    try {
-      const now = new Map((await get(`${REST}/ticker/price?symbols=${encodeURIComponent(JSON.stringify([...old.series.keys()].map((s) => `${s}USDT`)))}`)).map((r) => [r.symbol.slice(0, -4), +r.price]));
-      for (const [s, v] of old.series) if (now.get(s) > 0) v[v.length - 1] = now.get(s);
-      old.at = Date.now();
-      return old;
-    } catch { /* A coin was removed: read everything again. */ }
+  if (old && old.series && Date.now() - old.full < Math.max(600000, Math.min(step, 3600) * 1000)) { // One small request instead of sixty.
+    if (Date.now() - dom.polled > 50000) {
+      dom.polled = Date.now();
+      try { for (const r of await get(`${REST}/ticker/price?symbols=${encodeURIComponent(JSON.stringify([...old.series.keys()].map((s) => `${s}USDT`)))}`)) dom.prices.set(r.symbol.slice(0, -4), +r.price); } catch { old.full = 0; /* A coin was removed: read everything again next time. */ }
+    }
+    if (freshen(old, frame)) return old;
   }
   if (old && old.asking) return old.asking;
-  const entry = { at: 0 }, queue = [...names], found = new Map(), start = Math.floor(Date.now() / 1000 / step) * step - (n - 1) * step;
+  const entry = {}, queue = [...names], found = new Map(), start = Math.floor(Date.now() / 1000 / step) * step - (n - 1) * step;
   entry.asking = (async () => {
     await Promise.all(Array.from({ length: 16 }, async () => { for (let s; (s = queue.shift());) try { found.set(s, fold(await get(`${REST}/klines?symbol=${encodeURIComponent(s)}USDT&interval=${interval}&limit=${n * times}${times > 1 ? `&startTime=${start * 1000}` : ""}`), times, step)); } catch { /* Left out below. */ } }));
     if (!found.has("BTC")) throw new Error("no BTC candles");
@@ -59,25 +75,35 @@ async function closes(frame) {
     for (const [s, by] of found) {
       const v = ts.map((t) => by.get(t));
       if (v.at(-1) === undefined) v[v.length - 1] = v.at(-2); // The newest candle can open a moment later.
-      if (v.every((x) => x > 0)) series.set(s, v);
+      if (v.every((x) => x > 0)) { series.set(s, v); dom.prices.set(s, v.at(-1)); }
     }
     if (ts.length < 3 * LOOK || series.size < 4) throw new Error("too few candles");
-    return Object.assign(entry, { ts, series, at: Date.now() });
+    return Object.assign(entry, { ts, series, full: Date.now(), seen: Date.now() });
   })().finally(() => { entry.asking = null; if (!entry.series) old ? dom.saved.set(frame, old) : dom.saved.delete(frame); });
   dom.saved.set(frame, { ...old, asking: entry.asking });
   const done = await entry.asking;
   dom.saved.set(frame, done);
   return done;
 }
-/* The altcoins are scaled so the last BTC.D is the published one. Coins without candles are taken to move like the rest. */
-async function dominanceNow(frame) {
-  const size = app.dominance;
-  if (!size) throw new Error("no sizes yet");
-  const c = await closes(frame), { v: share } = latestShare(), btc = c.series.get("BTC").map((p) => p * size.btc), units = size.coins.filter(([s]) => c.series.has(s)), sum = c.ts.map((_, i) => units.reduce((t, [s, u]) => t + u * c.series.get(s)[i], 0));
-  const now = btc.at(-1) / share - btc.at(-1) - size.stable, alts = sum.map((x) => (now * x) / sum.at(-1));
+/* The altcoins are scaled so that BTC.D was the published number when it was published. After that it moves with the prices.
+   Coins without candles are taken to move like the rest. */
+function altsNow() {
+  const size = app.dominance, { v: share, at } = latestShare(), sum = size.coins.reduce((t, [s, u]) => t + u * (priceNow(s) || 0), 0), btc = size.btc * priceNow("BTC");
+  if (!dom.scale || dom.scale.at !== at) dom.scale = { at, k: (btc / share - btc - size.stable) / sum };
+  return dom.scale.k * sum;
+}
+function work(c, frame) {
+  const size = app.dominance, btc = c.series.get("BTC").map((p) => p * size.btc), units = size.coins.filter(([s]) => c.series.has(s)).map(([s, u]) => [u, c.series.get(s)]), sum = c.ts.map((_, i) => units.reduce((t, [u, v]) => t + u * v[i], 0));
+  const now = altsNow(), alts = sum.map((x) => (now * x) / sum.at(-1));
   if (!(now > 0)) throw new Error("sizes do not add up");
   return { ...reading(btc, alts, size.stable), btc, alts, ts: c.ts, frame };
 }
+async function dominanceNow(frame) {
+  if (!app.dominance) throw new Error("no sizes yet");
+  return work(await closes(frame), frame);
+}
+/* The largest coins are followed live. They hold nearly all of the altcoin value; the small ones are read once a minute. */
+const dominanceCoins = () => (app.dominance ? ["BTC", ...app.dominance.coins.slice(0, 20).map(([s]) => s)] : []);
 
 /* A small note beside each crypto LONG or SHORT. It never changes the decision. */
 const helper = (a, d) => (d.direction && a.class === "crypto" && a.price ? h("span", { class: "sig-why wide small helper", "data-helper": a.symbol, "data-way": d.direction, "data-at": a.price, hidden: true }) : null);
@@ -139,50 +165,75 @@ function tested(frame) {
   return s ? [h("p", { class: "small" }, `How often each row came true in the next 14 candles of ${name}, and how often that happens at any time. ${s.strongest === null ? `No row has proven strong on ${name}.` : s.rows[s.strongest].z < 2 ? "Even the best lead here is small enough to be luck." : ""}`),
     h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Row", "Came true", "Usual", "Cases"].map((t) => h("th", { scope: "col" }, t)))), h("tbody", {}, s.rows.map((p, i) => h("tr", {}, h("td", {}, rowName(i), s.strongest === i && " ★"), h("td", {}, p.n < min ? "Too few" : whole(p.rate)), h("td", {}, p.n < min ? "–" : whole(p.usual)), h("td", {}, p.n))))))] : [h("p", { class: "small muted" }, "Not tested yet.")];
 }
+/* The chart in one line: BTC.D rises when Bitcoin does better than the altcoins. */
+function leader(r) {
+  const name = frameName(r.frame), s = Math.sign(r.d.way);
+  return s > 0 ? `Bitcoin is stronger than altcoins on ${name}.` : s < 0 ? `Altcoins are stronger than Bitcoin on ${name}.` : `Bitcoin and altcoins are about equal on ${name}.`;
+}
 /* One sentence about the chosen timeframe. */
 function frameText(r) {
   const name = frameName(r.frame), row = r.row === null ? null : SHEET[r.row], alts = r.a.way > 0 ? "rising" : r.a.way < 0 ? "falling" : "stable";
   return row ? `On ${name}, the cheat sheet expects altcoins to ${["decrease fast", "decrease", "stay stable", "increase", "increase fast"][row[2] + 2]}. They are ${alts}${Math.abs(r.a.way) === 2 ? " fast" : ""}, so it is ${fits(row[2], r.a.way) ? "working" : "not working"}.` : `On ${name}, BTC.D is stable, so the cheat sheet gives no signal.`;
 }
 const share2 = (v) => `${(v * 100).toFixed(2)}%`;
-const busy = (box) => Boolean(box.querySelector(".filled, details[open], .live-chart:hover, .live-chart:focus") || [...box.querySelectorAll(".live-chart")].some((c) => !c.control.idle()));
+const LINES = [["BTC.D", "var(--s1)"], ["BTC", "var(--s2)"], ["Altcoins", "var(--s3)"]];
+/* Everything that follows the price: the number, the three moves and the lines. */
+function paintLive(r) {
+  const e = dom.el, name = frameName(r.frame), last = r.ts.length - 1, at = r.ts.map((_, i) => (i === last ? Date.now() / 1000 : r.ts[i + 1])), lines = [r.share, r.btc, r.alts].map((v) => v.map((x, i) => [at[i], x / v[0] - 1]));
+  const points = (r.share[last] - r.share[last - LOOK]) * 100;
+  e.big.textContent = share2(r.share[last]);
+  e.stats.replaceChildren(...[["BTC.D", r.d, `${points < 0 ? "−" : "+"}${Math.abs(points).toFixed(2)} points`], ["BTC", r.b, pct(r.b.move, 2)], ["Altcoins", r.a, pct(r.a.move, 2)]].map(([t, x, v]) => h("div", {}, h("span", { class: "small muted" }, t), wayText(x.way, true), h("span", { class: "num" }, v))));
+  e.leader.textContent = leader(r);
+  e.over.textContent = `Change over the last ${LOOK} candles of ${name}. Stable means less than half of the usual move. ${frameText(r)}`;
+  if (dom.drawn === r.frame && dom.box) return dom.box.control.update(lines);
+  dom.drawn = r.frame;
+  const digits = r.frame.endsWith("m") ? 2 : 1;
+  dom.box = chart(LINES.map(([n, color], i) => ({ name: n, color, points: lines[i] })), { fmt: (v) => pct(v, digits), zero: true, label: `BTC.D, BTC and altcoins, change on ${name} candles` });
+  e.charts.replaceChildren(chartPanel(`BTC.D, BTC and altcoins, ${name}`, "All lines start at 0%. When BTC.D rises, Bitcoin is doing better than the altcoins.", legend(LINES), dom.box, e.table = h("div", {})));
+}
+function paintTable(r) {
+  if (dom.el.table.querySelector("details[open]")) return;
+  const last = r.ts.length - 1, long = FRAMES[r.frame][2] >= 86400, day = (i) => when(i === last ? Date.now() / 1000 : r.ts[i + 1], long ? { year: "numeric", month: "short", day: "numeric" } : undefined);
+  dom.el.table.replaceChildren(asTable(["Time", "BTC.D", "BTC", "Altcoins"], r.ts.map((_, i) => i).filter((i) => (last - i) % 6 === 0).map((i) => [day(i), share2(r.share[i]), pct(r.btc[i] / r.btc[0] - 1), pct(r.alts[i] / r.alts[0] - 1)])));
+}
+/* Called for every message of the live stream. */
+function moveDominance() {
+  const c = dom.saved.get(dom.frame);
+  if (!dom.root || !dom.root.isConnected || !c || !c.series || dom.drawn !== dom.frame || Date.now() - dom.moved < 450) return;
+  dom.moved = Date.now();
+  if (freshen(c, dom.frame)) paintLive(work(c, dom.frame)); else paintDominance();
+}
 async function paintDominance() {
   const e = dom.el, frame = dom.frame, run = ++dom.run;
   if (!app.dominance) return e.problem.replaceChildren(h("p", { class: "note" }, "The BTC.D data is not ready yet. It comes with the next update, in about 15 minutes."));
-  const head = () => { const s = latestShare(); e.big.textContent = share2(s.v); e.age.textContent = `BTC.D from CoinGecko, ${ago(s.at)}`; };
-  head();
+  if (!dom.scale) e.big.textContent = share2(latestShare().v);
   let r, d = null;
-  try { await shareNow(); head(); r = await dominanceNow(frame); d = await dominanceNow("day").then((x) => daily(x)).catch(() => null); } catch {
-    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) for (const k of ["stats", "verdict", "sheet", "days", "charts"]) e[k].replaceChildren(); }
+  try { await shareNow(); r = await dominanceNow(frame); } catch {
+    if (run === dom.run && dom.root.isConnected) { e.problem.replaceChildren(h("p", { class: "note" }, "Could not load the candles. Some networks block Binance. It will try again by itself.")); if (dom.drawn !== frame) { dom.drawn = ""; for (const k of ["stats", "charts"]) e[k].replaceChildren(); e.leader.textContent = e.over.textContent = ""; } }
     return;
   }
   if (run !== dom.run || !dom.root.isConnected) return;
-  const name = frameName(frame), [, , step] = FRAMES[frame], at = r.ts.map((t, i) => (i === r.ts.length - 1 ? Date.now() / 1000 : r.ts[i + 1])), line = (v) => v.map((x, i) => [at[i], x]), from = (v) => line(v.map((x) => x / v[0] - 1));
   e.problem.replaceChildren();
-  e.stats.replaceChildren(...[["BTC.D", r.d, `${r.share.at(-1) - r.share.at(-1 - LOOK) < 0 ? "−" : "+"}${Math.abs((r.share.at(-1) - r.share.at(-1 - LOOK)) * 100).toFixed(2)} points`], ["BTC", r.b, pct(r.b.move, 2)], ["Altcoins", r.a, pct(r.a.move, 2)]].map(([t, x, v]) => h("div", {}, h("span", { class: "small muted" }, t), wayText(x.way, true), h("span", { class: "num" }, v))));
-  e.over.textContent = `Change over the last ${LOOK} candles of ${name}. Stable means less than half of the usual move. ${frameText(r)}`;
+  e.age.textContent = `Moves with live prices. Matched to CoinGecko ${ago(latestShare().at)}.`;
+  paintLive(r); paintTable(r);
+  e.tested.replaceChildren(...tested(frame));
+  d = await dominanceNow("day").then((x) => daily(x)).catch(() => null);
+  if (run !== dom.run || !dom.root.isConnected) return;
   e.verdict.replaceChildren(...todayText(d));
   e.verdict.classList.toggle("good", answer(d) !== "WAIT");
   e.sheet.replaceChildren(sheet(r, d));
   e.days.replaceChildren(...eachDay(d));
-  e.tested.replaceChildren(...tested(frame));
-  if (dom.drawn === frame && busy(e.charts)) return; // Someone is reading the chart.
-  dom.drawn = frame;
-  const pick = r.ts.map((_, i) => i).filter((i) => (r.ts.length - 1 - i) % 6 === 0), day = (i) => when(at[i], step >= 86400 ? { year: "numeric", month: "short", day: "numeric" } : undefined), b = from(r.btc), a = from(r.alts);
-  e.charts.replaceChildren(
-    chartPanel(`BTC.D, ${name}`, null, null, chart([{ name: "BTC.D", color: "var(--s1)", points: line(r.share) }], { fmt: share2, label: `Bitcoin dominance, ${name} candles` }), asTable(["Time", "BTC.D"], pick.map((i) => [day(i), share2(r.share[i])]))),
-    chartPanel(`BTC and altcoins, ${name}`, "Both lines start at 0%.", legend([["BTC", "var(--s1)"], ["Altcoins", "var(--s2)"]]), chart([{ name: "BTC", color: "var(--s1)", points: b }, { name: "Altcoins", color: "var(--s2)", points: a }], { fmt: (v) => pct(v), zero: true, label: `BTC and altcoins, change on ${name} candles` }), asTable(["Time", "BTC", "Altcoins"], pick.map((i) => [day(i), pct(b[i][1]), pct(a[i][1])]))));
 }
 async function paintCrowd() { const kids = await crowdPanel(); if (dom.root.isConnected) dom.el.crowd.replaceChildren(...kids); }
 function dominance() {
-  const e = dom.el = { big: h("div", { class: "big" }, "–"), age: h("p", { class: "small muted" }), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", { class: "pair" }), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
-  dom.drawn = "";
+  const e = dom.el = { big: h("div", { class: "big" }, "–"), age: h("p", { class: "small muted" }), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), leader: h("p", { class: "leader" }), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
+  dom.drawn = ""; dom.box = null;
   const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
   pickers.classList.add("frames");
-  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), e.big, e.age, e.problem, e.verdict, h("h2", {}, "Cheat sheet"), e.sheet,
+  dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), e.big, e.status, e.age, e.problem, e.verdict, pickers, e.leader, e.charts, e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
     h("p", { class: "small muted" }, "The blinking green row was right for the most hours today, and at least a quarter of them. It shows what is happening, not what comes next."), e.days,
-    h("details", {}, h("summary", {}, "Past test results"), e.tested), h("h2", {}, "Charts"), pickers, e.stats, e.over, e.charts,
-    h("p", { class: "small muted" }, "BTC.D is Bitcoin's share of the value of all crypto. The number at the top is CoinGecko's. We build the past of the line from Binance prices and today's coin supply, so it can differ a little from TradingView, most of all on 1W and 1M. Use this page to support a decision, not as a long or short signal."), e.crowd);
+    h("details", {}, h("summary", {}, "Past test results"), e.tested),
+    h("p", { class: "small muted" }, "BTC.D is Bitcoin's share of the value of all crypto. We take the number from CoinGecko, then move it with live Binance prices. The past of the line uses today's coin supply, so it can differ a little from TradingView, most of all on 1W and 1M. Use this page to support a decision, not as a long or short signal."), e.crowd);
   setTimeout(() => { paintDominance(); paintCrowd(); });
   return dom.root;
 }
