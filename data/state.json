@@ -161,6 +161,53 @@
    ],
    "engine": "local",
    "time": 1798230619
+  },
+  "90a9125620ae": {
+   "what_happened": "An air strike hit a fuel port in Yemen. Iran's navy claims mines set tankers ablaze near Hormuz.",
+   "already_known": "Oil prices fell 1.7% in the last 24 hours. This suggests the market has already reacted to similar events.",
+   "next_effects": "Oil prices may rise slightly if the strike confirms supply disruption. Other assets are unlikely to move.",
+   "case_up": "Confirmed attack on a fuel hub near a major chokepoint.",
+   "case_down": "Market already priced in the risk. No new oil supply data is released today.",
+   "would_prove_wrong": "A report stating the port was damaged but no major supply disruption occurred.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "90a9125620ae"
+   ],
+   "engine": "local",
+   "time": 1798245081
+  },
+  "93c2a75d138d": {
+   "what_happened": "Russia attacked Kyiv after a ceasefire expired.",
+   "already_known": "The attack is confirmed by the Kyiv Mayor.",
+   "next_effects": "No specific market events are scheduled for the next 24 hours.",
+   "case_up": "No clear reason to expect a price move.",
+   "case_down": "No clear reason to expect a price move.",
+   "would_prove_wrong": "A major global conflict escalation or a sudden market crash.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "93c2a75d138d"
+   ],
+   "engine": "local",
+   "time": 1798245081
   }
  },
  "alerts": [],
@@ -168,7 +215,9 @@
   "day": "2026-12-26",
   "count": 0
  },
- "tried": {},
+ "tried": {
+  "3e0d8a6fa54e": 1
+ },
  "calendar": {
   "fetched": 1798230584,
   "events": [
@@ -968,7 +1017,9 @@
    "exchange": 1798219543,
    "infra": 1798219543,
    "depin": 1798230639,
-   "storage": 1798230639
+   "storage": 1798230639,
+   "oracle": 1798245258,
+   "zk": 1798245258
   },
   "coins": {
    "ai": [
@@ -5273,7 +5324,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6351,7 +6402,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "0G",
@@ -7463,7 +7514,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8553,7 +8604,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "0G",
@@ -12683,7 +12734,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "0G",
@@ -17199,7 +17250,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798230639,
+   "at": 1798245258,
    "source": "own",
    "known": [
     "0G",
@@ -20598,7 +20649,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798210839
+   "tried": 1798225458
   }
  }
 }

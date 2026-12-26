@@ -11,5 +11,18 @@
   "due": 1798305943,
   "entry": 94.31,
   "result": null
+ },
+ {
+  "id": "1798245258-TAO",
+  "symbol": "TAO",
+  "class": "crypto",
+  "pair": "TAOUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798245258,
+  "due": 1798331658,
+  "entry": 175.2,
+  "result": null
  }
 ]

@@ -27,5 +27,33 @@
   "due": 1798317039,
   "entry": 49324.89,
   "result": null
+ },
+ {
+  "id": "3e0d8a6fa54e-ETH",
+  "story": "3e0d8a6fa54e",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1
+  },
+  "agreement": "none",
+  "score": 0.73,
+  "group": "hack|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798245258,
+  "news_time": 1798235446,
+  "due": 1798331658,
+  "entry": 1588.77,
+  "result": null
  }
 ]

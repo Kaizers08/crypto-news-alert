@@ -392,5 +392,239 @@
    "origin": "Al Jazeera"
   },
   "story": "e68edf392e61"
+ },
+ {
+  "id": "ba0c6883de0e",
+  "title": "‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?",
+  "summary": "The National Security Agency warned that AI’s ability to improve itself could overwhelm current security defenses.",
+  "link": "https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798230600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "ba0c6883de0e"
+ },
+ {
+  "id": "379caa54c3c1",
+  "title": "Christmas gifts bring cheer to children with Ebola in DR Congo",
+  "summary": "Christmas gifts brought joy to children receiving Ebola treatment in eastern DR Congo.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/christmas-gifts-bring-cheer-to-children-with-ebola-in-dr-congo?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798231912,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "379caa54c3c1"
+ },
+ {
+  "id": "59f9eaca01b3",
+  "title": "UK homeless remain on streets despite PM’s festive pledge",
+  "summary": "People sleeping rough remain in the UK despite Andy Burnham’s pledge to offer a route off the streets by Christmas Day.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/aje-onl-nf_uk-homeless-remain-on-streets-despite-pms-pledge-251226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798232170,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "59f9eaca01b3"
+ },
+ {
+  "id": "3e0d8a6fa54e",
+  "title": "Lido operator Launchnodes to exit Ethereum validators following security breach",
+  "summary": "An onchain analysis estimates that validators holding $289 million in Ether stopped performing their duties two days before Lido disclosed the breach.",
+  "link": "https://cointelegraph.com/news/lido-operator-launchnodes-exit-ethereum-validators-security-breach?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798235446,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "ETH": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "3e0d8a6fa54e"
+ },
+ {
+  "id": "fe9115039019",
+  "title": "Analyst criticises closure of Al Jazeera in Pakistan",
+  "summary": "Analyst criticises closure of Al Jazeera in Pakistan",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/analyst-criticises-closure-of-al-jazeera-in-pakistan?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798235889,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fe9115039019"
+ },
+ {
+  "id": "1643553267f0",
+  "title": "Iran threatens US AI infrastructure if war resumes. What is at stake?",
+  "summary": "Iran's spokesman threatens US-linked AI infrastructure across the Gulf as it warns against renewed military action.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/iran-threatens-us-ai-infrastructure-if-war-resumes-what-is-at-stake?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798236819,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1643553267f0"
+ },
+ {
+  "id": "0d436e5c2d92",
+  "title": "Brazil swelters on Christmas Day as Rio hits its highest heat alert",
+  "summary": "Sao Paulo, country's most populous city, is also under heat alert, recording highest temperature in three years.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/brazil-swelters-on-christmas-day-as-rio-hits-its-highest-heat-alert?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798240126,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0d436e5c2d92"
+ },
+ {
+  "id": "93c2a75d138d",
+  "title": "Russia launches missile attack on Kyiv after Christmas ceasefire expires",
+  "summary": "Kyiv Mayor Vitaly Klitschko reported explosions in the city, urging residents to shelter.",
+  "link": "https://www.bbc.co.uk/news/articles/cqlyyvv34eydo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798240896,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "93c2a75d138d"
+ },
+ {
+  "id": "ffcfc3471fbd",
+  "title": "AI Disaster Deadlines",
+  "summary": "Four powerful people put a date on an AI disaster, all within two weeks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/25/ai-disaster-deadlines?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798241492,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ffcfc3471fbd"
+ },
+ {
+  "id": "f482bca0d8f9",
+  "title": "Pro-unification parties agree to form Northern Cyprus government",
+  "summary": "This is the first time since 2019 that the Turkish enclave's president and prime minister are aligned on reunification.",
+  "link": "https://www.aljazeera.com/news/2026/12/25/pro-unification-parties-agree-to-form-northern-cyprus-government?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798242658,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f482bca0d8f9"
+ },
+ {
+  "id": "90a9125620ae",
+  "title": "Iran war live: Air strike hits vessel at Yemen’s Houthi-run Ras Isa port",
+  "summary": "An air attack hits a Houthi-run Yemen fuel port as Iran's navy says mines set two tankers ablaze near Hormuz.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/26/iran-war-live-air-strike-hits-vessel-at-yemens-houthi-run-ras-isa-port?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798243200,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "90a9125620ae"
  }
 ]
