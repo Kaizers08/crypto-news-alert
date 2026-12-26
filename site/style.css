@@ -253,3 +253,11 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 @media (min-width: 900px) { .picks.frame-bar { top: var(--bar); z-index: 4; padding-top: 14px; } .kit-stage.filled, .stage.filled, .chart-panel.filled { z-index: 10; } }
 @media (min-width: 900px) and (max-width: 1159px) { #updated { display: none; } } @media (min-width: 900px) and (max-width: 1019px) { nav { justify-self: end; margin-right: 76px; } nav a { padding: 0 9px; font-size: 14px; } .read { font-size: 11.5px; } }
 @media (min-width: 900px) { .drop-body.flip { left: auto; right: 0; } } .kit li.empty { padding-inline: 16px; }
+/* With a mouse the menu stays out of sight until the cursor touches the top of the screen. The strip under the header is what feels it. Touch screens and the keyboard still get the menu. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  html { scroll-padding-top: 16px; } body { grid-template-rows: 0 1fr; } main { min-height: 100dvh; } .picks.frame-bar { top: 0; }
+  header, nav { position: fixed; transition: transform .24s cubic-bezier(.3, .8, .4, 1) .3s; } header { left: 0; transform: translateY(-100%); } header::after { content: ""; position: absolute; inset: 100% 0 auto; height: 14px; }
+  nav { left: 50%; transform: translate(-50%, calc(-100% - 28px)); }
+  body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) :is(header, nav) { transform: translateY(0); transition-delay: .06s; } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) nav { transform: translate(-50%, 0); } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) header { box-shadow: 0 10px 28px rgb(0 0 0 / .28); }
+}
+@media (min-width: 900px) and (max-width: 1019px) and (hover: hover) and (pointer: fine) { nav { left: auto; right: 76px; margin-right: 0; transform: translateY(calc(-100% - 28px)); } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) nav { transform: translateY(0); } }
