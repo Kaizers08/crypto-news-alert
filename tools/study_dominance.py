@@ -99,13 +99,13 @@ def cases(frame, series, info):
         alts = [scale * sum(units[s] * data[s][t] for s in own) for t in span]
         r = reading([info["btc"] * data["BTC"][t] for t in span], alts, info["stable"])
         after = scale * sum(units[s] * data[s][later] for s in own) / alts[-1] - 1
-        found.append((r["row"], size(after, r["usual"])))
+        found.append((r["row"], size(after, r["usual"]), after * sign(r["a"])))
     return found
 
 
 def score(found):
     half, rows = len(found) // 2, []
-    rate = lambda part, want: sum(fits(want, g) for _, g in part) / len(part) if part else 0
+    rate = lambda part, want: sum(fits(want, g) for _, g, *_ in part) / len(part) if part else 0
     for i, (_, _, want) in enumerate(ROWS):
         mine = [f for f in found if f[0] == i]
         parts = [(found[:half], [f for f in found[:half] if f[0] == i]), (found[half:], [f for f in found[half:] if f[0] == i])]
@@ -114,7 +114,8 @@ def score(found):
         rows.append({"n": len(mine), "rate": round(won, 3), "usual": round(base, 3), "z": round((won - base) / spread, 2) if spread else 0,
                      "steady": all(m and rate(m, want) > rate(p, want) for p, m in parts)})
     good = [i for i, r in enumerate(rows) if r["n"] >= MIN_CASES and r["steady"] and r["rate"] > r["usual"]]
-    return {"cases": len(found), "rows": rows, "strongest": max(good, key=lambda i: rows[i]["rate"] - rows[i]["usual"]) if good else None}
+    went = [f[2] for f in found if len(f) > 2 and f[2]]  # Did altcoins that were already moving keep going the same way?
+    return {"cases": len(found), "goes_on": {"n": len(went), "rate": round(sum(x > 0 for x in went) / len(went), 3) if went else None}, "rows": rows, "strongest": max(good, key=lambda i: rows[i]["rate"] - rows[i]["usual"]) if good else None}
 
 
 def main():

@@ -81,8 +81,10 @@ Pindutin ang **Category rotation** para maging isang linya ang bawat category (B
 
 Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.
 
-- **Malaking sagot sa itaas:** ALTCOINS UP, DOWN o FLAT kapag may row na gumagana ngayon. WAIT kapag wala.
-- **Green na nagbi-blink:** ang row ng cheat sheet na pinakamaraming oras na nagkatotoo ngayong araw, at hindi bababa sa 1/4 ng araw. Nasa ibaba nito ang resulta ng bawat nakaraang araw. Ipinapakita nito ang nangyayari, hindi ang susunod.
+- **Timeframe:** nasa itaas. Sumusunod dito ang buong page.
+- **Malaking sagot:** kung tumataas, bumababa o hindi gumagalaw ang altcoins ngayon, at kung alin ang mas malakas, Bitcoin o altcoins. Live ito at hindi hula.
+- **Green na nagbi-blink:** ang row ng cheat sheet na nangyayari at tumatama ngayon. **Dilaw:** nangyayari, pero hindi tumatama ang altcoins. **CLOSEST NOW:** pinakamalapit na row, pero halos hindi gumagalaw ang BTC.D.
+- **BTC.D chart:** galing mismo sa TradingView. Hindi nababasa ng app ang numero nito, kaya Binance at CoinGecko ang gamit sa kuwenta.
 - **Past test results:** resulta sa lumang data. Maliit ang mga lamang, kaya puwedeng nagkataon lang.
 - **BTC dominance agrees o disagrees:** nasa tabi ng LONG o SHORT ng altcoin, batay sa 4h.
 - **Crowded coins:** mga coin na siksikan ang long o short sa Binance futures, batay sa funding rate at open interest. Babala ito, hindi signal.

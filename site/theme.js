@@ -22,3 +22,5 @@
     });
   });
 })();
+/* Ask for the data while the rest of the page is still loading. */
+window.early = fetch("data/app.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);

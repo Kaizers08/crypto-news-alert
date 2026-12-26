@@ -364,7 +364,14 @@ async function render(top = false) {
   if (top) { scrollTo(0, 0); view.focus({ preventScroll: true }); }
 }
 async function load() {
-  try { app = await get("data/app.json"); } catch (e) {
+  const early = window.early;
+  window.early = null;
+  if (!app) try { // The saved copy first, if it is recent, so there is something to read at once.
+    const saved = await (await caches.match("data/app.json"))?.json();
+    if (saved && Date.now() / 1000 - saved.updated < 5400) { app = saved; await render(); }
+  } catch { /* No saved copy. */ }
+  const old = app && app.updated;
+  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
     if (!app) return $("view").replaceChildren(h("p", { class: "note" }, "Could not load the data. Check your connection, then reopen the app."));
   }
   await render();
