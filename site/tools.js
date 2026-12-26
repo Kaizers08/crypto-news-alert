@@ -670,7 +670,29 @@ function setupTests() {
   return [h("dl", {}, [["Confirmed", "The candle that made the setup has closed."], ["Forming", "The candle is still open, so the setup can disappear before it closes."], ["Weakening", "The last closed candle had the setup, but the price now does not."], ["Times", "Confirmed is the moment the candle closed. Forming and weakening times are close to the minute on small timeframes, and within 5 minutes on 2h to 4h, 15 minutes on 1D and 4 hours on 1W. They are in your own time zone."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])),
     h("p", {}, `We checked ${t.coins} coins on past candles of Binance spot, and looked at the price ${t.look} candles after each setup. “Against the average coin” removes what the whole market did. Coins that have disappeared are not in the test, so real results may be worse. “Passed” means clearly better than the average coin and not a loss after fees. With this many tests, one or two can still pass by luck.`), !t.frames[kit.frame] && h("p", {}, `${frameName(kit.frame)} is not in the test. The tested ones are ${Object.keys(t.frames).map(frameName).join(", ")}.`),
     ...[[kit.frame, testsOf(kit.frame)]].filter(([, x]) => x).map(([f, r]) => [h("h3", { class: "gap" }, frameName(f)), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Setup", "Cases", "Won", "Average after fees", "Against the average coin", "Passed"].map((x) => h("th", { scope: "col" }, x)))),
-      h("tbody", {}, Object.entries(r).flatMap(([id, w]) => [1, -1].map((k) => h("tr", {}, h("td", {}, setupName(id, k), " ", wayWord(k)), h("td", {}, w[k].n.toLocaleString("en-US")), h("td", {}, w[k].won === null ? "–" : whole(w[k].won)), h("td", {}, pct(w[k].avg, 2)), h("td", {}, pct(w[k].gap, 2)), h("td", {}, passed(w[k]) ? "Yes" : "No")))))))]).flat()].filter(Boolean);
+      h("tbody", {}, Object.entries(r).flatMap(([id, w]) => [1, -1].map((k) => h("tr", {}, h("td", {}, setupName(id, k), " ", wayWord(k)), h("td", {}, w[k].n.toLocaleString("en-US")), h("td", {}, w[k].won === null ? "–" : whole(w[k].won)), h("td", {}, pct(w[k].avg, 2)), h("td", {}, pct(w[k].gap, 2)), h("td", {}, passed(w[k]) ? "Yes" : "No")))))))]).flat(), ...trainedTable()].filter(Boolean);
+}
+
+/* The trained test (tools/train_setups.py, December 26, 2026): timeframe, cases, how often the weak and the best group won, their averages after fees, and whether the test was on older candles. Only 1m sorted well enough to pass that rule, and no timeframe made money reliably. */
+const TRAINED = [["1m", 819375, 0.465, 0.5179, -0.00214, -0.00191, 1],
+  ["3m", 322781, 0.4822, 0.5106, -0.00212, -0.00178, 1],
+  ["5m", 1206223, 0.4794, 0.4934, -0.00219, -0.00203, 1],
+  ["15m", 1222844, 0.4894, 0.5108, -0.00215, -0.00186, 1],
+  ["30m", 621921, 0.4842, 0.5064, -0.00258, -0.00186, 1],
+  ["45m", 417351, 0.4777, 0.5184, -0.00296, -0.00141, 1],
+  ["1h", 596108, 0.4909, 0.5041, -0.00262, -0.0014, 1],
+  ["2h", 297628, 0.4903, 0.5141, -0.0026, -0.00097, 1],
+  ["3h", 194663, 0.4833, 0.5175, -0.00329, -0.00044, 1],
+  ["4h", 128383, 0.4808, 0.5308, -0.00444, 0.00207, 0],
+  ["1d", 18447, 0.4377, 0.5772, -0.01864, 0.01886, 0]];
+function trainedTable() {
+  const cases = TRAINED.reduce((a, r) => a + r[1], 0);
+  return [h("h3", { class: "gap" }, "Can a trained model pick the winners?"),
+    h("p", {}, `Not well enough. We trained a separate model on each timeframe with all ${Object.keys(SETUPS).length} setups, then tested it on ${(cases / 1e6).toFixed(1)} million cases it had not seen. It sorted them into a weak and a best group. The best group won more often on every timeframe, but it did not reliably make money on any of them after 0.2% fees. That is why the app does not grade setups.`),
+    h("p", {}, "Here a setup wins when the price moves 2 ATR in its favor before 2 ATR against it, within 24 candles. ATR is the usual size of a candle."),
+    h("div", { class: "scroll whole" }, h("table", {}, h("thead", {}, h("tr", {}, ["Timeframe", "Weak group won", "Best group won", "Best group, after fees"].map((x) => h("th", { scope: "col" }, x)))),
+      h("tbody", {}, TRAINED.map(([f, , weak, best, , avg]) => h("tr", {}, h("td", {}, frameName(f)), h("td", {}, plain1(weak)), h("td", {}, plain1(best)), h("td", {}, pct(avg, 2))))))),
+    h("p", { class: "small muted" }, "1m to 3h were tested on candles older than the training. 4h and 1D were tested on later candles, because there are no older ones left. Their best groups show a gain, but it is too uneven to tell from luck. 1m was the only one where the sorting itself was clearly better than luck, and its best group still lost after fees. 1W and 1M have too few candles to train on.")];
 }
 
 /* ---- Indicators ---- */

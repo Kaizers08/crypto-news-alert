@@ -1,5 +1,5 @@
 /* Data comes from the network first, so signals are never older than they need to be. The cache is only for offline use. */
-const CACHE = "signals-v57", SHELL = ["./", "style.css?v=57", "live.js?v=57", "crowd.js?v=57", "dominance.js?v=57", "feed.js?v=57", "patterns.js?v=57", "tools.js?v=57", "calendar.js?v=57", "app.js?v=57", "theme.js?v=57", "manifest.webmanifest", "fonts/PublicSans.woff2", "icons/icon-192.png"];
+const CACHE = "signals-v58", SHELL = ["./", "style.css?v=58", "live.js?v=58", "crowd.js?v=58", "dominance.js?v=58", "feed.js?v=58", "patterns.js?v=58", "tools.js?v=58", "calendar.js?v=58", "app.js?v=58", "theme.js?v=58", "manifest.webmanifest", "fonts/PublicSans.woff2", "icons/icon-192.png"];
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting())));
 self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k.startsWith("signals-") && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", (e) => {
