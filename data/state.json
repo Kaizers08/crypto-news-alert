@@ -3940,6 +3940,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -4145,6 +4146,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -4177,6 +4179,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -4333,8 +4336,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798321378,
-   "source": "coingecko",
+   "at": 1798324495,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -5624,7 +5627,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6702,7 +6705,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "0G",
@@ -7814,7 +7817,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8899,7 +8902,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "0G",
@@ -13029,7 +13032,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "0G",
@@ -17545,7 +17548,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798323695,
+   "at": 1798324495,
    "source": "own",
    "known": [
     "0G",
@@ -18589,6 +18592,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -18967,6 +18971,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -19326,8 +19331,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798323695,
-   "source": "coingecko",
+   "at": 1798324495,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -20421,6 +20426,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -20560,8 +20566,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798312965,
-   "source": "coingecko",
+   "at": 1798324495,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
