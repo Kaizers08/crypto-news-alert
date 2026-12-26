@@ -43,9 +43,9 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: [], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0 };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels"].filter((k) => s.plots.includes(k)); const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 45, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: [], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast" };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels"].filter((k) => s.plots.includes(k)); const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 45, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -189,8 +189,15 @@ const largeJobs = (frame, names, n) => (kit.on.includes("hull") && hullFrame(fra
 /* The candles of one chart, and those of the larger timeframe when Hull uses one. */
 const readChart = (frame, s) => readJobs([[frame, s, CHART_BARS], ...largeJobs(frame, [s], CHART_BARS)], undefined, true);
 /* The order of the short, middle and long average. */
-const TRENDS = [["up", "Uptrend", "var(--k1)"], ["rest", "Uptrend, resting", "var(--k2)"], ["side", "Sideways, weakening", "var(--k3)"], ["turn", "Sideways, turning up", "var(--k4)"], ["down", "Downtrend", "var(--k5)"]];
+const TRENDS = [["up", "Uptrend", "var(--k1)"], ["rest", "Uptrend, retrace", "var(--k2)"], ["side", "Sideways, consolidating", "var(--k3)"], ["turn", "Sideways, reversal", "var(--k4)"], ["down", "Downtrend", "var(--k5)"]];
 const trendType = (s, m, l) => (s > m ? (m > l ? 0 : 3) : l > m ? 4 : s > l ? 1 : 2);
+/* The averages behind the market pulse. KreiosLabs does not publish its own. "fast" came closest to its chart of December 26, 2026: 7% of coins in another trend, against 28% for "slow". */
+const PULSE_SETS = { fast: ["Fast", 22, 25, 35], slow: ["Slow", 13, 36, 200] };
+/* The trend of each candle. In the fast set, a short average above both others is an uptrend, also while the middle one is still the lowest. */
+function trendsOf(close) {
+  const [, a, b, c] = PULSE_SETS[kit.pulse], slow = kit.pulse === "slow", s = emaLine(close, a), m = slow ? emaLine(close, b) : averageLine(close, b), l = averageLine(close, c);
+  return close.map((_, i) => (!slow && s[i] > m[i] && s[i] > l[i] ? 0 : trendType(s[i], m[i], l[i])));
+}
 
 /* ---- Candles ---- */
 const kitCoins = () => { const all = [...feed.list.keys()]; return feed.top === "100" ? all.slice(0, 100) : all; };
@@ -730,7 +737,8 @@ const HOW_TO = {
   pulse: ["How to use Pulse", [["Choose your timeframe", "Pick the one you trade on. The market pulse, sectors, gainers, losers and sentiment all follow it. Bitcoin trend always shows five timeframes."],
     ["Check Bitcoin first", "Many coins move with it. When 1h, 4h and 1D show the same trend, the direction is clearer. When they differ, be more careful."],
     ["Read the market pulse", "▲ Most coins in an uptrend fits longs better. ▼ Most coins in a downtrend fits shorts better. With ◆ No clear side, you can also wait."],
-    ["See what is changing", "The small number under each trend is how many coins it gained or lost in 14 candles. Uptrend growing while Downtrend shrinks means the market is getting stronger."],
+    ["See what is changing", "The small number under each trend is how many coins it gained or lost in 14 candles. Uptrend growing while Downtrend shrinks means the market is getting stronger. Reversal growing first can be an early sign of that."],
+    ["Choose the averages", "Fast shows a turn early but changes its mind more often. Slow shows the big trend but turns late."],
     ["Look for a coin", "Start with the top sectors and gainers for longs, or the losers for shorts. Then find an entry in Setups. A coin that already moved a lot can turn fast."]],
     "Pulse shows how the whole market is doing. We have not tested it as a reason to enter a trade."],
   volatility: ["How to use Volatility", [["Start with BTC and ETH", "The two prices at the top are where each will probably stay for the next 24 hours. This is a range. It does not say up or down."],
@@ -750,18 +758,19 @@ function howTo(id) {
 }
 
 /* ---- Market pulse ---- */
-const BTC_FRAMES = ["5m", "15m", "1h", "4h", "1d"], SHORT_TRENDS = ["Uptrend", "Resting", "Weakening", "Turning up", "Downtrend"];
+const BTC_FRAMES = ["5m", "15m", "1h", "4h", "1d"], SHORT_TRENDS = ["Uptrend", "Retrace", "Consolidating", "Reversal", "Downtrend"];
 function pulseView() {
   const e = kit.el;
   Object.assign(e, { btc: h("div", { class: "cards five" }), sectors: h("div", { class: "cards three" }), sectorNote: h("p", { class: "small muted" }), top: h("div", {}, h("p", { class: "empty" }, "Loading…")), lines: h("div", {}), feel: h("div", {}), movers: h("div", {}), box: null, boxFrame: "" });
-  return [howTo("pulse"), h("div", { class: "picks" }, frameButtons()), h("div", { class: "dash-top" }, h("section", { class: "panel" }, h("h2", {}, "Bitcoin trend"), e.btc, h("p", { class: "small muted" }, "The change is that of the candle that is open now.")), h("section", { class: "panel" }, h("h2", {}, "Top sectors"), e.sectors, e.sectorNote)), e.top, e.lines, h("div", { class: "dash-low" }, e.movers, e.feel),
-    h("details", {}, h("summary", {}, "What the words in Pulse mean"), h("dl", {}, [["Uptrend", "The EMA 13 is above the EMA 36, and the EMA 36 is above the MA 200."], ["Uptrend, resting", "The EMA 13 dipped below the EMA 36, but both are still above the MA 200."], ["Sideways, weakening", "The EMA 13 fell below the MA 200 while the EMA 36 is still above it."], ["Sideways, turning up", "The EMA 13 rose above the EMA 36, but the EMA 36 is still below the MA 200."], ["Downtrend", "The EMA 13 is below the EMA 36, and the EMA 36 is below the MA 200."],
+  return [howTo("pulse"), h("div", { class: "picks" }, frameButtons(), dropdown(Object.entries(PULSE_SETS).map(([k, [n, a, b, c]]) => [k, `${n}: ${a}, ${b}, ${c}`]), kit.pulse, (k) => { kit.pulse = k; e.box = null; keepKit(); paintKit(true); }, "Averages")), h("div", { class: "dash-top" }, h("section", { class: "panel" }, h("h2", {}, "Bitcoin trend"), e.btc, h("p", { class: "small muted" }, "The change is that of the candle that is open now.")), h("section", { class: "panel" }, h("h2", {}, "Top sectors"), e.sectors, e.sectorNote)), e.top, e.lines, h("div", { class: "dash-low" }, e.movers, e.feel),
+    h("details", {}, h("summary", {}, "What the words in Pulse mean"), h("dl", {}, [["Uptrend", "The short average is above the middle one, and the middle one is above the long one."], ["Uptrend, retrace", "The short average dipped below the middle one, but both are still above the long one."], ["Sideways, consolidating", "The short average fell below the long one while the middle one is still above it."], ["Sideways, reversal", "The short average rose above the middle one, but the long one is still above both. The price may be starting to turn up."], ["Downtrend", "The short average is the lowest and the long one is the highest."],
+      ["Fast averages", "EMA 22, MA 25 and MA 35. They show a turn within days on 1D. Here, a short average above both others also counts as an uptrend. This is our closest match to the Market Pulse of KreiosLabs, which does not publish its averages. The counts will not be the same, because it also counts other coins."], ["Slow averages", "EMA 13, EMA 36 and MA 200. They show the big trend, so they turn weeks later. Coins with fewer than 230 candles are left out."],
       ["Top sectors", `The change of the middle coin of each group over the last ${LOOK} candles, so one wild coin cannot carry its whole group.`], ["Sentiment", "How many coins are up in the candle that is open now. It changes until the candle closes."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 /* Bitcoin on five timeframes, whatever timeframe is chosen for the rest. */
 function paintBtc() {
   kit.el.btc.replaceChildren(...BTC_FRAMES.map((f) => {
-    const r = kit.data.has(`${f}|BTC`) ? coinKit("BTC", f) : null, i = r && r.bars.length - 1, t = r && trendType(r.x.s[i], r.x.m[i], r.x.l[i]), move = r && r.bars[i][3] / r.bars[i][4] - 1;
+    const bars = barsNow("BTC", f), last = bars.at(-1), r = bars.length > MA_LONG, t = r && trendsOf(bars.map((b) => b[3])).at(-1), move = r && last[3] / last[4] - 1;
     return h("div", { class: "card" }, h("span", { class: "small muted" }, frameName(f)), h("strong", {}, r ? SHORT_TRENDS[t] : "…"), r ? h("span", { class: `small num ${move > 0 ? "up" : move < 0 ? "down" : "muted"}` }, `${move > 0 ? "▲" : move < 0 ? "▼" : ""} ${pct(move, 2)}`) : h("span", { class: "small muted" }, "Loading"));
   }));
 }
@@ -772,12 +781,12 @@ function paintSectors(rows) {
   kit.el.sectorNote.textContent = list.length ? `The middle coin of each sector, last ${LOOK} candles. Weakest: ${list.at(-1).name} ${pct(list.at(-1).v)}.` : "";
 }
 function pulseNow(frame) {
-  const span = 30, all = kitCoins().map((s) => coinKit(s, frame)).filter((r) => r && r.bars.length >= MA_LONG + span), btc = all.find((r) => r.s === "BTC");
+  const span = 30, need = PULSE_SETS[kit.pulse][3] + span, all = kitCoins().map((s) => ({ s, bars: barsNow(s, frame) })).filter((r) => r.bars.length >= need), btc = all.find((r) => r.s === "BTC");
   if (!btc || all.length < 10) return null;
   const ts = btc.bars.slice(-span).map((b) => b[0]), rows = all.filter((r) => r.bars.at(-1)[0] === ts[span - 1]);
   const counts = TRENDS.map(() => Array(span).fill(0)), rise = Array(span).fill(0);
-  for (const { bars, x } of rows) for (let k = 0; k < span; k++) { const i = bars.length - span + k; counts[trendType(x.s[i], x.m[i], x.l[i])][k]++; if (x.close[i] > x.close[i - 1]) rise[k]++; }
-  return { n: rows.length, ts, counts, rise: rise.map((v) => v / rows.length), rows: rows.map((r) => ({ s: r.s, p: r.x.close.at(-1), move: r.x.close.at(-1) / r.x.close.at(-1 - LOOK) - 1 })) };
+  for (const r of rows) { const close = r.close = r.bars.map((b) => b[3]), trend = trendsOf(close); for (let k = 0; k < span; k++) { const i = close.length - span + k; counts[trend[i]][k]++; if (close[i] > close[i - 1]) rise[k]++; } }
+  return { n: rows.length, ts, counts, rise: rise.map((v) => v / rows.length), rows: rows.map(({ s, close }) => ({ s, p: close.at(-1), move: close.at(-1) / close.at(-1 - LOOK) - 1 })) };
 }
 function paintPulse(force) {
   const e = kit.el, frame = kit.frame, r = pulseNow(frame), name = frameName(frame);
@@ -785,7 +794,7 @@ function paintPulse(force) {
   if (!r) { kit.key = ""; e.box = null; e.sectorNote.textContent = ""; for (const k of ["lines", "feel", "movers", "sectors"]) e[k].replaceChildren(); return e.top.replaceChildren(h("p", { class: "empty" }, kit.waiting || !kit.data.get(`${frame}|BTC`) ? loadingText() : `Too few coins are old enough for this on ${name}.`)); }
   const now = r.counts.map((c) => c.at(-1)), then = r.counts.map((c) => c.at(-1 - LOOK)), up = now[0] + now[1], down = now[4], side = up >= 0.6 * r.n ? 1 : down >= 0.5 * r.n ? -1 : 0;
   const crossed = r.counts[3].findIndex((v, k) => k >= 25 && v > r.counts[4][k] && r.counts[3][k - 1] <= r.counts[4][k - 1]);
-  const key = ["pulse", frame, now, r.n, r.ts.at(-1), Math.round(r.rise.at(-1) * 50)].join();
+  const key = ["pulse", kit.pulse, frame, now, r.n, r.ts.at(-1), Math.round(r.rise.at(-1) * 50)].join();
   const at = r.ts.map((t, i) => (i === r.ts.length - 1 ? Date.now() / 1000 : r.ts[i + 1])), points = r.counts.map((c) => c.map((v, i) => [at[i], v]));
   if (!e.box || e.boxFrame !== frame) {
     e.boxFrame = frame;
@@ -798,7 +807,7 @@ function paintPulse(force) {
   } else { e.counts = r.counts; e.box.control.update(points); }
   if (!force && key === kit.key) return;
   kit.key = key;
-  e.say.replaceChildren(h("strong", { class: side > 0 ? "up" : side < 0 ? "down" : "mixed" }, side > 0 ? "▲ Most coins are in an uptrend." : side < 0 ? "▼ Most coins are in a downtrend." : "◆ No clear side."), ` ${up} of ${r.n} are in an uptrend and ${down} in a downtrend.${crossed >= 0 && now[3] > now[4] ? " “Sideways, turning up” has just risen above “Downtrend”. Some traders see the start of a new uptrend in that. We have not tested it." : ""}`);
+  e.say.replaceChildren(h("strong", { class: side > 0 ? "up" : side < 0 ? "down" : "mixed" }, side > 0 ? "▲ Most coins are in an uptrend." : side < 0 ? "▼ Most coins are in a downtrend." : "◆ No clear side."), ` ${up} of ${r.n} are in an uptrend and ${down} in a downtrend.${crossed >= 0 && now[3] > now[4] ? " “Sideways, reversal” has just risen above “Downtrend”. Some traders see the start of a new uptrend in that. We have not tested it." : ""}`);
   e.side.replaceChildren(...TRENDS.map(([, n, c], i) => { const d = now[i] - then[i]; return h("div", { style: `--c:${c}` }, h("span", { class: "small muted" }, n), h("strong", { class: "num metric" }, now[i]), h("span", { class: "small muted" }, d ? `${d > 0 ? "+" : "−"}${Math.abs(d)} in ${LOOK} candles` : "No change")); }));
   paintSectors(r.rows);
   const good = r.rise.at(-1), last = r.rise.at(-2), alerts = app.alerts.slice(0, 2);
