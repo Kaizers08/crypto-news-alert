@@ -4,7 +4,7 @@ const KIT_VIEWS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
 /* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
-const SETUP_KINDS = { indicator: "Indicators", strategy: "Strategy", price: "Price action" };
+const SETUP_KINDS = { indicator: "Indicators", strategy: "Strategy", price: "Price action", trend: "Trendline patterns" };
 const dips = (line, more) => [`In an uptrend, the price dipped below the ${line} and closed back above it.${more}`, `In a downtrend, the price rose above the ${line} and closed back below it.${more}`];
 const SETUPS = {
   bounce: ["EMA 36 bounce", ...dips("EMA 36", ""), "indicator"],
@@ -20,6 +20,19 @@ const SETUPS = {
   breakout: ["Breakout", "The first close above the latest swing high, with the price above its averages. It is stronger after the price has moved sideways for a while.", "The first close below the latest swing low, with the price below its averages. It is stronger after the price has moved sideways for a while.", "price", "Breakdown"],
   sweep: ["Sweep", "The price went below an earlier low and closed back above it. Stop losses below that low were probably hit.", "The price went above an earlier high and closed back below it. Stop losses above that high were probably hit.", "price"],
   fvg: ["Sweep in FVG", "A sweep of an earlier low that also dipped into a Fair Value Gap, a price jump between candles that was not filled yet.", "A sweep of an earlier high that also rose into a Fair Value Gap, a price drop between candles that was not filled yet.", "price"],
+  level: ["Support bounce", "The price came down to a support, a price where the market turned at least twice before, and closed higher, above it.", "The price came up to a resistance, a price where the market turned at least twice before, and closed lower, below it.", "price", "Resistance rejection"],
+  retest: ["Break and retest", "The price broke above a resistance, came back to it, and held above it.", "The price broke below a support, came back to it, and held below it.", "price"],
+  tline: ["Trendline bounce", "The price touched a rising line under at least 3 lows and closed higher.", "The price touched a falling line over at least 3 highs and closed lower.", "trend"],
+  tbreak: ["Trendline break", "The first close above a falling line over at least 3 highs.", "The first close below a rising line under at least 3 lows.", "trend"],
+  channel: ["Channel bounce", "The price moves between two lines that run side by side. It touched the lower one and closed higher.", "The price moves between two lines that run side by side. It touched the upper one and closed lower.", "trend"],
+  box: ["Range break", "The price moved sideways between two flat lines and closed above the upper one.", "The price moved sideways between two flat lines and closed below the lower one.", "trend"],
+  triangle: ["Ascending triangle", "The highs stop at a flat line while the lows keep rising. The price closed above the flat line.", "The lows stop at a flat line while the highs keep falling. The price closed below the flat line.", "trend", "Descending triangle"],
+  coil: ["Symmetrical triangle", "The highs fall and the lows rise, so the price is squeezed. It closed above the upper line.", "The highs fall and the lows rise, so the price is squeezed. It closed below the lower line.", "trend"],
+  wedge: ["Falling wedge", "Both lines fall and come closer together. The price closed above the upper one.", "Both lines rise and come closer together. The price closed below the lower one.", "trend", "Rising wedge"],
+  flag: ["Bull flag", "A strong rise, then a short rest that drifts down between two lines. The price closed above the upper one.", "A strong drop, then a short rest that drifts up between two lines. The price closed below the lower one.", "trend", "Bear flag"],
+  pennant: ["Bull pennant", "A strong rise, then a short rest that gets narrower. The price closed above it.", "A strong drop, then a short rest that gets narrower. The price closed below it.", "trend", "Bear pennant"],
+  double: ["Double bottom", "The price turned up twice at about the same low, then closed above the high between them (the neckline).", "The price turned down twice at about the same high, then closed below the low between them (the neckline).", "trend", "Double top"],
+  shoulders: ["Inverse head and shoulders", "Three lows with the middle one the deepest. The price closed above the line over the two highs between them (the neckline).", "Three highs with the middle one the highest. The price closed below the line under the two lows between them (the neckline).", "trend", "Head and shoulders"],
 };
 const setupName = (id, way) => (way < 0 && SETUPS[id][4]) || SETUPS[id][0];
 /* The indicators that can be added to the chart and counted together. Hue and Hull use the settings of the TradingView scripts. */
@@ -30,9 +43,9 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0 };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 45, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: [], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0 };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels"].filter((k) => s.plots.includes(k)); const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 45, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -59,7 +72,10 @@ function kitLines(bars) {
   const high = bars.map((b) => b[1]), low = bars.map((b) => b[2]), close = bars.map((b) => b[3]), minus = (v) => v.map((x) => -x);
   const range = bars.map((b, i) => (i ? Math.max(b[1], close[i - 1]) - Math.min(b[2], close[i - 1]) : b[1] - b[2]));
   const x = { high, low, close, s: emaLine(close, 13), e20: emaLine(close, 20), e50: emaLine(close, 50), st: supertrendLine(high, low, close), m: emaLine(close, 36), l: averageLine(close, MA_LONG), rsi: rsiLine(close), atr: averageLine(range, 14) };
-  return { "1": x, "-1": { high: minus(low), low: minus(high), close: minus(close), e20: minus(x.e20), e50: minus(x.e50), st: supertrendLine(minus(low), minus(high), minus(close)), s: minus(x.s), m: minus(x.m), l: minus(x.l), rsi: x.rsi.map((r) => 100 - r), atr: x.atr } };
+  let sides = null; // The swing points are looked for once, and only when they are needed.
+  const marks = (way) => (sides ||= patternSides(high, low, close, x.atr))[way];
+  Object.defineProperty(x, "marks", { get: () => marks(1) });
+  return { "1": x, "-1": { get marks() { return marks(-1); }, high: minus(low), low: minus(high), close: minus(close), e20: minus(x.e20), e50: minus(x.e50), st: supertrendLine(minus(low), minus(high), minus(close)), s: minus(x.s), m: minus(x.m), l: minus(x.l), rsi: x.rsi.map((r) => 100 - r), atr: x.atr } };
 }
 const swingLow = (v, i) => v[i] < v[i - 1] && v[i] < v[i - 2] && v[i] < v[i + 1] && v[i] < v[i + 2];
 /* The price dipped below a rising line it was above for most of the last 10 candles, and closed higher, back above it. */
@@ -110,7 +126,7 @@ function setupsAt(x, i) {
   if (bounceAt(x, l, i)) out.push("ma200");
   if (low[i] <= st[i] + x.atr[i] / 4 && c[i] > c[i - 1] && st.slice(i - 10, i).every((v) => !Number.isNaN(v))) out.push("supertrend");
   if (breaksAt(x, i)) out.push("breakout");
-  return out;
+  return out.concat(patternsAt(x.marks, i));
 }
 /* Weighted average where the newest value counts n times. NaN until there are n values. */
 function weightedLine(v, n) {
@@ -357,11 +373,63 @@ function kitChart(s, frame) {
     const bars = barsNow(s, frame), tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null, skip = Math.max(0, bars.length - KIT_SHOWN);
     return bars.slice(-KIT_SHOWN).map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][skip + i]) ? hullColor(tint[0][skip + i], tint[1][skip + i]) : null]);
   };
-  const box = chart(series, { fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, innerWidth < 900 ? 45 : 90) : 0, label: `${s} price with its indicators on ${name} candles` });
+  const reads = h("div", { class: "reads", role: "status" }), ready = kit.plots.length > 0, usual = innerWidth < 900 ? 45 : 90;
+  const plot = () => { const p = plotOf(s, frame), said = p.words.join("|"); if (reads.dataset.said !== said) { reads.dataset.said = said; reads.replaceChildren(...p.words.map((w) => h("p", {}, w))); } return p; };
+  const reach = ready ? Math.min(KIT_SHOWN, barsNow(s, frame).length - plot().from + 4) : 0;
+  const box = chart(series, { plot: ready ? plot : null, fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, Math.max(usual, reach)) : 0, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  return chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+  const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage);
+  if (ready) panel.querySelector(".chart").before(reads);
+  return panel;
+}
+/* What the app reads in the chart for the two buttons, and what to draw for it. Worked out again only when a price has moved. */
+function plotOf(s, frame) {
+  const bars = barsNow(s, frame), entry = kit.data.get(`${frame}|${s}`), sign = `${kit.plots}${bars.length}${bars.at(-1)}`;
+  if (entry.plotSign === sign) return entry.plot;
+  const out = { lines: [], zones: [], words: [], from: bars.length };
+  if (bars.length < 60) out.words.push(`${s} is too new on ${frameName(frame)} for lines.`);
+  else {
+    const x = kitLines(bars), i = bars.length - 1, now = bars[i][3], open = Date.now() / 1000 < closeOf(frame, bars[i][0]);
+    if (kit.plots.includes("trend")) {
+      const p = plotLines(bars, x, open);
+      if (p) for (const [a, v, b, w] of p.lines) { out.lines.push([bars[a][0], v, bars[b][0], w]); out.from = Math.min(out.from, a); }
+      out.words.push(plotWords(p, i, open, frame));
+    }
+    if (kit.plots.includes("levels")) {
+      const levels = plotLevels(bars, x), mid = (l) => (l[0] + l[1]) / 2, short = (v) => price(+v.toPrecision(5));
+      for (const l of levels) out.zones.push({ from: bars[l[3]][0], low: l[0], high: l[1], way: l[4], near: Math.abs(mid(l) - now), text: `${l[4] > 0 ? "Support" : "Resistance"} ${short(mid(l))}` });
+      for (const [way, name, side] of [[1, "support", "below"], [-1, "resistance", "above"]]) {
+        const l = levels.filter((v) => v[4] === way).sort((a, b) => Math.abs(mid(a) - now) - Math.abs(mid(b) - now))[0];
+        out.words.push(l ? `${name === "support" ? "Support" : "Resistance"} ${short(mid(l))} (${l[2]} touches), ${plain1(Math.abs(mid(l) / now - 1), 1)} ${side} the price.` : `No clear ${name} ${side} the price.`);
+      }
+    }
+  }
+  entry.plotSign = sign;
+  return entry.plot = out;
+}
+function plotWords(p, i, open, frame) {
+  if (!p) return "No clear trendline or pattern now.";
+  if (!p.id && !(p.above && p.below)) return `No pattern now. The clearest line is ${p.above ? "above" : "below"} the price, at ${price(p.above || p.below)}.`;
+  if (!p.id) return `No pattern now. These are the clearest lines${p.above ? `, the upper one at ${price(p.above)}` : ""}${p.below ? `${p.above ? " and" : ","} the lower one at ${price(p.below)}` : ""}.`;
+  const name = setupName(p.id, p.way), over = p.way > 0 ? "above" : "below", bounce = p.id === "tline" || p.id === "channel", closed = open ? i - 1 : i;
+  if (p.hit) return `${name}: ${p.i > closed ? `the price is ${bounce ? "turning at" : "breaking"} the line now. Wait for the ${frameName(frame)} candle to close.` : `${bounce ? "turned" : "closed"} ${bounce ? `${p.way > 0 ? "up" : "down"} at` : over} the line ${p.i === closed ? "on the last closed candle" : `${i - p.i} candle${i - p.i === 1 ? "" : "s"} ago`}.`}`;
+  if (p.id === "tline" || p.id === "tbreak") { const rises = (p.id === "tline") === p.way > 0; return `${rises ? "Rising" : "Falling"} trendline with ${p.touches} touches, now at ${price(p.at)}.`; }
+  if (p.id === "channel") return `Channel. The lines are now at ${p.lines.map((l) => price(l[3])).join(" and ")}.`;
+  if (p.id === "box" || p.id === "coil") { const [a, b] = p.lines.map((l) => l[3]).sort((m, n) => n - m); return `${p.id === "box" ? "Range" : name} is building. A close above ${price(a)} or below ${price(b)} breaks it.`; }
+  return `${name} is building. A close ${over} ${price(p.at)} breaks it.`;
+}
+/* The buttons that let the app draw. They stay on for the next coin. */
+function plotPicker(redraw) {
+  const names = [["trend", "Trendlines"], ["levels", "Support and resistance"]];
+  return h("div", { class: "pick plots" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Draw for me"), h("div", { class: "chips", role: "group", "aria-label": "Draw for me" }, names.map(([id, name]) => h("button", { type: "button", "data-plot": id, "aria-pressed": String(kit.plots.includes(id)), onclick: (e) => {
+    const on = !kit.plots.includes(id);
+    kit.plots = names.map(([k]) => k).filter((k) => (k === id ? on : kit.plots.includes(k)));
+    e.currentTarget.setAttribute("aria-pressed", String(on)); keepKit();
+    if (on && id === "trend") kit.chart = null; // Zooms to where the pattern starts.
+    redraw();
+  } }, name))));
 }
 /* The settings window of Hue or Hull. Nothing changes until Ok. */
 function guideDialog(which, opener) {
@@ -449,7 +517,7 @@ function coinDetail(s, frame) {
   guides.coin = s; setTimeout(paintGuideRows);
   const ema = kit.emaRows = h("ul", { class: "lines checks" });
   ema.coin = s; paintEmaRows();
-  return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: "kit-stage" }, h("div", { class: "kit-bar picks" }, frames, dropdown([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker()), holder),
+  return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: "kit-stage" }, h("div", { class: "kit-bar picks" }, frames, dropdown([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker(), plotPicker(redraw)), holder),
     h("div", { class: "coin-parts" }, guides, h("section", {},
       r ? [h("h3", {}, `${s} on ${name}`), r.found.some(added) ? h("ul", { class: "lines checks" }, r.found.filter(added).map((f) => h("li", {}, h("span", {}, h("strong", {}, setupName(f.id, f.way)), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),

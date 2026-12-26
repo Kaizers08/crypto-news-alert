@@ -586,6 +586,70 @@ class Setups(unittest.TestCase):
         self.assertEqual({v[-1] for v in z.guides(self.bars([400 - i for i in range(260)])).values()}, {-1})
         self.assertEqual(z.together([[1, 1, -1], [1, 0, -1]]), [1, 0, -1])
 
+    def drawn(self, *points):
+        """Candles that walk through (candle, price, half its height), after 220 quiet ones that end at the first price."""
+        closes = [points[0][1] + (0.3 if i % 2 else -0.3) for i in range(220)]
+        out = self.bars(closes)
+        for (a, v, *g), (b, w, *h) in zip(points, points[1:]):
+            g, h = g[0] if g else 0.5, h[0] if h else 0.5
+            for k in range(1, b - a + 1):
+                out += self.bars([v + (w - v) * k / (b - a)], g + (h - g) * k / (b - a))
+        return out
+
+    PATTERNS = {  # name: a clear example whose last candle is the signal, and the last price of one that is not.
+        "double": ([(0, 120), (12, 100), (24, 112), (36, 100.2), (47, 111), (48, 113)], 111.5),
+        "shoulders": ([(0, 120), (10, 104), (20, 112), (30, 96), (40, 112), (50, 104.2), (57, 111), (58, 113)], 111.5),
+        "triangle": ([(0, 100), (10, 120), (22, 104), (34, 120), (44, 110), (54, 120), (62, 114), (67, 119), (68, 122)], 119.5),
+        "coil": ([(0, 100), (10, 124), (22, 100), (34, 120), (46, 104), (58, 116), (66, 108), (71, 111), (72, 116)], 110),
+        "wedge": ([(0, 130), (10, 126), (20, 108), (32, 118), (42, 103.5), (54, 110), (62, 100.5), (67, 104), (68, 108)], 103),
+        "box": ([(0, 100), (10, 112), (22, 100), (34, 112), (46, 100), (58, 112), (68, 100), (77, 111), (78, 114)], 111.5),
+        "tbreak": ([(0, 100), (10, 130), (20, 112), (34, 124), (44, 106), (58, 118), (68, 102), (75, 109), (76, 116)], 109.5),
+        "tline": ([(0, 110), (10, 100), (22, 114), (34, 106), (46, 120), (58, 112), (70, 126), (81, 117.4), (82, 118.2)], 117),
+        "channel": ([(0, 110), (10, 100), (22, 114), (34, 106), (46, 120), (58, 112), (70, 126), (81, 117.4), (82, 118.2)], 117),
+        "flag": ([(0, 100), (4, 100), (12, 130), (15, 126), (18, 129), (21, 125), (24, 128), (27, 124), (28, 125), (29, 129.5)], 125.5),
+        "pennant": ([(0, 100), (4, 100), (12, 130), (13, 125, 4.4), (26, 125, 0.6), (27, 129)], 125.2),
+        "level": ([(0, 112), (12, 100), (24, 112), (36, 100.2), (48, 114), (62, 100.1), (63, 100.3)], 99.9),
+        "retest": ([(0, 100), (12, 110), (24, 100), (36, 110), (48, 101), (58, 110), (60, 114), (64, 116), (69, 110.8), (70, 111)], 110.4),
+    }
+
+    def test_every_pattern_is_found_mirrored_and_refused_without_its_last_candle(self):
+        from tools import patterns, study_setups as z
+        flip = lambda bars: [(-low, -high, -close) for high, low, close in bars]
+        self.assertEqual(set(self.PATTERNS), set(patterns.IDS))
+        for name, (points, other) in self.PATTERNS.items():
+            good = self.drawn(*points)
+            bad = good[:-1] + self.bars([other])
+            for way, turn in ((1, lambda b: b), (-1, flip)):
+                with self.subTest(name=name, way=way):
+                    self.assertIn(name, z.setups(z.lines(turn(good))[way], len(good) - 1))
+                    self.assertNotIn(name, z.setups(z.lines(turn(good))[-way], len(good) - 1))
+                    self.assertNotIn(name, z.setups(z.lines(turn(bad))[way], len(bad) - 1))
+
+    def test_a_pattern_needs_its_shape(self):
+        from tools import study_setups as z
+        near = {"double": [(0, 120), (12, 100), (24, 112), (36, 104), (47, 111), (48, 113)],  # The second low is too high.
+                "shoulders": [(0, 120), (10, 104), (20, 112), (30, 103.5), (40, 112), (50, 104.2), (57, 111), (58, 113)],  # No head.
+                "flag": [(0, 100), (4, 100), (12, 130), (20, 110), (28, 125), (29, 131)]}  # The rest gave back too much.
+        for name, points in near.items():
+            bars = self.drawn(*points)
+            self.assertNotIn(name, z.setups(z.lines(bars)[1], len(bars) - 1), name)
+
+    def test_patterns_do_not_read_later_candles(self):
+        from tools import patterns, study_setups as z
+        rng = random.Random(5)
+        price, bars = 100.0, []
+        for _ in range(520):
+            price += rng.gauss(0, 1)
+            bars.append((price + rng.random(), price - 1 - rng.random(), price - rng.random()))
+        whole, seen = z.lines(bars), 0
+        for i in range(210, 516, 9):
+            part = z.lines(bars[:i + 1])
+            for way in (1, -1):
+                self.assertEqual(patterns.shapes(whole[way]["marks"], i), patterns.shapes(part[way]["marks"], i))
+                self.assertEqual(patterns.found(whole[way]["marks"], i), patterns.found(part[way]["marks"], i))
+                seen += len(patterns.shapes(whole[way]["marks"], i))
+        self.assertGreater(seen, 50)
+
 
 class Market(unittest.TestCase):
     def test_shares_add_up_and_missing_history_follows_the_other_altcoins(self):

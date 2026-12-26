@@ -13,6 +13,7 @@ from bisect import bisect_right
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from urllib.parse import quote
 
+from tools import patterns
 from tools.study_dominance import LOOK
 from tracker.dominance import refresh
 from tracker.util import ROOT, day, load, save
@@ -20,7 +21,7 @@ from tracker.util import ROOT, day, load, save
 FRAMES = {"15m": (900, 8000), "1h": (3600, 8000), "4h": (14400, 8000), "1d": (86400, 2000)}
 FOLD = {"30m": ("15m", 2), "45m": ("15m", 3), "2h": ("1h", 2), "3h": ("1h", 3)}  # Made from smaller candles. 1m, 3m, 5m, 1W and 1M are not tested.
 SETUPS = ["bounce", "momentum", "pullback", "reversal", "divergence", "sweep"]
-MORE = ["ema13", "ema20", "ema50", "ma200", "supertrend", "breakout", "fvg"]
+MORE = ["ema13", "ema20", "ema50", "ma200", "supertrend", "breakout", "fvg", *patterns.IDS]
 GUIDES = ["heuristic", "hull", "both", "all", "hull200", "both200", "all200"]  # The Indicators view: a new side of one, of the two together, and of all five. 200: with the longer Hull.
 START, FEE, PASS = 200, 0.002, 3.0  # Many setups are tested at once, so a result needs to be clearer than usual.
 
@@ -71,8 +72,10 @@ def lines(bars):
     true = [high[0] - low[0]] + [max(high[i], close[i - 1]) - min(low[i], close[i - 1]) for i in range(1, len(bars))]
     x = {"high": high, "low": low, "close": close, "s": ema(close, 13), "e20": ema(close, 20), "e50": ema(close, 50), "st": supertrend(high, low, close), "m": ema(close, 36), "l": sma(close, 200), "rsi": rsi(close), "atr": sma(true, 14)}
     flip = {k: [-a for a in x[k]] for k in ("close", "s", "m", "l", "e20", "e50")}
+    marks = patterns.sides(high, low, close, x["atr"])
+    x["marks"] = marks[1]
     flip["st"] = supertrend([-a for a in low], [-a for a in high], flip["close"])
-    return {1: x, -1: {**flip, "high": [-a for a in low], "low": [-a for a in high], "rsi": [100 - a for a in x["rsi"]], "atr": x["atr"]}}
+    return {1: x, -1: {**flip, "high": [-a for a in low], "low": [-a for a in high], "rsi": [100 - a for a in x["rsi"]], "atr": x["atr"], "marks": marks[-1]}}
 
 
 def swing(low, i):
@@ -148,7 +151,7 @@ def setups(x, i):
         out.append("supertrend")
     if breaks(x, i):
         out.append("breakout")
-    return out
+    return out + patterns.found(x["marks"], i)
 
 
 def wma(v, n):

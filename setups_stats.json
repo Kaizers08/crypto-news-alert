@@ -2482,6 +2482,292 @@
      "proven": false,
      "better": false
     }
+   },
+   "double": {
+    "1": {
+     "n": 974,
+     "won": 0.411,
+     "avg": -0.00323,
+     "t": -3.07,
+     "gap": -0.00076,
+     "t_gap": -1.64,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1193,
+     "won": 0.44,
+     "avg": -0.00147,
+     "t": -1.46,
+     "gap": -0.00033,
+     "t_gap": -0.97,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 675,
+     "won": 0.401,
+     "avg": -0.00344,
+     "t": -2.74,
+     "gap": -9e-05,
+     "t_gap": -0.19,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 600,
+     "won": 0.39,
+     "avg": -0.00278,
+     "t": -2.7,
+     "gap": 0.00044,
+     "t_gap": 0.85,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 1151,
+     "won": 0.416,
+     "avg": -0.00265,
+     "t": -1.63,
+     "gap": -0.00097,
+     "t_gap": -1.61,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1539,
+     "won": 0.409,
+     "avg": -0.00199,
+     "t": -1.04,
+     "gap": 0.00017,
+     "t_gap": 0.43,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 100,
+     "won": 0.43,
+     "avg": 0.00051,
+     "t": 0.2,
+     "gap": 0.00382,
+     "t_gap": 1.8,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 121,
+     "won": 0.347,
+     "avg": -0.00822,
+     "t": -3.4,
+     "gap": -0.00068,
+     "t_gap": -0.33,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 523,
+     "won": 0.367,
+     "avg": -0.00151,
+     "t": -0.94,
+     "gap": 0.00052,
+     "t_gap": 0.67,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 773,
+     "won": 0.436,
+     "avg": -0.00099,
+     "t": -0.87,
+     "gap": -0.00031,
+     "t_gap": -0.7,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 956,
+     "won": 0.387,
+     "avg": -0.00244,
+     "t": -3.35,
+     "gap": 0.00044,
+     "t_gap": 1.04,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1200,
+     "won": 0.43,
+     "avg": -0.00045,
+     "t": -0.37,
+     "gap": 0.00025,
+     "t_gap": 0.64,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 1772,
+     "won": 0.362,
+     "avg": -0.0032,
+     "t": -3.37,
+     "gap": 0.00013,
+     "t_gap": 0.38,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1578,
+     "won": 0.461,
+     "avg": -0.00015,
+     "t": -0.19,
+     "gap": 0.00025,
+     "t_gap": 0.81,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 454,
+     "won": 0.401,
+     "avg": -0.0025,
+     "t": -2.15,
+     "gap": 0.00055,
+     "t_gap": 0.72,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 568,
+     "won": 0.431,
+     "avg": -8e-05,
+     "t": -0.05,
+     "gap": -0.00038,
+     "t_gap": -0.7,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 2662,
+     "won": 0.374,
+     "avg": -0.00398,
+     "t": -5.45,
+     "gap": -0.00046,
+     "t_gap": -1.63,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2903,
+     "won": 0.46,
+     "avg": -0.00137,
+     "t": -1.76,
+     "gap": -0.00051,
+     "t_gap": -1.77,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 7184,
+     "won": 0.396,
+     "avg": -0.00227,
+     "t": -3.08,
+     "gap": 2e-05,
+     "t_gap": 0.14,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6124,
+     "won": 0.459,
+     "avg": -0.00035,
+     "t": -0.51,
+     "gap": 0.00012,
+     "t_gap": 0.68,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 5086,
+     "won": 0.35,
+     "avg": -0.00394,
+     "t": -5.64,
+     "gap": -0.0004,
+     "t_gap": -1.59,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 7006,
+     "won": 0.476,
+     "avg": -0.0008,
+     "t": -1.01,
+     "gap": -0.00015,
+     "t_gap": -0.81,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 21556,
+     "won": 0.386,
+     "avg": -0.00348,
+     "t": -6.22,
+     "gap": -0.00015,
+     "t_gap": -1.49,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 23942,
+     "won": 0.467,
+     "avg": -0.00094,
+     "t": -1.75,
+     "gap": -0.00011,
+     "t_gap": -0.9,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 11559,
+     "won": 0.364,
+     "avg": -0.00404,
+     "t": -6.51,
+     "gap": -0.00014,
+     "t_gap": -0.96,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 13107,
+     "won": 0.444,
+     "avg": -0.00123,
+     "t": -1.83,
+     "gap": -0.00018,
+     "t_gap": -1.38,
+     "proven": false,
+     "better": false
+    }
    }
   },
   "30m": {
@@ -2635,6 +2921,292 @@
      "t": -0.88,
      "gap": -0.00065,
      "t_gap": -1.0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "double": {
+    "1": {
+     "n": 437,
+     "won": 0.403,
+     "avg": -0.0038,
+     "t": -1.89,
+     "gap": 0.00056,
+     "t_gap": 0.52,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 518,
+     "won": 0.515,
+     "avg": 0.00111,
+     "t": 0.56,
+     "gap": -0.00071,
+     "t_gap": -0.98,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 299,
+     "won": 0.411,
+     "avg": -0.00374,
+     "t": -1.62,
+     "gap": 0.00044,
+     "t_gap": 0.48,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 280,
+     "won": 0.461,
+     "avg": -0.00232,
+     "t": -1.28,
+     "gap": -0.00124,
+     "t_gap": -1.41,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 495,
+     "won": 0.374,
+     "avg": -0.00456,
+     "t": -2.93,
+     "gap": -0.00151,
+     "t_gap": -1.48,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 678,
+     "won": 0.381,
+     "avg": -0.00572,
+     "t": -2.06,
+     "gap": 5e-05,
+     "t_gap": 0.05,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 54,
+     "won": 0.389,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 84,
+     "won": 0.417,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 247,
+     "won": 0.449,
+     "avg": 0.00265,
+     "t": 0.95,
+     "gap": 0.00385,
+     "t_gap": 2.43,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 398,
+     "won": 0.5,
+     "avg": 0.00097,
+     "t": 0.47,
+     "gap": 0.00051,
+     "t_gap": 0.61,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 491,
+     "won": 0.413,
+     "avg": -0.00108,
+     "t": -0.53,
+     "gap": 0.00033,
+     "t_gap": 0.35,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 666,
+     "won": 0.509,
+     "avg": 0.00032,
+     "t": 0.19,
+     "gap": -0.00046,
+     "t_gap": -0.68,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 1021,
+     "won": 0.393,
+     "avg": -0.00338,
+     "t": -1.73,
+     "gap": 0.00084,
+     "t_gap": 1.09,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 722,
+     "won": 0.483,
+     "avg": 0.00054,
+     "t": 0.3,
+     "gap": -9e-05,
+     "t_gap": -0.12,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 197,
+     "won": 0.411,
+     "avg": -0.00243,
+     "t": -0.91,
+     "gap": -0.00055,
+     "t_gap": -0.42,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 264,
+     "won": 0.549,
+     "avg": 0.00478,
+     "t": 2.04,
+     "gap": 0.00149,
+     "t_gap": 1.48,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 1284,
+     "won": 0.384,
+     "avg": -0.0054,
+     "t": -2.88,
+     "gap": -3e-05,
+     "t_gap": -0.05,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1590,
+     "won": 0.494,
+     "avg": -0.00059,
+     "t": -0.36,
+     "gap": -0.00127,
+     "t_gap": -1.64,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 3932,
+     "won": 0.394,
+     "avg": -0.00242,
+     "t": -1.9,
+     "gap": 0.00033,
+     "t_gap": 0.91,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2939,
+     "won": 0.52,
+     "avg": 0.00139,
+     "t": 1.07,
+     "gap": -0.00031,
+     "t_gap": -0.81,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 2559,
+     "won": 0.362,
+     "avg": -0.00479,
+     "t": -3.47,
+     "gap": 0.00058,
+     "t_gap": 1.02,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 4239,
+     "won": 0.498,
+     "avg": -0.00043,
+     "t": -0.32,
+     "gap": -0.00017,
+     "t_gap": -0.45,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 11440,
+     "won": 0.381,
+     "avg": -0.00437,
+     "t": -4.33,
+     "gap": 9e-05,
+     "t_gap": 0.45,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 12506,
+     "won": 0.505,
+     "avg": 0.00044,
+     "t": 0.42,
+     "gap": -0.00034,
+     "t_gap": -1.59,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 5639,
+     "won": 0.363,
+     "avg": -0.00536,
+     "t": -4.79,
+     "gap": -0.00028,
+     "t_gap": -0.98,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6688,
+     "won": 0.503,
+     "avg": 0.00018,
+     "t": 0.15,
+     "gap": -8e-05,
+     "t_gap": -0.32,
      "proven": false,
      "better": false
     }
@@ -2794,6 +3366,292 @@
      "proven": false,
      "better": false
     }
+   },
+   "double": {
+    "1": {
+     "n": 279,
+     "won": 0.387,
+     "avg": -0.0028,
+     "t": -1.05,
+     "gap": 0.00027,
+     "t_gap": 0.18,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 352,
+     "won": 0.489,
+     "avg": 0.00041,
+     "t": 0.15,
+     "gap": -0.00058,
+     "t_gap": -0.47,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 175,
+     "won": 0.474,
+     "avg": -0.00038,
+     "t": -0.15,
+     "gap": 0.00106,
+     "t_gap": 0.78,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 234,
+     "won": 0.538,
+     "avg": 0.00188,
+     "t": 0.56,
+     "gap": -0.00034,
+     "t_gap": -0.31,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 309,
+     "won": 0.346,
+     "avg": -0.00522,
+     "t": -2.01,
+     "gap": 0.00015,
+     "t_gap": 0.08,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 470,
+     "won": 0.426,
+     "avg": -0.00177,
+     "t": -0.39,
+     "gap": 0.00153,
+     "t_gap": 0.89,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 33,
+     "won": 0.515,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 83,
+     "won": 0.578,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 145,
+     "won": 0.366,
+     "avg": -0.00652,
+     "t": -2.04,
+     "gap": 0.00018,
+     "t_gap": 0.1,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 233,
+     "won": 0.506,
+     "avg": -0.00141,
+     "t": -0.33,
+     "gap": 0.00191,
+     "t_gap": 0.96,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 293,
+     "won": 0.365,
+     "avg": -0.00478,
+     "t": -1.86,
+     "gap": -0.00043,
+     "t_gap": -0.3,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 386,
+     "won": 0.495,
+     "avg": 0.00015,
+     "t": 0.06,
+     "gap": -0.00109,
+     "t_gap": -0.87,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 643,
+     "won": 0.417,
+     "avg": -0.00197,
+     "t": -0.63,
+     "gap": -0.00068,
+     "t_gap": -0.79,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 457,
+     "won": 0.549,
+     "avg": 0.00398,
+     "t": 1.65,
+     "gap": 0.00272,
+     "t_gap": 2.03,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 118,
+     "won": 0.407,
+     "avg": -0.00461,
+     "t": -1.6,
+     "gap": 0.00012,
+     "t_gap": 0.08,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 205,
+     "won": 0.488,
+     "avg": -0.00125,
+     "t": -0.4,
+     "gap": -0.00194,
+     "t_gap": -1.44,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 799,
+     "won": 0.348,
+     "avg": -0.00791,
+     "t": -4.25,
+     "gap": 0.0002,
+     "t_gap": 0.2,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1129,
+     "won": 0.524,
+     "avg": 0.00134,
+     "t": 0.76,
+     "gap": 0.00013,
+     "t_gap": 0.2,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 2656,
+     "won": 0.422,
+     "avg": -0.00156,
+     "t": -0.85,
+     "gap": 0.00011,
+     "t_gap": 0.3,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1870,
+     "won": 0.539,
+     "avg": 0.00278,
+     "t": 1.5,
+     "gap": 0.00022,
+     "t_gap": 0.4,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 1613,
+     "won": 0.327,
+     "avg": -0.00772,
+     "t": -5.12,
+     "gap": 0.00076,
+     "t_gap": 1.18,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2863,
+     "won": 0.462,
+     "avg": -0.00249,
+     "t": -1.36,
+     "gap": -0.00047,
+     "t_gap": -1.1,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 7727,
+     "won": 0.404,
+     "avg": -0.00546,
+     "t": -3.35,
+     "gap": 0.00045,
+     "t_gap": 1.58,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 8430,
+     "won": 0.54,
+     "avg": 0.00236,
+     "t": 1.5,
+     "gap": -0.00015,
+     "t_gap": -0.5,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 3686,
+     "won": 0.352,
+     "avg": -0.00664,
+     "t": -4.46,
+     "gap": -0.0007,
+     "t_gap": -1.38,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 4383,
+     "won": 0.54,
+     "avg": 0.00231,
+     "t": 1.19,
+     "gap": 0.00038,
+     "t_gap": 1.06,
+     "proven": false,
+     "better": false
+    }
    }
   },
   "1h": {
@@ -2947,6 +3805,292 @@
      "t": -1.5,
      "gap": -0.00037,
      "t_gap": -0.67,
+     "proven": false,
+     "better": false
+    }
+   },
+   "double": {
+    "1": {
+     "n": 935,
+     "won": 0.435,
+     "avg": -0.00145,
+     "t": -0.81,
+     "gap": -0.00012,
+     "t_gap": -0.12,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1018,
+     "won": 0.461,
+     "avg": -0.00094,
+     "t": -0.46,
+     "gap": -0.0001,
+     "t_gap": -0.15,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 674,
+     "won": 0.412,
+     "avg": -0.00164,
+     "t": -1.08,
+     "gap": -0.00136,
+     "t_gap": -1.63,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 733,
+     "won": 0.518,
+     "avg": 0.00114,
+     "t": 0.48,
+     "gap": -6e-05,
+     "t_gap": -0.05,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 1030,
+     "won": 0.394,
+     "avg": -0.00273,
+     "t": -1.24,
+     "gap": -0.00117,
+     "t_gap": -1.01,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1638,
+     "won": 0.398,
+     "avg": -0.0063,
+     "t": -2.79,
+     "gap": 2e-05,
+     "t_gap": 0.02,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 142,
+     "won": 0.507,
+     "avg": 0.00801,
+     "t": 1.53,
+     "gap": 0.0029,
+     "t_gap": 0.89,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 205,
+     "won": 0.459,
+     "avg": -0.00314,
+     "t": -0.92,
+     "gap": -0.00138,
+     "t_gap": -0.78,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 487,
+     "won": 0.396,
+     "avg": -0.0034,
+     "t": -1.65,
+     "gap": -0.00039,
+     "t_gap": -0.28,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 779,
+     "won": 0.449,
+     "avg": -0.00134,
+     "t": -0.49,
+     "gap": 0.00107,
+     "t_gap": 1.2,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 1011,
+     "won": 0.391,
+     "avg": -0.00477,
+     "t": -2.67,
+     "gap": 0.00018,
+     "t_gap": 0.17,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1400,
+     "won": 0.484,
+     "avg": 0.00033,
+     "t": 0.22,
+     "gap": 0.0004,
+     "t_gap": 0.59,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 1869,
+     "won": 0.444,
+     "avg": -0.00094,
+     "t": -0.6,
+     "gap": -0.00061,
+     "t_gap": -0.97,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1159,
+     "won": 0.565,
+     "avg": 0.00214,
+     "t": 1.42,
+     "gap": -0.00059,
+     "t_gap": -0.77,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 442,
+     "won": 0.4,
+     "avg": -0.00201,
+     "t": -0.79,
+     "gap": 0.0001,
+     "t_gap": 0.07,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 633,
+     "won": 0.498,
+     "avg": 0.00215,
+     "t": 0.93,
+     "gap": 0.00104,
+     "t_gap": 1.03,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 2894,
+     "won": 0.397,
+     "avg": -0.00646,
+     "t": -4.44,
+     "gap": -0.00144,
+     "t_gap": -2.44,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 3157,
+     "won": 0.464,
+     "avg": -0.00371,
+     "t": -2.71,
+     "gap": 0.00031,
+     "t_gap": 0.56,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 7290,
+     "won": 0.434,
+     "avg": -0.00127,
+     "t": -1.2,
+     "gap": 8e-05,
+     "t_gap": 0.26,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6473,
+     "won": 0.506,
+     "avg": -0.00049,
+     "t": -0.37,
+     "gap": 0.00041,
+     "t_gap": 1.06,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 6452,
+     "won": 0.395,
+     "avg": -0.00462,
+     "t": -3.46,
+     "gap": -0.00069,
+     "t_gap": -1.57,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 7715,
+     "won": 0.463,
+     "avg": -0.00305,
+     "t": -2.96,
+     "gap": -0.00013,
+     "t_gap": -0.39,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 24848,
+     "won": 0.436,
+     "avg": -0.00261,
+     "t": -2.69,
+     "gap": 3e-05,
+     "t_gap": 0.14,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 25229,
+     "won": 0.491,
+     "avg": -0.00211,
+     "t": -2.19,
+     "gap": -0.00062,
+     "t_gap": -3.26,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 12987,
+     "won": 0.405,
+     "avg": -0.00336,
+     "t": -3.09,
+     "gap": -6e-05,
+     "t_gap": -0.24,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 12800,
+     "won": 0.478,
+     "avg": -0.00098,
+     "t": -0.89,
+     "gap": 0.0001,
+     "t_gap": 0.44,
      "proven": false,
      "better": false
     }
@@ -3106,6 +4250,292 @@
      "proven": false,
      "better": false
     }
+   },
+   "double": {
+    "1": {
+     "n": 472,
+     "won": 0.371,
+     "avg": -0.00497,
+     "t": -0.99,
+     "gap": 0.00016,
+     "t_gap": 0.1,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 484,
+     "won": 0.519,
+     "avg": 0.00257,
+     "t": 0.91,
+     "gap": 0.00241,
+     "t_gap": 1.8,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 326,
+     "won": 0.417,
+     "avg": -0.00318,
+     "t": -0.55,
+     "gap": -0.00287,
+     "t_gap": -1.13,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 301,
+     "won": 0.555,
+     "avg": 0.00166,
+     "t": 0.51,
+     "gap": 0.0033,
+     "t_gap": 1.53,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 559,
+     "won": 0.413,
+     "avg": -0.00293,
+     "t": -0.49,
+     "gap": -0.00099,
+     "t_gap": -0.36,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 735,
+     "won": 0.438,
+     "avg": -0.0092,
+     "t": -1.99,
+     "gap": 0.00019,
+     "t_gap": 0.15,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 51,
+     "won": 0.431,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 118,
+     "won": 0.347,
+     "avg": -0.01615,
+     "t": -1.82,
+     "gap": -0.00047,
+     "t_gap": -0.25,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 235,
+     "won": 0.417,
+     "avg": -0.00415,
+     "t": -0.48,
+     "gap": -0.00446,
+     "t_gap": -1.36,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 382,
+     "won": 0.411,
+     "avg": -0.00632,
+     "t": -2.37,
+     "gap": 0.00046,
+     "t_gap": 0.24,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 526,
+     "won": 0.376,
+     "avg": -0.00641,
+     "t": -1.18,
+     "gap": -0.00275,
+     "t_gap": -1.63,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 602,
+     "won": 0.533,
+     "avg": 0.00286,
+     "t": 1.01,
+     "gap": 0.00398,
+     "t_gap": 2.94,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 1055,
+     "won": 0.444,
+     "avg": -0.0004,
+     "t": -0.12,
+     "gap": -0.0001,
+     "t_gap": -0.08,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 380,
+     "won": 0.542,
+     "avg": -0.00158,
+     "t": -0.48,
+     "gap": -0.00075,
+     "t_gap": -0.37,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 205,
+     "won": 0.424,
+     "avg": -0.00638,
+     "t": -1.36,
+     "gap": -0.00389,
+     "t_gap": -1.52,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 292,
+     "won": 0.438,
+     "avg": -0.00133,
+     "t": -0.41,
+     "gap": 0.00433,
+     "t_gap": 2.6,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 1414,
+     "won": 0.433,
+     "avg": -0.00499,
+     "t": -1.92,
+     "gap": 0.00018,
+     "t_gap": 0.15,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1597,
+     "won": 0.481,
+     "avg": -0.00224,
+     "t": -0.98,
+     "gap": 0.00027,
+     "t_gap": 0.28,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 3644,
+     "won": 0.41,
+     "avg": -0.00241,
+     "t": -0.84,
+     "gap": 0.00039,
+     "t_gap": 0.59,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2895,
+     "won": 0.523,
+     "avg": -0.00057,
+     "t": -0.27,
+     "gap": 0.00076,
+     "t_gap": 1.04,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 3006,
+     "won": 0.423,
+     "avg": -0.0032,
+     "t": -1.27,
+     "gap": 0.00056,
+     "t_gap": 0.6,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 3808,
+     "won": 0.495,
+     "avg": -0.00295,
+     "t": -1.46,
+     "gap": -0.00063,
+     "t_gap": -1.05,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 12612,
+     "won": 0.441,
+     "avg": -0.00394,
+     "t": -2.22,
+     "gap": -0.00036,
+     "t_gap": -0.98,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 12931,
+     "won": 0.524,
+     "avg": -0.00065,
+     "t": -0.32,
+     "gap": -0.00047,
+     "t_gap": -1.18,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 6362,
+     "won": 0.449,
+     "avg": 0.00062,
+     "t": 0.27,
+     "gap": 0.0016,
+     "t_gap": 2.45,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 6708,
+     "won": 0.469,
+     "avg": -0.00272,
+     "t": -1.31,
+     "gap": -0.00015,
+     "t_gap": -0.3,
+     "proven": false,
+     "better": false
+    }
    }
   },
   "3h": {
@@ -3259,6 +4689,292 @@
      "t": -0.42,
      "gap": 0.00108,
      "t_gap": 0.87,
+     "proven": false,
+     "better": false
+    }
+   },
+   "double": {
+    "1": {
+     "n": 316,
+     "won": 0.443,
+     "avg": 0.00356,
+     "t": 0.42,
+     "gap": -0.0017,
+     "t_gap": -0.52,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 335,
+     "won": 0.513,
+     "avg": 0.00578,
+     "t": 0.97,
+     "gap": 0.00437,
+     "t_gap": 2.06,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 209,
+     "won": 0.407,
+     "avg": -0.00561,
+     "t": -1.09,
+     "gap": 0.00152,
+     "t_gap": 0.55,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 233,
+     "won": 0.549,
+     "avg": 0.00082,
+     "t": 0.19,
+     "gap": 0.00184,
+     "t_gap": 0.71,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 295,
+     "won": 0.41,
+     "avg": -0.00046,
+     "t": -0.06,
+     "gap": 0.00491,
+     "t_gap": 1.04,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 358,
+     "won": 0.561,
+     "avg": 0.002,
+     "t": 0.38,
+     "gap": 0.00087,
+     "t_gap": 0.33,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 29,
+     "won": 0.448,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 25,
+     "won": 0.56,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 119,
+     "won": 0.345,
+     "avg": -0.00193,
+     "t": -0.25,
+     "gap": -0.00523,
+     "t_gap": -0.94,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 251,
+     "won": 0.45,
+     "avg": -0.00275,
+     "t": -0.49,
+     "gap": 0.00242,
+     "t_gap": 1.05,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 338,
+     "won": 0.364,
+     "avg": -0.00568,
+     "t": -1.0,
+     "gap": -0.00477,
+     "t_gap": -1.65,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 400,
+     "won": 0.492,
+     "avg": 0.00157,
+     "t": 0.25,
+     "gap": 0.00123,
+     "t_gap": 0.58,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 671,
+     "won": 0.446,
+     "avg": 0.00071,
+     "t": 0.13,
+     "gap": 0.00048,
+     "t_gap": 0.25,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 250,
+     "won": 0.54,
+     "avg": 0.00297,
+     "t": 0.74,
+     "gap": 0.00486,
+     "t_gap": 1.77,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 135,
+     "won": 0.296,
+     "avg": -0.00718,
+     "t": -0.99,
+     "gap": -0.00472,
+     "t_gap": -1.09,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 167,
+     "won": 0.455,
+     "avg": 0.00494,
+     "t": 0.8,
+     "gap": 0.00744,
+     "t_gap": 2.38,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 887,
+     "won": 0.514,
+     "avg": 0.00392,
+     "t": 0.88,
+     "gap": 0.00474,
+     "t_gap": 2.07,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1121,
+     "won": 0.511,
+     "avg": -0.00265,
+     "t": -0.73,
+     "gap": -0.00107,
+     "t_gap": -0.66,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 2365,
+     "won": 0.411,
+     "avg": -0.00198,
+     "t": -0.4,
+     "gap": 2e-05,
+     "t_gap": 0.02,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1953,
+     "won": 0.509,
+     "avg": -0.00131,
+     "t": -0.46,
+     "gap": -0.00017,
+     "t_gap": -0.16,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 1993,
+     "won": 0.426,
+     "avg": -0.00368,
+     "t": -1.1,
+     "gap": 0.00095,
+     "t_gap": 0.62,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2586,
+     "won": 0.514,
+     "avg": -0.0016,
+     "t": -0.46,
+     "gap": -0.00042,
+     "t_gap": -0.34,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 8027,
+     "won": 0.465,
+     "avg": -0.00124,
+     "t": -0.44,
+     "gap": -0.00018,
+     "t_gap": -0.33,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 8164,
+     "won": 0.538,
+     "avg": 0.00097,
+     "t": 0.33,
+     "gap": 0.0006,
+     "t_gap": 0.99,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 3951,
+     "won": 0.411,
+     "avg": -0.00357,
+     "t": -1.02,
+     "gap": 0.00116,
+     "t_gap": 1.15,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 3996,
+     "won": 0.471,
+     "avg": -0.00261,
+     "t": -0.65,
+     "gap": 0.00146,
+     "t_gap": 1.78,
      "proven": false,
      "better": false
     }
@@ -3418,6 +5134,292 @@
      "proven": false,
      "better": false
     }
+   },
+   "double": {
+    "1": {
+     "n": 778,
+     "won": 0.496,
+     "avg": 0.01038,
+     "t": 1.78,
+     "gap": 0.00318,
+     "t_gap": 1.34,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 762,
+     "won": 0.5,
+     "avg": -0.00033,
+     "t": -0.06,
+     "gap": 0.00559,
+     "t_gap": 3.07,
+     "proven": false,
+     "better": true
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 659,
+     "won": 0.451,
+     "avg": -0.0023,
+     "t": -0.46,
+     "gap": -0.00066,
+     "t_gap": -0.35,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 552,
+     "won": 0.495,
+     "avg": -0.00387,
+     "t": -0.97,
+     "gap": 0.00189,
+     "t_gap": 0.96,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 771,
+     "won": 0.437,
+     "avg": 0.00379,
+     "t": 0.75,
+     "gap": 0.003,
+     "t_gap": 0.98,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1060,
+     "won": 0.473,
+     "avg": -0.00065,
+     "t": -0.14,
+     "gap": 0.00144,
+     "t_gap": 0.96,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 89,
+     "won": 0.551,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 89,
+     "won": 0.494,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 417,
+     "won": 0.48,
+     "avg": 0.00595,
+     "t": 1.12,
+     "gap": 0.0008,
+     "t_gap": 0.29,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 633,
+     "won": 0.477,
+     "avg": 0.00227,
+     "t": 0.48,
+     "gap": 0.00509,
+     "t_gap": 3.12,
+     "proven": false,
+     "better": true
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 985,
+     "won": 0.441,
+     "avg": 0.00048,
+     "t": 0.1,
+     "gap": 0.00115,
+     "t_gap": 0.57,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1105,
+     "won": 0.5,
+     "avg": 0.00122,
+     "t": 0.28,
+     "gap": -0.00064,
+     "t_gap": -0.39,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 1887,
+     "won": 0.495,
+     "avg": 0.00029,
+     "t": 0.07,
+     "gap": -0.00132,
+     "t_gap": -1.17,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 886,
+     "won": 0.535,
+     "avg": 0.00028,
+     "t": 0.06,
+     "gap": -5e-05,
+     "t_gap": -0.03,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 351,
+     "won": 0.476,
+     "avg": 0.00213,
+     "t": 0.4,
+     "gap": -0.00064,
+     "t_gap": -0.2,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 465,
+     "won": 0.505,
+     "avg": 0.00127,
+     "t": 0.28,
+     "gap": 0.00374,
+     "t_gap": 1.85,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 2494,
+     "won": 0.459,
+     "avg": -0.00163,
+     "t": -0.5,
+     "gap": 0.00019,
+     "t_gap": 0.14,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 3010,
+     "won": 0.492,
+     "avg": -0.00503,
+     "t": -1.6,
+     "gap": -0.00028,
+     "t_gap": -0.22,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 6836,
+     "won": 0.467,
+     "avg": 0.00049,
+     "t": 0.15,
+     "gap": -0.00051,
+     "t_gap": -0.75,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 5630,
+     "won": 0.518,
+     "avg": -0.00109,
+     "t": -0.36,
+     "gap": 0.00023,
+     "t_gap": 0.29,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 5837,
+     "won": 0.446,
+     "avg": -0.00223,
+     "t": -0.79,
+     "gap": -0.00016,
+     "t_gap": -0.15,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 7125,
+     "won": 0.499,
+     "avg": -0.00171,
+     "t": -0.61,
+     "gap": -0.00023,
+     "t_gap": -0.32,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 21980,
+     "won": 0.453,
+     "avg": -0.00242,
+     "t": -1.07,
+     "gap": -0.00121,
+     "t_gap": -2.81,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 21022,
+     "won": 0.532,
+     "avg": -0.00071,
+     "t": -0.31,
+     "gap": 0.00053,
+     "t_gap": 1.23,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 10688,
+     "won": 0.433,
+     "avg": -0.0034,
+     "t": -1.29,
+     "gap": -4e-05,
+     "t_gap": -0.06,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 11522,
+     "won": 0.492,
+     "avg": -0.00141,
+     "t": -0.57,
+     "gap": 0.00151,
+     "t_gap": 2.77,
+     "proven": false,
+     "better": false
+    }
    }
   },
   "1d": {
@@ -3571,6 +5573,292 @@
      "t": 1.1,
      "gap": 0.00936,
      "t_gap": 1.48,
+     "proven": false,
+     "better": false
+    }
+   },
+   "double": {
+    "1": {
+     "n": 190,
+     "won": 0.463,
+     "avg": 0.0263,
+     "t": 1.04,
+     "gap": -0.00944,
+     "t_gap": -0.93,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 156,
+     "won": 0.481,
+     "avg": -0.01675,
+     "t": -0.95,
+     "gap": 0.0096,
+     "t_gap": 1.24,
+     "proven": false,
+     "better": false
+    }
+   },
+   "shoulders": {
+    "1": {
+     "n": 130,
+     "won": 0.438,
+     "avg": 0.03395,
+     "t": 0.88,
+     "gap": 0.03333,
+     "t_gap": 1.16,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 132,
+     "won": 0.538,
+     "avg": 0.02526,
+     "t": 0.88,
+     "gap": 0.02036,
+     "t_gap": 2.3,
+     "proven": false,
+     "better": false
+    }
+   },
+   "flag": {
+    "1": {
+     "n": 101,
+     "won": 0.436,
+     "avg": 0.01538,
+     "t": 0.46,
+     "gap": -0.00614,
+     "t_gap": -0.22,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 290,
+     "won": 0.507,
+     "avg": -0.01916,
+     "t": -0.86,
+     "gap": -0.01659,
+     "t_gap": -2.4,
+     "proven": false,
+     "better": false
+    }
+   },
+   "pennant": {
+    "1": {
+     "n": 18,
+     "won": 0.778,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 44,
+     "won": 0.545,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "triangle": {
+    "1": {
+     "n": 60,
+     "won": 0.4,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 191,
+     "won": 0.529,
+     "avg": 0.00818,
+     "t": 0.33,
+     "gap": -0.00754,
+     "t_gap": -0.84,
+     "proven": false,
+     "better": false
+    }
+   },
+   "coil": {
+    "1": {
+     "n": 218,
+     "won": 0.45,
+     "avg": 0.0273,
+     "t": 0.81,
+     "gap": 0.00089,
+     "t_gap": 0.05,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 276,
+     "won": 0.5,
+     "avg": -0.01763,
+     "t": -0.51,
+     "gap": -0.00439,
+     "t_gap": -0.69,
+     "proven": false,
+     "better": false
+    }
+   },
+   "wedge": {
+    "1": {
+     "n": 605,
+     "won": 0.499,
+     "avg": 0.01878,
+     "t": 0.82,
+     "gap": 0.01298,
+     "t_gap": 1.39,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 103,
+     "won": 0.495,
+     "avg": -0.00861,
+     "t": -0.38,
+     "gap": -0.0028,
+     "t_gap": -0.24,
+     "proven": false,
+     "better": false
+    }
+   },
+   "box": {
+    "1": {
+     "n": 52,
+     "won": 0.404,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 93,
+     "won": 0.591,
+     "avg": null,
+     "t": 0,
+     "gap": null,
+     "t_gap": 0,
+     "proven": false,
+     "better": false
+    }
+   },
+   "channel": {
+    "1": {
+     "n": 475,
+     "won": 0.333,
+     "avg": -0.03474,
+     "t": -2.31,
+     "gap": -0.00247,
+     "t_gap": -0.31,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 534,
+     "won": 0.53,
+     "avg": -0.03369,
+     "t": -1.74,
+     "gap": -0.01761,
+     "t_gap": -1.36,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tbreak": {
+    "1": {
+     "n": 1445,
+     "won": 0.496,
+     "avg": 0.02736,
+     "t": 1.52,
+     "gap": 0.00915,
+     "t_gap": 1.4,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1156,
+     "won": 0.58,
+     "avg": 0.01929,
+     "t": 1.09,
+     "gap": 0.00806,
+     "t_gap": 1.97,
+     "proven": false,
+     "better": false
+    }
+   },
+   "tline": {
+    "1": {
+     "n": 1159,
+     "won": 0.369,
+     "avg": -0.02591,
+     "t": -1.61,
+     "gap": -0.00286,
+     "t_gap": -0.51,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 1457,
+     "won": 0.511,
+     "avg": -0.02577,
+     "t": -1.65,
+     "gap": -0.01207,
+     "t_gap": -1.74,
+     "proven": false,
+     "better": false
+    }
+   },
+   "level": {
+    "1": {
+     "n": 4867,
+     "won": 0.396,
+     "avg": -0.01535,
+     "t": -1.12,
+     "gap": -0.00165,
+     "t_gap": -0.6,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 3905,
+     "won": 0.54,
+     "avg": -0.01896,
+     "t": -1.28,
+     "gap": -0.0048,
+     "t_gap": -1.17,
+     "proven": false,
+     "better": false
+    }
+   },
+   "retest": {
+    "1": {
+     "n": 2156,
+     "won": 0.425,
+     "avg": 0.01477,
+     "t": 0.88,
+     "gap": 0.00376,
+     "t_gap": 0.73,
+     "proven": false,
+     "better": false
+    },
+    "-1": {
+     "n": 2433,
+     "won": 0.587,
+     "avg": 0.01378,
+     "t": 1.02,
+     "gap": 0.0032,
+     "t_gap": 0.88,
      "proven": false,
      "better": false
     }

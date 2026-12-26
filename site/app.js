@@ -247,7 +247,7 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
    candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first.
    bands gives [{ points: [[t, one edge, other edge], ...], color, fill, edge }], shaded areas behind the candles. */
 let charts = 0;
-function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, step: size = 0, recent = 0, label }) {
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, step: size = 0, recent = 0, label }) {
   const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
@@ -269,6 +269,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       if (candles) for (const c of candles()) if (c[0] >= t0 && c[0] <= t1) seen.push(c[2], c[3]);
       if (bands) for (const b of bands()) for (const [t, a, z] of b.points) if (t >= t0 && t <= t1) seen.push(a, z);
       lo = Math.min(...seen); hi = Math.max(...seen);
+      if (drawing) { const far = (hi - lo) / 3; for (const z of drawing().zones) { if (z.high > hi && z.high < hi + far) hi = z.high; if (z.low < lo && z.low > lo - far) lo = z.low; } } // Levels just outside are shown too.
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;
     }
     const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot;
@@ -292,11 +293,14 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
         bands && bands().flatMap((b) => bandShapes(b, x, y, t0, t1)),
+        drawing && drawing().zones.map((z) => { const top = y(z.high), tall = Math.max(3, y(z.low) - top); return h("rect", { x: Math.max(L, x(z.from)), y: top - (tall === 3 ? 1.5 : 0), width: Math.max(0, X1 - Math.max(L, x(z.from))), height: tall, fill: z.way > 0 ? "var(--pos)" : "var(--neg)", "fill-opacity": 0.2 }); }),
         candles && candles().filter((c) => c[0] >= t0 - size && c[0] <= t1 + size).map(([t, o, top, low, c, tint]) => { // Green closed higher than it opened, red lower.
           const color = tint || (c >= o ? "var(--pos)" : "var(--neg)"), w = Math.max(1, (x(t0 + size) - x(t0)) * 0.7);
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
         }),
         series.filter((s) => !candles || s !== series[0]).map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
+        drawing && drawing().lines.map(([a, v, b, w]) => h("line", { class: "plot-line", x1: x(a), y1: y(v), x2: x(b), y2: y(w) })),
+        drawing && zoneNames(drawing().zones.filter((z) => z.low < hi && z.high > lo), y).map(([z, at]) => h("text", { class: "zone-name", x: L + 6, y: at }, z.text)),
         series.filter((s) => s.dots).flatMap((s) => s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 2.2, fill: s.color }))),
         strip && strip().filter((b) => b.to >= t0 && b.from <= t1).map((b) => h("rect", { x: x(b.from), y: H - B - 10, width: Math.max(0.5, x(b.to) - x(b.from) + 0.4), height: 10, fill: b.v > 0 ? "var(--pos)" : b.v < 0 ? "var(--neg)" : "var(--axis)" })),
         marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
@@ -332,6 +336,12 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
   gestures(box, svg, c);
   new ResizeObserver(again).observe(box);
   return box;
+}
+/* Where the name of each level goes. The levels nearest to the price come first, and a name that would touch another is left out. */
+function zoneNames(zones, y) {
+  const out = [];
+  for (const z of [...zones].sort((a, b) => a.near - b.near)) { const at = z.way > 0 ? y(z.low) + 13 : y(z.high) - 5; if (out.every(([, b]) => Math.abs(at - b) > 13)) out.push([z, at]); }
+  return out;
 }
 /* Neighbouring pieces of a band with the same color become one shape. color: (point) => css color. */
 function bandShapes(b, x, y, t0, t1) {
