@@ -84,7 +84,7 @@ Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mu
 - **Timeframe:** nasa itaas. Sumusunod dito ang buong page.
 - **Malaking sagot:** kung tumataas, bumababa o hindi gumagalaw ang altcoins ngayon, at kung alin ang mas malakas, Bitcoin o altcoins. Live ito at hindi hula.
 - **Green na nagbi-blink:** ang row ng cheat sheet na nangyayari at tumatama ngayon. **Dilaw:** nangyayari, pero hindi tumatama ang altcoins. **CLOSEST NOW:** pinakamalapit na row, pero halos hindi gumagalaw ang BTC.D.
-- **BTC.D chart:** galing mismo sa TradingView. Hindi nababasa ng app ang numero nito, kaya Binance at CoinGecko ang gamit sa kuwenta.
+- **BTC.D chart:** galing mismo sa TradingView. Pindutin ang "Show BTC.D chart from TradingView" para lumabas. Hindi nababasa ng app ang numero nito, kaya Binance at CoinGecko ang gamit sa kuwenta.
 - **Past test results:** resulta sa lumang data. Maliit ang mga lamang, kaya puwedeng nagkataon lang.
 - **BTC dominance agrees o disagrees:** nasa tabi ng LONG o SHORT ng altcoin, batay sa 4h.
 - **Crowded coins:** mga coin na siksikan ang long o short sa Binance futures, batay sa funding rate at open interest. Babala ito, hindi signal.

@@ -177,6 +177,7 @@ function nowText(r) {
 /* TradingView's own chart. The app can show it but is not allowed to read its numbers. */
 const TV = { "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "45m": "45", "1h": "60", "2h": "120", "3h": "180", "4h": "240", "1d": "D", "1w": "W", "1M": "M" };
 function tradingView() {
+  if (dom.el.tv.hidden) return; // Loaded only when it is opened.
   const dark = document.documentElement.dataset.theme === "dark", set = { symbol: "CRYPTOCAP:BTC.D", interval: TV[dom.frame], theme: dark ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_top_toolbar: true, hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
   dom.el.tv.replaceChildren(h("iframe", { title: `BTC.D on TradingView, ${frameName(dom.frame)}`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" }));
 }
@@ -232,7 +233,7 @@ async function paintDominance() {
   if (run !== dom.run || !dom.root.isConnected) return;
   e.problem.replaceChildren();
   paintLive(r); paintTable(r);
-  if (dom.tv !== frame || !e.tv.firstChild) { dom.tv = frame; tradingView(); } // After our own chart, because it is heavy.
+  if (!e.tv.hidden && (dom.tv !== frame || !e.tv.firstChild)) { dom.tv = frame; tradingView(); } // After our own chart, because it is heavy.
   e.tested.replaceChildren(...tested(frame));
   /* The other main timeframes come after the chart is on screen. This also makes switching quick. */
   for (const f of [frame, ...SCAN]) {
@@ -246,12 +247,18 @@ async function paintDominance() {
 }
 async function paintCrowd() { const kids = await crowdPanel(); if (dom.root.isConnected) dom.el.crowd.replaceChildren(...kids); }
 function dominance() {
-  const e = dom.el = { tv: h("div", { class: "tv" }), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
+  const e = dom.el = { tv: h("div", { class: "tv", id: "tv", hidden: true }), tvButton: h("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "tv", onclick: () => {
+    const open = e.tv.hidden;
+    e.tv.hidden = !open;
+    e.tvButton.setAttribute("aria-expanded", String(open));
+    e.tvButton.textContent = open ? "Hide TradingView chart" : "Show BTC.D chart from TradingView";
+    if (open) tradingView(); else e.tv.replaceChildren();
+  } }, "Show BTC.D chart from TradingView"), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), verdict: h("section", { class: "panel" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
   dom.drawn = dom.shown = ""; dom.box = null;
   const pickers = button(Object.keys(FRAMES).filter((f) => f !== "day").map((f) => [f, frameName(f)]), dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }, "Timeframe");
   pickers.classList.add("frames");
   dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
-    h("h2", {}, "BTC.D on TradingView"), e.tv, e.charts, e.days,
+    e.charts, e.tvButton, e.tv, e.days,
     h("details", {}, h("summary", {}, "Past test results"), e.tested),
     h("p", { class: "small muted" }, "The BTC.D chart comes straight from TradingView. TradingView does not let apps read its numbers, so the words, the cheat sheet and the comparison chart use live Binance prices with coin sizes from CoinGecko. The direction is nearly always the same, but the BTC.D percentage differs because each site counts different coins."), e.crowd);
   setTimeout(() => paintDominance().finally(paintCrowd));
