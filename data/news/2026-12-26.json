@@ -102,6 +102,26 @@
   "story": "a9841ec2a107"
  },
  {
+  "id": "3e07198a44a3",
+  "title": "Harry Potter fans and critics give their verdicts on new TV show",
+  "summary": "After years of waiting, the first two episodes of the new Harry Potter TV show are finally here.",
+  "link": "https://www.bbc.co.uk/news/articles/c6dj1vp210eeo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798220562,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "3e07198a44a3"
+ },
+ {
   "id": "288244fec060",
   "title": "Air attack kills two at Yemen fuel port",
   "summary": "Saudi-led coalition says it destroyed a Houthi drone bound for Riyadh as thousands of families flee fighting in Taiz.",
@@ -980,6 +1000,26 @@
   "story": "6bbc4476fe17"
  },
  {
+  "id": "5d17df30237d",
+  "title": "Japan's defence minister admits communication failures in soldier's death",
+  "summary": "The case of a young soldier allegedly beaten to death during a training session has shocked Japan.",
+  "link": "https://www.bbc.co.uk/news/articles/cwy88y54lv9jo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798261800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "5d17df30237d"
+ },
+ {
   "id": "550d8ff206df",
   "title": "US warship spotted near Cuba as military tensions escalate",
   "summary": "US Navy warship Hershel \"Woody\" Williams was spotted off the Cuban coast as tensions rise amid fears of a US strike.",
@@ -998,5 +1038,45 @@
    "origin": "Al Jazeera"
   },
   "story": "550d8ff206df"
+ },
+ {
+  "id": "f5acfa6b25a4",
+  "title": "At least 14 elderly killed in retirement home fire in southern Brazil",
+  "summary": "A number of other people were rescued from the facility in the southern Santa Catarina state, officials say.",
+  "link": "https://www.bbc.co.uk/news/articles/cmy5530nvexxo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798262619,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "f5acfa6b25a4"
+ },
+ {
+  "id": "22ae4badd170",
+  "title": "North Korea’s leader attends opening of ski resort with daughter in tow",
+  "summary": "Kim Jong Un's daughter, Kim Ju Ae, widely seen as his heir, has been increasingly seen at his side.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/north-koreas-leader-attends-opening-of-ski-resort-with-daughter-in-tow?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798263124,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "22ae4badd170"
  }
 ]
