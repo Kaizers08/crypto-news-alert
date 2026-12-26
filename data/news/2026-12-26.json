@@ -1642,5 +1642,25 @@
    "origin": "Al Jazeera"
   },
   "story": "e63b2e98d9b6"
+ },
+ {
+  "id": "37e9382e89c3",
+  "title": "These two professors say the unlikely solutions to America’s affordability crisis may come from the world’s poorest countries",
+  "summary": "Vijay Govindarajan and Amos Winter, authors of ‘Global by Design,’ explain why products built for poor countries can disrupt rich ones",
+  "link": "https://www.marketwatch.com/story/these-two-professors-say-the-unlikely-solutions-to-americas-affordability-crisis-may-come-from-the-worlds-poorest-countries-effb44cb?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798288500,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "37e9382e89c3"
  }
 ]
