@@ -18,6 +18,7 @@ from tracker.dominance import refresh
 from tracker.util import ROOT, day, load, save
 
 FRAMES = {"15m": (900, 8000), "1h": (3600, 8000), "4h": (14400, 8000), "1d": (86400, 2000)}
+FOLD = {"30m": ("15m", 2), "45m": ("15m", 3), "2h": ("1h", 2), "3h": ("1h", 3)}  # Made from smaller candles. 1m, 3m, 5m, 1W and 1M are not tested.
 SETUPS = ["bounce", "momentum", "pullback", "reversal", "divergence", "sweep"]
 START, FEE, PASS = 200, 0.002, 3.0  # Many setups are tested at once, so a result needs to be clearer than usual.
 
@@ -114,6 +115,14 @@ def kept(frame, end):
     return ROOT / ".cache" / f"coins-{day(end)}-{frame}.json"
 
 
+def fold(rows, step, many):
+    """Joins candles into larger ones. Larger candles with a missing part are left out."""
+    out = {}
+    for t, b in rows:
+        out.setdefault(t // (step * many) * step * many, []).append(b)
+    return [(t, (max(b[0] for b in g), min(b[1] for b in g), g[-1][2])) for t, g in out.items() if len(g) == many]
+
+
 def judge(blocks):
     """blocks: {block: [cases, sum of leads]}. Average lead, and how many standard errors it is from zero."""
     n = sum(b[0] for b in blocks.values())
@@ -141,8 +150,12 @@ def result(mine, step):
 
 def one(job):
     frame, end = job
-    step, count = FRAMES[frame]
-    data = load(kept(frame, end), None)
+    source, many = FOLD.get(frame, (frame, 1))
+    step, count = FRAMES[source]
+    data = load(kept(source, end), None)
+    if many > 1:
+        data = {s: fold(rows, step, many) for s, rows in data.items()}
+        step *= many
     after, found = {}, []
     for s, rows in data.items():
         rows = rows[-count:]
@@ -237,7 +250,7 @@ def main():
             with ThreadPoolExecutor(16) as pool:
                 save(kept(f, end), dict(zip(names, pool.map(lambda s: candles(s, f, FRAMES[f][1], end), names))), compact=True)
     with ProcessPoolExecutor(6) as pool:
-        ranges, same, frames = pool.submit(spread, end), pool.submit(aligned, end), pool.map(one, [(f, end) for f in FRAMES])
+        ranges, same, frames = pool.submit(spread, end), pool.submit(aligned, end), pool.map(one, [(f, end) for f in ("15m", "30m", "45m", "1h", "2h", "3h", "4h", "1d")])
         out = {"made": day(time.time()), "look": LOOK, "fee": FEE, "coins": len(load(kept("1d", end), {})), "frames": dict(frames), "aligned": same.result(), "range": ranges.result(), "index": index(end)}
     save(ROOT / "setups_stats.json", out)
     for f, r in out["frames"].items():

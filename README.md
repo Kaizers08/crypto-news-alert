@@ -89,7 +89,7 @@ Pindutin ang **Category rotation** (**Categories** sa phone) para maging isang l
 
 Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at datos ang gamit (`site/tools.js`), at sumusunod sa live na presyo sa Binance. Hindi nito binabago ang LONG, SHORT, WAIT o ang alerts.
 
-- **Setups:** EMA 36 bounce, Momentum, Pullback, Reversal, RSI divergence at Sweep, para sa long at short, sa 15m, 1h, 4h at 1D. **Confirmed:** sarado na ang candle. **Forming:** bukas pa, kaya puwedeng mawala. **Weakening:** nasa huling saradong candle pero wala na ngayon.
+- **Setups:** EMA 36 bounce, Momentum, Pullback, Reversal, RSI divergence at Sweep, para sa long at short, mula 1m hanggang 1W (hanggang 1M ang chart). Nasubukan sa lumang data ang 15m hanggang 1D. **Confirmed:** sarado na ang candle. **Forming:** bukas pa, kaya puwedeng mawala. **Weakening:** nasa huling saradong candle pero wala na ngayon.
 - **EMA 36:** kung nasa ibabaw o ilalim ng EMA 36 ang coin sa 1h, 4h at 1D. Nasa tabi rin ito ng LONG o SHORT ng crypto.
 - **Pulse:** ilang coin ang nasa uptrend, sideways o downtrend, ilan ang tumataas ngayon, at ang pinakamalakas at pinakamahina.
 - **Volatility:** gaano kalaki ang inaasahang galaw. Galing sa options ng Deribit ang sa BTC, ETH, SOL, XRP, HYPE, AVAX at TRX. Galing sa huling 7 araw ng candles ang sa bawat coin. Laki ng galaw lang ito, hindi direksyon.
