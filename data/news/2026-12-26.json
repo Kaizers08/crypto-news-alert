@@ -938,5 +938,45 @@
    "origin": "Al Jazeera"
   },
   "story": "053cc4dd09be"
+ },
+ {
+  "id": "ad36922fe7e4",
+  "title": "Eisenkot to restore regular briefings for opposition head Netanyahu",
+  "summary": "The Israeli PM says he will revive a practice that lapsed under Netanyahu, who calls for more anti-government protests.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/eisenkot-to-restore-regular-briefings-for-opposition-head-netanyahu?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798260831,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ad36922fe7e4"
+ },
+ {
+  "id": "6bbc4476fe17",
+  "title": "Al Jazeera Exclusive: Palestinian woman speaks out over Israeli army abuse",
+  "summary": "Siham Tantash recounts how Israeli soldiers assaulted her during a raid on her home before posing for a selfie.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-exclusive-palestinian-woman-speaks-out-over-israeli-army-abuse?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798261304,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6bbc4476fe17"
  }
 ]
