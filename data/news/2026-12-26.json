@@ -1805,5 +1805,52 @@
    "origin": "BBC"
   },
   "story": "87f1e34c1572"
+ },
+ {
+  "id": "6e87b6a1c858",
+  "title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile",
+  "summary": "Finland's defence minister said it took the \"suspected territorial violation\" seriously and an investigation has been launched.",
+  "link": "https://www.bbc.co.uk/news/articles/cmq55l7xl5qpo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798293026,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "0fc2241268da"
+ },
+ {
+  "id": "6eaf51ce8670",
+  "title": "I don’t want to exchange holiday gifts with my friends anymore. How can I get out of it?",
+  "summary": "‘One friend is a terrible gift giver, choosing cheap items from Amazon that I would feel bad giving anyone’",
+  "link": "https://www.marketwatch.com/story/i-dont-want-to-exchange-holiday-gifts-with-my-friends-anymore-how-can-i-get-out-of-it-cf36030a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798293840,
+  "tags": {
+   "assets": [
+    "AMZN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "6eaf51ce8670"
  }
 ]

@@ -204,15 +204,16 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.28,
+  "score": 0.34,
   "group": "war|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
-   "Al Jazeera"
+   "Al Jazeera",
+   "BBC"
   ],
   "created": 1798212769,
   "news_time": 1798211400,
@@ -237,15 +238,16 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.28,
+  "score": 0.34,
   "group": "war|stock|DOWN",
   "notes": [
    "Goes against the 7-day trend"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
-   "Al Jazeera"
+   "Al Jazeera",
+   "BBC"
   ],
   "created": 1798212769,
   "news_time": 1798211400,
@@ -270,13 +272,14 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.35,
+  "score": 0.41,
   "group": "war|commodity|UP",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
-   "Al Jazeera"
+   "Al Jazeera",
+   "BBC"
   ],
   "created": 1798212769,
   "news_time": 1798211400,
@@ -301,15 +304,16 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.28,
+  "score": 0.34,
   "group": "war|commodity|UP",
   "notes": [
    "Goes against the 7-day trend"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
-   "Al Jazeera"
+   "Al Jazeera",
+   "BBC"
   ],
   "created": 1798212769,
   "news_time": 1798211400,
