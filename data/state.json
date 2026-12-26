@@ -276,6 +276,26 @@
    ],
    "engine": "local",
    "time": 1798290123
+  },
+  "ec88e0eda74a": {
+   "what_happened": "A Decrypt article claims Ripple won a federal bank charter and a Moody's rating.",
+   "already_known": "The headline states this happened in 'The Year in XRP 2026'. This implies the event is past or future fiction.",
+   "next_effects": "XRP prices are down 1.2% in the last 24 hours. No other assets are directly affected.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "If Ripple actually received a charter today, the news would be verified and prices might rise.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "XRP",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "ec88e0eda74a"
+   ],
+   "engine": "local",
+   "time": 1798305680
   }
  },
  "alerts": [
@@ -1170,8 +1190,8 @@
    "l2": 1798303317,
    "smart": 1798304075,
    "gaming": 1798304888,
-   "nft": 1798258934,
-   "meta": 1798258934,
+   "nft": 1798305716,
+   "meta": 1798305716,
    "privacy": 1798259285,
    "usa": 1798259285,
    "defi": 1798259883,
@@ -5510,7 +5530,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6588,7 +6608,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "0G",
@@ -7700,7 +7720,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8785,7 +8805,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "0G",
@@ -12915,7 +12935,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "0G",
@@ -17431,7 +17451,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798304888,
+   "at": 1798305716,
    "source": "own",
    "known": [
     "0G",

@@ -60,5 +60,87 @@
    "origin": "BBC"
   },
   "story": "8abaefa631e5"
+ },
+ {
+  "id": "86f6c45f718d",
+  "title": "Iran says oil tanker ablaze after sea mine collision in Hormuz",
+  "summary": "An oil tanker caught fire after hitting a naval mine in the Strait of Hormuz, Iran’s navy said.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/iran-says-oil-tanker-ablaze-after-sea-mine-collision-in-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798304129,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "86f6c45f718d"
+ },
+ {
+  "id": "ec88e0eda74a",
+  "title": "The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1",
+  "summary": "Ripple won a federal bank charter, a Moody's rating and Robinhood's business. XRP holders got a 79% drawdown.",
+  "link": "https://decrypt.co/385553/year-xrp-2026-ripple-becomes-bank-xrp-breaks-below",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798304463,
+  "tags": {
+   "assets": [
+    "XRP"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "ec88e0eda74a"
+ },
+ {
+  "id": "3829a5c9e8a5",
+  "title": "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+  "summary": "Moment landslide crashes down an Indonesian hillside on Christmas Day",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/moment-landslide-crashes-down-an-indonesian-hillside-on-christmas-day?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798304704,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3829a5c9e8a5"
+ },
+ {
+  "id": "d811235b4ada",
+  "title": "3 reasons this is a great time to buy stocks — and 3 stocks that insiders love",
+  "summary": "Corporate insiders are unusually bullish, and that’s a good sign for everyday investors.",
+  "link": "https://www.marketwatch.com/story/3-reasons-why-this-is-a-great-time-to-buy-stocks-and-3-stocks-that-insiders-love-e597b053?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798305000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "d811235b4ada"
  }
 ]
