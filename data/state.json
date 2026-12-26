@@ -278,7 +278,20 @@
    "time": 1798290123
   }
  },
- "alerts": [],
+ "alerts": [
+  {
+   "symbol": "HOME",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798293679
+  }
+ ],
  "gemini": {
   "day": "2026-12-26",
   "count": 0
@@ -5421,7 +5434,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6499,7 +6512,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "0G",
@@ -7611,7 +7624,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8696,7 +8709,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "0G",
@@ -12826,7 +12839,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "0G",
@@ -17342,7 +17355,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798292404,
+   "at": 1798293679,
    "source": "own",
    "known": [
     "0G",

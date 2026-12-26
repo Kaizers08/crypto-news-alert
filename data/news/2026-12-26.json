@@ -668,6 +668,26 @@
   "story": "90a9125620ae"
  },
  {
+  "id": "2c32372ccf23",
+  "title": "Love Is Blind South Africa fuels debate over paying bride prices",
+  "summary": "While some say it is part of tradition, others argue that paying lobola can leave women feeling owned.",
+  "link": "https://www.bbc.co.uk/news/articles/c6grrygj2ndwo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798243340,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "2c32372ccf23"
+ },
+ {
   "id": "4e55ac9edb42",
   "title": "King Charles warns of technology’s potential for harm in Christmas message",
   "summary": "Britain’s King Charles III used his annual Christmas address to reflect on the potential harm that can be caused by tech",
@@ -1745,5 +1765,45 @@
    "origin": "Al Jazeera"
   },
   "story": "9baebd19ba84"
+ },
+ {
+  "id": "6243f7ecab22",
+  "title": "South African fitness influencer Sbahle Mpisane found stabbed to death",
+  "summary": "South African fitness influencer Sbahle Mpisane, known as ‘FitnessBunnie’ on social media, was found stabbed to death.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/south-african-fitness-influencer-sbahle-mpisane-found-stabbed-to-death?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798292542,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a9841ec2a107"
+ },
+ {
+  "id": "87f1e34c1572",
+  "title": "Boxing Day sales off to steady start, early data suggests",
+  "summary": "Figures from MRI Software show footfall across all UK retail destinations was 0.2% below last year's level.",
+  "link": "https://www.bbc.co.uk/news/articles/cvy00939y8ydo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798292748,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "87f1e34c1572"
  }
 ]

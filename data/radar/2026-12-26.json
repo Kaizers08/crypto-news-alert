@@ -125,5 +125,31 @@
   "due": 1798376572,
   "entry": 0.5702,
   "result": null
+ },
+ {
+  "id": "1798293679-HOME",
+  "symbol": "HOME",
+  "class": "crypto",
+  "pair": "HOMEUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798293679,
+  "due": 1798380079,
+  "entry": 0.00771,
+  "result": null
+ },
+ {
+  "id": "1798293679-HOME-trade",
+  "symbol": "HOME",
+  "class": "crypto",
+  "pair": "HOMEUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798293679,
+  "due": 1798380079,
+  "entry": 0.00771,
+  "result": null
  }
 ]

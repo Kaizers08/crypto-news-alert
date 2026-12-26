@@ -24,7 +24,13 @@
   "news_time": 1798188247,
   "due": 1798292251,
   "entry": 49630.2,
-  "result": null
+  "result": {
+   "time": 1798293600,
+   "price": 49456.97,
+   "move": -0.00349,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "cc724598aee9-NVDA",
@@ -113,7 +119,13 @@
   "news_time": 1798205501,
   "due": 1798292324,
   "entry": 49603.48,
-  "result": null
+  "result": {
+   "time": 1798293600,
+   "price": 49456.97,
+   "move": -0.00295,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "700616ca4445-ETH",
@@ -142,7 +154,13 @@
   "news_time": 1798205501,
   "due": 1798292324,
   "entry": 1586.36,
-  "result": null
+  "result": {
+   "time": 1798293600,
+   "price": 1578.64,
+   "move": -0.00487,
+   "vs_market": 0.00141,
+   "hit": true
+  }
  },
  {
   "id": "700616ca4445-SP500",
