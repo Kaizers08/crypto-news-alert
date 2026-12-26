@@ -49,7 +49,7 @@ async function ask(g, url, units, rush = false) {
     await room(g, units, rush);
     if (paused(g)) throw new Error("Waiting for the exchange");
     let r = null;
-    try { r = await fetch(url, { cache: "no-cache" }); } catch { /* A refusal from Binance cannot be read by a page, so it looks like a lost connection. */ }
+    try { r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout?.(15000) }); } catch { /* A refusal from Binance cannot be read by a page, so it looks like a lost connection. */ }
     if (!r || r.status === 429 || r.status === 418 || r.status === 403 || r.status >= 500) {
       if (navigator.onLine && ++g.fails >= (g.ok ? 3 : 2)) pause(g);
       throw new Error("The exchange did not answer");
