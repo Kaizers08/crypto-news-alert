@@ -261,3 +261,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
   body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) :is(header, nav) { transform: translateY(0); transition-delay: .06s; } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) nav { transform: translate(-50%, 0); } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) header { box-shadow: 0 10px 28px rgb(0 0 0 / .28); }
 }
 @media (min-width: 900px) and (max-width: 1019px) and (hover: hover) and (pointer: fine) { nav { left: auto; right: 76px; margin-right: 0; transform: translateY(calc(-100% - 28px)); } body:has(:is(header, nav):hover, :is(header, nav) :focus-visible) nav { transform: translateY(0); } }
+/* How to use a page: real steps, in the order to do them. */
+.howto { margin: 4px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); } .howto > summary { font-weight: 630; } .howto ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px 28px; margin: 6px 0 14px; padding: 0; list-style: none; counter-reset: step; }
+.howto li { counter-increment: step; font-size: 14px; line-height: 1.45; } .howto li strong { font-size: 15px; } .howto li strong::before { content: counter(step) ". "; color: var(--ink-2); } .howto li p { margin: 3px 0 0; color: var(--ink-2); max-width: 60ch; }
+@media (max-width: 899px) { .howto ol { grid-template-columns: minmax(0, 1fr); gap: 12px; } }

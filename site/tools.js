@@ -725,12 +725,38 @@ function paintEma(force) {
     h("span", { class: "coin-side small" }, h("strong", { class: r.all > 0 ? "up" : r.all < 0 ? "down" : "mixed" }, r.all > 0 ? "Above on all" : r.all < 0 ? "Below on all" : `${r.up} of 3 above`), r.near && h("span", { class: "badge" }, "Touching"))), "No coin fits this now.");
 }
 
+/* ---- How to use a page ---- */
+const HOW_TO = {
+  pulse: ["How to use Pulse", [["Choose your timeframe", "Pick the one you trade on. The market pulse, sectors, gainers, losers and sentiment all follow it. Bitcoin trend always shows five timeframes."],
+    ["Check Bitcoin first", "Many coins move with it. When 1h, 4h and 1D show the same trend, the direction is clearer. When they differ, be more careful."],
+    ["Read the market pulse", "▲ Most coins in an uptrend fits longs better. ▼ Most coins in a downtrend fits shorts better. With ◆ No clear side, you can also wait."],
+    ["See what is changing", "The small number under each trend is how many coins it gained or lost in 14 candles. Uptrend growing while Downtrend shrinks means the market is getting stronger."],
+    ["Look for a coin", "Start with the top sectors and gainers for longs, or the losers for shorts. Then find an entry in Setups. A coin that already moved a lot can turn fast."]],
+    "Pulse shows how the whole market is doing. We have not tested it as a reason to enter a trade."],
+  volatility: ["How to use Volatility", [["Start with BTC and ETH", "The two prices at the top are where each will probably stay for the next 24 hours. This is a range. It does not say up or down."],
+    ["Compare with the past year", "High means traders expect harder swings than usual, so a smaller position is safer. Low means they expect a quieter time."],
+    ["Find your coin", "Type its name in Find a coin, in the list below. The ± number is its normal swing in 24 hours, and the two prices are the ends of that swing."],
+    ["Check your stop loss and target", "A coin at 100 with ±5% usually stays between about 95 and 105. A stop loss at 98 can be hit by normal movement alone, and a target at 120 is unlikely within 24 hours."],
+    ["Set your position size", "Wild coins need a wider stop loss and a smaller position. If your stop loss is twice as far, use half the position, so you risk the same amount."]],
+    "Volatility helps with the size of a trade, not its direction. The price can still leave its range."],
+};
+/* Open at first. Once closed, it stays closed on this device. */
+function howTo(id) {
+  const [title, steps, note] = HOW_TO[id], key = `howto-${id}`;
+  let closed = false;
+  try { closed = localStorage.getItem(key) === "closed"; } catch { /* It just opens again next time. */ }
+  return h("details", { class: "howto", open: !closed, ontoggle: (e) => { try { localStorage.setItem(key, e.currentTarget.open ? "open" : "closed"); } catch { /* Lasts until the page is left. */ } } }, h("summary", {}, title),
+    h("ol", {}, steps.map(([a, b]) => h("li", {}, h("strong", {}, a), h("p", {}, b)))), h("p", { class: "small muted" }, note));
+}
+
 /* ---- Market pulse ---- */
 const BTC_FRAMES = ["5m", "15m", "1h", "4h", "1d"], SHORT_TRENDS = ["Uptrend", "Resting", "Weakening", "Turning up", "Downtrend"];
 function pulseView() {
   const e = kit.el;
   Object.assign(e, { btc: h("div", { class: "cards five" }), sectors: h("div", { class: "cards three" }), sectorNote: h("p", { class: "small muted" }), top: h("div", {}, h("p", { class: "empty" }, "Loading…")), lines: h("div", {}), feel: h("div", {}), movers: h("div", {}), box: null, boxFrame: "" });
-  return [h("div", { class: "picks" }, frameButtons()), h("div", { class: "dash-top" }, h("section", { class: "panel" }, h("h2", {}, "Bitcoin trend"), e.btc, h("p", { class: "small muted" }, "The change is that of the candle that is open now.")), h("section", { class: "panel" }, h("h2", {}, "Top sectors"), e.sectors, e.sectorNote)), e.top, e.lines, h("div", { class: "dash-low" }, e.movers, e.feel)];
+  return [howTo("pulse"), h("div", { class: "picks" }, frameButtons()), h("div", { class: "dash-top" }, h("section", { class: "panel" }, h("h2", {}, "Bitcoin trend"), e.btc, h("p", { class: "small muted" }, "The change is that of the candle that is open now.")), h("section", { class: "panel" }, h("h2", {}, "Top sectors"), e.sectors, e.sectorNote)), e.top, e.lines, h("div", { class: "dash-low" }, e.movers, e.feel),
+    h("details", {}, h("summary", {}, "What the words in Pulse mean"), h("dl", {}, [["Uptrend", "The EMA 13 is above the EMA 36, and the EMA 36 is above the MA 200."], ["Uptrend, resting", "The EMA 13 dipped below the EMA 36, but both are still above the MA 200."], ["Sideways, weakening", "The EMA 13 fell below the MA 200 while the EMA 36 is still above it."], ["Sideways, turning up", "The EMA 13 rose above the EMA 36, but the EMA 36 is still below the MA 200."], ["Downtrend", "The EMA 13 is below the EMA 36, and the EMA 36 is below the MA 200."],
+      ["Top sectors", `The change of the middle coin of each group over the last ${LOOK} candles, so one wild coin cannot carry its whole group.`], ["Sentiment", "How many coins are up in the candle that is open now. It changes until the candle closes."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 /* Bitcoin on five timeframes, whatever timeframe is chosen for the rest. */
 function paintBtc() {
@@ -829,8 +855,8 @@ async function readOptions() {
 function volatilityView() {
   const e = kit.el;
   Object.assign(e, { top: h("div", {}, h("p", { class: "empty" }, "Loading what option traders expect…")), terms: h("div", {}), swings: h("p", { class: "muted" }), list: h("ul", { class: "list coins" }), drawn: 0 });
-  return [e.top, e.terms, h("h2", {}, "Which coins are calm or wild now"), e.swings, h("div", { class: "picks" }, dropdown([["wild", "Wildest"], ["calm", "Calmest"], ["big", "Biggest swing"]], kit.vol, (k) => { kit.vol = k; paintKit(true); }, "Order"), finder()), e.list,
-    h("details", {}, h("summary", {}, "How to use volatility"), h("dl", {}, [["What it is", "How hard a price swings. It does not say up or down."], ["Expected volatility", "What option traders on Deribit are paying for, so it looks ahead. 60% a year is about 3% a day."], ["Normal swing", "From a coin's own last 7 days. The price usually stays inside it for the next 24 hours, but not always."],
+  return [howTo("volatility"), e.top, e.terms, h("h2", {}, "Which coins are calm or wild now"), e.swings, h("div", { class: "picks" }, dropdown([["wild", "Wildest"], ["calm", "Calmest"], ["big", "Biggest swing"]], kit.vol, (k) => { kit.vol = k; paintKit(true); }, "Order"), finder()), e.list,
+    h("details", {}, h("summary", {}, "What the words in Volatility mean"), h("dl", {}, [["What it is", "How hard a price swings. It does not say up or down."], ["Expected volatility", "What option traders on Deribit are paying for, so it looks ahead. 60% a year is about 3% a day."], ["Normal swing", "From a coin's own last 7 days. The price usually stays inside it for the next 24 hours, but not always."],
       ["Wild", "Swings are at least 1.3 times this coin's usual size. Use a wider stop loss and a smaller position."], ["Calm", "Swings are at most 0.7 times the usual size. A calm coin usually stays calm the next day."], ["Fear of a drop", "How much more expected volatility is priced into bets on a fall than bets on a rise. Above zero means traders pay more to protect against a fall."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 function paintVolatility(force) {

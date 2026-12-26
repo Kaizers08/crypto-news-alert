@@ -96,6 +96,7 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 - **Automatic na guhit:** sa chart ng coin, pindutin ang **Trendlines** o **Support and resistance** at ang app na ang guguhit at magbabasa (`site/patterns.js`). Libre ito at sariling code. Naka-off sa simula at tinatandaan ang pinili. Kapag walang pattern, ang pinakamalinaw na linya ang iguguhit, o sasabihing walang malinaw.
 - **EMA 36:** kung nasa ibabaw o ilalim ng EMA 36 ang coin sa 1h, 4h at 1D. Nasa tabi rin ito ng LONG o SHORT ng crypto.
 - **Pulse:** dashboard ng buong market: trend ng Bitcoin sa limang timeframe, pinakamalakas na sector (gitnang coin ng bawat isa), ilang coin ang nasa bawat trend sa huling 30 candles, top gainers at losers, at sentiment.
+- **How to use:** may limang hakbang sa itaas ng Pulse at ng Volatility. Bukas ito sa simula, at mananatiling sarado kapag isinara mo.
 - **Volatility:** gaano kalaki ang inaasahang galaw. Galing sa options ng Deribit ang sa BTC, ETH, SOL, XRP, HYPE, AVAX at TRX. Galing sa huling 7 araw ng candles ang sa bawat coin. Laki ng galaw lang ito, hindi direksyon.
 - **Pindutin ang coin** para sa chart (Candles o Line), paliwanag, EMA 36 at normal na galaw.
 
