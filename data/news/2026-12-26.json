@@ -1078,5 +1078,25 @@
    "origin": "Al Jazeera"
   },
   "story": "22ae4badd170"
+ },
+ {
+  "id": "92ec11514b0c",
+  "title": "Clarence Munyai, South Africa’s men’s 200m record holder, dies at 28",
+  "summary": "Munyai had set the South African 200m record of 19.69 seconds in Pretoria in March 2018, a mark that remains unbeaten.",
+  "link": "https://www.aljazeera.com/sports/2026/12/26/clarence-munyai-south-africa-athletics-men-200m-record-holder-dead?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798264072,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "92ec11514b0c"
  }
 ]
