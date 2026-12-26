@@ -5,22 +5,24 @@ const live = { coins: new Map(), full: false, socket: null, want: "", at: 0, tri
 
 /* Requests to an exchange go through a guard. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
    So we stay well under the limit of each exchange, and after a refusal we stop and then try with one request. */
-function newGate(key, budget, span, name = "Binance") {
-  const g = { key, budget, span, name, ok: false, probe: null, fails: 0, until: 0, wait: 60, spent: [] };
+function newGate(key, budget, span, ping, name = "Binance") {
+  const g = { key, budget, span, ping, name, ok: false, probe: null, check: null, lost: false, losses: 0, until: 0, wait: 60, spent: [] };
   try { g.until = Math.min(+localStorage.getItem(key) || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
   if (g.until > Date.now()) setTimeout(resume, g.until - Date.now() + 300);
   return g;
 }
-const gate = newGate("binancePause", 3000, 60000);
+const gate = newGate("binancePause", 3000, 60000, `${REST}/ping`);
 const unitsOf = (url) => (url.includes("windowSize=") ? 200 : url.includes("/ticker/24hr") ? 80 : url.includes("/ticker/price") ? 4 : 2);
 const paused = (g = gate) => Date.now() < g.until;
-const whyNot = (text, g = gate) => (paused(g) ? `${g.name} is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(g.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
-function pause(g) {
-  g.ok = false; g.fails = 0;
+const whyNot = (text, g = gate) => (paused(g) && g.lost ? `The connection to ${g.name} was cut. The app is trying again every few seconds.` : paused(g) ? `${g.name} is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(g.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
+/* A cut connection is tried again after a few seconds. Only a real refusal needs a long pause. */
+function pause(g, lost = false) {
+  g.ok = false;
   if (paused(g)) return;
-  g.until = Date.now() + g.wait * 1000;
-  g.wait = Math.min(300, g.wait * 2);
-  try { localStorage.setItem(g.key, g.until); } catch { /* Only this page waits. */ }
+  g.lost = lost; g.losses = lost ? g.losses + 1 : 0;
+  g.until = Date.now() + (lost ? Math.min(15, 3 * g.losses) : g.wait) * 1000;
+  if (!lost) { g.wait = Math.min(300, g.wait * 2); try { localStorage.setItem(g.key, g.until); } catch { /* Only this page waits. */ } }
+  if (g === limits.futures && feed.src === "binance" && feed.srcKind === "perp" && (!lost || g.losses > 1)) feed.at = 1; // The next look opens Binance spot instead.
   setTimeout(resume, g.until - Date.now() + 300);
 }
 /* The open page loads again as soon as the pause is over. */
@@ -39,6 +41,18 @@ async function room(g, units, rush) {
     await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }
+/* A page cannot read a refusal from Binance: it looks the same as a cut connection. So one small request finds out which it is.
+   "fine": it was one lost request. "refused": the exchange answers, but turns us away. "lost": nothing gets through. */
+async function whatHappened(g) {
+  const small = (more) => fetch(g.ping, { cache: "no-store", signal: AbortSignal.timeout?.(4000), ...more });
+  let turned = 0;
+  for (let i = 0; i < 4; i++) {
+    if (i) await new Promise((done) => setTimeout(done, 400 * i));
+    try { const r = await small(); if (r.ok) return "fine"; if (r.status < 500) return "refused"; } catch { /* Next: does anything answer at all? */ }
+    try { await small({ mode: "no-cors" }); if (++turned === 2) return "refused"; } catch { turned = 0; }
+  }
+  return "lost";
+}
 /* rush: does not wait in line, for prices and for the coin that is open. */
 async function ask(g, url, units, rush = false) {
   while (!g.ok && g.probe) await g.probe;
@@ -46,16 +60,21 @@ async function ask(g, url, units, rush = false) {
   let done = null;
   if (!g.ok) g.probe = new Promise((r) => { done = r; });
   try {
-    await room(g, units, rush);
-    if (paused(g)) throw new Error("Waiting for the exchange");
-    let r = null;
-    try { r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout?.(15000) }); } catch { /* A refusal from Binance cannot be read by a page, so it looks like a lost connection. */ }
-    if (!r || r.status === 429 || r.status === 418 || r.status === 403 || r.status >= 500) {
-      if (navigator.onLine && ++g.fails >= (g.ok ? 3 : 2)) pause(g);
+    for (let tries = 0; ; tries++) {
+      await room(g, units, rush);
+      if (paused(g)) throw new Error("Waiting for the exchange");
+      let r = null, why = "offline";
+      try { r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout?.(15000) }); } catch { /* Looked into below. */ }
+      if (r && r.status < 500 && ![403, 418, 429].includes(r.status)) {
+        if (!paused(g)) { g.ok = true; g.losses = 0; g.wait = 60; }
+        return r;
+      }
+      if (r) why = r.status < 500 ? "refused" : tries < 2 ? "fine" : "lost";
+      else if (navigator.onLine) why = await (g.check ||= whatHappened(g).finally(() => { g.check = null; }));
+      if (why === "fine" && tries < 2) { await new Promise((next) => setTimeout(next, 300)); continue; }
+      if (why === "refused" || why === "lost") pause(g, why === "lost");
       throw new Error("The exchange did not answer");
     }
-    if (!paused(g)) { g.ok = true; g.fails = 0; g.wait = 60; }
-    return r;
   } finally { if (done) { g.probe = null; done(); } }
 }
 
@@ -295,7 +314,7 @@ async function series() {
   }));
   if (run !== sp.run) return;
   sp.loaded = Date.now(); sp.waiting = 0;
-  sp.problem = failed ? whyNot(`Could not load ${failed} coin${failed > 1 ? "s" : ""}. It will try again by itself.`) : /^(Could not load|Binance is not)/.test(sp.problem) ? "" : sp.problem;
+  sp.problem = failed ? whyNot(`Could not load ${failed} coin${failed > 1 ? "s" : ""}. It will try again by itself.`) : /^(Could not load|Binance is not|The connection)/.test(sp.problem) ? "" : sp.problem;
   show();
 }
 

@@ -4,7 +4,7 @@
 const USDT_END = /^(.+?)[-_]?USDT$/;
 /* rush is read at the moment of the call. */
 async function getFrom(g, url, units = 1, rush = feed.rush) { const r = await ask(g, url, units, rush); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-const limits = { futures: newGate("futuresPause", 1100, 60000) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "OKX"), bybit: newGate("bybitPause", 250, 5000, "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "Bitget"), gate: newGate("gatePause", 140, 10000, "Gate") };
+const limits = { futures: newGate("futuresPause", 1100, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 140, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate") };
 const table1 = (o) => (f) => o[f];
 const listRow = (id, s, p, q) => ({ id, s, p: +p, q: +q || 0 });
 /* BTC-USDT-270326 and BTCUSDT_270326 are contracts that end on 26 March 2027. */
