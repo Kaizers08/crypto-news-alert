@@ -142,5 +142,45 @@
    "origin": "MarketWatch"
   },
   "story": "d811235b4ada"
+ },
+ {
+  "id": "1bdee64da37d",
+  "title": "Peruvians fight on Christmas Day to settle disputes",
+  "summary": "Members of Peru’s Chumbivilcas community celebrated Takanakuy on Christmas Day with voluntary fights to settle disputes.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/aje-onl-nf_peruvians-fight-on-christmas-day-to-settle-disputes-261226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798305870,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1bdee64da37d"
+ },
+ {
+  "id": "0a71c49e1fea",
+  "title": "Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way",
+  "summary": "Giving annual cash gifts is a common part of retirement planning, but proceed with caution.",
+  "link": "https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798307760,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "0a71c49e1fea"
  }
 ]
