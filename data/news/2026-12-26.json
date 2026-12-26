@@ -1482,5 +1482,45 @@
    "origin": "BBC"
   },
   "story": "445891c74e60"
+ },
+ {
+  "id": "494a34b34a91",
+  "title": "China says US must ‘stop threatening Cuba’",
+  "summary": "China’s foreign ministry has condemned threats by the United States towards Cuba.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/china-says-us-must-stop-threatening?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798280692,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "494a34b34a91"
+ },
+ {
+  "id": "38bad40a70cf",
+  "title": "Thousands protest in Bangladesh as ousted PM Hasina plans Monday return",
+  "summary": "Police say 15,000 of Hasina's supporters have rallied, with some blocking highways and throwing Molotov cocktails.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/thousands-protest-in-bangladesh-as-ousted-pm-hasina-plans-monday-return?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798280709,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "38bad40a70cf"
  }
 ]
