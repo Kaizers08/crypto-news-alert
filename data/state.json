@@ -20315,6 +20315,7 @@
     "TRIA",
     "TSLAX",
     "USAT",
+    "USDG",
     "USDTB",
     "USDY",
     "VELO",
@@ -20332,7 +20333,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798264548,
+   "at": 1798288253,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20713,7 +20714,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798266513
+   "tried": 1798288253
   }
  },
  "dominance": {
