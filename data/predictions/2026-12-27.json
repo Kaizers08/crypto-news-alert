@@ -1,0 +1,118 @@
+[
+ {
+  "id": "f84106785c95-COIN",
+  "story": "f84106785c95",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798308849,
+  "news_time": 1798308759,
+  "due": 1798395249,
+  "entry": 100.78520202636719,
+  "result": null
+ },
+ {
+  "id": "f84106785c95-BTC",
+  "story": "f84106785c95",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798308849,
+  "news_time": 1798308759,
+  "due": 1798395249,
+  "entry": 49568.13,
+  "result": null
+ },
+ {
+  "id": "f84106785c95-ETH",
+  "story": "f84106785c95",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798308849,
+  "news_time": 1798308759,
+  "due": 1798395249,
+  "entry": 1584.2,
+  "result": null
+ },
+ {
+  "id": "f84106785c95-SP500",
+  "story": "f84106785c95",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798308849,
+  "news_time": 1798308759,
+  "due": 1798395249,
+  "entry": 7430.93017578125,
+  "result": null
+ }
+]

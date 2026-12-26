@@ -296,6 +296,38 @@
    ],
    "engine": "local",
    "time": 1798305680
+  },
+  "f84106785c95": {
+   "what_happened": "Coinbase lost $86 million in a Christmas Day hack.",
+   "already_known": "The loss is confirmed by onchain data showing withdrawal patterns.",
+   "next_effects": "Prices may drop due to fear of contagion.",
+   "case_up": "The market is currently calm with no immediate panic.",
+   "case_down": "Further losses or regulatory action could trigger a crash.",
+   "would_prove_wrong": "If Coinbase proves the hack was a false flag or insurance covers the loss.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "f84106785c95"
+   ],
+   "engine": "local",
+   "time": 1798308798
   }
  },
  "alerts": [
@@ -1202,8 +1234,8 @@
    "dex": 1798307237,
    "perp": 1798308000,
    "lend": 1798308000,
-   "stake": 1798260668,
-   "restake": 1798260668,
+   "stake": 1798308849,
+   "restake": 1798308849,
    "rwa": 1798261072,
    "token": 1798261863,
    "stock": 1798261863,
@@ -5534,7 +5566,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6612,7 +6644,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "0G",
@@ -7724,7 +7756,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8809,7 +8841,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "0G",
@@ -12939,7 +12971,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "0G",
@@ -16622,6 +16654,7 @@
     "DOLO",
     "DOT",
     "DYDX",
+    "DYM",
     "EGLD",
     "EIGEN",
     "ENA",
@@ -17033,7 +17066,6 @@
     "DRIFT",
     "DXY",
     "DXYZ",
-    "DYM",
     "EBAY",
     "ECHO",
     "EDGE",
@@ -17455,7 +17487,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798308000,
+   "at": 1798308849,
    "source": "own",
    "known": [
     "0G",
