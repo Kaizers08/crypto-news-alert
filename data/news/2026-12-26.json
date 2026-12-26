@@ -2012,5 +2012,45 @@
    "origin": "Al Jazeera"
   },
   "story": "ee54fe9d4383"
+ },
+ {
+  "id": "0cae1e366e90",
+  "title": "At least 20 dead as Nigeria suffers second Christmas crush in two days",
+  "summary": "A crowd surged through a gate at an event in Bauchi state, a day after 19 people are killed in a crush in Calabar.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/at-least-20-dead-as-nigeria-suffers-second-christmas-crush-in-two-days?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798299823,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0cae1e366e90"
+ },
+ {
+  "id": "7ca15654344e",
+  "title": "Al Jazeera responds to Pakistan’s closure of its Islamabad bureau",
+  "summary": "Al Jazeera responds to Pakistan’s closure of its Islamabad bureau",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/26/al-jazeera-responds-to-pakistans-closure-of-its-islamabad-bureau?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798299965,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fe9115039019"
  }
 ]
