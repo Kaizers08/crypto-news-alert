@@ -71,6 +71,10 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 - **Bagong coin:** sa Binance spot, lumalabas agad. Sa Perpetual ng lahat ng exchange, tinitingnan ng app bawat 10 minuto habang bukas ang Spaghetti Chart. Ang Spot ng ibang exchange ay ina-update sa bawat takbo ng GitHub.
 - **Category:** AI, Meme, DeFi, ecosystems at iba pa, mula sa CoinGecko.
 
+## Coins
+
+Limang check sa bawat coin, para makita ang mahinang coin kahit malakas ang market: galaw ngayon, trend, mas mahabang trend, buyers at sellers, at kumpara sa BTC. Pindutin ang coin para sa support, resistance, stop loss at laki ng position. Sa past test (`py -m tools.study_coins`), 4h lang ang pumasa at maliit ang lamang (+0.14% bawat 14 candles, bago ang fees).
+
 ## Confluence indicator (BTC.D)
 
 Limang check para sa altcoins: cheat sheet, galaw ng altcoins ngayon, cheat sheet sa mas mahabang timeframe, trend ng altcoins, at trend ng BTC. Bullish o Bearish kapag 4 o higit ang magkakasundo at walang kontra. "Leans" kapag lamang ng 2. Mixed kapag hindi. Hindi pa ito napatunayang nakakahula: malapit sa 50% ang resulta sa past test (`py -m tools.study_dominance`).
