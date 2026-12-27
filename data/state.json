@@ -427,6 +427,21 @@
    ],
    "engine": "local",
    "time": 1798373102
+  },
+  "ab95cf4ac24b": {
+   "what_happened": "Two women died in Riyadh from missile debris linked to Houthi attacks.",
+   "already_known": "This is the first death in Saudi capital from such attacks since October.",
+   "next_effects": "No specific market-moving events are scheduled for the next 24 hours.",
+   "case_up": "No clear pattern shows this specific news moves prices.",
+   "case_down": "Similar war news rarely moves crypto markets.",
+   "would_prove_wrong": "If major oil supply disruptions occur or Saudi stability collapses.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "ab95cf4ac24b"
+   ],
+   "engine": "local",
+   "time": 1798373926
   }
  },
  "alerts": [
@@ -5489,7 +5504,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6567,7 +6582,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "0G",
@@ -7679,7 +7694,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8764,7 +8779,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "0G",
@@ -12894,7 +12909,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "0G",
@@ -17410,7 +17425,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798373140,
+   "at": 1798373956,
    "source": "own",
    "known": [
     "0G",

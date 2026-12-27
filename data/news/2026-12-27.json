@@ -1675,5 +1675,30 @@
    "origin": "Cointelegraph"
   },
   "story": "1ed1a70b3489"
+ },
+ {
+  "id": "ab95cf4ac24b",
+  "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+  "summary": "The deaths are the first in the Saudi capital as a consequence of fighting with the Iran-backed rebel group since October.",
+  "link": "https://www.bbc.co.uk/news/articles/cmrllk3glgp1o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798372872,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "ab95cf4ac24b"
  }
 ]
