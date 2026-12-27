@@ -1411,5 +1411,25 @@
    "origin": "Al Jazeera"
   },
   "story": "6189765bbe6d"
+ },
+ {
+  "id": "e6528249f40e",
+  "title": "Israel kills Hezbollah commander, Lebanon protests suspended: What we know",
+  "summary": "The killing of Bilal Abu Issa comes amid the group's widespread protests against the Lebanese government.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/israel-kills-hezbollah-commander-lebanon-protests-suspended-what-we-know?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798362920,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e6528249f40e"
  }
 ]
