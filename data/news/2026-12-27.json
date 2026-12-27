@@ -960,5 +960,25 @@
    "origin": "Al Jazeera"
   },
   "story": "4dae8da2f7e7"
+ },
+ {
+  "id": "88ca2fabb962",
+  "title": "Could Sudan’s eastern front trigger a wider regional conflict?",
+  "summary": "Border clashes raise fears that Sudan’s war could draw Ethiopia and other regional powers into a wider confrontation.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/could-sudans-eastern-front-trigger-a-wider-regional-conflict?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798338637,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "88ca2fabb962"
  }
 ]

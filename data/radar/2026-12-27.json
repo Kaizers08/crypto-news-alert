@@ -61,5 +61,30 @@
   "due": 1798418506,
   "entry": 185.0,
   "result": null
+ },
+ {
+  "id": "1798339364-BIGTIME",
+  "symbol": "BIGTIME",
+  "class": "crypto",
+  "pair": "BIGTIMEUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798339364,
+  "due": 1798425764,
+  "entry": 0.00611,
+  "result": null
+ },
+ {
+  "id": "1798339364-BIGTIME-big",
+  "symbol": "BIGTIME",
+  "class": "crypto",
+  "pair": "BIGTIMEUSDT",
+  "kind": "big",
+  "p": 0.798,
+  "created": 1798339364,
+  "due": 1798425764,
+  "entry": 0.00611,
+  "result": null
  }
 ]

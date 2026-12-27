@@ -1270,6 +1270,10 @@
    "DYM": {
     "name": "Dymension",
     "rank": 1224
+   },
+   "BIGTIME": {
+    "name": "Big Time",
+    "rank": 728
    }
   },
   "unknown": [],
@@ -1306,8 +1310,8 @@
    "interop": 1798300237,
    "modular": 1798338596,
    "pay": 1798338596,
-   "pow": 1798295966,
-   "social": 1798295966,
+   "pow": 1798339364,
+   "social": 1798339364,
    "fan": 1798296733,
    "eth": 1798320587,
    "sol": 1798296733,
@@ -5153,6 +5157,7 @@
     "BCH",
     "BERA",
     "BICO",
+    "BIGTIME",
     "BIO",
     "BLUR",
     "BNB",
@@ -5343,7 +5348,6 @@
     "AUDM",
     "BASED",
     "BETH",
-    "BIGTIME",
     "CARDS",
     "CC",
     "CORE",
@@ -5624,7 +5628,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6702,7 +6706,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "0G",
@@ -7814,7 +7818,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8416,6 +8420,7 @@
     "BCH",
     "BERA",
     "BICO",
+    "BIGTIME",
     "BIO",
     "BLUR",
     "BMT",
@@ -8725,7 +8730,6 @@
     "BASED",
     "BEAM",
     "BEAT",
-    "BIGTIME",
     "BILL",
     "BIRB",
     "BITLIGHT",
@@ -8899,7 +8903,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "0G",
@@ -13029,7 +13033,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "0G",
@@ -17545,7 +17549,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798338596,
+   "at": 1798339364,
    "source": "own",
    "known": [
     "0G",
