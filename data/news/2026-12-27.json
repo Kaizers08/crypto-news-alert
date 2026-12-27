@@ -1105,5 +1105,25 @@
    "origin": "BBC"
   },
   "story": "53fac2985297"
+ },
+ {
+  "id": "ed016c7719fd",
+  "title": "US ambassador says Cuba is the ‘most isolated’ it has ever been",
+  "summary": "US Ambassador to the UN Mike Waltz said Cuba is ‘the most diplomatically isolated it has ever been’.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-ambassador-says-cuba-is-the-most-isolated-it-has-ever-been?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798347972,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ed016c7719fd"
  }
 ]
