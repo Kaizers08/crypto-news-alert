@@ -76,7 +76,11 @@
   "created": 1798275451,
   "due": 1798361851,
   "entry": 0.03686,
-  "result": null
+  "result": {
+   "move": -0.18313,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798275451-MOVE",
@@ -89,7 +93,11 @@
   "created": 1798275451,
   "due": 1798361851,
   "entry": 0.00566,
-  "result": null
+  "result": {
+   "move": -0.23816,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798275451-MOVE-big",
@@ -101,7 +109,11 @@
   "created": 1798275451,
   "due": 1798361851,
   "entry": 0.00566,
-  "result": null
+  "result": {
+   "move": -0.25459,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798276211-ORCA",

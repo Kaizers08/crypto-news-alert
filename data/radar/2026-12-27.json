@@ -112,5 +112,18 @@
   "due": 1798438041,
   "entry": 0.0538,
   "result": null
+ },
+ {
+  "id": "1798362386-UNI",
+  "symbol": "UNI",
+  "class": "crypto",
+  "pair": "UNIUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798362386,
+  "due": 1798448786,
+  "entry": 4.712,
+  "result": null
  }
 ]
