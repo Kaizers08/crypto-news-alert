@@ -325,6 +325,26 @@
   "story": "b827a3305cfa"
  },
  {
+  "id": "5a9fefd46b5d",
+  "title": "Rival protests erupt in Bangladesh over Hasina’s return plans",
+  "summary": "Rival protesters have mobilised in Bangladesh as Sheikh Hasina plans to return from exile in India.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/rival-protests-erupt-in-bangladesh-over-hasinas-return-plans?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798397211,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5a9fefd46b5d"
+ },
+ {
   "id": "6ce8b748bc47",
   "title": "Bitcoin ETFs see $282 million Christmas Eve rebound while Zcash’s fund takes the crown",
   "summary": "Bitcoin and Ethereum ETFs saw modest inflows, but Grayscale's Zcash ETF outperformed all crypto funds last trading week.",
@@ -347,5 +367,45 @@
    "origin": "The Block"
   },
   "story": "6ce8b748bc47"
+ },
+ {
+  "id": "0f3f1d2cd33e",
+  "title": "Manchester United beat Nottingham Forest 2-0 to move out of relegation zone",
+  "summary": "Youri Tielemans and Marcus Rashford goals help United climb off the bottom of the Premier League; Chelsea beat Coventry.",
+  "link": "https://www.aljazeera.com/sports/2026/12/27/manchester-united-beat-nottingham-forest-2-0-to-move-out-of-relegation-zone?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798398263,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0f3f1d2cd33e"
+ },
+ {
+  "id": "fc51c4190f40",
+  "title": "Astronauts complete six-hour spacewalk to fix faulty pump on ISS",
+  "summary": "Anil Menon and Joshua Kutryk spent several hours trying to fix a faulty pump on the International Space Station.",
+  "link": "https://www.bbc.co.uk/news/videos/cm700qxlwqylo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798398434,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "fc51c4190f40"
  }
 ]
