@@ -1944,5 +1944,25 @@
    "origin": "Cointelegraph"
   },
   "story": "52c3ee78daf0"
+ },
+ {
+  "id": "a228f967c3fa",
+  "title": "Tracking the US warship spotted off Cuba",
+  "summary": "On December 24 and 25, Al Jazeera tracked the USS Hershel 'Woody' Williams as it approached the Cuban coast.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/tracking-the-us-warship-spotted-off-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798380159,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a228f967c3fa"
  }
 ]
