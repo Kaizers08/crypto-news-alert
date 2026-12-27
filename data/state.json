@@ -457,6 +457,21 @@
    ],
    "engine": "local",
    "time": 1798380842
+  },
+  "4aec45d80a2f": {
+   "what_happened": "Russia attacked Ukraine, killing at least 12 people.",
+   "already_known": "Prices are already moving. Crypto is up. Oil is down.",
+   "next_effects": "No clear reason to expect a price move in 24 hours.",
+   "case_up": "War usually lowers crypto prices. But the hit rate is zero.",
+   "case_down": "Oil dropped already. This news does not explain that drop.",
+   "would_prove_wrong": "If markets react strongly to this specific attack today.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "4aec45d80a2f"
+   ],
+   "engine": "local",
+   "time": 1798389418
   }
  },
  "alerts": [
@@ -1175,7 +1190,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798345471,
+   "ai": 1798389455,
    "agents": 1798346301,
    "meme": 1798353947,
    "l1": 1798347063,
@@ -1219,7 +1234,7 @@
    "cosmos": 1798387076,
    "btc": 1798387844,
    "sui": 1798388626,
-   "ton": 1798344712,
+   "ton": 1798389455,
    "near": 1798345471
   },
   "coins": {
@@ -5518,7 +5533,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6596,7 +6611,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "0G",
@@ -7708,7 +7723,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8793,7 +8808,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "0G",
@@ -12923,7 +12938,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "0G",
@@ -17439,7 +17454,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798388626,
+   "at": 1798389455,
    "source": "own",
    "known": [
     "0G",

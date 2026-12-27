@@ -307,7 +307,10 @@
   "news_time": 1798372872,
   "due": 1798460356,
   "entry": 49850.94,
-  "result": null
+  "result": null,
+  "also": [
+   "4aec45d80a2f"
+  ]
  },
  {
   "id": "ab95cf4ac24b-SP500",
@@ -336,7 +339,10 @@
   "news_time": 1798372872,
   "due": 1798460356,
   "entry": 7430.93017578125,
-  "result": null
+  "result": null,
+  "also": [
+   "4aec45d80a2f"
+  ]
  },
  {
   "id": "ab95cf4ac24b-OIL",
@@ -363,7 +369,10 @@
   "news_time": 1798372872,
   "due": 1798460356,
   "entry": 80.62999725341797,
-  "result": null
+  "result": null,
+  "also": [
+   "4aec45d80a2f"
+  ]
  },
  {
   "id": "ab95cf4ac24b-GOLD",
@@ -390,6 +399,9 @@
   "news_time": 1798372872,
   "due": 1798460356,
   "entry": 3651.5,
-  "result": null
+  "result": null,
+  "also": [
+   "4aec45d80a2f"
+  ]
  }
 ]
