@@ -183,5 +183,85 @@
    "origin": "Al Jazeera"
   },
   "story": "a0a0ed370906"
+ },
+ {
+  "id": "40466c287fb5",
+  "title": "Wartime budget leaves Iranian workers facing runaway inflation",
+  "summary": "Salaries are getting big increases, but still fail to keep up with one of the highest inflation rates in the world.",
+  "link": "https://www.aljazeera.com/economy/2026/12/27/wartime-budget-leaves-iranian-workers-facing-runaway-inflation?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798394088,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "40466c287fb5"
+ },
+ {
+  "id": "640e85e95497",
+  "title": "Helicopter crash in Nepal kills all four on board",
+  "summary": "The aircraft was carrying workers and construction supplies to a hydroelectric power project.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/helicopter-crash-in-nepal-kills-all-four-on-board?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798394350,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "640e85e95497"
+ },
+ {
+  "id": "9bcc33f817ad",
+  "title": "The $10B question: Where is crypto safe after 2026?",
+  "summary": "A record year of crypto thefts exposed vulnerabilities in exchanges and hardware wallets, while advances in AI are changing both attacks and defenses.",
+  "link": "https://cointelegraph.com/magazine/the-10b-question-where-crypto-safe-after-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798394400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "9bcc33f817ad"
+ },
+ {
+  "id": "f4a7f802c5f2",
+  "title": "The Year in Gaming 2026: AI Changes the Game",
+  "summary": "From Minecraft mashups to unofficial GTA 6 PC ports, vibe coders used AI to do what publishers wouldn't.",
+  "link": "https://decrypt.co/385032/the-year-in-gaming-2026-ai-changes-the-game",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798394463,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "f4a7f802c5f2"
  }
 ]

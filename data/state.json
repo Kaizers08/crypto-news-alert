@@ -510,6 +510,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798340892
+  },
+  {
+   "symbol": "DYM",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798394836
   }
  ],
  "gemini": {
@@ -5532,7 +5544,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6610,7 +6622,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "0G",
@@ -7254,6 +7266,7 @@
     "ENJ",
     "ENS",
     "ENSO",
+    "ERA",
     "ESP",
     "ETC",
     "ETH",
@@ -7536,7 +7549,6 @@
     "ELON",
     "ELSA",
     "EPIC",
-    "ERA",
     "ESE",
     "ETHW",
     "EVA",
@@ -7722,7 +7734,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8807,7 +8819,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "0G",
@@ -12937,7 +12949,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "0G",
@@ -17453,7 +17465,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798394073,
+   "at": 1798394836,
    "source": "own",
    "known": [
     "0G",
@@ -20338,6 +20350,7 @@
     "AURORA",
     "AVAIL",
     "AVL",
+    "AZTEC",
     "B3",
     "BABY1",
     "BAN",
@@ -20451,7 +20464,6 @@
     "USAT",
     "USDG",
     "USDTB",
-    "USDY",
     "VELO",
     "VERONA",
     "VOOI",
@@ -20467,7 +20479,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798366224,
+   "at": 1798394836,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20848,7 +20860,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798372735
+   "tried": 1798394836
   }
  },
  "dominance": {
@@ -21631,15 +21643,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798383600,
+   "3h": 1798394400,
    "4h": 1798387200
   },
   "looks": {
    "3h": {
-    "at": 1798383600,
+    "at": 1798394400,
     "coins": 61,
-    "setups": 56,
-    "pick": "SKY"
+    "setups": 48,
+    "pick": "JST"
    },
    "4h": {
     "at": 1798387200,

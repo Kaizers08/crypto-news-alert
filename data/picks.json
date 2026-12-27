@@ -23,5 +23,28 @@
   "target": 0.045450000000000004,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798394400-3h-JST",
+  "s": "JST",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.6131,
+  "facts": {
+   "above": 0.656,
+   "btc": 1,
+   "rank": 0.705,
+   "volume": 0.61
+  },
+  "at": 1798394841,
+  "due": 1798653600,
+  "entry": 0.16931,
+  "stop": 0.16660142857142857,
+  "target": 0.1720185714285714,
+  "proven": false,
+  "result": null
  }
 ]

@@ -24,5 +24,31 @@
   "due": 1798477403,
   "entry": 0.003286,
   "result": null
+ },
+ {
+  "id": "1798394836-SAHARA",
+  "symbol": "SAHARA",
+  "class": "crypto",
+  "pair": "SAHARAUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798394836,
+  "due": 1798481236,
+  "entry": 0.00443,
+  "result": null
+ },
+ {
+  "id": "1798394836-DYM-trade",
+  "symbol": "DYM",
+  "class": "crypto",
+  "pair": "DYMUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798394836,
+  "due": 1798481236,
+  "entry": 0.00888,
+  "result": null
  }
 ]
