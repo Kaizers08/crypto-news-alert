@@ -449,5 +449,45 @@
    "origin": "Al Jazeera"
   },
   "story": "e8483a9d1bc4"
+ },
+ {
+  "id": "99bce88fd174",
+  "title": "Can Iraq’s PM bring armed factions under government control?",
+  "summary": "He has pledged to end their activities within six months.",
+  "link": "https://www.aljazeera.com/video/inside-story/2026/12/27/can-iraqs-pm-bring-armed-factions-under-government-control?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798401229,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "99bce88fd174"
+ },
+ {
+  "id": "e921e84aa852",
+  "title": "Polls close in Serbia's election for new president weeks after Vučić ousted",
+  "summary": "The campaign has been overshadowed by a factory explosion earlier this month, in which 20 people were killed and 1,800 were injured.",
+  "link": "https://www.bbc.co.uk/news/articles/cw2447qzr0vro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798401699,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "e921e84aa852"
  }
 ]
