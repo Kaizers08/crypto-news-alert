@@ -27,7 +27,11 @@
   "created": 1798245258,
   "due": 1798331658,
   "entry": 175.2,
-  "result": null
+  "result": {
+   "move": 0.05479,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798254106-AT-big",
