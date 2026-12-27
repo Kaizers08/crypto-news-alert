@@ -725,5 +725,25 @@
    "origin": "Al Jazeera"
   },
   "story": "09521cb40cdc"
+ },
+ {
+  "id": "fa351f70afad",
+  "title": "Boat accident in Ecuador kills at least six during El Nino-fuelled storms",
+  "summary": "Three more people, including a teenager, remain missing after a capsizing was reported in the Esmeraldas province.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/boat-accident-in-ecuador-kills-at-least-six-during-el-nino-fuelled-storms?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798413079,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fa351f70afad"
  }
 ]
