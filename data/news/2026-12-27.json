@@ -2084,5 +2084,85 @@
    "origin": "Al Jazeera"
   },
   "story": "c3c257d35915"
+ },
+ {
+  "id": "95c994af3dcc",
+  "title": "Crowd crush kills at least 21 before rapper Tiakola’s concert in Cameroon",
+  "summary": "Authorities investigate the deaths a week after crowd disturbances cut short the rapper’s show in Ivory Coast.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/crowd-crush-kills-at-least-21-before-rapper-tiakolas-concert-in-cameroon?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798384897,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "55a931c92f0a"
+ },
+ {
+  "id": "154af0bfae9d",
+  "title": "‘US pressure on Cuba is causing enormous mental health crisis’",
+  "summary": "A correspondent for The Guardian says increasing US pressure is taking a toll on ordinary people in Havana.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/us-pressure-on-cuba-is-causing-enormous-mental-health?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798384996,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "154af0bfae9d"
+ },
+ {
+  "id": "7c3be30aa01b",
+  "title": "El Nino floods cause destruction across Paraguay, Brazil and Ecuador",
+  "summary": "Families in Paraguay, Brazil and Ecuador have been evacuating their towns due to severe El Nino-linked floods.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/el-nino-floods-cause-destruction-across-paraguay-brazil-and-ecuador?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798385001,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c3be30aa01b"
+ },
+ {
+  "id": "92b641089d64",
+  "title": "Why history gives the stock market a 74.1% chance of rising again in 2027",
+  "summary": "Investors are often guilty of the ‘gambler’s fallacy.’ But here’s how the odds actually work.",
+  "link": "https://www.marketwatch.com/story/why-history-gives-the-stock-market-a-74-1-chance-of-rising-again-in-2027-85f05ac2?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798385100,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "92b641089d64"
  }
 ]
