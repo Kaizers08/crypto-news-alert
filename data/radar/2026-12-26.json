@@ -59,7 +59,11 @@
   "created": 1798258146,
   "due": 1798344546,
   "entry": 0.05431,
-  "result": null
+  "result": {
+   "move": -0.21083,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798275451-ME",
