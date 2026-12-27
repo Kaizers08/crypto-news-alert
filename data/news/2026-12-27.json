@@ -780,5 +780,45 @@
    "origin": "BBC"
   },
   "story": "b03ba00b9d2f"
+ },
+ {
+  "id": "0e409ca26657",
+  "title": "Man City beat Newcastle despite Donnarumma howler, while Brighton win again",
+  "summary": "Manchester City close on Arsenal with 2-1 win against Newcastle, while Brighton beat Fulham, but Liverpool held by Hull.",
+  "link": "https://www.aljazeera.com/sports/2026/12/26/man-city-beat-newcastle-despite-donnarumma-howler-while-brighton-win-again?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798327544,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0e409ca26657"
+ },
+ {
+  "id": "c3aa56ec7389",
+  "title": "Netanyahu rallies thousands against Israel’s new government in Tel Aviv",
+  "summary": "According to police, five officers hurt and three 'rioters' arrested after protesters clashed with security forces.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/netanyahu-rallies-thousands-against-israels-new-government-in-tel-aviv?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798327567,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c3aa56ec7389"
  }
 ]
