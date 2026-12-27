@@ -487,6 +487,21 @@
    ],
    "engine": "local",
    "time": 1798398720
+  },
+  "b93131e5be49": {
+   "what_happened": "Bitcoin mining difficulty fell 5.9% as miners pivot to AI.",
+   "already_known": "Yes, the 5.9% drop and miner revenue lows are already in the price data.",
+   "next_effects": "No clear catalyst for price movement in 24 hours.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A sudden surge in AI-related mining revenue or a regulatory ban on AI mining.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "b93131e5be49"
+   ],
+   "engine": "local",
+   "time": 1798406899
   }
  },
  "alerts": [
@@ -5559,7 +5574,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6637,7 +6652,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "0G",
@@ -7749,7 +7764,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8834,7 +8849,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "0G",
@@ -9493,7 +9508,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -9756,6 +9770,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -12964,7 +12979,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "0G",
@@ -17480,7 +17495,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798406115,
+   "at": 1798406932,
    "source": "own",
    "known": [
     "0G",
