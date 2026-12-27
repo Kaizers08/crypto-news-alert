@@ -1289,5 +1289,27 @@
    "origin": "BBC"
   },
   "story": "4a5822af5731"
+ },
+ {
+  "id": "4599ce22ca60",
+  "title": "Bitcoin price prediction for 2027 | Six forecasts compared",
+  "summary": "Remember guessing how many gumballs were in a jar? Once someone shouts out a number, it’s hard to get it out of your head. So before I tell you where I think Bitcoin will finish 2027, write down three prices of your own. How low will Bitcoin trade in 2027? How high will it go? Where will it close o…",
+  "link": "https://investinglive.com/cryptocurrency/bitcoin-price-prediction-for-2027-six-forecasts-compared/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798356663,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "4599ce22ca60"
  }
 ]
