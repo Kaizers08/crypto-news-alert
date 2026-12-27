@@ -1313,6 +1313,26 @@
   "story": "4599ce22ca60"
  },
  {
+  "id": "9f1b7284f52a",
+  "title": "Police use stun grenades and water cannon on Tel Aviv protesters",
+  "summary": "Former Israeli Prime Minister Benjamin Netanyahu said rallies would continue until Gadi Eisenkot's new government was ousted.",
+  "link": "https://www.bbc.co.uk/news/videos/cqvgge7yl0x4o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798358337,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9f1b7284f52a"
+ },
+ {
   "id": "d92758f49301",
   "title": "Thousands flee Sudan’s Gallabat as army, RSF battle near Ethiopia border",
   "summary": "UN migration agency says 5,000 people flee the town in a single day.",
@@ -1882,5 +1902,47 @@
    "origin": "BBC"
   },
   "story": "cc62c895d625"
+ },
+ {
+  "id": "40c282241b6a",
+  "title": "Wall Street’s big year-end worry: Will Santa skip town for the 4th year in a row?",
+  "summary": "The concept of the Santa Claus rally has been a staple on Wall Street for decades. Will Santa deliver for investors this year?",
+  "link": "https://www.marketwatch.com/story/wall-streets-big-year-end-worry-will-santa-skip-town-for-the-4th-year-in-a-row-341b81b7?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798380000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "40c282241b6a"
+ },
+ {
+  "id": "52c3ee78daf0",
+  "title": "The West is building walls. Build your plan B first",
+  "summary": "I sold my apartment and moved my savings into Bitcoin, but taking my money with me turned out to be easier than finding a place to call home.",
+  "link": "https://cointelegraph.com/opinion/west-is-building-walls-build-your-plan-b-first?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798380000,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "52c3ee78daf0"
  }
 ]

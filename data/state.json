@@ -442,6 +442,21 @@
    ],
    "engine": "local",
    "time": 1798373926
+  },
+  "52c3ee78daf0": {
+   "what_happened": "A person sold their home and moved savings to Bitcoin to escape housing instability.",
+   "already_known": "The event is a personal anecdote, not a confirmed market event.",
+   "next_effects": "This story has no clear impact on prices.",
+   "case_up": "No reason for prices to rise.",
+   "case_down": "No reason for prices to fall.",
+   "would_prove_wrong": "A major housing crisis or government policy change.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "52c3ee78daf0"
+   ],
+   "engine": "local",
+   "time": 1798380842
   }
  },
  "alerts": [
@@ -5503,7 +5518,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6581,7 +6596,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "0G",
@@ -7693,7 +7708,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8778,7 +8793,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "0G",
@@ -12908,7 +12923,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "0G",
@@ -17424,7 +17439,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798380050,
+   "at": 1798380868,
    "source": "own",
    "known": [
     "0G",
