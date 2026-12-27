@@ -350,21 +350,25 @@ function testText(f, frame) {
   return `In ${t.n.toLocaleString("en-US")} past cases on ${name}, ${whole(t.won)} made money after ${app.setups.look} candles, averaging ${pct(t.avg, 2)} after fees. ${f.tested ? "" : `This coin was not one of the ${app.setups.coins} we tested. `}${passed(t) ? "It did clearly better than the average coin." : t.better ? "It did better than the average coin, but still lost money after fees." : "That is not clearly better than the average coin, so do not enter because of this alone."}`;
 }
 /* The chart of one coin, as candles or as a line. */
-const KIT_SHOWN = 120;
+const KIT_SHOWN = 120; // Candles in view at first, at most.
 /* The price and its averages. Averages start only where there are enough candles for them. null: too few candles. */
 function kitSeries(s, frame) {
-  const bars = barsNow(s, frame);
+  const bars = chartBars(s, frame);
   if (bars.length < 5) return null;
-  const x = kitLines(bars)[1], first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length; // The whole history of a young coin.
-  const line = (v, need) => v.map((y, i) => [bars[i][0], y]).slice(Math.max(first, whole1 || need === MA_LONG ? need - 1 : 0));
-  const on = (id) => kit.on.includes(id);
-  return [["price", x.close, 1, true], ["ema36", x.m, 36, on("ema36") || (on("heuristic") && !hueOwn())], ["hue", on("heuristic") && hueOwn() ? emaLine(sourceLine(bars, guideSet.hue.s2), guideSet.hue.n2) : [], guideSet.hue.n2, on("heuristic") && hueOwn()], ["ema13", x.s, 13, on("ema13")], ["ma200", x.l, MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v, need)]).filter(([, v]) => v.length > 1);
+  return once("series", bars, () => {
+    const close = bars.map((b) => b[3]), young = youngCoin(s, frame), on = (id) => kit.on.includes(id);
+    /* An EMA needs about three times its length to be steady, unless the coin has no older candles. */
+    const line = (v, need) => v.map((y, i) => [bars[i][0], y]).slice(need === 1 ? 0 : young || need === MA_LONG ? need - 1 : Math.min(3 * need, bars.length - 2));
+    return [["price", () => close, 1, true], ["ema36", () => emaLine(close, 36), 36, on("ema36") || (on("heuristic") && !hueOwn())], ["hue", () => emaLine(sourceLine(bars, guideSet.hue.s2), guideSet.hue.n2), guideSet.hue.n2, on("heuristic") && hueOwn()], ["ema13", () => emaLine(close, 13), 13, on("ema13")], ["ma200", () => averageLine(close, MA_LONG), MA_LONG, on("ma200")]].filter(([, , , yes]) => yes).map(([id, v, need]) => [id, line(v(), need)]).filter(([, v]) => v.length > 1);
+  });
 }
+/* True when even the first candle of the coin has been read. */
+const youngCoin = (s, frame) => past.get(pastKey(s, frame))?.end || (kit.data.get(`${frame}|${s}`)?.n || 0) > barsNow(s, frame).length;
 const hullColor = (now, then) => (!guideSet.hull.trend ? "var(--k2)" : now > then ? "var(--hull-up)" : "var(--hull-down)");
 /* The shaded bands of Hue and Hull. */
 function kitBands(s, frame) {
-  const bars = barsNow(s, frame), first = Math.max(0, bars.length - KIT_SHOWN), whole1 = (kit.data.get(`${frame}|${s}`)?.n || 0) > bars.length, out = [];
-  const points = (a, b, need) => bars.map((x, i) => [x[0], a[i], b[i]]).slice(Math.max(first, whole1 ? need : 0)).filter((p) => !Number.isNaN(p[1]) && !Number.isNaN(p[2]));
+  const bars = chartBars(s, frame), young = youngCoin(s, frame), out = [];
+  const points = (a, b, need) => bars.map((x, i) => [x[0], a[i], b[i]]).slice(young ? need : Math.min(3 * need, Math.max(0, bars.length - 2))).filter((p) => !Number.isNaN(p[1]) && !Number.isNaN(p[2]));
   if (kit.on.includes("heuristic")) out.push({ id: "heuristic", points: points(...hueBand(bars), Math.max(guideSet.hue.n1, guideSet.hue.n3)), color: () => "var(--hue)", fill: 1 - guideSet.hue.clear / 100, edge: 0.35, thick: guideSet.hue.thick });
   if (kit.on.includes("hull")) { const o = guideSet.hull; out.push({ id: "hull", points: points(...hullPair(bars, s, frame), 0), color: (p) => hullColor(p[1], p[2]), fill: 1 - o.clear / 100, edge: 0.8, single: !o.band, thick: o.thick + 0.5 }); }
   return out;
@@ -375,20 +379,21 @@ function kitChart(s, frame) {
   const was = kit.chart;
   kit.chart = null;
   if (!lists) return h("p", { class: "empty" }, kit.data.get(`${frame}|${s}`) ? `${s} is too new for a ${name} chart.` : paused() ? whyNot("") : "Loading the chart…");
-  const series = lists.map(([id, points]) => ({ name: LINE_LOOKS[id][0], color: LINE_LOOKS[id][1], points, dash: Boolean(LINE_LOOKS[id][2]), width: id === "price" ? 0 : id === "hue" || (id === "ema36" && kit.on.includes("heuristic")) ? guideSet.hue.thick + 0.5 : 1.5 })), bands = () => kitBands(s, frame), hull = bands().find((b) => b.id === "hull")?.points.at(-1);
+  const series = lists.map(([id, points]) => ({ name: LINE_LOOKS[id][0], color: LINE_LOOKS[id][1], points, dash: Boolean(LINE_LOOKS[id][2]), width: id === "price" ? 0 : id === "hue" || (id === "ema36" && kit.on.includes("heuristic")) ? guideSet.hue.thick + 0.5 : 1.5 })), bands = () => { const bars = chartBars(s, frame), large = hullFrame(frame); return once(`bands${large && barsNow(s, large).at(-1)?.[3]}`, bars, () => kitBands(s, frame)); }, hull = bands().find((b) => b.id === "hull")?.points.at(-1);
   const rows = () => {
-    const bars = barsNow(s, frame), tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null, skip = Math.max(0, bars.length - KIT_SHOWN);
-    return bars.slice(-KIT_SHOWN).map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][skip + i]) ? hullColor(tint[0][skip + i], tint[1][skip + i]) : null]);
+    const bars = chartBars(s, frame);
+    return once("rows", bars, () => { const tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null; return bars.map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][i]) ? hullColor(tint[0][i], tint[1][i]) : null]); });
   };
   const reads = h("div", { class: "reads", role: "status" }), ready = kit.plots.length > 0, usual = innerWidth < 900 ? 45 : 90;
   const plot = () => { const p = plotOf(s, frame), said = p.words.join("|"); if (reads.dataset.said !== said) { reads.dataset.said = said; reads.replaceChildren(...p.words.map((w) => h("p", {}, w))); } return p; };
   const reach = ready ? Math.min(KIT_SHOWN, barsNow(s, frame).length - plot().from + 4) : 0;
-  const box = chart(series, { plot: ready ? plot : null, fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: candle ? KIT_FRAMES[frame] : 0, recent: candle ? Math.min(barsNow(s, frame).length, Math.max(usual, reach)) : 0, label: `${s} price with its indicators on ${name} candles` });
+  const box = chart(series, { plot: ready ? plot : null, fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: KIT_FRAMES[frame], recent: Math.min(barsNow(s, frame).length, Math.max(usual, reach)), deep: { older: () => loadOlder(s, frame, () => { if (kit.chart?.box === box && box.isConnected) refreshChart(); }), nodes: (g) => (ink.box === box ? inkNodes(g) : [[], []]) }, label: `${s} price with its indicators on ${name} candles` });
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag to see older candles.` : null, legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+  const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag right to go back in time.` : "Drag right to go back in time.", legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage);
   if (ready) panel.querySelector(".chart").before(reads);
+  inkWrap(box, s, frame);
   return panel;
 }
 /* What the app reads in the chart for the two buttons, and what to draw for it. Worked out again only when a price has moved. */
@@ -929,8 +934,16 @@ const PAINTERS = { setups: paintSetups, guides: paintGuides, ema: paintEma, puls
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
+/* The list grows above an open chart while coins load. The chart stays where it is on the screen, and nothing moves while a finger or the mouse holds it. */
 function paintKit(force = false) {
   if (!kit.root || !kit.root.isConnected) return;
+  if (ink.held) { ink.late = true; return; }
+  const open = kit.open, spot = () => { const b = !kitFull() && kit.open === open && kit.chart?.s === open && kit.chart.box.isConnected && kit.chart.box.getBoundingClientRect(); return b && b.height ? b : null; }, was = spot();
+  fillKit(force);
+  const now = was && was.bottom > 0 && was.top < innerHeight ? spot() : null;
+  if (now && Math.abs(now.top - was.top) > 0.5) scrollBy({ top: now.top - was.top, behavior: "instant" });
+}
+function fillKit(force) {
   kit.painted = Date.now();
   kit.el.problem.hidden = !kit.problem; kit.el.problem.textContent = kit.problem;
   const n = kitCoins().length, every = EVERY[feed.src] || 3;
@@ -951,8 +964,11 @@ function moveKit() {
   for (const el of kit.root.querySelectorAll("[data-kp]")) { const p = kitPrice(el.dataset.kp); if (p) el.textContent = price(p); }
   if (kit.open) { paintTimes(); paintGuideRows(); }
   if (kit.open && kit.emaRows?.isConnected) paintEmaRows();
-  const c = kit.chart, p = c && c.box.isConnected && kitSeries(c.s, c.frame);
-  if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v));
+  if (kit.chart?.box.isConnected) refreshChart();
+}
+function refreshChart() {
+  const c = kit.chart, p = kitSeries(c.s, c.frame);
+  if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v)); else if (p) c.box.control.draw();
 }
 async function loadKit() {
   const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();

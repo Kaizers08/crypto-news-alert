@@ -285,20 +285,24 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
    candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first.
    bands gives [{ points: [[t, one edge, other edge], ...], color, fill, edge }], shaded areas behind the candles. */
 let charts = 0;
-function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, step: size = 0, recent = 0, label }) {
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, step: size = 0, recent = 0, deep = null, label }) { // deep: { older(), nodes(scale) } for a chart that can go back as far as there are candles, with drawings on it.
   const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
-  let first = Math.min(...all.map((p) => p[0])), last = Math.max(...all.map((p) => p[0])) + size / 2, following = false, moving = false, view = recent ? [Math.max(first, last - recent * size), last] : null, manual = null, scale = null, hover = null, frame = 0;
+  let first = Math.min(...all.map((p) => p[0])), last = Math.max(...all.map((p) => p[0])) + size / 2, following = false, moving = false, view = null, manual = null, scale = null, hover = null, frame = 0;
   const near = (pts, t) => pts.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
-  const level = (pts, t) => { const i = Math.max(1, pts.findIndex((p) => p[0] >= t)), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
+  const start = () => { const w = recent * size; return recent ? (deep ? [last - w, last + w * 0.06] : [Math.max(first, last - w), last]) : null; };
+  view = start();
+  const level = (pts, t) => { const k = pts.findIndex((p) => p[0] >= t), i = k < 0 ? pts.length - 1 : Math.max(1, k), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
   function draw() {
     frame = 0;
     const W = box.clientWidth;
     if (!W) return;
     const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)), L = 2, R = Math.max(70, 18 + 8 * Math.max(...series.map((s) => (axis || fmt)(s.points.at(-1)[1]).length))), T = 14, B = 28, X1 = W - R, plot = H - T - B;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-    const [t0, t1] = view || [first, last];
+    const [t0, t1] = view || [first, last], ink = [[], []];
+    if (deep && t0 < first + (t1 - t0) * 0.4) deep.older();
+    const near = (pts) => { if (!deep) return pts; const a = pts.findIndex((p) => p[0] >= t0), b = pts.findIndex((p) => p[0] > t1); return pts.slice(Math.max(0, (a < 0 ? pts.length : a) - 2), b < 0 ? pts.length : b + 2); };
     let lo, hi;
     if (manual) [lo, hi] = manual;
     else if (range) [lo, hi] = typeof range === "function" ? range() : range;
@@ -312,6 +316,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     }
     const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot;
     scale = { W, H, L, T, B, X1, plot, t0, t1, lo, hi, x, y };
+    if (deep) ink.splice(0, 2, ...deep.nodes(scale));
     const rough = (hi - lo) / Math.max(2, plot / 60), ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= rough), ticks = [];
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 1e6 ? 0 : v);
     const every = TIMES.find((s) => (t1 - t0) / s <= (X1 - L) / (small ? 85 : 115)) || (t1 - t0 > 94608000 ? 31536000 * Math.ceil((t1 - t0) / 31536000 / ((X1 - L) / 85)) : 7776000), zone = new Date(t1 * 1000).getTimezoneOffset() * 60, times = [];
@@ -336,14 +341,14 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
           const color = tint || (c >= o ? "var(--pos)" : "var(--neg)"), w = Math.max(1, (x(t0 + size) - x(t0)) * 0.7);
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
         }),
-        series.filter((s) => !candles || s !== series[0]).map((s) => h("path", { d: path(s.points), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
+        series.filter((s) => (!candles || s !== series[0]) && near(s.points).length > 1).map((s) => h("path", { d: path(near(s.points)), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
         drawing && drawing().lines.map(([a, v, b, w]) => h("line", { class: "plot-line", x1: x(a), y1: y(v), x2: x(b), y2: y(w) })),
         drawing && zoneNames(drawing().zones.filter((z) => z.low < hi && z.high > lo), y).map(([z, at]) => h("text", { class: "zone-name", x: L + 6, y: at }, z.text)),
         series.filter((s) => s.dots).flatMap((s) => s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 2.2, fill: s.color }))),
         strip && strip().filter((b) => b.to >= t0 && b.from <= t1).map((b) => h("rect", { x: x(b.from), y: H - B - 10, width: Math.max(0.5, x(b.to) - x(b.from) + 0.4), height: 10, fill: b.v > 0 ? "var(--pos)" : b.v < 0 ? "var(--neg)" : "var(--axis)" })),
-        marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 }))),
+        marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })), ink[0]),
       ...solid.map((s) => s.points.at(-1)).map((p, i) => [p, solid[i].color]).filter(([p], i) => !(candles && !i) && p[0] <= t1 && p[1] >= lo && p[1] <= hi).map(([p, color]) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 4.5, fill: color, stroke: "var(--surface)", "stroke-width": 2 })),
-      ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]));
+      ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]), ...ink[1]);
     cross();
   }
   function cross() {
@@ -360,13 +365,15 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     tip.style.left = px > g.X1 / 2 ? "auto" : `${px + 14}px`; tip.style.right = px > g.X1 / 2 ? `${g.W - px + 14}px` : "auto";
   }
   const again = () => { if (!frame) frame = requestAnimationFrame(draw); };
-  const show = (t0, t1) => { const w = Math.max((last - first) / 40, t1 - t0), end = Math.max(first + w, Math.min(last, t1)); view = w >= (last - first) * 0.995 ? null : [end - w, end]; again(); };
+  const show = (t0, t1) => {
+    if (deep) { const w = Math.max(12 * size, Math.min(700 * size, t1 - t0)), end = Math.max(first + w * 0.3, Math.min(last + w * 0.6, t1)); view = [end - w, end]; return again(); } // Room on the right, to draw ahead of the price.
+    const w = Math.max((last - first) / 40, t1 - t0), end = Math.max(first + w, Math.min(last, t1)); view = w >= (last - first) * 0.995 ? null : [end - w, end]; again(); };
   const c = box.control = {
-    get scale() { return scale; }, get zoomed() { return [view, manual]; }, set zoomed(z) { [view, manual] = z; again(); }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = manual = null; again(); }, draw: again,
+    get scale() { return scale; }, get zoomed() { return [view, manual]; }, set zoomed(z) { [view, manual] = z; again(); }, hover(p) { hover = p; cross(); }, idle: () => !view, reset() { view = deep ? start() : null; manual = null; again(); }, draw: again,
     /* The newest price becomes the last point of the line. */
     live(v) { const p = [Date.now() / 1000, v], end = view && view[1] >= last - 1; if (following) main.pop(); following = true; main.push(p); last = p[0]; if (end) view = [last - (view[1] - view[0]), last]; again(); },
     /* New points for every line. The zoom stays, and moves along when it shows the newest price. */
-    update(lists) { const end = view && view[1] >= last - 1; series.forEach((s, i) => s.points.splice(0, s.points.length, ...lists[i])); first = main[0][0]; last = main.at(-1)[0] + size / 2; moving = true; if (end) view = [last - (view[1] - view[0]), last]; again(); },
+    update(lists) { const end = view && view[1] >= last - 1, was = last; series.forEach((s, i) => s.points.splice(0, s.points.length, ...lists[i])); first = main[0][0]; last = main.at(-1)[0] + size / 2; moving = true; if (end) view = deep ? view.map((t) => t + last - was) : [last - (view[1] - view[0]), last]; again(); },
     zoom(f, at) { if (!scale) return; const [a, b] = view || [first, last], m = at ?? (moving && b >= last - 1 ? b : (a + b) / 2); show(m - (m - a) * f, m + (b - m) * f); },
     zoomY(f, at) { if (!scale) return; const { lo, hi } = scale, m = at ?? (lo + hi) / 2; manual = [m - (m - lo) * f, m + (hi - m) * f]; again(); },
     drag(seconds, pixels) { if (manual) { const up = (pixels / scale.plot) * (scale.hi - scale.lo); manual = [scale.lo + up, scale.hi + up]; } if (view) show(view[0] - seconds, view[1] - seconds); again(); },
