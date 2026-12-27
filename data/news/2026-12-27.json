@@ -1125,5 +1125,25 @@
    "origin": "Al Jazeera"
   },
   "story": "ed016c7719fd"
+ },
+ {
+  "id": "48540e767cc4",
+  "title": "Panic inside New Jersey shopping mall amid reports of active shooter",
+  "summary": "Boxing Day shoppers took cover after a gunman opened fire inside the American Dream Mall in New Jersey.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/panic-inside-new-jersey-shopping-mall-amid-reports-of-active-shooter?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798351384,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "48540e767cc4"
  }
 ]
