@@ -263,5 +263,45 @@
    "origin": "Decrypt"
   },
   "story": "f4a7f802c5f2"
+ },
+ {
+  "id": "0fa50b61fd00",
+  "title": "Ebola cases soar to 14,000 in DR Congo",
+  "summary": "A sharp surge from the previous day's numbers and the latest in the country's fastest-growing Ebola outbreak.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/ebola-cases-soar-to-14000-in-dr-congo?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798394505,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1f8baff1ec9f"
+ },
+ {
+  "id": "33a505d33ba3",
+  "title": "Ethiopia insists ‘RSF didn’t launch an attack from Ethiopia’s territory’",
+  "summary": "Ethiopia’s Minister Advisor for East African Affairs, denies RSF forces launched attacks from Ethiopian territory.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/ethiopia-insists-rsf-didnt-launch-an-attack-from-ethiopias?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798394676,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "33a505d33ba3"
  }
 ]
