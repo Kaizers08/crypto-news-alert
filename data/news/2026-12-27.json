@@ -1513,5 +1513,65 @@
    "origin": "Al Jazeera"
   },
   "story": "c25a6ca26dfa"
+ },
+ {
+  "id": "7df475727bc2",
+  "title": "Gaza doctor Abu Safia completes two years in Israeli detention: All to know",
+  "summary": "The 53-year-old doctor has been held without charge and subjected to torture despite repeated calls for release.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/gaza-doctor-abu-safia-completes-two-years-in-israeli-detention-all-to-know?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798369747,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7df475727bc2"
+ },
+ {
+  "id": "9e91f89fe92e",
+  "title": "‘You think things can’t get worse’: Iran’s civilians endure tumultuous year",
+  "summary": "Iranians from all walks of life fear difficult year ahead after 2026 is defined by protests, war and internet shutdowns.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/you-think-things-cant-get-worse-irans-civilians-endure-tumultuous-year?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798369866,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9e91f89fe92e"
+ },
+ {
+  "id": "98ed49e81761",
+  "title": "Israel launches wave of attacks on eastern Lebanon’s Bekaa Valley",
+  "summary": "Video captured the moment Israeli air strikes hit a building in the village of Nabi Chit in eastern Lebanon.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-launches-wave-of-attacks-on-eastern-lebanons-bekaa-valley?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798370204,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "98ed49e81761"
  }
 ]
