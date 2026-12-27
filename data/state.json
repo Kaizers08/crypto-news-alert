@@ -3618,7 +3618,6 @@
     "BEL",
     "BERA",
     "BICO",
-    "BIGTIME",
     "BIO",
     "BLUR",
     "BMT",
@@ -3976,6 +3975,7 @@
     "BBX",
     "BE",
     "BEAT",
+    "BIGTIME",
     "BILL",
     "BIRB",
     "BITO",
@@ -4333,7 +4333,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798332869,
+   "at": 1798337075,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5111,7 +5111,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798332869
+   "tried": 1798337075
   },
   "okx|spot": {
    "coins": [
@@ -5624,7 +5624,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6174,7 +6174,6 @@
     "BCH",
     "BERA",
     "BICO",
-    "BIGTIME",
     "BIO",
     "BLUR",
     "BNB",
@@ -6386,6 +6385,7 @@
     "BE",
     "BEAT",
     "BIDU",
+    "BIGTIME",
     "BILI",
     "BILL",
     "BITO",
@@ -6702,7 +6702,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "0G",
@@ -7814,7 +7814,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8416,7 +8416,6 @@
     "BCH",
     "BERA",
     "BICO",
-    "BIGTIME",
     "BIO",
     "BLUR",
     "BMT",
@@ -8726,6 +8725,7 @@
     "BASED",
     "BEAM",
     "BEAT",
+    "BIGTIME",
     "BILL",
     "BIRB",
     "BITLIGHT",
@@ -8899,7 +8899,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "0G",
@@ -13029,7 +13029,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "0G",
@@ -16671,7 +16671,6 @@
     "BCH",
     "BERA",
     "BICO",
-    "BIGTIME",
     "BIO",
     "BLUR",
     "BNB",
@@ -17027,6 +17026,7 @@
     "BHARTIARTL",
     "BHP",
     "BIDU",
+    "BIGTIME",
     "BILIHKD",
     "BILL",
     "BIRB",
@@ -17545,7 +17545,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798335932,
+   "at": 1798337075,
    "source": "own",
    "known": [
     "0G",

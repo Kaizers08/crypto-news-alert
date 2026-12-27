@@ -920,5 +920,45 @@
    "origin": "Al Jazeera"
   },
   "story": "a879056bf46c"
+ },
+ {
+  "id": "50d397df1ad1",
+  "title": "Clashes erupt at anti-government protests in Israel",
+  "summary": "Thousands joined anti-government protests in Tel Aviv on Saturday.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/clashes-erupt-at-anti-government-protests-in-israel?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798335424,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "50d397df1ad1"
+ },
+ {
+  "id": "4dae8da2f7e7",
+  "title": "Beirut airport to suspend flights as Hezbollah stages longest sit-in yet",
+  "summary": "Lebanon’s national carrier cancels 36 flights as Hezbollah supporters block access to Beirut airport.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/beirut-airport-to-suspend-flights-as-hezbollah-stages-longest-sit-in-yet?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798336424,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4dae8da2f7e7"
  }
 ]
