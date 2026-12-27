@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1798387844-NEAR",
+  "symbol": "NEAR",
+  "class": "crypto",
+  "pair": "NEARUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798387844,
+  "due": 1798474244,
+  "entry": 2.201,
+  "result": null
+ }
+]

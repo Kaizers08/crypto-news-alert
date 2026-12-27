@@ -228,7 +228,11 @@
   "created": 1798297504,
   "due": 1798383904,
   "entry": 0.04612,
-  "result": null
+  "result": {
+   "move": -0.02255,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798297504-CATI-trade",
@@ -241,6 +245,10 @@
   "created": 1798297504,
   "due": 1798383904,
   "entry": 0.04612,
-  "result": null
+  "result": {
+   "move": -0.02255,
+   "vs_market": null,
+   "hit": false
+  }
  }
 ]
