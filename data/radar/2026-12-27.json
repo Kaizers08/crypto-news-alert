@@ -86,5 +86,18 @@
   "due": 1798425764,
   "entry": 0.00611,
   "result": null
+ },
+ {
+  "id": "1798340892-MOVE-trade",
+  "symbol": "MOVE",
+  "class": "crypto",
+  "pair": "MOVEUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798340892,
+  "due": 1798427292,
+  "entry": 0.004341,
+  "result": null
  }
 ]

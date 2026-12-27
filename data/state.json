@@ -408,6 +408,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798297504
+  },
+  {
+   "symbol": "MOVE",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798340892
   }
  ],
  "gemini": {
@@ -418,7 +430,7 @@
   "3e0d8a6fa54e": 1
  },
  "calendar": {
-  "fetched": 1798319065,
+  "fetched": 1798340889,
   "events": [
    {
     "time": 1797813000,
@@ -1316,7 +1328,7 @@
    "eth": 1798320587,
    "sol": 1798340122,
    "bsc": 1798311318,
-   "base": 1798297504,
+   "base": 1798340892,
    "arb": 1798304075,
    "op": 1798304888,
    "matic": 1798298703,
@@ -3622,6 +3634,7 @@
     "BEL",
     "BERA",
     "BICO",
+    "BIGTIME",
     "BIO",
     "BLUR",
     "BMT",
@@ -3979,7 +3992,6 @@
     "BBX",
     "BE",
     "BEAT",
-    "BIGTIME",
     "BILL",
     "BIRB",
     "BITO",
@@ -4337,7 +4349,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798337075,
+   "at": 1798340892,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5115,7 +5127,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798337075
+   "tried": 1798340892
   },
   "okx|spot": {
    "coins": [
@@ -5628,7 +5640,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6706,7 +6718,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "0G",
@@ -7818,7 +7830,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8903,7 +8915,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "0G",
@@ -13033,7 +13045,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "0G",
@@ -17549,7 +17561,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798340122,
+   "at": 1798340892,
    "source": "own",
    "known": [
     "0G",
