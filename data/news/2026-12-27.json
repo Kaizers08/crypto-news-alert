@@ -1573,5 +1573,85 @@
    "origin": "Al Jazeera"
   },
   "story": "98ed49e81761"
+ },
+ {
+  "id": "a0b2d823d184",
+  "title": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
+  "summary": "President Joseph Aoun condemns attacks as a 'dangerous escalation and a flagrant violation of Lebanon's sovereignty'.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/israel-pounds-lebanons-bekaa-after-killing-top-hezbollah-commander?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798370675,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a0b2d823d184"
+ },
+ {
+  "id": "e4bf41fbad7f",
+  "title": "Indian cricket star Kohli slams ‘frightening’ fans and calls for privacy",
+  "summary": "Former India captain says fans stopped his car, banged on the windows and clung to the vehicle as his family sat inside.",
+  "link": "https://www.aljazeera.com/sports/2026/12/27/indian-cricket-star-kohli-slams-frightening-fans-and-calls-for-privacy?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798370968,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e4bf41fbad7f"
+ },
+ {
+  "id": "1f8baff1ec9f",
+  "title": "Nurse survives DR Congo clinic attack as Ebola cases soar",
+  "summary": "A nurse survived almost being burnt alive, in an attack on a clinic in DR Congo.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/nurse-survives-dr-congo-clinic-attack-as-ebola-cases-soar?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798371266,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1f8baff1ec9f"
+ },
+ {
+  "id": "ce868e08a573",
+  "title": "Trabzonspor and Salah: Can the team and its city harness his star power?",
+  "summary": "Trabzon is basking in the attention after Mohamed Salah's arrival, and the city is trying to ensure lasting gains.",
+  "link": "https://www.aljazeera.com/sports/2026/12/27/mohamed-salah-trabzonspor-turkiye-star-power-lasting-gains?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798371326,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ce868e08a573"
  }
 ]
