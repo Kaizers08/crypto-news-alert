@@ -1451,5 +1451,45 @@
    "origin": "Al Jazeera"
   },
   "story": "8063c95c83bf"
+ },
+ {
+  "id": "9786f37380ff",
+  "title": "Cuba approves homegrown Alzheimer’s drug",
+  "summary": "NeuralCIM is approved as health system struggles under US fuel blockade.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/cuba-approves-homegrown-alzheimers-drug?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798366457,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9786f37380ff"
+ },
+ {
+  "id": "c25a6ca26dfa",
+  "title": "Fire engulfs retirement home in Brazil, killing more than a dozen residents",
+  "summary": "A fire broke out at a retirement home in southern Brazil on Christmas Day, killing at least 14 people.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/fire-engulfs-retirement-home-in-brazil-killing-more-than-a-dozen-residents?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798367625,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c25a6ca26dfa"
  }
 ]
