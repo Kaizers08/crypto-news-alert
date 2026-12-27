@@ -303,5 +303,25 @@
    "origin": "Al Jazeera"
   },
   "story": "33a505d33ba3"
+ },
+ {
+  "id": "b827a3305cfa",
+  "title": "The stock market hasn’t bottomed yet. Here’s why I’m buying anyway.",
+  "summary": "Why I buy stocks when the VIX spikes above 30, even when the warning signs suggest more downside ahead",
+  "link": "https://www.marketwatch.com/story/the-stock-market-hasnt-bottomed-yet-heres-why-im-buying-anyway-aa98ac39?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798396140,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "b827a3305cfa"
  }
 ]
