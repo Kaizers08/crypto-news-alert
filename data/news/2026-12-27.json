@@ -1020,5 +1020,65 @@
    "origin": "Al Jazeera"
   },
   "story": "4d129d150bff"
+ },
+ {
+  "id": "b7af8a5d9452",
+  "title": "Protesters tear down posters of Shah Rukh Khan’s latest film",
+  "summary": "Protesters tore down posters for Bollywood star Shah Rukh Khan’s latest film ‘King’ over a controversial fight scene.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/protesters-tear-down-posters-of-shah-rukh-khans-latest-film?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798343045,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b7af8a5d9452"
+ },
+ {
+  "id": "3b90bcd29739",
+  "title": "Serbia heads to presidential polls in shadow of deadly factory blasts",
+  "summary": "Student-backed candidate leads Serbia’s presidential race after deadly factory blasts disrupted campaigning.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/serbia-heads-to-presidential-polls-in-shadow-of-deadly-factory-blasts?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798343734,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3b90bcd29739"
+ },
+ {
+  "id": "53fac2985297",
+  "title": "People killed in crush at Cameroon stadium before Tiakola concert",
+  "summary": "A number of people died during a crowd surge before a stadium concert in Yaoundé, officials say.",
+  "link": "https://www.bbc.co.uk/news/articles/cv5yye85lrrro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798344753,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "53fac2985297"
  }
 ]
