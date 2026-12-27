@@ -745,5 +745,45 @@
    "origin": "Al Jazeera"
   },
   "story": "fa351f70afad"
+ },
+ {
+  "id": "182394b0b55c",
+  "title": "Deadly riots rock Bangladesh ahead of Sheikh Hasina’s anticipated return",
+  "summary": "One police officer killed, another injured as Bangladeshi government promises to arrest the former prime minister.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/deadly-riots-rock-bangladesh-ahead-of-sheikh-hasinas-anticipated-return?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798414210,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "182394b0b55c"
+ },
+ {
+  "id": "b6e5ddcfc380",
+  "title": "Summary of Opinions at the Monetary Policy Meeting on December 17 and 18, 2026",
+  "summary": "",
+  "link": "http://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261218.pdf",
+  "source": "Bank of Japan",
+  "official": true,
+  "time": 1798415400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Bank of Japan"
+  },
+  "story": "b6e5ddcfc380"
  }
 ]
