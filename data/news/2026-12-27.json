@@ -962,6 +962,26 @@
   "story": "4dae8da2f7e7"
  },
  {
+  "id": "f3d0225fd3a6",
+  "title": "US ambassador says Cuba's regime is 'shaky' as military activity draws attention",
+  "summary": "UN ambassador Mike Waltz's remarks come as speculation grows that the US is considering taking military action against its Caribbean neighbour.",
+  "link": "https://www.bbc.co.uk/news/articles/cmn44xd9ndxzo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798337226,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "f3d0225fd3a6"
+ },
+ {
   "id": "88ca2fabb962",
   "title": "Could Sudan’s eastern front trigger a wider regional conflict?",
   "summary": "Border clashes raise fears that Sudan’s war could draw Ethiopia and other regional powers into a wider confrontation.",
@@ -1145,5 +1165,67 @@
    "origin": "Al Jazeera"
   },
   "story": "48540e767cc4"
+ },
+ {
+  "id": "10c4786b4a2e",
+  "title": "Dr Hussam Abu Safia is the living, tortured symbol of Israeli medicide",
+  "summary": "As Dr Abu Safia faces abuse in detention, Israel continues to devastate Gaza's healthcare.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/27/dr-hussam-abu-safia-is-the-living-tortured-symbol-of-israeli-medicide?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798354686,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "10c4786b4a2e"
+ },
+ {
+  "id": "e4d8f1fbfe41",
+  "title": "One killed as two trains collide in northern Egypt",
+  "summary": "At least one person was killed and another injured after two trains collided in Egypt’s Dakahlia governorate on Saturday",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/one-killed-as-two-trains-collide-in-northern-egypt?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798354753,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e4d8f1fbfe41"
+ },
+ {
+  "id": "1c0d90555fe1",
+  "title": "Trump has not lost his power to shape US politics",
+  "summary": "Even as a lame-duck president, he has the capacity to determine the future of the GOP.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/27/trump-has-not-lost-his-power-to-shape-us-politics?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798355084,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1c0d90555fe1"
  }
 ]
