@@ -382,6 +382,21 @@
    ],
    "engine": "local",
    "time": 1798322160
+  },
+  "7086cf115806": {
+   "what_happened": "Israel released video of a strike in Syria.",
+   "already_known": "This event is confirmed by the source.",
+   "next_effects": "No major market events are scheduled for the next 24 hours.",
+   "case_up": "Past data shows war news rarely moves crypto prices.",
+   "case_down": "Past data shows war news rarely moves crypto prices.",
+   "would_prove_wrong": "A sudden escalation of conflict would change the outcome.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "7086cf115806"
+   ],
+   "engine": "local",
+   "time": 1798346263
   }
  },
  "alerts": [
@@ -1294,7 +1309,7 @@
  "categories": {
   "at": {
    "ai": 1798345471,
-   "agents": 1798302544,
+   "agents": 1798346301,
    "meme": 1798309771,
    "l1": 1798303317,
    "l2": 1798303317,
@@ -5640,7 +5655,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6718,7 +6733,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "0G",
@@ -7830,7 +7845,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8915,7 +8930,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "0G",
@@ -13045,7 +13060,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "0G",
@@ -17561,7 +17576,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798345471,
+   "at": 1798346301,
    "source": "own",
    "known": [
     "0G",

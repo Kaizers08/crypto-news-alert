@@ -1062,6 +1062,31 @@
   "story": "3b90bcd29739"
  },
  {
+  "id": "7086cf115806",
+  "title": "Israel releases footage of deadly airstrike in southern Syria",
+  "summary": "Israel’s military released footage on Sunday of an airstrike it says killed an individual in southern Syria.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israel-releases-footage-of-deadly-airstrike-in-southern-syria?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798344661,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "7086cf115806"
+ },
+ {
   "id": "53fac2985297",
   "title": "People killed in crush at Cameroon stadium before Tiakola concert",
   "summary": "A number of people died during a crowd surge before a stadium concert in Yaoundé, officials say.",
