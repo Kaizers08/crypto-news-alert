@@ -3,7 +3,7 @@ import random
 import math
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
 from tracker.util import HttpError, config
 from tools import study_dominance as study
 
@@ -734,6 +734,60 @@ class Correlation(unittest.TestCase):
         _, x, y = correlation.aligned(a, b)
         self.assertAlmostEqual(correlation.pearson(x, y), 1.0)
         self.assertEqual(correlation.trendline([[0, 1.0], [10, 2.0], [20, 3.0]]), (1.0, 3.0))
+
+
+class Monitor(unittest.TestCase):
+    """The market monitor, with made-up candles and a model that likes everything or nothing."""
+    T = NOW - NOW % 14400
+
+    def model(self, base=2.0, proven=False):
+        return {"made": "x", "frames": {"4h": {"edges": [[0.0]] * 88, "base": base, "trees": [[[[[0, 99]]], [0.0, 0.0]]], "cut": [0.3, 0.6], "proven": proven, "test": {}}}}
+
+    def get(self, url):
+        s = url.split("symbol=")[1].split("USDT")[0]
+        if "ticker/price" in url:
+            return {"price": str(self.last[s])}
+        rng, p, out = random.Random(s), 100.0, []
+        for k in range(400, 0, -1):
+            q = p * (1 + rng.uniform(-0.02, 0.02))
+            out.append([(self.T - k * 14400) * 1000, str(p), str(max(p, q) * 1.004), str(min(p, q) * 0.996), str(q), "1", 0, "1000", 1, "1", "500", "0"])
+            p = q
+        self.last[s] = p
+        return [*out, [self.T * 1000, "1", "900", "1", "900", "1", 0, "1", 1, "1", "1", "0"]]  # Still open: it must not be read.
+
+    def run_it(self, model, picks=None, state=None, at=120):
+        self.last = {}
+        info, picks, state = {"btc": 2e7, "stable": 3e11, "rest": 1e11, "coins": [[f"C{k}", 1e6] for k in range(7)]}, picks if picks is not None else [], state if state is not None else {}
+        return watcher.watch(picks, state, info, self.T + at, self.get, model), picks, state
+
+    def test_monitor_makes_one_pick_and_only_once_per_candle(self):
+        new, picks, state = self.run_it(self.model())
+        self.assertEqual(len(new), 1)
+        p = new[0]
+        self.assertLess(p["stop"] * p["way"], p["entry"] * p["way"])
+        self.assertAlmostEqual(p["target"] - p["entry"], p["entry"] - p["stop"])
+        self.assertLess(p["entry"], 899)
+        self.assertEqual(self.run_it(self.model(), picks, state)[0], [])
+
+    def test_monitor_waits_when_nothing_is_good_enough_or_it_is_late(self):
+        self.assertEqual(self.run_it(self.model(-2.0))[0], [])
+        self.assertEqual(self.run_it(self.model(), at=7200)[0], [])
+
+    def test_monitor_alerts_only_when_proven(self):
+        self.assertEqual(watcher.alerts(self.run_it(self.model())[0]), [])
+        self.assertEqual(len(watcher.alerts(self.run_it(self.model(proven=True))[0])), 1)
+
+    def test_monitor_counts_the_stop_when_one_candle_touched_both(self):
+        pick = lambda way: {"way": way, "entry": 100.0, "stop": 100.0 - way * 5, "target": 100.0 + way * 5, "at": 1000, "due": 90000, "result": None}
+        for way in (1, -1):
+            p = pick(way)
+            watcher.mark(p, [(900, (120, 80, 100)), (1800, (104, 97, 100)), (2700, (106, 94, 100))], 5000)
+            self.assertEqual((p["result"]["how"], p["result"]["made"], p["result"]["time"]), ("stop", -0.052, 2700))
+        p = pick(1)
+        self.assertFalse(watcher.mark(p, [(1800, (104, 97, 101))], 90000))
+        self.assertTrue(watcher.mark(p, [(1800, (104, 97, 101))], 94000))
+        self.assertEqual((p["result"]["how"], p["result"]["made"]), ("time", 0.008))
+        self.assertEqual(watcher.record([{**p, "frame": "4h"}]), {"4h": {"n": 1, "won": 1, "made": 0.008}})
 
 
 if __name__ == "__main__":

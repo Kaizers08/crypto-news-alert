@@ -155,6 +155,7 @@ function today() {
   return [marketStrip(), h("h1", {}, title || `Wait. No ${label} long or short now`),
     h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees."),
     !newsNow() && bigNews().some((e) => e.crypto) && h("p", { class: "next-news" }, ((e) => ["Next big news: ", h("strong", {}, `${e.name}, ${dayOf(e.time)}, ${hourOf(e.time)}`)])(bigNews().find((e) => e.crypto))),
+    group === "crypto" && monitorPanel(),
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
       h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),

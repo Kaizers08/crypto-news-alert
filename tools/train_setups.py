@@ -4,32 +4,39 @@ A setup wins when the price goes 2 ATR its way before it goes 2 ATR against it, 
   grade: the best fifth wins at least 4 points more often than the weakest half, t of 3 or more, and in both halves of the test
   money: the best fifth makes money after 0.2% fees, t of 3 or more, and in both halves of the test
 Each model is tested twice: on later candles while it is trained step by step, and then, unchanged, on older candles it has never seen.
-Result of December 26, 2026: no timeframe made money. Only 1m passed the grade twice, and its best fifth still lost 0.19% a trade. So the app shows the result, not a grade.
+A timeframe passes only if it passes both tests. 1d has no older candles, so it can only be shown as not confirmed.
+The model reads what the whole app knows: the setups and indicators, volume, the larger trend, Bitcoin, the pulse, the other coins, BTC dominance, funding, open interest, the long/short ratios, the hour, and the big US news.
 
-Run: py -m tools.train_setups [timeframes]   (needs node; about 1.5 GB of candles are kept in .cache/train; the training itself is in train_setups.mjs)"""
+Run: py -m tools.train_setups [timeframes]   (needs node; about 2 GB of candles are kept in .cache/train; the training itself is in train_setups.mjs)"""
 import gzip
+import http.client
+import io
 import json
+import math
 import subprocess
 import sys
 import threading
 import time
 import urllib.parse
 import urllib.request
+import zipfile
 from array import array
+from bisect import bisect_right
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
 
-from tools import study_setups as z
+from tracker import reader
 from tracker.dominance import refresh
-from tracker.util import ROOT
+from tracker.util import ROOT, day, save
 
 HOME = ROOT / ".cache" / "train"
-IDS = [*z.SETUPS, *z.MORE]  # The same order as in train_setups.mjs.
-AHEAD, REACH, FIRST = 24, 2.0, 210
-FRAMES = {"1m": ("1m", 1), "3m": ("1m", 3), "5m": ("5m", 1), "15m": ("15m", 1), "30m": ("15m", 2), "45m": ("15m", 3), "1h": ("1h", 1), "2h": ("1h", 2), "3h": ("1h", 3), "4h": ("4h", 1), "1d": ("1d", 1)}
+AHEAD, REACH, NONE = 24, 2.0, reader.NONE
+FRAMES = {"1m": ("1m", 1), "3m": ("1m", 3), "5m": ("5m", 1), "15m": ("15m", 1), "30m": ("15m", 2), "45m": ("15m", 3), "1h": ("1h", 1), "2h": ("1h", 2), "3h": ("1h", 3), "4h": ("1h", 4), "1d": ("1d", 1)}
 STEP = {"1m": 60, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
 RECENT = {"1m": 20000, "5m": 20000, "15m": 20000, "1h": 20000, "4h": 12000, "1d": 2000}
-OLDER = {"1m": 40000, "5m": 50000, "15m": 50000, "1h": 34000}  # 4h and 1d already use nearly all there is.
-gate, turn = threading.Lock(), [0.0]
+WORKERS = 4
+OLDER = {"1m": 40000, "5m": 50000, "15m": 50000, "1h": 34000}  # 1d already uses all there is.
+gate, turn, here = threading.Lock(), [0.0], threading.local()
 
 
 def ask(url):
@@ -57,7 +64,7 @@ def download(names, frame, count, end, path):
     def part(job):
         s, t = job
         rows = ask(f"https://data-api.binance.vision/api/v3/klines?symbol={urllib.parse.quote(s)}USDT&interval={frame}&limit=1000&startTime={t * 1000}&endTime={min(end, t + 1000 * step) * 1000 - 1}")
-        return s, [(k[0] // 1000, (float(k[2]), float(k[3]), float(k[4]))) for k in rows]
+        return s, [(k[0] // 1000, (float(k[2]), float(k[3]), float(k[4]), float(k[7]), float(k[10]))) for k in rows]
     out = {s: {} for s in names}
     with ThreadPoolExecutor(16) as pool:
         for s, rows in pool.map(part, [(s, end - count * step + k * 1000 * step) for s in names for k in range(count // 1000)]):
@@ -70,18 +77,18 @@ def download(names, frame, count, end, path):
 def fold(rows, step, m):
     """Larger candles out of m smaller ones. A candle with a piece missing is left out."""
     if m == 1:
-        return [(t, tuple(b[:3])) for t, b in rows]
+        return [(t, tuple(b[:5])) for t, b in rows]
     out = {}
     for t, b in rows:
         out.setdefault(t // (step * m) * step * m, []).append(b)
-    return [(t, (max(b[0] for b in g), min(b[1] for b in g), g[-1][2])) for t, g in out.items() if len(g) == m]
+    return [(t, (max(b[0] for b in g), min(b[1] for b in g), g[-1][2], sum(b[3] for b in g), sum(b[4] for b in g))) for t, g in out.items() if len(g) == m]
 
 
 def outcome(bars, i, way, atr):
     """1 when the target came first, and the result before fees. When both are in one candle, the stop counts."""
     c = bars[i][2]
     good, bad = c + way * REACH * atr, c - way * REACH * atr
-    for high, low, _ in bars[i + 1:i + AHEAD + 1]:
+    for high, low, *_ in bars[i + 1:i + AHEAD + 1]:
         if low <= bad if way > 0 else high >= bad:
             return 0, -REACH * atr / c
         if high >= good if way > 0 else low <= good:
@@ -90,60 +97,123 @@ def outcome(bars, i, way, atr):
     return int(r > 0), r
 
 
-def inputs(f, B, i, j, way, up, ids):
-    """What the model reads: the coin, Bitcoin, and the share of coins above their EMA 36. Only candles up to i."""
-    a, b, c, C, high, low = f["atr"][i], B["atr"][j], f["close"], B["close"], f["high"], f["low"]
-    return [way, (c[i] - c[i - 1]) / a, (c[i] - low[i]) / ((high[i] - low[i]) or 1), f["rsi"][i], (c[i] - f["s"][i]) / a, (c[i] - f["m"][i]) / a, (c[i] - f["l"][i]) / a, (f["m"][i] - f["m"][i - 10]) / a,
-            a / abs(c[i]), a / (sum(f["atr"][i - 100:i]) / 100), len(ids), (c[i] - c[i - 24]) / a, (c[i] - min(low[i - 100:i + 1])) / a, (max(high[i - 100:i + 1]) - c[i]) / a, (f["l"][i] - f["l"][i - 20]) / a,
-            (C[j] - B["m"][j]) / b, (C[j] - B["l"][j]) / b, (C[j] - C[j - 6]) / b, B["rsi"][j], b / abs(C[j]), up if way > 0 else 1 - up]
+def archive(path):
+    """The rows of one zipped file in Binance's public archive, or None when it is not there."""
+    for wait in range(6):
+        try:
+            line = here.line = getattr(here, "line", None) or http.client.HTTPSConnection("data.binance.vision", timeout=20)
+            line.request("GET", f"/data/futures/um/{path}.zip")
+            r = line.getresponse()
+            body = r.read()
+            if r.status == 404:
+                return None
+            if r.status == 200:
+                z = zipfile.ZipFile(io.BytesIO(body))
+                return [x.replace('"', "").split(",") for x in z.read(z.namelist()[0]).decode().splitlines()]
+        except (OSError, http.client.HTTPException):
+            here.line = None
+        time.sleep(1 + wait * 2)
+    raise SystemExit(f"No answer: {path}")
+
+
+def futures(names, end):
+    """Funding from 2020 and open interest from December 2021, one small file a day for each coin. About 100,000 files, so 10 to 20 minutes the first time. A stopped run goes on where it was."""
+    folder, last = HOME / "futures", datetime.fromtimestamp(end, timezone.utc).date()
+    folder.mkdir(exist_ok=True)
+    paid = json.loads((folder / "funding.json").read_text(encoding="utf-8")) if (folder / "funding.json").exists() else {}
+    months = [f"{y}-{m:02}" for y in range(2020, last.year + 1) for m in range(1, 13) if (2020, 11) <= (y, m) <= (last.year, last.month)]
+
+    def rates(symbol, month):
+        rows = archive(f"monthly/fundingRate/{symbol}/{symbol}-fundingRate-{month}") or []
+        return [(int(x[0]) // 1000, float(x[-1])) for x in rows if x[0].isdigit()]
+
+    def ratios(symbol, day):
+        out = []
+        for x in (archive(f"daily/metrics/{symbol}/{symbol}-metrics-{day}") or [])[1:]:
+            if x[0][14:16] in ("00", "15", "30", "45"):
+                out.append((datetime.fromisoformat(x[0][:19]).replace(tzinfo=timezone.utc).timestamp(), *(float(x[k] or 0) for k in (2, 3, 5, 6, 7))))
+        return sorted(out)
+    with ThreadPoolExecutor(48) as pool:
+        for s in names:
+            if (folder / f"{s}.met").exists() or not s.isascii():
+                continue
+            symbol = next((q for q in (f"{s}USDT", f"1000{s}USDT", f"1000000{s}USDT") if any(rates(q, m) for m in months[-3:-1])), None)
+            if not symbol:
+                continue  # Never a perpetual on Binance.
+            paid[s] = [r for rows in pool.map(lambda m: rates(symbol, m), months) for r in rows]
+            first = max(date(2021, 12, 1), date.fromtimestamp(paid[s][0][0]))
+            rows = array("d", [v for day in pool.map(lambda k: ratios(symbol, (first + timedelta(k)).isoformat()), range((last - first).days)) for row in day for v in row])
+            (folder / "funding.json").write_text(json.dumps(paid), encoding="utf-8")
+            (folder / f"{s}.met").write_bytes(rows.tobytes())
+
+
+class Futures:
+    """Funding, open interest and the long/short ratios of one coin, as they were known at a moment."""
+    def __init__(self, coin):
+        path = HOME / "futures" / f"{coin}.met"
+        rows = array("d")
+        if path.exists():
+            rows.frombytes(path.read_bytes())
+        self.t, self.oi, self.top, self.all, self.taker = rows[0::6], rows[1::6], rows[3::6], rows[4::6], rows[5::6]
+        paid = json.loads((HOME / "futures" / "funding.json").read_text(encoding="utf-8")).get(coin, [])
+        self.paid, self.rate = [t for t, _ in paid], [f for _, f in paid]
+
+    def at(self, t):
+        """[funding, its average of 3 days, open interest over 4 hours, over a day, top traders, all accounts, takers]"""
+        k = bisect_right(self.paid, t) - 1
+        out = [NONE, NONE] if k < 9 or t - self.paid[k] > 40000 else [self.rate[k] * 1e4, sum(self.rate[k - 8:k + 1]) / 9 * 1e4]
+        i = bisect_right(self.t, t - 300) - 1  # Five minutes late, as in real life.
+        if i < 0 or t - self.t[i] > 7200:
+            return out + [NONE] * 5
+        for back in (14400, 86400):
+            j = bisect_right(self.t, self.t[i] - back) - 1
+            out.append(self.oi[i] / self.oi[j] - 1 if j >= 0 and self.oi[j] > 0 and self.oi[i] > 0 and self.t[i] - back - self.t[j] < 7200 else NONE)
+        return out + [math.log(v[i]) if v[i] > 0 else NONE for v in (self.top, self.all, self.taker)]
 
 
 shared = {}
 
 
-def share(btc, wide):
-    shared.update(btc=btc, wide=wide)
+def share(given):
+    shared.update(given)
 
 
 def coin(job):
     """Each new setup of one coin: its time, which setups, the outcome, and the inputs."""
-    rows, step = job
+    name, rows, step = job
     times, out, bars = array("d"), array("f"), [b for _, b in rows]
-    if len(bars) < 300:
-        return times.tobytes(), out.tobytes()
-    x, B, at = z.lines(bars), z.lines([b for _, b in shared["btc"]]), {t: i for i, (t, _) in enumerate(shared["btc"])}
-    before = {1: set(), -1: set()}
-    for i in range(FIRST - 1, len(bars) - AHEAD - 1):
-        now = {w: z.setups(x[w], i) for w in (1, -1)}
-        new, before = {w: [k for k in now[w] if k not in before[w]] for w in now}, {w: set(v) for w, v in now.items()}
-        t = rows[i][0]
-        j = at.get(t, 0)
-        if i < FIRST or j < FIRST or rows[i + AHEAD][0] - t != AHEAD * step:
-            continue
-        for way in (1, -1):
-            atr = x[way]["atr"][i]
-            if not new[way] or atr <= 0 or B[1]["atr"][j] <= 0:
-                continue
-            places = [IDS.index(k) for k in new[way]]
-            times.append(t)
-            out.extend([sum(1 << p for p in places if p < 20), sum(1 << p - 20 for p in places if p >= 20), *outcome(bars, i, way, atr), *inputs(x[way], B[way], i, j, way, shared["wide"][t], now[way])])
+    if len(bars) >= 300:
+        for i, way, names, atr, v in reader.cases(rows, step, shared, Futures(name).at, stop=len(rows) - AHEAD - 1):
+            if rows[i + AHEAD][0] - rows[i][0] == AHEAD * step:
+                places = [reader.IDS.index(k) for k in names]
+                times.append(rows[i][0])
+                out.extend([sum(1 << p for p in places if p < 20), sum(1 << p - 20 for p in places if p >= 20), *outcome(bars, i, way, atr), *v])
     return times.tobytes(), out.tobytes()
 
 
 def collect(frame, source, kind):
     base, m = FRAMES[frame]
-    data = {s: fold(rows, STEP[base], m) for s, rows in json.loads(source.read_text(encoding="utf-8")).items()}
-    seen = {}
-    for rows in data.values():
-        if len(rows) >= 50:
-            for (t, b), e in zip(rows, z.ema([b[2] for _, b in rows], 36)):
-                g = seen.setdefault(t, [0, 0])
-                g[0] += 1
-                g[1] += b[2] > e
-    with ProcessPoolExecutor(6, initializer=share, initargs=(data["BTC"], {t: up / n for t, (n, up) in seen.items()})) as pool:
-        parts = list(pool.map(coin, [(rows, STEP[base] * m) for rows in data.values()]))
+    data, step = {s: fold(rows, STEP[base], m) for s, rows in json.loads(source.read_text(encoding="utf-8")).items()}, STEP[base] * m
+    data = {s: rows for s, rows in data.items() if rows}
+    with ProcessPoolExecutor(WORKERS, initializer=share, initargs=(reader.market(data, step, json.loads((HOME / "supply.json").read_text(encoding="utf-8")), Futures("BTC").at),)) as pool:
+        parts = list(pool.map(coin, [(s, rows, step) for s, rows in data.items()]))
     (HOME / f"{frame}-{kind}.t").write_bytes(b"".join(t for t, _ in parts))
     (HOME / f"{frame}-{kind}.x").write_bytes(b"".join(x for _, x in parts))
+
+
+def export():
+    """The models the monitor may use. It shows a timeframe only when its picks made money in both tests, and calls it proven only when both tests passed the money rule."""
+    out = {"made": day(time.time()), "frames": {}}
+    for f in FRAMES:
+        path = HOME / f"result-{f}-robot.json"
+        r = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        if FRAMES[f][0][-1] == "m" or "older" not in r or min(r[k]["picks"]["avg"] for k in ("later", "older")) <= 0:
+            continue  # The robot looks every 15 minutes, which is too slow for the smallest candles.
+        model = json.loads((HOME / f"model-{f}-robot.json").read_text(encoding="utf-8"))
+        out["frames"][f] = {"proven": r["later"]["money"] and r["older"]["money"], "test": {k: r[k]["picks"] for k in ("later", "older")}, "cut": model["cut"], "base": model["base"],
+                            "edges": [[float(f"{v:.9g}") for v in e] for e in model["edges"]], "trees": [[levels, [float(f"{v:.6g}") for v in leaves]] for levels, leaves in model["trees"]]}
+    save(ROOT / "monitor_model.json", out, compact=True)
+    print("The monitor uses:", {f: "proven" if m["proven"] else "still testing" for f, m in out["frames"].items()} or "nothing")
 
 
 def main():
@@ -152,8 +222,11 @@ def main():
     frames, end = sys.argv[1:] or list(FRAMES), int(time.time()) // 86400 * 86400
     names = HOME / "names.json"
     if not names.exists():  # The same coins and the same end on every later run, until the folder is deleted.
-        names.write_text(json.dumps({"end": end, "coins": ["BTC", *[c for c, _ in refresh({}, time.time())["coins"]]]}), encoding="utf-8")
+        info = refresh({}, time.time())
+        (HOME / "supply.json").write_text(json.dumps(info), encoding="utf-8")
+        names.write_text(json.dumps({"end": end, "coins": ["BTC", *[c for c, _ in info["coins"]]]}), encoding="utf-8")
     kept = json.loads(names.read_text(encoding="utf-8"))
+    futures(kept["coins"], kept["end"])
     for f in frames:
         base = FRAMES[f][0]
         for kind, count, last in (("recent", RECENT[base], kept["end"]), ("older", OLDER.get(base), kept["end"] - (RECENT[base] - 300) * STEP[base])):
@@ -161,7 +234,9 @@ def main():
                 path = HOME / f"candles-{base}-{kind}.json"
                 download(kept["coins"], base, count, last, path)
                 collect(f, path, kind)
-        subprocess.run(["node", "--max-old-space-size=6000", str(ROOT / "tools" / "train_setups.mjs"), f], check=True)
+        for kind in ([], ["robot"]):  # With everything, and with only what the robot on GitHub can read.
+            subprocess.run(["node", "--max-old-space-size=6000", str(ROOT / "tools" / "train_setups.mjs"), f, *kind], check=True)
+    export()
 
 
 if __name__ == "__main__":
