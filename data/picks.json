@@ -1,1 +1,27 @@
-[]
+[
+ {
+  "id": "1798383600-3h-SKY",
+  "s": "SKY",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "sweep",
+   "fvg",
+   "pulse"
+  ],
+  "chance": 0.6315,
+  "facts": {
+   "above": 0.541,
+   "btc": 1,
+   "rank": 0.508,
+   "volume": 0.41
+  },
+  "at": 1798384757,
+  "due": 1798642800,
+  "entry": 0.04442,
+  "stop": 0.04339,
+  "target": 0.045450000000000004,
+  "proven": false,
+  "result": null
+ }
+]
