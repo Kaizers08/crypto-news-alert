@@ -46,5 +46,28 @@
   "target": 0.1720185714285714,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798405200-3h-LTC",
+  "s": "LTC",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.6321,
+  "facts": {
+   "above": 0.443,
+   "btc": 1,
+   "rank": 0.475,
+   "volume": 1.19
+  },
+  "at": 1798405350,
+  "due": 1798664400,
+  "entry": 42.28,
+  "stop": 41.252857142857145,
+  "target": 43.30714285714286,
+  "proven": false,
+  "result": null
  }
 ]

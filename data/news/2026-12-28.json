@@ -489,5 +489,67 @@
    "origin": "BBC"
   },
   "story": "e921e84aa852"
+ },
+ {
+  "id": "796fdf933cfb",
+  "title": "Houthis launch 14 ballistic missiles, drones towards Yemen’s Taiz",
+  "summary": "Fighting has continued to intensify in the besieged city, as officials call for stricter protection.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798403846,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "796fdf933cfb"
+ },
+ {
+  "id": "8086600a8f53",
+  "title": "Trump threatens US remittance ban to stop alleged Somali ‘scammers’",
+  "summary": "The president claims Somali immigrants send stolen welfare funds to armed groups back home, without providing evidence.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/trump-threatens-us-remittance-ban-to-stop-alleged-somali-scammers?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798404319,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8086600a8f53"
+ },
+ {
+  "id": "f3bef16703b4",
+  "title": "Serbia’s student-backed Saicic projected to win presidential election",
+  "summary": "Victory would cement gains by Serbia’s student-led movement, which defeated Aleksandar Vucic’s party in October.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/serbias-student-backed-saicic-projected-to-win-presidential-election?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798404619,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f3bef16703b4"
  }
 ]
