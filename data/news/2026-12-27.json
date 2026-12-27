@@ -900,5 +900,25 @@
    "origin": "BBC"
   },
   "story": "12bcde13360c"
+ },
+ {
+  "id": "a879056bf46c",
+  "title": "Arab bus driver attacked by group of yeshiva Jews",
+  "summary": "An Arab bus driver was injured after being attacked in an illegal Israeli settlement on Saturday.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/arab-bus-driver-attacked-by-group-of-yeshiva-jews?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798330337,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a879056bf46c"
  }
 ]
