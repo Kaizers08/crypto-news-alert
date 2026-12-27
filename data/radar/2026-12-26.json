@@ -126,7 +126,11 @@
   "created": 1798276211,
   "due": 1798362611,
   "entry": 1.106,
-  "result": null
+  "result": {
+   "move": -0.07414,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798287089-INJ",
