@@ -177,7 +177,11 @@
   "created": 1798293679,
   "due": 1798380079,
   "entry": 0.00771,
-  "result": null
+  "result": {
+   "move": -0.01686,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798293679-HOME-trade",
@@ -190,7 +194,11 @@
   "created": 1798293679,
   "due": 1798380079,
   "entry": 0.00771,
-  "result": null
+  "result": {
+   "move": -0.01686,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798295966-ID",
@@ -203,7 +211,11 @@
   "created": 1798295966,
   "due": 1798382366,
   "entry": 0.0218,
-  "result": null
+  "result": {
+   "move": -0.04128,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798297504-CATI",

@@ -1964,5 +1964,25 @@
    "origin": "Al Jazeera"
   },
   "story": "a228f967c3fa"
+ },
+ {
+  "id": "8ef131bd44d6",
+  "title": "The Year in Prediction Markets 2026: Insider Trading Rumbles Regulators and Lawmakers",
+  "summary": "Prediction markets hit record volumes in this year, but insider trading scandals piled on regulatory pressure.",
+  "link": "https://decrypt.co/385030/the-year-in-prediction-markets-2026-insider-trading-rumbles-regulators-and-lawmakers",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798383663,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "8ef131bd44d6"
  }
 ]
