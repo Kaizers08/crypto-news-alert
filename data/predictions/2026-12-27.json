@@ -250,5 +250,34 @@
    "4d129d150bff",
    "7086cf115806"
   ]
+ },
+ {
+  "id": "4a5822af5731-BTC",
+  "story": "4a5822af5731",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "insolvency",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.48,
+  "group": "insolvency|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798356291,
+  "news_time": 1798356139,
+  "due": 1798442691,
+  "entry": 49534.71,
+  "result": null
  }
 ]

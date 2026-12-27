@@ -1227,5 +1227,47 @@
    "origin": "Al Jazeera"
   },
   "story": "1c0d90555fe1"
+ },
+ {
+  "id": "362323826ecd",
+  "title": "The parkour coach helping children find their courage",
+  "summary": "A Hereford holiday scheme gives children the chance to try parkour and breakdancing.",
+  "link": "https://www.bbc.co.uk/news/articles/cqgllkrpj407o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798356053,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "362323826ecd"
+ },
+ {
+  "id": "4a5822af5731",
+  "title": "The woman who went from bankruptcy to helping others with money woes",
+  "summary": "Joy Edwards, from Huddersfield, says she wants to \"pay it forward\" after her own cash struggles.",
+  "link": "https://www.bbc.co.uk/news/articles/ck9ddlx1gnz5o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798356139,
+  "tags": {
+   "assets": [],
+   "event": "insolvency",
+   "strength": 0.85,
+   "effects": {
+    "BTC": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "4a5822af5731"
  }
 ]
