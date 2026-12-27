@@ -11,5 +11,18 @@
   "due": 1798474244,
   "entry": 2.201,
   "result": null
+ },
+ {
+  "id": "1798391003-PUMP",
+  "symbol": "PUMP",
+  "class": "crypto",
+  "pair": "PUMPUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798391003,
+  "due": 1798477403,
+  "entry": 0.003286,
+  "result": null
  }
 ]
