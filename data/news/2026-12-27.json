@@ -1575,6 +1575,26 @@
   "story": "98ed49e81761"
  },
  {
+  "id": "164eb9cf14ae",
+  "title": "Rail passengers urged not to travel as 'extremely busy' services expected",
+  "summary": "Services are expected to be \"exceptionally busy\", rail authorities have said.",
+  "link": "https://www.bbc.co.uk/news/articles/c3qjjvvqk0zqo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798370220,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "164eb9cf14ae"
+ },
+ {
   "id": "a0b2d823d184",
   "title": "Israel pounds Lebanon’s Bekaa after killing top Hezbollah commander",
   "summary": "President Joseph Aoun condemns attacks as a 'dangerous escalation and a flagrant violation of Lebanon's sovereignty'.",
@@ -1742,6 +1762,66 @@
    "origin": "Al Jazeera"
   },
   "story": "622169bf0244"
+ },
+ {
+  "id": "4a881e4ab073",
+  "title": "Manchester United vs Nottingham Forest LIVE: Premier League",
+  "summary": "Follow updates with build-up and team news coverage from our live text commentary stream as Bruno Fernandes headlines.",
+  "link": "https://www.aljazeera.com/sports/liveblog/2026/12/27/manchester-united-vs-nottingham-forest-live-premier-league?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798376454,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4a881e4ab073"
+ },
+ {
+  "id": "6bebb890a794",
+  "title": "Hezbollah commander’s killing thrusts Lebanon into new round of uncertainty",
+  "summary": "Protests and Israeli attacks have left Lebanon in a place of uncertainty about what happens next.",
+  "link": "https://www.aljazeera.com/features/2026/12/27/hezbollah-commanders-killing-thrusts-lebanon-into-new-round-of-uncertainty?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798376598,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6bebb890a794"
+ },
+ {
+  "id": "cb21e6c67972",
+  "title": "Iraq’s PM walks a ‘tightrope’ in escalating Kataib Hezbollah standoff",
+  "summary": "Arrests and Kataib Hezbollah threats leave Iraq's PM walking a tightrope between disarmament and conflict.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/iraqs-pm-walks-a-tightrope-in-escalating-kataib-hezbollah-standoff?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798376835,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cb21e6c67972"
  },
  {
   "id": "897965e351eb",
