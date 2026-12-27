@@ -163,5 +163,25 @@
    "origin": "MarketWatch"
   },
   "story": "b49a823df7af"
+ },
+ {
+  "id": "a0a0ed370906",
+  "title": "Estonian FM Tsahkna: ‘Putin is boiling Europe like a frog’",
+  "summary": "Estonian Foreign Minister Margus Tsahkna says Europe ‘can’t crack now’ on full support for Ukraine against Russia.",
+  "link": "https://www.aljazeera.com/video/the-bottom-line/2026/12/27/estonian-fm-tsahkna-putin-is-boiling-europe-like-a?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798390800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a0a0ed370906"
  }
 ]
