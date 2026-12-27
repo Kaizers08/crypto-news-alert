@@ -407,5 +407,47 @@
    "origin": "BBC"
   },
   "story": "fc51c4190f40"
+ },
+ {
+  "id": "155cd3b3fc7b",
+  "title": "CARICOM offers to mediate between Cuba and the US amid rising tensions",
+  "summary": "Caribbean leaders join other governments in calling for restraint as Trump weighs military action against the island.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/caricom-offers-to-mediate-between-cuba-and-the-us-amid-rising-tensions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798399239,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "155cd3b3fc7b"
+ },
+ {
+  "id": "e8483a9d1bc4",
+  "title": "Sudan declares Ethiopia an aggressor state over alleged attacks",
+  "summary": "Sudan’s has declared Ethiopia an aggressor state, accusing it of launching attacks from its territory on December 25.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/sudan-declares-ethiopia-an-aggressor-state-over-alleged-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798399655,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e8483a9d1bc4"
  }
 ]
