@@ -553,6 +553,28 @@
   "story": "f3bef16703b4"
  },
  {
+  "id": "6bf18f15ad1e",
+  "title": "BOJ Summary of Opinions preview: 7-2 vote puts the pace of 2027 rate hikes in focus",
+  "summary": "Market impact: The yen is the most direct market to watch, with USD/JPY ending last week near 162, close to its weakest since July's intervention. Comments pressing for a faster pace could support the yen and push Japanese government bond yields higher, with the 10-year around 2.7%. A cautious set…",
+  "link": "https://investinglive.com/central-banks/boj-summary-of-opinions-preview-7-2-vote-puts-the-pace-of-2027-rate-hikes-in-focus/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798405693,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "6bf18f15ad1e"
+ },
+ {
   "id": "b93131e5be49",
   "title": "Bitcoin mining difficulty drops 5.9%, making 2026 its first down year ever",
   "summary": "Miner revenue hit an all-time low earlier this month, per Luxor's hashprice estimate, as more and more BTC miners pivot to AI.",
@@ -573,5 +595,53 @@
    "origin": "The Block"
   },
   "story": "b93131e5be49"
+ },
+ {
+  "id": "6ac3000b5733",
+  "title": "Beijing's \"No rare earth's for you!\" option hangs over Trump's AI chip decision",
+  "summary": "Market impact: Chip stocks in Tokyo, Seoul and Taiwan are the first Asian test, with chipmaking equipment firms arguably more exposed than Nvidia because they face pressure from both governments. Rare earth producers outside China could find support if traders see a greater chance of supply limits.…",
+  "link": "https://investinglive.com/commodities/beijing-s-no-rare-earth-s-for-you-option-hangs-over-trump-s-ai-chip-decision/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798406445,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "6ac3000b5733"
+ },
+ {
+  "id": "2753b288e1d0",
+  "title": "No veto from Trump: China chip curbs set to become law despite his farm warning",
+  "summary": "Market impact: Soybeans now join chip stocks as a direct test of the story, with corn, wheat and hog futures also exposed to doubts about Chinese demand. The chip restrictions were already expected to become law, so the fresh risk for equities is the harsher tone on US-China relations. Nvidia, chip…",
+  "link": "https://investinglive.com/stocks/no-veto-from-trump-china-chip-curbs-set-to-become-law-despite-his-farm-warning/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798408708,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "2753b288e1d0"
  }
 ]

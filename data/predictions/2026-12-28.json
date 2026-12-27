@@ -25,5 +25,183 @@
   "due": 1798485154,
   "entry": 50130.84,
   "result": null
+ },
+ {
+  "id": "6bf18f15ad1e-USDJPY",
+  "story": "6bf18f15ad1e",
+  "symbol": "USDJPY",
+  "class": "forex",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|forex|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798405693,
+  "due": 1798495745,
+  "entry": 161.8000030517578,
+  "result": null
+ },
+ {
+  "id": "6bf18f15ad1e-SP500",
+  "story": "6bf18f15ad1e",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|stock|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798405693,
+  "due": 1798495745,
+  "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "6ac3000b5733-NVDA",
+  "story": "6ac3000b5733",
+  "symbol": "NVDA",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798406445,
+  "due": 1798495745,
+  "entry": 140.85000610351562,
+  "result": null
+ },
+ {
+  "id": "6ac3000b5733-SP500",
+  "story": "6ac3000b5733",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798406445,
+  "due": 1798495745,
+  "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "6ac3000b5733-BTC",
+  "story": "6ac3000b5733",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798406445,
+  "due": 1798495745,
+  "entry": 49810.95,
+  "result": null
+ },
+ {
+  "id": "6ac3000b5733-ETH",
+  "story": "6ac3000b5733",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798409345,
+  "news_time": 1798406445,
+  "due": 1798495745,
+  "entry": 1590.76,
+  "result": null
  }
 ]

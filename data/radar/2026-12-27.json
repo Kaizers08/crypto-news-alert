@@ -43,7 +43,11 @@
   "created": 1798319071,
   "due": 1798405471,
   "entry": 0.00907,
-  "result": null
+  "result": {
+   "move": -0.03749,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798322968-DYM-big",
