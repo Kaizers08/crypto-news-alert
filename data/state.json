@@ -472,6 +472,21 @@
    ],
    "engine": "local",
    "time": 1798389418
+  },
+  "6ce8b748bc47": {
+   "what_happened": "Bitcoin and Ethereum ETFs had modest inflows on Christmas Eve. A Zcash ETF outperformed other crypto funds.",
+   "already_known": "The data shows BTC and ETH already rose 1.1% and 1.6% in the last 24 hours.",
+   "next_effects": "Past similar news about crypto ETFs moving up resulted in a 0% hit rate and a -0.35% average move.",
+   "case_up": "The news is already priced in. The market reacted yesterday.",
+   "case_down": "Past data suggests a slight dip after such news.",
+   "would_prove_wrong": "If massive new capital enters the market today despite the news.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "6ce8b748bc47"
+   ],
+   "engine": "local",
+   "time": 1798398720
   }
  },
  "alerts": [
@@ -1221,8 +1236,8 @@
    "restake": 1798397154,
    "rwa": 1798357075,
    "token": 1798358321,
-   "stock": 1798354722,
-   "exchange": 1798354722,
+   "stock": 1798398754,
+   "exchange": 1798398754,
    "infra": 1798355479,
    "depin": 1798360830,
    "storage": 1798360830,
@@ -5544,7 +5559,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6622,7 +6637,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "0G",
@@ -7734,7 +7749,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8819,7 +8834,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "0G",
@@ -12949,7 +12964,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "0G",
@@ -17465,7 +17480,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798397921,
+   "at": 1798398754,
    "source": "own",
    "known": [
     "0G",

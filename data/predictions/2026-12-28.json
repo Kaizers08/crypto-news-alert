@@ -1,0 +1,29 @@
+[
+ {
+  "id": "6ce8b748bc47-BTC",
+  "story": "6ce8b748bc47",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "etf_in",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "etf_in|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798398754,
+  "news_time": 1798397959,
+  "due": 1798485154,
+  "entry": 50130.84,
+  "result": null
+ }
+]
