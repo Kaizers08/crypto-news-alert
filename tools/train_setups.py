@@ -4,6 +4,7 @@ A setup wins when the price goes 2 ATR its way before it goes 2 ATR against it, 
   grade: the best fifth wins at least 4 points more often than the weakest half, t of 3 or more, and in both halves of the test
   money: the best fifth makes money after 0.2% fees, t of 3 or more, and in both halves of the test
 Each model is tested twice: on later candles while it is trained step by step, and then, unchanged, on older candles it has never seen.
+3h and 4h are also trained with a target of 4 ATR, the same stop of 2 ATR and 48 candles ("wide"), where a third of the setups must win to break even.
 A timeframe passes only if it passes both tests. 1d has no older candles, so it can only be shown as not confirmed.
 The model reads what the whole app knows: the setups and indicators, volume, the larger trend, Bitcoin, the pulse, the other coins, BTC dominance, funding, open interest, the long/short ratios, the hour, and the big US news.
 
@@ -35,6 +36,7 @@ FRAMES = {"1m": ("1m", 1), "3m": ("1m", 3), "5m": ("5m", 1), "15m": ("15m", 1), 
 STEP = {"1m": 60, "5m": 300, "15m": 900, "1h": 3600, "4h": 14400, "1d": 86400}
 RECENT = {"1m": 20000, "5m": 20000, "15m": 20000, "1h": 20000, "4h": 12000, "1d": 2000}
 WORKERS = 4
+WIDE = {"3h": (4.0, 48)}  # The monitor uses the wide target here, because it made more in both tests.
 OLDER = {"1m": 40000, "5m": 50000, "15m": 50000, "1h": 34000}  # 1d already uses all there is.
 gate, turn, here = threading.Lock(), [0.0], threading.local()
 
@@ -201,16 +203,54 @@ def collect(frame, source, kind):
     (HOME / f"{frame}-{kind}.x").write_bytes(b"".join(x for _, x in parts))
 
 
+def widen(frame, kind, base):
+    """The same setups again with the wide target. Checks first that the old outcome comes back, so that each one is matched to the right candle."""
+    from tools.study_setups import lines
+    width, (target, ahead) = 4 + 58, (4.0, 48)
+    t, x = array("d"), array("f")
+    t.frombytes((HOME / f"{frame}-{kind}.t").read_bytes())
+    x.frombytes((HOME / f"{frame}-{kind}.x").read_bytes())
+    coins = [r for r in (fold(v, STEP[base], FRAMES[frame][1]) for v in json.loads((HOME / f"candles-{base}-{kind}.json").read_text()).values()) if len(r) >= 300]
+
+    def outcome(bars, i, way, atr, up, down, n):
+        c = bars[i][2]
+        for high, low, *_ in bars[i + 1:i + n + 1]:
+            if (low <= c - down * atr) if way > 0 else (high >= c + down * atr):
+                return 0, -down * atr / c
+            if (high >= c + up * atr) if way > 0 else (low <= c - up * atr):
+                return 1, up * atr / c
+        r = way * (bars[i + n][2] / c - 1)
+        return int(r > 0), r
+    times, rows, coin, last = array("d"), array("f"), -1, math.inf
+    for n, at in enumerate(t):
+        if at < last:  # The next coin begins.
+            coin += 1
+            bars, place = [b for _, b in coins[coin]], {q: i for i, (q, _) in enumerate(coins[coin])}
+            atr = lines(bars)[1]["atr"]
+        last, i, row = at, place[at], x[n * width:(n + 1) * width]
+        if abs(outcome(bars, i, int(row[4]), atr[i], REACH, REACH, AHEAD)[1] - row[3]) > 1e-5:
+            raise SystemExit(f"{frame} {kind}: the setups do not match the candles")
+        if i + ahead < len(bars):
+            row[2], row[3] = outcome(bars, i, int(row[4]), atr[i], target, REACH, ahead)
+            times.append(at)
+            rows.extend(row)
+    (HOME / "wide").mkdir(exist_ok=True)
+    (HOME / "wide" / f"{frame}-{kind}.t").write_bytes(times.tobytes())
+    (HOME / "wide" / f"{frame}-{kind}.x").write_bytes(rows.tobytes())
+
+
 def export():
     """The models the monitor may use. It shows a timeframe only when its picks made money in both tests, and calls it proven only when both tests passed the money rule."""
     out = {"made": day(time.time()), "frames": {}}
     for f in FRAMES:
-        path = HOME / f"result-{f}-robot.json"
+        home = HOME / "wide" if f in WIDE else HOME
+        path = home / f"result-{f}-robot.json"
         r = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
         if FRAMES[f][0][-1] == "m" or "older" not in r or min(r[k]["picks"]["avg"] for k in ("later", "older")) <= 0:
             continue  # The robot looks every 15 minutes, which is too slow for the smallest candles.
-        model = json.loads((HOME / f"model-{f}-robot.json").read_text(encoding="utf-8"))
-        out["frames"][f] = {"proven": r["later"]["money"] and r["older"]["money"], "test": {k: r[k]["picks"] for k in ("later", "older")}, "cut": model["cut"], "base": model["base"],
+        model = json.loads((home / f"model-{f}-robot.json").read_text(encoding="utf-8"))
+        target, ahead = WIDE.get(f, (REACH, AHEAD))
+        out["frames"][f] = {"target": target, "ahead": ahead, "proven": r["later"]["money"] and r["older"]["money"], "test": {k: r[k]["picks"] for k in ("later", "older")}, "cut": model["cut"], "base": model["base"],
                             "edges": [[float(f"{v:.9g}") for v in e] for e in model["edges"]], "trees": [[levels, [float(f"{v:.6g}") for v in leaves]] for levels, leaves in model["trees"]]}
     save(ROOT / "monitor_model.json", out, compact=True)
     print("The monitor uses:", {f: "proven" if m["proven"] else "still testing" for f, m in out["frames"].items()} or "nothing")
@@ -236,6 +276,10 @@ def main():
                 collect(f, path, kind)
         for kind in ([], ["robot"]):  # With everything, and with only what the robot on GitHub can read.
             subprocess.run(["node", "--max-old-space-size=6000", str(ROOT / "tools" / "train_setups.mjs"), f, *kind], check=True)
+        if f in ("3h", "4h"):
+            for kind in ("recent", "older"):
+                widen(f, kind, base)
+            subprocess.run(["node", "--max-old-space-size=6000", str(ROOT / "tools" / "train_setups.mjs"), f, "robot", "wide"], check=True)
     export()
 
 

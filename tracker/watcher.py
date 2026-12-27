@@ -12,7 +12,7 @@ from .util import ROOT, HttpError, http_json, load
 
 STEP = {"15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400}
 FROM = {"45m": ("15m", 3), "3h": ("1h", 3)}  # Binance has no candles of this size, so they are put together.
-REACH, AHEAD, FEE = 2.0, 24, 0.002
+REACH, AHEAD, FEE = 2.0, 24, 0.002  # Stop in ATR, and candles at most. A model may have its own target and time.
 MODEL = ROOT / "monitor_model.json"
 NAMES = {"bounce": ["EMA 36 bounce"], "momentum": ["Momentum"], "pullback": ["Pullback"], "reversal": ["Reversal"], "divergence": ["RSI divergence"], "sweep": ["Sweep"], "ema13": ["EMA 13 bounce"], "ema20": ["EMA 20 bounce"], "ema50": ["EMA 50 bounce"], "ma200": ["MA 200 bounce"],
          "supertrend": ["Supertrend bounce"], "breakout": ["Breakout", "Breakdown"], "fvg": ["Sweep in FVG"], "double": ["Double bottom", "Double top"], "shoulders": ["Inverse head and shoulders", "Head and shoulders"], "flag": ["Bull flag", "Bear flag"], "pennant": ["Bull pennant", "Bear pennant"],
@@ -113,7 +113,8 @@ def watch(picks, state, info, now, get=http_json, model=None):
         seen["seen"][frame] = last
         seen["looks"][frame] = {"at": last, "coins": len(data), "setups": count, "pick": best["s"] if best else None}
         if best:
-            room = REACH * best.pop("atr")
+            atr = best.pop("atr")
+            room, gain = REACH * atr, m.get("target", REACH) * atr
             try:  # The price now, since you cannot buy at a candle that already closed.
                 entry, way = float(get(f"{BINANCE}/ticker/price?symbol={quote(best['s'])}USDT")["price"]), best["way"]
             except (HttpError, ValueError, KeyError, TypeError):
@@ -121,7 +122,7 @@ def watch(picks, state, info, now, get=http_json, model=None):
             if abs(entry - best.pop("close")) > room / 2:
                 seen["looks"][frame]["pick"] = None  # It already ran away.
                 continue
-            new.append({"id": f"{last}-{frame}-{best['s']}", **best, "at": int(now), "due": last + AHEAD * step, "entry": entry, "stop": entry - way * room, "target": entry + way * room, "proven": bool(m["proven"]), "result": None})
+            new.append({"id": f"{last}-{frame}-{best['s']}", **best, "at": int(now), "due": last + m.get("ahead", AHEAD) * step, "entry": entry, "stop": entry - way * room, "target": entry + way * gain, "proven": bool(m["proven"]), "result": None})
             picks.append(new[-1])
     return new
 
@@ -153,5 +154,5 @@ def view(picks, state, model=None, now=None):
     model, now = model or load(MODEL, None), now or time.time()
     if not model:
         return None
-    return {"frames": {f: {"proven": m["proven"], "test": m["test"], **state.get("monitor", {}).get("looks", {}).get(f, {})} for f, m in model["frames"].items()},
+    return {"frames": {f: {"proven": m["proven"], "test": m["test"], "target": m.get("target", REACH), **state.get("monitor", {}).get("looks", {}).get(f, {})} for f, m in model["frames"].items()},
             "open": [p for p in picks if not p["result"]], "done": sorted((p for p in picks if p["result"]), key=lambda p: -p["result"]["time"])[:30], "record": record(picks), "made": model["made"]}

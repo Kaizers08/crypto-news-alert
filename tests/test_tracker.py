@@ -769,6 +769,13 @@ class Monitor(unittest.TestCase):
         self.assertLess(p["entry"], 899)
         self.assertEqual(self.run_it(self.model(), picks, state)[0], [])
 
+    def test_monitor_uses_the_target_and_time_of_the_model(self):
+        model = self.model()
+        model["frames"]["4h"].update(target=4.0, ahead=48)
+        p = self.run_it(model)[0][0]
+        self.assertAlmostEqual(p["target"] - p["entry"], 2 * (p["entry"] - p["stop"]))
+        self.assertEqual(p["due"], self.T + 48 * 14400)
+
     def test_monitor_waits_when_nothing_is_good_enough_or_it_is_late(self):
         self.assertEqual(self.run_it(self.model(-2.0))[0], [])
         self.assertEqual(self.run_it(self.model(), at=7200)[0], [])

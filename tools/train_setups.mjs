@@ -3,8 +3,9 @@
 import fs from "node:fs";
 import { Worker, isMainThread, parentPort, workerData } from "node:worker_threads";
 const ROBOT = isMainThread ? process.argv[3] === "robot" : workerData.robot, HIDDEN = [42, 54]; // The robot on GitHub cannot read Binance futures, so its model learns without funding, open interest and the ratios.
-const F = isMainThread ? process.argv[2] : workerData.frame, HOME = new URL("../.cache/train/", import.meta.url), STEPS = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400 };
-const STEP = STEPS[F], AHEAD = 24, FEE = 0.002, SETUPS = 30, INPUTS = 58, WIDTH = 4 + INPUTS, ALL = INPUTS + SETUPS, BINS = 24, NONE = 99, MOST = 120000;
+const WIDE = isMainThread ? process.argv[4] === "wide" : workerData.wide; // A target of 4 ATR with the same stop, and twice the time.
+const F = isMainThread ? process.argv[2] : workerData.frame, HOME = new URL(WIDE ? "../.cache/train/wide/" : "../.cache/train/", import.meta.url), STEPS = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400 };
+const STEP = STEPS[F], AHEAD = WIDE ? 48 : 24, FEE = 0.002, SETUPS = 30, INPUTS = 58, WIDTH = 4 + INPUTS, ALL = INPUTS + SETUPS, BINS = 24, NONE = 99, MOST = 120000;
 
 function read(kind) {
   const open = (end, Kind) => { const b = fs.readFileSync(new URL(`${F}-${kind}.${end}`, HOME)); return new Kind(b.buffer.slice(b.byteOffset, b.byteOffset + b.length)); };
@@ -116,7 +117,7 @@ if (!isMainThread) {
   else { const model = train(d, thin(rows)); parentPort.postMessage({ used: model.used, kept: model.kept, chances: old && Float64Array.from({ length: old.n }, (_, i) => model(old, i)) }); }
 } else {
   const d = read("recent"), old = fs.existsSync(new URL(`${F}-older.t`, HOME)) ? read("older") : null, wait = (AHEAD + 1) * STEP, ends = [0.5, 0.6, 0.7, 0.8, 0.9, 1].map((q) => (q === 1 ? Infinity : d.time[Math.floor(q * d.n)])), names = ["weak", "middle", "best"];
-  const run = (job) => new Promise((done, fail) => new Worker(new URL(import.meta.url), { workerData: { frame: F, robot: ROBOT, d, wait, ...job } }).once("message", done).once("error", fail));
+  const run = (job) => new Promise((done, fail) => new Worker(new URL(import.meta.url), { workerData: { frame: F, robot: ROBOT, wide: WIDE, d, wait, ...job } }).once("message", done).once("error", fail));
   const [last, whole, ...folds] = await Promise.all([run({ cuts: true }), run({ old }), ...[0, 1, 2, 3, 4].map((k) => run({ from: ends[k], to: ends[k + 1] }))]);
   const all = folds.flatMap((f) => f.groups), groups = new Map(all), chances = new Map(all.map(([i, , p]) => [i, p])), rows = [...groups.keys()], tag = ROBOT ? `${F}-robot` : F, out = { frame: F, later: { ...judge(d, rows, (i) => names[groups.get(i)]), picks: picks(d, rows, (i) => chances.get(i) ?? -1, (i) => names[groups.get(i)]) }, used: whole.used };
   if (old) { const every = [...Array(old.n).keys()], group = (i) => named(whole.chances[i], last.cut); out.older = { ...judge(old, every, group), picks: picks(old, every, (i) => whole.chances[i] ?? -1, group) }; }
