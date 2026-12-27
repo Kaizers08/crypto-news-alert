@@ -820,5 +820,85 @@
    "origin": "Al Jazeera"
   },
   "story": "c3aa56ec7389"
+ },
+ {
+  "id": "358c4b2a2841",
+  "title": "Iraq deploys forces, Kataib Hezbollah issues US embassy alert: What we know",
+  "summary": "Iraq deploys security forces as Kataib Hezbollah warns residents to avoid the US Embassy and banks linked to the PM.",
+  "link": "https://www.aljazeera.com/news/2026/12/26/iraq-deploys-forces-kataib-hezbollah-issues-us-embassy-alert-what-we-know?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798329183,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0c132e8addb2"
+ },
+ {
+  "id": "c34bb75e7c83",
+  "title": "Iran war live: Israel claims killing Hezbollah official; Iraq on high alert",
+  "summary": "Israel's military claims killing Hezbollah chief of staff as the group's supporters resume protests in Beirut.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/27/iran-war-live-israel-claims-killing-hezbollah-official-iraq-on-high-alert?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798329600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c34bb75e7c83"
+ },
+ {
+  "id": "e62c5e6caeb6",
+  "title": "Dominican Republic seizes Cuba-bound fuel shipment",
+  "summary": "Dominican authorities confiscate diesel from Comoros-flagged vessel with help from two US government agencies.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/dominican-republic-seizes-cuba-bound-fuel-shipment?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798329602,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e62c5e6caeb6"
+ },
+ {
+  "id": "12bcde13360c",
+  "title": "Party people - Nigerians find ways to enjoy 'Detty December' despite economic woes",
+  "summary": "How do Nigerians enjoy the month-long season of parties without spending money they cannot afford?",
+  "link": "https://www.bbc.co.uk/news/articles/c98rrdk7p86yo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798329783,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "12bcde13360c"
  }
 ]
