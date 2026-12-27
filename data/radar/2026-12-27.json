@@ -99,5 +99,18 @@
   "due": 1798427292,
   "entry": 0.004341,
   "result": null
+ },
+ {
+  "id": "1798351641-AT",
+  "symbol": "AT",
+  "class": "crypto",
+  "pair": "ATUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798351641,
+  "due": 1798438041,
+  "entry": 0.0538,
+  "result": null
  }
 ]
