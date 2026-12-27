@@ -980,5 +980,45 @@
    "origin": "Al Jazeera"
   },
   "story": "88ca2fabb962"
+ },
+ {
+  "id": "bbc804a357f1",
+  "title": "Israel says Hezbollah’s chief of staff targeted in strike near Beirut",
+  "summary": "The attack on Bilal Abu Issa was 'to remove an immediate threat', Israeli military says.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798341119,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "997599d395b5"
+ },
+ {
+  "id": "e86600124de0",
+  "title": "Israeli strike targeting Hezbollah commander threatens “fragile” truce",
+  "summary": "An Israeli strike targeting Hezbollah commander Bilal Abu Issa threatens to break Lebanon’s fragile truce.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/27/israeli-strike-targeting-hezbollah-commander-threatens-fragile-truce-2?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798341700,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4d129d150bff"
  }
 ]
