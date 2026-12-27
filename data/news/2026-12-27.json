@@ -1391,5 +1391,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f1aa31cae376"
+ },
+ {
+  "id": "6189765bbe6d",
+  "title": "Photos: Chaos lingers at Beirut airport despite road reopening efforts",
+  "summary": "Travellers navigate dusty roadsides while volunteers offer help during chaos near Beirut airport after road closures.",
+  "link": "https://www.aljazeera.com/gallery/2026/12/27/photos-chaos-lingers-at-beirut-airport-despite-road-reopening-efforts?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798362030,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6189765bbe6d"
  }
 ]
