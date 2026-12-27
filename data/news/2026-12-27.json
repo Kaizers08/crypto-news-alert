@@ -1653,5 +1653,27 @@
    "origin": "Al Jazeera"
   },
   "story": "ce868e08a573"
+ },
+ {
+  "id": "1ed1a70b3489",
+  "title": "Bitcoin’s government adoption came with a hefty price tag in 2026",
+  "summary": "Sovereign Bitcoin holdings went from a symbol of mainstream adoption to a source of market anxiety as threats of government sales held traders hostage.",
+  "link": "https://cointelegraph.com/magazine/bitcoins-government-adoption-hefty-price-tag-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798372800,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "1ed1a70b3489"
  }
 ]

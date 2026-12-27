@@ -125,5 +125,18 @@
   "due": 1798448786,
   "entry": 4.712,
   "result": null
+ },
+ {
+  "id": "1798373140-PROM",
+  "symbol": "PROM",
+  "class": "crypto",
+  "pair": "PROMUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798373140,
+  "due": 1798459540,
+  "entry": 4.271,
+  "result": null
  }
 ]

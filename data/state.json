@@ -412,6 +412,21 @@
    ],
    "engine": "local",
    "time": 1798356272
+  },
+  "1ed1a70b3489": {
+   "what_happened": "A report claims government Bitcoin sales caused market anxiety in 2026.",
+   "already_known": "The headline refers to past events in 2026. It does not describe a new event happening now.",
+   "next_effects": "No new events are scheduled for the next 24 hours.",
+   "case_up": "No",
+   "case_down": "No",
+   "would_prove_wrong": "A new government sale announcement today would prove this story is not priced in.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "1ed1a70b3489"
+   ],
+   "engine": "local",
+   "time": 1798373102
   }
  },
  "alerts": [
@@ -5474,7 +5489,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6552,7 +6567,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "0G",
@@ -7664,7 +7679,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8749,7 +8764,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "0G",
@@ -12879,7 +12894,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "0G",
@@ -17395,7 +17410,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798372320,
+   "at": 1798373140,
    "source": "own",
    "known": [
     "0G",
