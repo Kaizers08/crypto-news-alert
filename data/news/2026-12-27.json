@@ -1700,5 +1700,27 @@
    "origin": "BBC"
   },
   "story": "ab95cf4ac24b"
+ },
+ {
+  "id": "61ce89e27901",
+  "title": "Why have US lawmakers warned Trump over attacking Cuba?",
+  "summary": "Trump's threat draws backlash as lawmakers warn of potential unconstitutional actions without Congress approval.",
+  "link": "https://www.aljazeera.com/news/2026/12/27/why-have-us-lawmakers-warned-trump-over-attacking-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798373587,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "61ce89e27901"
  }
 ]
