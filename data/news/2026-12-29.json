@@ -316,6 +316,28 @@
   "story": "aa9d46bcf473"
  },
  {
+  "id": "ba4280aa40fb",
+  "title": "Bitcoin falls below the 100-hour MA, but buyers hold the 200-hour MA",
+  "summary": "Bitcoin is trading back between its 100- and 200-hour moving averages (blue and green lines on the chart below) after the rally last week fell short of the key swing area between $49,537 and $51,086 (see red numbered circles). The price is currently trading near $48,521 on the hourly chart. The pri…",
+  "link": "https://investinglive.com/cryptocurrency/bitcoin-falls-below-the-100-hour-ma-but-buyers-hold-the-200-hour-ma/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798477513,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "ba4280aa40fb"
+ },
+ {
   "id": "280b474fecd9",
   "title": "Social Security’s new name for age 62 comes with a warning — a ‘minimum’ claim could now lock in a 45% cut for life",
   "summary": "The new names are honest. The trust fund is not: the “standard” benefit is scheduled to pay 78% in late 2032.",
@@ -383,6 +405,26 @@
   "story": "d4a63178f15d"
  },
  {
+  "id": "9d03e80488d7",
+  "title": "Building in Istanbul collapses onto highway during demolition",
+  "summary": "An 11-storey building collapsed onto a highway in Istanbul while it was undergoing controlled demolition.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/building-in-istanbul-collapses-onto-highway-during-demolition?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798479438,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9d03e80488d7"
+ },
+ {
   "id": "20285a9e1120",
   "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
   "summary": "Bitcoin is struggling to reclaim $50,000 as US airstrikes on Cuba and fresh restrictions on AI chip exports to China give investors more reasons to dump risky assets before year-end.",
@@ -405,5 +447,27 @@
    "origin": "Decrypt"
   },
   "story": "20285a9e1120"
+ },
+ {
+  "id": "6a1f7c95b7dc",
+  "title": "Trump: Cuba was ‘a direct threat to our homeland’",
+  "summary": "US President Donald Trump says Cuba’s weapons programme threatened US security, Cuba rejects the claim.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/trump-cuba-was-a-direct-threat-to-our?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798480375,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6a1f7c95b7dc"
  }
 ]

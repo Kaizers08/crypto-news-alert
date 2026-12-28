@@ -967,6 +967,26 @@
    ],
    "engine": "local",
    "time": 1798480658
+  },
+  "ba4280aa40fb": {
+   "what_happened": "Bitcoin dropped below its 100-hour moving average but remains above the 200-hour moving average.",
+   "already_known": "The price drop is already reflected in the -3.1% change over the last 24 hours.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "Buyers are holding the 200-hour moving average, which could support prices if selling pressure stops.",
+   "case_down": "The price is trading near the lower end of the recent range, suggesting weak momentum.",
+   "would_prove_wrong": "A sudden surge in selling volume or a major negative announcement would invalidate the support at the 200-hour MA.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "ba4280aa40fb"
+   ],
+   "engine": "local",
+   "time": 1798481492
   }
  },
  "alerts": [
@@ -1798,8 +1818,8 @@
    "gaming": 1798479810,
    "nft": 1798480690,
    "meta": 1798480690,
-   "privacy": 1798437808,
-   "usa": 1798437808,
+   "privacy": 1798481543,
+   "usa": 1798481543,
    "defi": 1798443597,
    "dex": 1798439428,
    "perp": 1798439428,
@@ -6135,7 +6155,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7213,7 +7233,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "0G",
@@ -8325,7 +8345,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9409,7 +9429,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "0G",
@@ -10068,7 +10088,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10331,6 +10350,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13539,7 +13559,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "0G",
@@ -18055,7 +18075,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798480690,
+   "at": 1798481543,
    "source": "own",
    "known": [
     "0G",
@@ -22235,15 +22255,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798470000,
+   "3h": 1798480800,
    "4h": 1798473600
   },
   "looks": {
    "3h": {
-    "at": 1798470000,
+    "at": 1798480800,
     "coins": 61,
-    "setups": 26,
-    "pick": null
+    "setups": 33,
+    "pick": "SKY"
    },
    "4h": {
     "at": 1798473600,

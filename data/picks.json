@@ -186,5 +186,28 @@
   "target": 0.1273142857142857,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798480800-3h-SKY",
+  "s": "SKY",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.4704,
+  "facts": {
+   "above": 0.098,
+   "btc": 1,
+   "rank": 0.951,
+   "volume": 2.63
+  },
+  "at": 1798481553,
+  "due": 1798999200,
+  "entry": 0.04432,
+  "stop": 0.04292571428571428,
+  "target": 0.04710857142857143,
+  "proven": false,
+  "result": null
  }
 ]

@@ -27,7 +27,11 @@
   "created": 1798391003,
   "due": 1798477403,
   "entry": 0.003286,
-  "result": null
+  "result": {
+   "move": -0.03713,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798394836-SAHARA",
