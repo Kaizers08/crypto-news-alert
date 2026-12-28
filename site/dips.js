@@ -50,7 +50,8 @@ async function loadDips() {
 function dipsView() {
   const e = kit.el;
   e.top = h("div", { class: "dips" }); e.list = h("ul", { class: "pick-list" }); e.dipKey = ""; e.score = h("div", {});
-  return [h("h2", {}, `${dipStyle().name}: ${dipStyle().strategy} ${dipStyle().frame}`), howTo(kit.view), dipStyle().strategy === "Crash buy" && h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.list, e.score].filter(Boolean);
+  const tab = tabOf(kit.view);
+  return [h("div", { class: "picks one" }, dropdown(KIT_TIMES[tab], kit.view, (v) => { showView(v); kit.el.body.querySelector("select")?.focus(); }, "Timeframe")), howTo(kit.view), dipStyle().strategy === "Crash buy" && h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.list, e.score].filter(Boolean);
 }
 /* Every coin with an order or an open trade now. */
 function dipRows() {
