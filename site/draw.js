@@ -138,7 +138,7 @@ function inkNodes(g) {
     for (const l of s.thin || []) inside.push(h("path", { d: `M${N(l[0])},${N(l[1])}L${N(l[2])},${N(l[3])}`, stroke: color, "stroke-width": 1, "stroke-dasharray": "4 4", fill: "none" }));
     if (s.lines.length) inside.push(h("path", { d: s.lines.map((l, i) => `${inkFree(d.kind) && i ? "" : `M${N(l[0])},${N(l[1])}`}L${N(l[2])},${N(l[3])}`).join(""), stroke: color, "stroke-width": d.kind === "marker" ? d.width * 9 : d.width, "stroke-opacity": d.kind === "marker" ? 0.35 : 1, fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" }));
     for (const w of s.words) inside.push(h("text", { class: `ink-word ${w.tone === "own" ? "" : w.tone || ""}${w.big ? " big" : ""}`, x: N(w.x), y: N(w.y), "text-anchor": w.end || "start", ...(w.tone === "own" ? { style: `fill:${color}` } : {}) }, w.text));
-    for (const v of s.tags) { const y = g.y(v); if (y > g.T && y < g.T + g.plot) outside.push(h("rect", { x: g.X1 + 4, y: y - 10, width: g.W - g.X1 - 5, height: 20, rx: 4, fill: color }), h("text", { class: "mark", x: g.X1 + 9, y: y + 4 }, inkPrice(v))); }
+    for (const v of s.tags) { const y = g.y(v); if (y > g.T && y < g.T + g.plot) outside.push(h("rect", { x: g.X1 + 4, y: y - 10, width: g.W - g.X1 - 5, height: 20, rx: 4, fill: color }), h("text", { class: "mark tint", x: g.X1 + 9, y: y + 4 }, inkPrice(v))); }
     if (on) for (const p of s.handles) inside.push(h("circle", { cx: N(p[0]), cy: N(p[1]), r: 5.5, fill: "var(--surface)", stroke: color, "stroke-width": 2 }));
   }
   return [inside, outside];

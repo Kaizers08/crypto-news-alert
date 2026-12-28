@@ -42,7 +42,7 @@ function playBids(bars, done, finders) {
 
 /* ---- The two tabs ---- */
 /* pick: the chosen setup of each tab. open: the row whose large chart is open. */
-const plays = { pick: { range: "all", rektproof: "all" }, placed: "all", result: "all", open: "", made: new Map(), mine: { range: false, rektproof: false }, scan: new Map(), scanning: false, scanAt: 0 };
+const plays = { pick: { range: "all", rektproof: "all" }, placed: "all", result: "all", open: "", back: 0, made: new Map(), mine: { range: false, rektproof: false }, scan: new Map(), scanning: false, scanAt: 0 };
 const PLAY_TABS = { range: () => RANGE_TAB, rektproof: () => REKT_TAB }, playing = () => Boolean(PLAY_TABS[kit.view]), playTab = (view = kit.view) => PLAY_TABS[view](), playTitle = () => KIT_TOOLS.find(([k]) => k === kit.view)[1];
 const playPrice = (b, v) => b.way * v, playKey = (b) => [b.s, b.id, b.way, b.t, b.at].join("|");
 const playTests = (id, frame = kit.frame) => PLAY_TESTS[frame]?.[id], playFew = (t) => !t || t.some(([n]) => n < 30), playGood = (t) => !playFew(t) && t.every(([, , avg]) => avg > 0);
@@ -67,7 +67,7 @@ function playsView() {
   e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
   e.which = button([["all", "All coins"], ["mine", "★ Watchlist"]], kit.onlyFavs ? "mine" : "all", (k) => { plays.mine[kit.view] = kit.onlyFavs = k === "mine"; again(); }, "Coins"); e.which.classList.add("fit");
-  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, e.which, e.placed, e.result, finder()), e.times, e.top, e.scores, bidSorter(), e.list, e.own];
+  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, e.which, e.placed, bidSorter(), e.result, finder()), e.times, e.top, e.scores, e.list, e.own];
 }
 function paintPlays(force) {
   const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => playsOf(s)).filter((b) => ids.includes(b.id)), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
@@ -180,7 +180,7 @@ function paintTimesOf(now) {
 }
 function openPlay(b) {
   const k = playKey(b), same = plays.open === k;
-  plays.open = same ? "" : k; kit.open = same ? "" : b.s; kit.chartFrame = kit.frame; kit.detail = kit.chart = null; kit.detailKey = "";
+  plays.back = 0; plays.open = same ? "" : k; kit.open = same ? "" : b.s; kit.chartFrame = kit.frame; kit.detail = kit.chart = null; kit.detailKey = "";
   paintKit(true);
   [...kit.root.querySelectorAll("[data-coin]")].find((x) => x.dataset.coin === k)?.focus({ preventScroll: true });
   center();
@@ -196,19 +196,20 @@ const shownPlay = (s) => playsOf(s).find((b) => playKey(b) === plays.open);
 function refreshPlay(s) { if (kit.open === s && kit.chart?.box.isConnected) refreshChart(); }
 /* What the live chart draws for the open bid. Everything is a time and a price, so it stays in place on every timeframe. */
 function playDrawing(s, frame) {
-  const b = shownPlay(s), bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
-  if (!b) return { list: [], words: [plays.open.includes("|none|") ? `${s} has no bid of ${playTitle()} on ${frameName(kit.frame)} now.` : "This bid is not on the list any more. Choose another one."], draw: null, from: 0 };
+  const ended = playsOf(s).filter((x) => x.state === "Ended"), opened = shownPlay(s), list = ended.filter((x) => x !== opened && playIds().includes(x.id)).sort((x, y) => x.t - y.t), back = list.find((x) => playKey(x) === plays.back), b = back || opened, bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
+  const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} has ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
+  if (!b) return { list, words: [plays.open.includes("|none|") ? `${s} has no bid of ${playTitle()} on ${frameName(kit.frame)} now.` : "This bid is not on the list any more. Choose another one.", ...tally], draw: list.length ? tradeDrawing({ plan: null, past: drawnPast(pastShown(list)), now: { t: barsNow(s, frame).at(-1)?.[0], p: kitPrice(s) || bars.at(-1)[3] }, step }) : null, from: 0 };
   const look = playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
   const seen = [b.entry, b.stop, b.target, ...look.boxes.flatMap((q) => [q.lo, q.hi])], lo = Math.min(...seen), hi = Math.max(...seen), room = (hi - lo) * 0.25, map = playTab().map?.(s) || [];
   const words = look.steps.map((x, i) => [i + 1, x.text]);
   if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`);
   else if (b.state === "Working") words.push(`${share(b.way * (p / b.entry - 1) - TRADE_FEE)} if closed now, after fees.`);
-  words.push("Practice only. This setup is not proven, so do not follow it with real money.");
+  words.push(...tally, "Practice only. This setup is not proven, so do not follow it with real money.");
   if (map.length) words.push(`Places to watch, not bids: ${map.map((m) => `${m.name} ${price(m.v)}`).join(", ")}.`);
   const far = (v) => plain1(Math.abs(v / b.entry - 1)), first = Math.min(...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), b.sig), from = at(Math.max(0, first - 6));
-  return { list: [], words, from, end: over ? b.endT : 0, draw: tradeDrawing({ boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: b.t, name: "", lines: look.lines.map((q) => [[at(q.a), q.v], [at(q.b), q.v]]) },
+  return { list, first: opened?.state === "Ended" ? "This bid" : "Now", words, from, end: over ? b.endT : 0, draw: tradeDrawing({ boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: b.t, name: "", lines: look.lines.map((q) => [[at(q.a), q.v], [at(q.b), q.v]]) },
     notes: look.steps.map((x, i) => ({ n: i + 1, t: at(x.i), v: x.v, side: x.side, tag: x.tag })), plan: { way: b.way, entry: b.entry, target: b.target, stop: b.stop, from: b.state === "Working" || over ? b.at : 0, live: b.state === "Working", over: over || b.state === "Forming", until: b.state === "Working" ? b.at + b.hold * own : over ? b.endT : 0, far: ["", far(b.target), far(b.stop)] },
-    past: over ? [{ ...b, t: b.at }] : [], extra: map.filter((m) => m.v > lo - room && m.v < hi + room).map((m) => ({ v: m.v, text: m.name, kind: "look" })), now, step }) };
+    past: drawnPast(back ? [back] : [...(over ? [b] : []), ...pastShown(list)]), extra: map.filter((m) => m.v > lo - room && m.v < hi + room).map((m) => ({ v: m.v, text: m.name, kind: "look" })), now, step }) };
 }
 /* A finished bid opens in the middle of the chart. The others open at the newest candle. */
 function playView(s, frame) {

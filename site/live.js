@@ -914,8 +914,8 @@ function paintFront() {
   e.front.replaceChildren(h("g", { "clip-path": "url(#plot)" }, on.map((r) => [h("path", { d: g.path(r.points), fill: "none", stroke: "var(--surface)", "stroke-width": 7, "stroke-linejoin": "round" }), h("path", { d: g.path(r.points), fill: "none", stroke: lineColor(r.s), "stroke-width": 3.5, "stroke-linejoin": "round" })]),
     near && h("circle", { cx: g.x(near.p[0]), cy: g.y(near.p[1]), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })),
     ...(over ? [h("path", { d: `M${hx},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.AXIS ? g.W - g.AXIS : g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
-      h("rect", { x: sx, y: g.H - g.B + 3, width: sw, height: 20, rx: 3, fill: "var(--ink)" }), h("text", { class: "mark", x: sx + 6, y: g.H - g.B + 17 }, stamp),
-      ...(g.AXIS ? [h("rect", { x: g.W - g.AXIS, y: hy - 10, width: g.AXIS, height: 20, rx: 3, fill: "var(--ink)" }), h("text", { class: "mark", x: g.W - g.AXIS + 6, y: hy + 4 }, pct(v, g.hi - g.lo < 0.02 ? 2 : 1))] : [])] : []));
+      h("rect", { x: sx, y: g.H - g.B + 3, width: sw, height: 20, rx: 3, fill: "var(--raise)", stroke: "var(--axis)" }), h("text", { class: "mark", x: sx + 6, y: g.H - g.B + 17 }, stamp),
+      ...(g.AXIS ? [h("rect", { x: g.W - g.AXIS, y: hy - 10, width: g.AXIS, height: 20, rx: 3, fill: "var(--raise)", stroke: "var(--axis)" }), h("text", { class: "mark", x: g.W - g.AXIS + 6, y: hy + 4 }, pct(v, g.hi - g.lo < 0.02 ? 2 : 1))] : [])] : []));
   e.tip.hidden = !near;
   if (near) {
     e.tip.replaceChildren(h("strong", {}, near.r.s), h("div", {}, `${pct(near.p[1], 2)} at ${when(near.p[0])}`));

@@ -50,9 +50,9 @@ const GUIDES = {
   ma200: ["MA 200", "price above it", "price below it", ""],
   divergence: ["RSI divergence", "bullish", "bearish", "none now"],
 };
-const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", bidPicks: [], before: null, onlyFavs: false, favTab: "", playFrame: "4h", bidSort: "setup", sort: "best", timing: 0, sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", div: "", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", exit: "rr", group: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.playFrame] && s.playFrame !== "1M") kit.playFrame = s.playFrame; if (["new", "old"].includes(s.bidSort)) kit.bidSort = s.bidSort; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (typeof s.tv === "string") kit.tv = s.tv; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (["half", "sure"].includes(s.exit) || (s.exit === "even" && s.v >= 48)) kit.exit = s.exit; /* Small stop is the usual one from version 48 on. */ if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g) || (g === "divergence" && s.added.length && !(s.v >= 47))); /* New in version 47. */ setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 48, tv: kit.tv, frame: (kit.before || kit).frame, playFrame: kit.playFrame, bidSort: kit.bidSort, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.before?.on || kit.on, set: guideSet, off: (kit.before || kit).off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw, exit: (kit.before || kit).exit })); } catch { /* Lasts until the app is closed. */ } };
+const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", bidPicks: [], before: null, onlyFavs: false, favTab: "", playFrame: "4h", playDraw: true, bidSort: "setup", sort: "best", timing: 0, sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", div: "", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", exit: "rr", group: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.playFrame] && s.playFrame !== "1M") kit.playFrame = s.playFrame; if (s.playDraw === false) kit.playDraw = false; if (["new", "old"].includes(s.bidSort)) kit.bidSort = s.bidSort; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (typeof s.tv === "string") kit.tv = s.tv; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (["half", "sure"].includes(s.exit) || (s.exit === "even" && s.v >= 48)) kit.exit = s.exit; /* Small stop is the usual one from version 48 on. */ if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g) || (g === "divergence" && s.added.length && !(s.v >= 47))); /* New in version 47. */ setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 48, tv: kit.tv, frame: (kit.before || kit).frame, playFrame: kit.playFrame, playDraw: kit.playDraw, bidSort: kit.bidSort, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.before?.on || kit.on, set: guideSet, off: (kit.before || kit).off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw, exit: (kit.before || kit).exit })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -464,7 +464,7 @@ function kitChart(s, frame) {
     const bars = chartBars(s, frame);
     return once("rows", bars, () => { const tint = kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? hullPair(bars, s, frame) : null; return bars.map((b, i) => [b[0], b[4], b[1], b[2], b[3], tint && !Number.isNaN(tint[1][i]) ? hullColor(tint[0][i], tint[1][i]) : null]); });
   };
-  const reads = h("div", { class: "reads", role: "status" }), ready = kit.plots.some((k) => k !== "setups"), playTrade = playing(), trading = playTrade || kit.plots.includes("setups"), drawn = playTrade ? playDrawing : setupDrawing, usual = innerWidth < 900 ? 45 : 90;
+  const reads = h("div", { class: "reads", role: "status" }), ready = kit.plots.some((k) => k !== "setups"), playTrade = playing(), trading = drawsSetups(), drawn = playTrade ? playDrawing : setupDrawing, usual = innerWidth < 900 ? 45 : 90;
   const plot = () => { const p = plotOf(s, frame), said = p.words.join("|"); if (reads.dataset.said !== said) { reads.dataset.said = said; reads.replaceChildren(...p.words.map((w) => h("p", {}, w))); } return p; };
   const begin = trading ? drawn(s, frame).from : 0, setupReach = begin ? Math.min(innerWidth < 900 ? 80 : 150, barsNow(s, frame).filter((b) => b[0] >= begin).length + 4) : 0; // The whole setup is in view.
   const reach = Math.max(setupReach, ready ? Math.min(KIT_SHOWN, barsNow(s, frame).length - plot().from + 4) : 0);
@@ -472,17 +472,19 @@ function kitChart(s, frame) {
   const said = h("div", { class: "reads", role: "status" }), which = h("div", { class: "picks one setup-past" });
   const away = trading && fixedBids() && frame !== kit.frame;
   const trades = () => {
-    const d = drawn(s, frame), all = [kit.past, kit.back, ...d.list.map((x) => x.t)].join();
+    const d = drawn(s, frame), key = playTrade ? playKey : (x) => x.t, all = [kit.past, playTrade ? plays.back : kit.back, ...d.list.map(key)].join();
     sayLines(said, d.words);
-    if (!playTrade && which.dataset.all !== all) {
+    if (which.dataset.all !== all) {
       which.dataset.all = all;
-      which.replaceChildren(...pastPicker(d.list, (x) => x.t, kit.back, "Now", (t) => { // An earlier bid is put in the middle of the chart.
-        kit.back = t; refreshChart();
-        const x = d.list.find((y) => y.t === t);
+      which.replaceChildren(...pastPicker(d.list, key, playTrade ? plays.back : kit.back, d.first || "Now", (t) => { // An earlier bid is put in the middle of the chart.
+        if (playTrade) plays.back = t; else kit.back = t;
+        refreshChart();
+        const x = d.list.find((y) => key(y) === t);
         if (away && x && x.t < (barsNow(s, frame)[0]?.[0] || 0)) viewFrame(kit.frame); // This chart does not go back that far.
         const c = kit.chart?.box.control, wide = usual * KIT_FRAMES[kit.chart.frame];
         if (c && x) { const mid = (x.t + x.endT) / 2; c.zoomed = [[mid - wide * 0.6, mid + wide * 0.4], null]; } else c?.reset();
-      }, refreshChart));
+      }, refreshChart, (x) => x.t, playTrade && playIds().length > 1 ? (x) => `, ${playTab().setups[x.id].name}` : undefined));
+      if (playTrade && !d.list.length) which.replaceChildren(h("p", { class: "small muted" }, "This coin has no earlier finished bid here."));
     }
     return d.draw || tradeDrawing({ plan: null });
   };
@@ -538,12 +540,14 @@ function plotWords(p, i, open, frame) {
   if (p.id === "box" || p.id === "coil") { const [a, b] = p.lines.map((l) => l[3]).sort((m, n) => n - m); return `${p.id === "box" ? "Range" : name} is building. A close above ${price(a)} or below ${price(b)} breaks it.`; }
   return `${name} is building. A close ${over} ${price(p.at)} breaks it.`;
 }
+/* Range play and RektProof remember this button by themselves, apart from the other pages. */
+const drawsSetups = () => (playing() ? kit.playDraw : kit.plots.includes("setups"));
 /* The buttons that let the app draw. They stay on for the next coin. */
 function plotPicker(redraw) {
   const names = [["trend", "Trendlines"], ["levels", "Support and resistance"], ["setups", "Setup trades"]];
-  return h("div", { class: "pick plots" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Draw for me"), h("div", { class: "chips", role: "group", "aria-label": "Draw for me" }, names.map(([id, name]) => h("button", { type: "button", "data-plot": id, hidden: playing() && id === "setups", "aria-pressed": String(kit.plots.includes(id)), onclick: (e) => {
-    const on = !kit.plots.includes(id);
-    kit.plots = names.map(([k]) => k).filter((k) => (k === id ? on : kit.plots.includes(k)));
+  return h("div", { class: "pick plots" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Draw for me"), h("div", { class: "chips", role: "group", "aria-label": "Draw for me" }, names.map(([id, name]) => h("button", { type: "button", "data-plot": id, "aria-pressed": String(id === "setups" ? drawsSetups() : kit.plots.includes(id)), onclick: (e) => {
+    const own = playing() && id === "setups", on = own ? !kit.playDraw : !kit.plots.includes(id);
+    if (own) kit.playDraw = on; else kit.plots = names.map(([k]) => k).filter((k) => (k === id ? on : kit.plots.includes(k)));
     e.currentTarget.setAttribute("aria-pressed", String(on)); keepKit();
     if (on && id === "trend") kit.chart = null; // Zooms to where the pattern starts.
     redraw();

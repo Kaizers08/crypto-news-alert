@@ -54,7 +54,7 @@ function tradeShapes(d, g) {
     ...d.levels.map((l) => h("line", { x1: L, x2: X1, y1: y(l.v), y2: y(l.v), stroke: LEVEL_COLOR[l.kind], "stroke-width": 1.5, "stroke-dasharray": l.kind === "look" ? "2 5" : "7 5" })),
     ...d.links.map((k) => h("line", { x1: x(k.from), y1: y(k.a), x2: x(k.to), y2: y(k.b), stroke: k.good ? "var(--pos)" : "var(--neg)", "stroke-width": 2, "stroke-dasharray": "3 3" })),
     d.path && h("path", { class: "trade-path", d: `M${d.path.map(([t, v]) => `${x(t).toFixed(1)},${y(v).toFixed(1)}`).join("L")}` }),
-    d.path && h("circle", { cx: x(d.path.at(-1)[0]), cy: y(d.path.at(-1)[1]), r: 4, fill: "var(--ink)" }),
+    d.path && h("circle", { cx: x(d.path.at(-1)[0]), cy: y(d.path.at(-1)[1]), r: 3.5, fill: "var(--soft)" }),
     ...d.marks.flatMap((m) => { const X = x(m.t), Y = y(m.v), k = m.up ? 1 : -1; return [
       m.dot ? h("circle", { cx: X, cy: Y, r: 4.5, fill: m.good ? "var(--pos)" : "var(--neg)", stroke: "var(--surface)", "stroke-width": 1.5 }) : h("path", { d: `M${X},${Y + 2 * k}l6,${11 * k}h-12z`, fill: "var(--s1)", stroke: "var(--surface)", "stroke-width": 1.5 }),
       m.text && h("text", { class: "zone-name", x: X, y: m.dot ? Y - 9 : Y + (k > 0 ? 26 : -17), "text-anchor": "middle" }, m.text)]; }),
@@ -269,14 +269,14 @@ function setupDrawing(s, seen) {
 /* ---- Earlier bids: what became of them, and which ones to show ---- */
 const BID_FILTERS = { all: "All", good: "Worked", bad: "Did not work", miss: "Not bought", none: "Hide" };
 const bidKind = (x) => (x.made === undefined ? "miss" : x.made > 0 ? "good" : "bad"), pastShown = (l) => l.filter((x) => kit.past === "all" || bidKind(x) === kit.past);
-/* Two dropdowns: which kind of earlier bids to draw, and one of them to look at closely. key gives the number of a bid. */
-function pastPicker(list, key, look, now, open, filter) {
+/* Two dropdowns: which kind of earlier bids to draw, and one of them to look at closely. key gives the number of a bid, and time when it was. */
+function pastPicker(list, key, look, now, open, filter, time = key, name = () => "") {
   if (!list.length) return [];
-  const count = (k) => (k === "all" ? list.length : list.filter((x) => bidKind(x) === k).length), day = (x) => when(key(x), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+  const count = (k) => (k === "all" ? list.length : list.filter((x) => bidKind(x) === k).length), day = (x) => when(time(x), { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
   const l = pastShown(list).slice(-60).reverse(), chosen = list.find((x) => key(x) === look);
   if (chosen && !l.includes(chosen)) l.unshift(chosen);
   return [dropdown(Object.entries(BID_FILTERS).filter(([k]) => k === "none" || k === "all" || count(k) || k === kit.past).map(([k, n]) => [k, k === "none" ? n : `${n} (${count(k)})`]), kit.past, (k) => { kit.past = k; filter(); }, "Earlier bids"),
-    l.length > 0 && dropdown([...(now ? [[0, now]] : []), ...l.map((x) => [key(x), `${day(x)}: ${x.made === undefined ? "not bought" : `${x.made > 0 ? "worked" : "did not work"}, ${share(x.made)}`}`])], look, open, "Show")].filter(Boolean);
+    l.length > 0 && dropdown([...(now ? [[0, now]] : []), ...l.map((x) => [key(x), `${day(x)}${name(x)}: ${x.made === undefined ? "not bought" : `${x.made > 0 ? "worked" : "did not work"}, ${share(x.made)}`}`])], look, open, "Show")].filter(Boolean);
 }
 
 /* The same for Take half early. The numbers are those on the chart. */
@@ -451,7 +451,7 @@ const byTime = () => kit.bidSort !== "setup";
 const bidTime = (b) => (b.state === "Ended" ? b.at : b.closes || b.bid.placed);
 const sortByTime = (list, timeOf) => list.sort((a, b) => (kit.bidSort === "new" ? timeOf(b) - timeOf(a) : timeOf(a) - timeOf(b)));
 function bidSorter() {
-  return h("div", { class: "sort-row" }, h("span", { class: "small muted" }, "Sort by"), button([["setup", "Strategy"], ["new", "Latest first"], ["old", "Oldest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by"));
+  return dropdown([["setup", "By strategy"], ["new", "Latest first"], ["old", "Oldest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by time", "wide-name");
 }
 /* How many of the large coins gave a signal in the last 24 hours. In our test, 10 or more at the same time did worse in both periods. */
 const CROWD = 10;
@@ -533,8 +533,8 @@ function bidsView() {
   if (tools) { e.exit = button(Object.entries(SETUP_EXITS).map(([k, x]) => [k, x.name]), kit.exit, (k) => { kit.exit = k; kit.back = 0; kit.detailKey = ""; keepKit(); paintKit(true); }, "Exit"); e.exit.classList.add("fit"); }
   if (tools) { e.bidChosen = h("span", {}); e.bidTiles = h("div", { class: "drop-list" }); e.strategy = dropPanel("Strategy", e.bidChosen, h("p", { class: "drop-top small muted" }, "Choose one or more. You see the bids that came from any of them."), e.bidTiles); e.strategy.classList.add("strategy"); }
   e.scores = h("div", { class: "scores" });
-  if (trying()) return [h("div", { class: "picks bid-picks" }, e.placed, e.result, finder()), e.top, e.scores, e.sort, e.list, e.flat];
-  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.strategy, e.from, e.frame, e.placed, e.result, e.proof, e.exit, finder()), e.top, e.scores, e.sort, e.list, ...(tools ? [e.flat] : [])];
+  if (trying()) return [h("div", { class: "picks bid-picks" }, e.placed, e.sort, e.result, finder()), e.top, e.scores, e.list, e.flat];
+  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.strategy, e.from, e.frame, e.placed, e.sort, e.result, e.proof, e.exit, finder()), e.top, e.scores, e.list, ...(tools ? [e.flat] : [])];
 }
 /* ---- The strategies of Setup bids. Press one and its coins open under it. A bid that came from more than one setup is under each of them. ---- */
 const groupIds = (b) => b.ids.filter((id) => !kit.bidPicks.length || kit.bidPicks.includes(id)), groupOf = (b) => { const ids = groupIds(b); return `${proven(b.frame, ids, b.way, b.s)[0] || ids[0]}${b.way}`; };
