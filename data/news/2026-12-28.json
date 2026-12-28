@@ -1905,5 +1905,25 @@
    "origin": "Al Jazeera"
   },
   "story": "8cfd106261cb"
+ },
+ {
+  "id": "a02528063907",
+  "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
+  "summary": "Nomura reportedly plans to continue its cryptocurrency business through collaboration with Marex after the sale of Laser Digital.",
+  "link": "https://www.theblock.co/news/business/2026-12-28-nomura-to-sell-crypto-subsidiary-laser-digital-457905",
+  "source": "The Block",
+  "official": false,
+  "time": 1798451158,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "a02528063907"
  }
 ]
