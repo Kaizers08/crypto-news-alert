@@ -997,6 +997,26 @@
   "story": "46a8fbc48896"
  },
  {
+  "id": "bb15bc872921",
+  "title": "Third Christmas stampede in Nigeria kills 12",
+  "summary": "Dozens have been crushed to death in three stampedes in Nigeria during the Christmas holiday period.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/third-christmas-stampede-in-nigeria-kills-12?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798421356,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bb15bc872921"
+ },
+ {
   "id": "2a4c30a9a617",
   "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
   "summary": "Crypto hackers didn’t take Christmas off, with Coinbase among the firms hit over the holiday. Meanwhile, Bitcoin briefly reclaimed $50,000 and Ethereum developers advanced plans to tackle quantum threats.",
