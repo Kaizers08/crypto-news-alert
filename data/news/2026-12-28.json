@@ -2698,5 +2698,25 @@
    "origin": "Al Jazeera"
   },
   "story": "faf2e0cd3e00"
+ },
+ {
+  "id": "dab8ed40d93d",
+  "title": "Vietnam grants first crypto exchange license to SCEX",
+  "summary": "Domestic investors could face penalties for trading through unlicensed platforms six months after Vietnam issued its first crypto exchange license.",
+  "link": "https://cointelegraph.com/news/vietnam-first-crypto-exchange-license-scex?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798465721,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "dab8ed40d93d"
  }
 ]
