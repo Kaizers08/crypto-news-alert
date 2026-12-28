@@ -37,5 +37,30 @@
   "due": 1798560254,
   "entry": 0.04794,
   "result": null
+ },
+ {
+  "id": "1798478959-FRAX",
+  "symbol": "FRAX",
+  "class": "crypto",
+  "pair": "FRAXUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798478959,
+  "due": 1798565359,
+  "entry": 0.5207,
+  "result": null
+ },
+ {
+  "id": "1798478959-FRAX-big",
+  "symbol": "FRAX",
+  "class": "crypto",
+  "pair": "FRAXUSDT",
+  "kind": "big",
+  "p": 0.801,
+  "created": 1798478959,
+  "due": 1798565359,
+  "entry": 0.5207,
+  "result": null
  }
 ]
