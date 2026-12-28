@@ -8,22 +8,32 @@ const DIP_STYLES = {
   panic15: { id: "panic15", frame: "15m", step: 900, low: 24, deep: 10, gain: 2, room: 6, trend: "up", strategy: "Panic buy", name: "Scalp", days: 19, tests: [[313, 0.92, 0.0115, -0.077], [122, 0.902, 0.0086, -0.186], [131, 0.977, 0.0033, -0.597]], note: "It made money in 2024, 2025 and 2026. One of the other coins lost 59.7% in one trade, so never use much money for one coin." },
   panic2h: { id: "panic2h", frame: "2h", step: 7200, low: 96, deep: 3, gain: 1, room: 6, trend: "down", strategy: "Panic buy", name: "Intraday", days: 44, tests: [[946, 0.851, 0.0168, -0.173], [250, 0.876, 0.0123, -0.159], [274, 0.92, 0.0147, -0.458]], note: "It lost money in 2023, and in 2026 the other coins lost a little. The rule for a falling market was chosen after the newer trades were seen, so the last row is the fairest one." },
   panic4h: { id: "panic4h", frame: "4h", step: 14400, low: 24, deep: 3, gain: 1, room: 6, trend: "down", strategy: "Panic buy", name: "Day trade", days: 30, tests: [[588, 0.876, 0.0258, -0.195], [144, 0.91, 0.0246, -0.089], [134, 0.955, 0.03, -0.428]], note: "It made money in 2025 and in 2026. The rule for a falling market was chosen after the newer trades were seen, so the last row is the fairest one." } };
-const dipStyle = () => DIP_STYLES[kit.view];
+/* The timeframes on this page: one, or all of them. */
+const dipKeys = (view = kit.view) => (view.endsWith("All") ? KIT_TIMES[tabOf(view)].slice(1).map(([k]) => k) : DIP_STYLES[view] ? [view] : []);
 const dipData = { bars: {}, big: {}, at: {}, busy: false, failed: false };
-/* Walks through closed [time, high, low, close] candles: the trade that is still open, the one that the last candle ended without reaching its target, and the order for the next candle. */
-function dipWalk(bars, fits, { low: n, deep, gain, room, step }, done = new Set()) {
-  let sum = 0, a = 0, order = null, trade = null, ended = null;
-  const make = (i) => { const c = bars[i][3], at = bars[i][0] + step, entry = (n ? Math.min(...bars.slice(i + 1 - n, i + 1).map((b) => b[2])) : c) - deep * a; return entry > 0 && gain * a > DIP.fee * entry && fits(at, c > sum / 200) ? { at, entry, target: entry + gain * a, stop: entry - room * a } : null; };
-  for (let i = 0; i < bars.length; i++) {
-    const [t, high, low, close] = bars[i], before = i && bars[i - 1][3];
-    ended = null;
+/* The order after each closed [time, high, low, close] candle, for the next one, or null. */
+function dipOrders(bars, fits, { low: n, deep, gain, room, step }) {
+  let sum = 0, a = 0;
+  return bars.map(([t, high, low, close], i) => {
+    const before = i && bars[i - 1][3];
     if (i) a += (Math.max(high, before) - Math.min(low, before) - a) / Math.min(i, 14);
     sum += close - (i >= 200 ? bars[i - 200][3] : 0);
+    if (i < DIP.need - 1 || !fits(t + step, close > sum / 200)) return null;
+    const base = n ? Math.min(...bars.slice(i + 1 - n, i + 1).map((b) => b[2])) : close, entry = base - deep * a;
+    return entry > 0 && gain * a > DIP.fee * entry ? { at: t + step, base, atr: a, entry, target: entry + gain * a, stop: entry - room * a } : null;
+  });
+}
+/* The trade that is still open, the one that the last candle ended without reaching its target, and the order for the next candle. */
+function dipWalk(bars, fits, st, done = new Set()) {
+  const orders = dipOrders(bars, fits, st);
+  let order = null, trade = null, ended = null;
+  bars.forEach(([t, high, low, close], i) => {
+    ended = null;
     if (order && order.at === t && low <= order.entry) trade = close >= order.target || done.has(order.at) ? null : order; // Often it bounces in the same candle. The robot saw that in smaller candles.
     else if (trade && high >= trade.target) trade = null;
-    if (trade && (close < trade.stop || t >= trade.at + (DIP.hold - 1) * step)) { ended = { ...trade, state: close < trade.stop ? "stop" : "time" }; trade = null; }
-    order = !trade && i >= DIP.need - 1 ? make(i) : null;
-  }
+    if (trade && (close < trade.stop || t >= trade.at + (DIP.hold - 1) * st.step)) { ended = { ...trade, state: close < trade.stop ? "stop" : "time" }; trade = null; }
+    order = trade ? null : orders[i];
+  });
   return { order, trade, ended };
 }
 /* For the moment each candle closed: was it above its MA 200? */
@@ -34,57 +44,97 @@ function dipTrend(bars, step) {
   return m;
 }
 async function loadDips() {
-  const names = app.dips?.coins, view = kit.view, st = dipStyle();
-  if (!st || dipData.busy || !names?.length || Date.now() - (dipData.at[view] || 0) < 55000) return;
+  const names = app.dips?.coins, keys = dipKeys().filter((k) => Date.now() - (dipData.at[k] || 0) >= 55000);
+  if (!keys.length || dipData.busy || !names?.length) return;
   dipData.busy = true;
   try {
     const load = async (map, frame, limit) => { await Promise.all([...new Set(["BTC", ...names])].map(async (s) => map.set(s, (await get(`${REST}/klines?symbol=${encodeURIComponent(s)}USDT&interval=${frame}&limit=${limit}`, true)).map((k) => [k[0] / 1000, +k[2], +k[3], +k[4]])))); return map; };
-    const big = Math.floor(Date.now() / 14400000), needs = st.trend !== "own" && dipData.big.at !== big;
-    const [bars, four] = await Promise.all([load(new Map(), st.frame, 300), needs && load(new Map(), "4h", 500)]);
-    dipData.bars[view] = bars; if (four) dipData.big = { at: big, bars: four };
-    dipData.at[view] = Date.now(); dipData.failed = false;
+    const big = Math.floor(Date.now() / 14400000), needs = dipData.big.at !== big && keys.some((k) => DIP_STYLES[k].trend !== "own");
+    const [four, ...all] = await Promise.all([needs && load(new Map(), "4h", 500), ...keys.map((k) => load(new Map(), DIP_STYLES[k].frame, 300))]);
+    if (four) dipData.big = { at: big, bars: four };
+    keys.forEach((k, i) => { dipData.bars[k] = all[i]; dipData.at[k] = Date.now(); });
+    dipData.failed = false;
   } catch { dipData.failed = true; }
   dipData.busy = false;
-  if (dipStyle() && kit.root?.isConnected) paintDips(true);
+  if (dipKeys().length && kit.root?.isConnected) paintDips(true);
 }
 function dipsView() {
-  const e = kit.el;
+  const e = kit.el, tab = tabOf(kit.view), one = DIP_STYLES[kit.view];
   e.top = h("div", { class: "dips" }); e.list = h("ul", { class: "pick-list" }); e.dipKey = ""; e.score = h("div", {});
-  const tab = tabOf(kit.view);
-  return [h("div", { class: "picks one" }, dropdown(KIT_TIMES[tab], kit.view, (v) => { showView(v); kit.el.body.querySelector("select")?.focus(); }, "Timeframe")), howTo(kit.view), dipStyle().strategy === "Crash buy" && h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.list, e.score].filter(Boolean);
+  e.desk = tradeDesk(() => [dropdown(app.dips?.coins?.flatMap((s) => dipKeys().map((k) => [`${k}|${s}`, one ? s : `${s}, ${DIP_STYLES[k].frame}`])) || [], kit.dip, (id) => openDip(id, false), "Coin")]);
+  return [h("div", { class: "picks one" }, dropdown(KIT_TIMES[tab], kit.view, (v) => { showView(v); kit.el.body.querySelector("select")?.focus(); }, "Timeframe")), one ? howTo(kit.view) : h("p", { class: "small muted" }, "Choose one timeframe to read how to use it."), tab === "crash" && h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.desk.root, e.list, e.score].filter(Boolean);
 }
-/* Every coin with an order or an open trade now. */
-function dipRows() {
-  const st = dipStyle(), all = dipData.bars[kit.view], now = Math.floor(Date.now() / 1000 / st.step) * st.step, closed = (s) => all.get(s).filter((b) => b[0] < now), own = st.trend === "own", way = st.trend !== "down", size = own ? st.step : 14400;
-  const trend = (s) => dipTrend(own ? closed(s) : dipData.big.bars.get(s) || [], size), btc = trend("BTC"), at = (t) => Math.floor(t / size) * size;
+function openDip(id, go = true) { kit.dip = id; kit.dipChosen = true; paintDips(true); kit.el.desk.bars(); if (go) kit.el.desk.root.scrollIntoView({ behavior: "smooth", block: "start" }); }
+/* Every coin with an order or an open trade now, for one timeframe. */
+function dipRows(k = dipKeys()[0]) {
+  const st = DIP_STYLES[k], all = dipData.bars[k], now = Math.floor(Date.now() / 1000 / st.step) * st.step, closed = (s) => all.get(s).filter((b) => b[0] < now), own = st.trend === "own", way = st.trend !== "down", size = own ? st.step : 14400;
+  const trend = (s) => dipTrend(own ? closed(s) : dipData.big.bars.get(s) || [], size), btc = trend("BTC"), at = (t) => Math.floor(t / size) * size, sides = {};
   const rows = app.dips.coins.filter((s) => all.has(s)).flatMap((s) => {
-    const mine = own ? null : trend(s);
-    const { order, trade, ended } = dipWalk(closed(s), (t, above) => btc.get(at(t)) === way && (own ? above : mine.get(at(t))) === way, st, new Set((app.dips[st.id]?.done || []).filter((x) => x.s === s).map((x) => x.at))), last = all.get(s).at(-1), p = live.coins.get(s)?.p || last[3], low = last[0] === now ? Math.min(last[2], p) : p, high = last[0] === now ? Math.max(last[1], p) : p;
-    if (trade) return { s, p, ...trade, state: high >= trade.target ? "target" : "open" };
-    const close = ended && last[0] >= now - st.step ? [{ s, p, ...ended }] : [];
-    return order && order.at === now ? [...close, { s, p, ...order, state: low <= order.entry ? "filled" : "waiting" }] : close;
+    const mine = trend(s), last = all.get(s).at(-1), p = live.coins.get(s)?.p || last[3], low = last[0] === now ? Math.min(last[2], p) : p, high = last[0] === now ? Math.max(last[1], p) : p;
+    sides[s] = mine.get(at(now));
+    const { order, trade, ended } = dipWalk(closed(s), (t) => btc.get(at(t)) === way && mine.get(at(t)) === way, st, new Set((app.dips[st.id]?.done || []).filter((x) => x.s === s).map((x) => x.at)));
+    if (trade) return { k, s, p, ...trade, state: high >= trade.target ? "target" : "open" };
+    const close = ended && last[0] >= now - st.step ? [{ k, s, p, ...ended }] : [];
+    return order && order.at === now ? [...close, { k, s, p, ...order, state: low <= order.entry ? "filled" : "waiting" }] : close;
   });
-  return { rows: rows.sort((a, b) => (a.state === "waiting") - (b.state === "waiting") || b.entry / b.p - a.entry / a.p), up: btc.get(at(now)) === way, next: now + st.step };
+  return { k, st, rows, sides, up: btc.get(at(now)) === way, next: now + st.step };
 }
 const dipSay = (r) => ({ waiting: [`Waiting. The price must fall ${plain1(1 - r.entry / r.p)} to buy.`, "muted"], filled: ["Bought in this candle. Put the sell order at the target.", "up"], open: [`Bought ${when(r.at)}. ${pct(r.p / r.entry - 1.002, 2)} if closed now, after fees`, r.p / r.entry > 1.002 ? "up" : "down"], target: ["Close: the target was reached. This trade is finished.", "up"], stop: ["Close now: the candle closed under the stop.", "down"], time: ["Close now: the time is over.", "mixed"] })[r.state];
+const dipPastOf = new Map(); // The earlier pretend trades of a coin, kept for half an hour.
+function dipHistory(id, s, st) { const old = dipPastOf.get(id); if (old && Date.now() - old.at < 1800000) return old.v; const v = dipPast(s, st); dipPastOf.set(id, { at: Date.now(), v }); v.catch(() => dipPastOf.delete(id)); return v; }
+/* What the chart draws and says for one coin on one timeframe. */
+function dipItem(id, parts) {
+  const [k, s] = id.split("|"), st = DIP_STYLES[k], part = parts.find((x) => x.k === k), r = part?.rows.find((x) => x.s === s), side = st.trend === "down" ? "below" : "above", big = st.trend === "own" ? st.frame : "4h", open = r && r.state !== "waiting", over = r && ["stop", "time", "target"].includes(r.state);
+  const item = { id, s, frame: st.frame, title: `${st.strategy} ${st.frame}`, plan: r && !over ? { way: 1, entry: r.entry, target: r.target, stop: r.stop, from: r.at, live: open } : null, loadPast: () => dipHistory(id, s, st),
+    extra: () => (r && st.low && !open ? [{ v: r.base, text: `Lowest price of ${st.low} candles ${price(r.base)}`, kind: "look" }] : []) };
+  item.words = (p) => {
+    const t = item.past?.trades.filter((x) => x.end), sum = t && sumTrades(t), out = [];
+    if (!r) out.push(part?.up ? (part.sides[s] === (side === "above") ? `No order for ${s} now: the bounce would be too small to pay the fees, or the coin is too new.` : `No order for ${s} now: Bitcoin is ${side} its MA 200 on ${big}, but ${s} is not.`) : `No order now. The strategy waits until Bitcoin is ${side} its MA 200 on ${big}.`);
+    else {
+      out.push(`${s === "BTC" ? "Bitcoin is" : `${s} and Bitcoin are`} ${side} the MA 200 on ${big}, so orders are on.`);
+      if (r.state === "waiting") out.push(`${st.low ? `The lowest price of the last ${st.low} candles is ${price(r.base)}. The buy order waits ${st.deep} normal candles (ATR) under it` : `The buy order waits ${st.deep} normal candles (ATR) under the last close`}, at ${price(r.entry)}. The price must fall ${plain1(1 - r.entry / p)} first.`, `After buying: take profit at ${price(r.target)}, ${pct(r.target / r.entry - 1 - TRADE_FEE, 2)} after fees. Give up if a ${st.frame} candle closes under ${price(r.stop)}, ${pct(r.stop / r.entry - 1 - TRADE_FEE, 1)}, or after ${st.step * DIP.hold / 3600} hours.`);
+      else out.push(dipSay({ ...r, p })[0]);
+    }
+    out.push(!sum ? "Looking for its earlier trades…" : sum.n ? `Since ${when(item.past.since, { month: "short", day: "numeric" })} it would have made ${tradeCount(sum.n)} with ${s}: ${sum.won} made money, ${share(sum.made / sum.n)} each after fees.` : `Since ${when(item.past.since, { month: "short", day: "numeric" })} no crash was deep enough to buy ${s}.`);
+    return out;
+  };
+  return item;
+}
+const dipTest = (t) => [String(t[0]), plain1(t[1]), pct(t[2], 2), pct(t[3], 1)];
 function paintDips() {
-  const e = kit.el, st = dipStyle(), d = app.dips && { coins: app.dips.coins, ...app.dips[st.id] };
-  kit.el.status.textContent = "";
-  if (!d?.coins?.length || !d.score) return e.top.replaceChildren(h("p", { class: "empty" }, "The first prices come after the next update."));
-  if (Date.now() - (dipData.at[kit.view] || 0) > 60000) loadDips();
-  if (!dipData.at[kit.view]) return e.top.replaceChildren(h("p", { class: dipData.failed ? "note" : "empty" }, dipData.failed ? "Could not load the candles from Binance. It will try again by itself." : "Loading the candles…"));
-  const { rows, up, next } = dipRows(), key = JSON.stringify([rows.map((r) => [r.s, r.state, r.p]), up, next, d.score]);
+  const e = kit.el, keys = dipKeys(), d = app.dips, ready = keys.filter((k) => dipData.at[k]);
+  e.status.textContent = "";
+  e.desk.root.hidden = !d?.coins?.length || !ready.length;
+  if (!d?.coins?.length || keys.some((k) => !d[DIP_STYLES[k].id]?.score)) return e.top.replaceChildren(h("p", { class: "empty" }, "The first prices come after the next update."));
+  if (keys.some((k) => Date.now() - (dipData.at[k] || 0) > 60000)) loadDips();
+  if (!ready.length) return e.top.replaceChildren(h("p", { class: dipData.failed ? "note" : "empty" }, dipData.failed ? "Could not load the candles from Binance. It will try again by itself." : "Loading the candles…"));
+  const parts = ready.map((k) => dipRows(k)), rows = parts.flatMap((x) => x.rows).sort((a, b) => (a.state === "waiting") - (b.state === "waiting") || b.entry / b.p - a.entry / a.p), idOf = (r) => `${r.k}|${r.s}`, only = keys.length === 1;
+  /* The chart shows the coin you chose, or else the one that is bought or closest to its price. */
+  const chosen = kit.dipChosen && keys.includes(kit.dip.split("|")[0]) && d.coins.includes(kit.dip.split("|")[1]), still = rows.some((r) => idOf(r) === kit.dip), first = rows.find((r) => r.state !== "waiting");
+  const was = kit.dip;
+  if (!chosen && (!still || (first && idOf(first) !== kit.dip))) kit.dip = rows.length ? idOf(first || rows[0]) : `${ready[0]}|BTC`;
+  e.desk.show(dipItem(kit.dip, parts));
+  if (was !== kit.dip) e.desk.bars();
+  const key = JSON.stringify([kit.dip, rows.map((r) => [r.k, r.s, r.state, r.p]), parts.map((x) => [x.k, x.up, x.next]), keys.map((k) => d[DIP_STYLES[k].id].score)]);
   if (key === e.dipKey) return;
   e.dipKey = key;
-  e.top.replaceChildren(h("section", { class: "panel monitor" }, h("p", { class: `answer ${up ? "up" : "mixed"}` }, up ? "▲ ORDERS ARE ON" : "◆ NO ORDERS NOW"),
-    h("p", {}, up ? `Bitcoin is ${st.trend === "down" ? "below" : "above"} its MA 200 on ${st.trend === "own" ? st.frame : "4h"}. ${rows.length} of the ${d.coins.length} most traded coins have a price here. The prices change at ${clock(next)}, when the ${st.frame} candle closes.` : `${st.trend === "down" ? "Bitcoin is above its MA 200 on 4h. This strategy only works in a falling market." : `Bitcoin is below its MA 200 on ${st.trend === "own" ? st.frame : "4h"}, so a crash is more likely to continue.`} Cancel open buy orders. Next check at ${clock(next)}.`),
+  const on = parts.some((x) => x.up), why = ({ st, up, rows: l, next }) => { const big = st.trend === "own" ? st.frame : "4h", low = st.trend === "down"; return up ? `Bitcoin is ${low ? "below" : "above"} its MA 200 on ${big}. ${l.length} of the ${d.coins.length} most traded coins have a price here. The prices change at ${clock(next)}, when the ${st.frame} candle closes.` : `${low ? "Bitcoin is above its MA 200 on 4h. This strategy only works in a falling market." : `Bitcoin is below its MA 200 on ${big}, so a crash is more likely to continue.`} Cancel open buy orders. Next check at ${clock(next)}.`; };
+  e.top.replaceChildren(h("section", { class: "panel monitor" }, h("p", { class: `answer ${on ? "up" : "mixed"}` }, on ? "▲ ORDERS ARE ON" : "◆ NO ORDERS NOW"),
+    only ? h("p", {}, why(parts[0])) : h("ul", { class: "lines" }, parts.map((x) => h("li", { class: "time-line" }, h("strong", { class: x.up ? "up" : "mixed" }, `${x.up ? "▲" : "◆"} ${x.st.frame}, ${x.st.name.toLowerCase()}`), h("span", {}, x.up ? `On, ${x.rows.length} coins. Prices change at ${clock(x.next)}.` : `Waiting. Bitcoin is not ${x.st.trend === "down" ? "below" : "above"} its MA 200 on ${x.st.trend === "own" ? x.st.frame : "4h"}.`)))),
     h("p", { class: "small mixed" }, "Still testing. It won often in tests, but it is not proven. This page only gives signals: where to buy and when to close. It never places orders.")));
-  e.list.replaceChildren(...rows.map((r) => h("li", { class: "pick-row" }, h("div", { class: "pick-head" }, h("strong", { class: "pick-coin" }, r.s), ["stop", "time", "target"].includes(r.state) ? h("strong", { class: "down" }, "■ Close") : ["open", "filled"].includes(r.state) ? h("strong", { class: "up" }, "● Bought") : h("strong", { class: "up" }, "▲ Buy limit"), h("span", { class: "muted" }, st.frame)),
+  const held = e.list.contains(document.activeElement) && document.activeElement.dataset.dip;
+  e.list.replaceChildren(...rows.map((r) => h("li", { class: "pick-row" }, h("div", { class: "pick-head" }, h("strong", { class: "pick-coin" }, r.s), ["stop", "time", "target"].includes(r.state) ? h("strong", { class: "down" }, "■ Close") : ["open", "filled"].includes(r.state) ? h("strong", { class: "up" }, "● Bought") : h("strong", { class: "up" }, "▲ Buy limit"), h("span", { class: "muted" }, DIP_STYLES[r.k].frame), h("button", { type: "button", class: "to-chart", "data-dip": idOf(r), "aria-label": `Chart of ${r.s} on ${DIP_STYLES[r.k].frame}`, "aria-pressed": String(idOf(r) === kit.dip), onclick: () => openDip(idOf(r)) }, idOf(r) === kit.dip ? "On the chart" : "Chart")),
     h("dl", { class: "pick-plan num" }, [["Buy at", r.entry], ["Target", r.target], ["Stop, at close", r.stop], ["Now", r.p]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, price(b))))), h("p", { class: `num ${dipSay(r)[1]}` }, dipSay(r)[0]))));
-  const s = d.score;
-  e.score.replaceChildren(...[h("h2", {}, "Score"), h("p", {}, s.n ? `Since ${when(d.start, { month: "short", day: "numeric" })}: ${s.won} of ${s.n} finished trades made money, ${pct(s.made / s.n, 2)} each on average after fees.` : `Counting since ${when(d.start, { month: "short", day: "numeric" })}. No finished trades yet. ${st.days ? `Trades are rare: the newer test had them on ${st.days} days in 27 months.` : "Crashes are rare. In the newer test there was about one such day a month or less."}`),
-    d.done.length > 0 && h("details", {}, h("summary", {}, "Finished trades"), h("ul", { class: "lines" }, d.done.map((p) => h("li", { class: "event" }, h("strong", {}, p.s), h("span", { class: `num ${p.result.made > 0 ? "up" : "down"}` }, `${{ stop: "Stop", target: "Target", time: "Time over" }[p.result.how]}, ${pct(p.result.made, 2)}`), h("span", { class: "small muted" }, when(p.result.time)))))),
-    h("h2", {}, "How it did in tests"), h("div", { class: "scroll whole" }, h("table", {}, h("thead", {}, h("tr", {}, ["Test", "Trades", "Won", "Average after fees", "Worst"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, st.tests.map(([n, won, avg, worst], i) => h("tr", {}, h("td", {}, ["2021 to August 2024, used to choose the rules", "September 2024 to November 2026, newer trades", "The same newer months, 20 other coins"][i]), h("td", {}, String(n)), h("td", {}, plain1(won)), h("td", {}, pct(avg, 2)), h("td", {}, pct(worst, 1))))))),
-    h("p", {}, st.note), h("p", { class: "small muted" }, "Tested on the 20 most traded coins of each month, also those that Binance removed later, with 5-minute candles inside each trade. Candles were tried with three different start times, so one crash can count up to three times.")].filter(Boolean));
+  if (held) e.list.querySelector(`[data-dip="${held}"]`)?.focus({ preventScroll: true });
+  const st = DIP_STYLES[keys[0]], s = d[st.id].score, day = (x) => when(x, { month: "short", day: "numeric" }), done = keys.flatMap((k) => d[DIP_STYLES[k].id].done.map((p) => ({ ...p, frame: DIP_STYLES[k].frame }))).sort((a, b) => b.result.time - a.result.time), table = (head, body) => h("div", { class: "scroll whole" }, h("table", {}, h("thead", {}, h("tr", {}, head.map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, body.map((l) => h("tr", {}, l.map((x) => h("td", {}, x)))))));
+  e.score.replaceChildren(...[h("h2", {}, "Score"),
+    only ? h("p", {}, s.n ? `Since ${day(d[st.id].start)}: ${s.won} of ${s.n} finished trades made money, ${pct(s.made / s.n, 2)} each on average after fees.` : `Counting since ${day(d[st.id].start)}. No finished trades yet. ${st.days ? `Trades are rare: the newer test had them on ${st.days} days in 27 months.` : "Crashes are rare. In the newer test there was about one such day a month or less."}`)
+      : table(["Timeframe", "Finished", "Won", "Average after fees"], keys.map((k) => { const { score: x } = d[DIP_STYLES[k].id]; return [DIP_STYLES[k].frame, String(x.n), x.n ? plain1(x.won / x.n) : "–", x.n ? pct(x.made / x.n, 2) : "–"]; })),
+    !only && h("p", { class: "small muted" }, `Real time, since ${day(Math.min(...keys.map((k) => d[DIP_STYLES[k].id].start)))}. Trades are rare, so this grows slowly.`),
+    done.length > 0 && h("details", {}, h("summary", {}, "Finished trades"), h("ul", { class: "lines" }, done.map((p) => h("li", { class: "event" }, h("strong", {}, only ? p.s : `${p.s}, ${p.frame}`), h("span", { class: `num ${p.result.made > 0 ? "up" : "down"}` }, `${{ stop: "Stop", target: "Target", time: "Time over" }[p.result.how]}, ${pct(p.result.made, 2)}`), h("span", { class: "small muted" }, when(p.result.time)))))),
+    h("h2", {}, "How it did in tests"),
+    only ? table(["Test", "Trades", "Won", "Average after fees", "Worst"], st.tests.map((t, i) => [["2021 to August 2024, used to choose the rules", "September 2024 to November 2026, newer trades", "The same newer months, 20 other coins"][i], ...dipTest(t)]))
+      : table(["September 2024 to November 2026", "Trades", "Won", "Average after fees", "Worst"], keys.map((k) => [`${DIP_STYLES[k].frame}, ${DIP_STYLES[k].name.toLowerCase()}`, ...dipTest(DIP_STYLES[k].tests[1])])),
+    only && h("p", {}, st.note), h("p", { class: "small muted" }, "Tested on the 20 most traded coins of each month, also those that Binance removed later, with 5-minute candles inside each trade. Candles were tried with three different start times, so one crash can count up to three times.")].filter(Boolean));
 }
-setInterval(() => { if (!document.hidden && dipStyle() && kit.root?.isConnected) paintDips(); }, 3000);
+setInterval(() => { if (!document.hidden && kit.root?.isConnected && dipKeys().length) paintDips(); }, 3000);

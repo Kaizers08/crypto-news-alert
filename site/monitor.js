@@ -17,7 +17,7 @@ function pickState(p) {
 function pickRow(p) {
   const f = p.facts, k = p.way > 0 ? 0 : 1, [text, tone] = pickState(p), far = Math.abs(p.stop / p.entry - 1), aim = Math.abs(p.target / p.entry - 1);
   return h("li", { class: "pick-row" },
-    h("div", { class: "pick-head" }, h("strong", { class: "pick-coin" }, p.s), h("strong", { class: k ? "down" : "up" }, k ? "▼ Short" : "▲ Long"), h("span", { class: "muted" }, frameName(p.frame)), !p.proven && h("span", { class: "small mixed" }, "Still testing")),
+    h("div", { class: "pick-head" }, h("strong", { class: "pick-coin" }, p.s), h("strong", { class: k ? "down" : "up" }, k ? "▼ Short" : "▲ Long"), h("span", { class: "muted" }, frameName(p.frame)), !p.proven && h("span", { class: "small mixed" }, "Still testing"), h("button", { type: "button", class: "to-chart", onclick: () => openPick(p.id) }, "Chart")),
     h("dl", { class: "pick-plan num" }, [["Entry", price(p.entry)], ["Stop", `${price(p.stop)}`], ["Target", price(p.target)], ["Now", h("span", { "data-p": p.s }, price(live.coins.get(p.s)?.p))]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
     h("p", { class: `num ${tone}`, "data-pick": p.id }, text),
     h("p", {}, p.setups.map((id) => (REASONS[id] ? REASONS[id][k] : SETUPS[id][k + 1])).slice(0, 2).join(" ")),
@@ -42,11 +42,25 @@ function monitorPanel() {
       h("p", { class: "small muted" }, "The model never saw the candles of these tests. A timeframe loses the “Still testing” mark only if it clearly made money in both. Coins that have disappeared are not in the tests, so real results may be worse.")));
 }
 /* The same panel as on Today, under Strategies in Tools. */
-function picksView() { return [kit.el.picks = h("div", { class: "dips" })]; }
+function openPick(id) {
+  kit.pick = id;
+  if (kit.view !== "picks" || !kit.root?.isConnected) return void (location.hash = "#/tools/picks");
+  paintPicks(true); kit.el.desk?.root.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+const allPicks = () => [...app.monitor?.open || [], ...app.monitor?.done || []];
+function picksView() {
+  const e = kit.el;
+  e.desk = tradeDesk(() => [dropdown(allPicks().map((p) => [p.id, `${p.s} ${p.way > 0 ? "long" : "short"}, ${frameName(p.frame)}${p.result ? ", finished" : ""}`]), kit.pick, openPick, "Pick")]);
+  return [h("div", { hidden: !allPicks().length }, e.desk.root), e.picks = h("div", { class: "dips" })];
+}
 function paintPicks(force) {
   const e = kit.el, key = JSON.stringify(app.monitor);
   e.status.textContent = "";
   if (!force && e.picksKey === key) return;
-  e.picksKey = key; e.picks.replaceChildren(monitorPanel() || h("p", { class: "empty" }, "The monitor has no data yet."));
+  e.picksKey = key;
+  const p = allPicks().find((x) => x.id === kit.pick) || allPicks()[0];
+  e.desk.root.parentElement.hidden = !p;
+  if (p) { kit.pick = p.id; e.desk.show(pickItem(p)); }
+  e.picks.replaceChildren(monitorPanel() || h("p", { class: "empty" }, "The monitor has no data yet."));
 }
 setInterval(() => { if (document.hidden || !app?.monitor) return; for (const el of document.querySelectorAll(".monitor [data-p]")) { const p = live.coins.get(el.dataset.p)?.p; if (p) el.textContent = price(p); } for (const el of document.querySelectorAll("[data-pick]")) { const p = app.monitor.open.find((x) => x.id === el.dataset.pick), [text, tone] = p ? pickState(p) : []; if (p && el.textContent !== text) { el.textContent = text; el.className = `num ${tone}`; } } }, 2000);

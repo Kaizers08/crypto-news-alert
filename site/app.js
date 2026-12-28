@@ -285,13 +285,13 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
    candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first.
    bands gives [{ points: [[t, one edge, other edge], ...], color, fill, edge }], shaded areas behind the candles. */
 let charts = 0;
-function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, step: size = 0, recent = 0, deep = null, label }) { // deep: { older(), nodes(scale) } for a chart that can go back as far as there are candles, with drawings on it.
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, trades = null, step: size = 0, recent = 0, deep = null, label }) { // deep: { older(), nodes(scale) } for a chart that can go back as far as there are candles, with drawings on it.
   const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
   let first = Math.min(...all.map((p) => p[0])), last = Math.max(...all.map((p) => p[0])) + size / 2, following = false, moving = false, view = null, manual = null, scale = null, hover = null, frame = 0;
   const near = (pts, t) => pts.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
-  const start = () => { const w = recent * size; return recent ? (deep ? [last - w, last + w * 0.06] : [Math.max(first, last - w), last]) : null; };
+  const start = () => { const w = recent * size; return recent ? (deep ? [last - w * (trades ? 0.8 : 1), last + w * (trades ? 0.2 : 0.06)] : [Math.max(first, last - w), last]) : null; };
   view = start();
   const level = (pts, t) => { const k = pts.findIndex((p) => p[0] >= t), i = k < 0 ? pts.length - 1 : Math.max(1, k), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
   function draw() {
@@ -310,6 +310,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       const seen = series.flatMap((s) => [...s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => p[1]), level(s.points, t0), level(s.points, t1)]);
       if (candles) for (const c of candles()) if (c[0] >= t0 && c[0] <= t1) seen.push(c[2], c[3]);
       if (bands) for (const b of bands()) for (const [t, a, z] of b.points) if (t >= t0 && t <= t1) seen.push(a, z);
+      if (trades) seen.push(...tradeValues(trades()));
       lo = Math.min(...seen); hi = Math.max(...seen);
       if (drawing) { const far = (hi - lo) / 3; for (const z of drawing().zones) { if (z.high > hi && z.high < hi + far) hi = z.high; if (z.low < lo && z.low > lo - far) lo = z.low; } } // Levels just outside are shown too.
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;
@@ -344,6 +345,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
         series.filter((s) => (!candles || s !== series[0]) && near(s.points).length > 1).map((s) => h("path", { d: path(near(s.points)), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
         drawing && drawing().lines.map(([a, v, b, w]) => h("line", { class: "plot-line", x1: x(a), y1: y(v), x2: x(b), y2: y(w) })),
         drawing && zoneNames(drawing().zones.filter((z) => z.low < hi && z.high > lo), y).map(([z, at]) => h("text", { class: "zone-name", x: L + 6, y: at }, z.text)),
+        trades && tradeShapes(trades(), scale),
         series.filter((s) => s.dots).flatMap((s) => s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 2.2, fill: s.color }))),
         strip && strip().filter((b) => b.to >= t0 && b.from <= t1).map((b) => h("rect", { x: x(b.from), y: H - B - 10, width: Math.max(0.5, x(b.to) - x(b.from) + 0.4), height: 10, fill: b.v > 0 ? "var(--pos)" : b.v < 0 ? "var(--neg)" : "var(--axis)" })),
         marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })), ink[0]),
