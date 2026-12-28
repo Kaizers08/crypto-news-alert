@@ -915,6 +915,26 @@
    ],
    "engine": "local",
    "time": 1798477968
+  },
+  "d4a63178f15d": {
+   "what_happened": "Bitcoin mining difficulty dropped 5.94%.",
+   "already_known": "The drop is confirmed by the source.",
+   "next_effects": "This is a routine adjustment before the year-end reset.",
+   "case_up": "Lower difficulty usually means more miners are leaving.",
+   "case_down": "The market has already seen a 2.5% drop today.",
+   "would_prove_wrong": "If miners return quickly after the reset.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "d4a63178f15d"
+   ],
+   "engine": "local",
+   "time": 1798479776
   }
  },
  "alerts": [
@@ -1739,7 +1759,7 @@
    "l1": 1798478171,
    "l2": 1798478171,
    "smart": 1798439378,
-   "gaming": 1798435893,
+   "gaming": 1798479810,
    "nft": 1798436727,
    "meta": 1798436727,
    "privacy": 1798437808,
@@ -1770,7 +1790,7 @@
    "bsc": 1798451959,
    "base": 1798471399,
    "arb": 1798439882,
-   "op": 1798435893,
+   "op": 1798479810,
    "matic": 1798473854,
    "avax": 1798473854,
    "dot": 1798478959,
@@ -3833,6 +3853,7 @@
     "CTSI",
     "CYBER",
     "ENA",
+    "FRAX",
     "HYPER",
     "KNC",
     "LDO",
@@ -6078,7 +6099,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7156,7 +7177,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "0G",
@@ -8268,7 +8289,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9352,7 +9373,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "0G",
@@ -13482,7 +13503,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "0G",
@@ -17998,7 +18019,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798478959,
+   "at": 1798479810,
    "source": "own",
    "known": [
     "0G",
@@ -21395,7 +21416,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798458209
+   "tried": 1798460010
   }
  },
  "dominance": {
