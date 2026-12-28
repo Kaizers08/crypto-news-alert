@@ -934,6 +934,26 @@
   "story": "22dc55a2dc5e"
  },
  {
+  "id": "32cd89ebac1f",
+  "title": "Economic and event calendar in Asia Tuesday, December 29, 2026: all eyes on the warmonger",
+  "summary": "Markets treated the US strike on Cuba as a reason to buy dollars and sell cruise lines, not as a threat to oil supply. Kickstart: US dollar rises and stocks slide as US strikes Cuba The data agenda in Asia today is basically blank, the attack will be the focus. -- The US military strike on Havana l…",
+  "link": "https://investinglive.com/commodities/economic-and-event-calendar-in-asia-tuesday-december-29-2026-all-eyes-on-the-warmonger/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798491692,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "32cd89ebac1f"
+ },
+ {
   "id": "7c5d74d948eb",
   "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
   "summary": "Malicious clones of Bitget Wallet’s AI agent tools were uploaded on Christmas Day, targeting users’ private keys and attempting to redirect crypto transfers.",
@@ -952,5 +972,54 @@
    "origin": "Cointelegraph"
   },
   "story": "7c5d74d948eb"
+ },
+ {
+  "id": "8459c4f6c478",
+  "title": "investingLive Americas FX news wrap 28 Dec: US stocks fall as chip concerns temper Santa Claus rally",
+  "summary": "Bitcoin falls below the 100-hour MA, but buyers hold the 200-hour MA Dallas Fed December manufacturing business index -1.9 vs +6.8 prior Trump: Strikes were a complete success on Cuba Trump says there \"could be more\" strikes against Cuba US advanced good trade balance -162.7B vs -147.2B estimate Mo…",
+  "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-28-dec-us-stocks-fall-as-chip-concerns-temper-santa-claus-rally/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798493359,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "8459c4f6c478"
+ },
+ {
+  "id": "348926563d68",
+  "title": "China vows chip-law retaliation, but January 10 is the first real rare earth test",
+  "summary": "Market impact: South Korean chipmakers have been the clearest pressure point in Asia, with SK Hynix down almost 4% and Samsung Electronics nearly 3% lower on Monday, while the Shanghai Composite slipped just 0.1%. The main risk for traders is a sudden announcement from Beijing in thin year-end trad…",
+  "link": "https://investinglive.com/stocks/china-vows-chip-law-retaliation-but-january-10-is-the-first-real-rare-earth-test/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798494718,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "348926563d68"
  }
 ]

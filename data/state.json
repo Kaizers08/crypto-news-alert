@@ -1090,6 +1090,36 @@
    ],
    "engine": "local",
    "time": 1798492107
+  },
+  "348926563d68": {
+   "what_happened": "China threatens chip retaliation. SK Hynix and Samsung fell. Shanghai Composite dipped slightly.",
+   "already_known": "The headline states January 10 is the first real test. This implies the event is scheduled, not a surprise.",
+   "next_effects": "A sudden Beijing announcement on January 10 could cause a spike. The current text is just a warning.",
+   "case_up": "If Beijing acts aggressively, Asian tech stocks and crypto could drop. This is a known risk.",
+   "case_down": "If Beijing stays quiet, prices will likely remain flat. The market is already pricing in the threat.",
+   "would_prove_wrong": "If Beijing announces nothing on January 10, the market reaction will be zero.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "348926563d68"
+   ],
+   "engine": "local",
+   "time": 1798496091
+  },
+  "8459c4f6c478": {
+   "what_happened": "US stocks fell due to chip concerns.",
+   "already_known": "The market has already reacted to this news.",
+   "next_effects": "Prices are likely to remain stable.",
+   "case_up": "No clear reason for a price increase.",
+   "case_down": "No clear reason for a price decrease.",
+   "would_prove_wrong": "A sudden new chip shortage announcement.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "8459c4f6c478"
+   ],
+   "engine": "local",
+   "time": 1798496091
   }
  },
  "alerts": [
@@ -1197,7 +1227,7 @@
   "3e0d8a6fa54e": 1
  },
  "calendar": {
-  "fetched": 1798473775,
+  "fetched": 1798496050,
   "events": [
    {
     "time": 1798401600,
@@ -1948,7 +1978,7 @@
    "pow": 1798470602,
    "social": 1798470602,
    "fan": 1798471399,
-   "eth": 1798452740,
+   "eth": 1798456554,
    "sol": 1798476285,
    "bsc": 1798495252,
    "base": 1798471399,
@@ -6269,7 +6299,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7347,7 +7377,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "0G",
@@ -8459,7 +8489,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9543,7 +9573,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "0G",
@@ -13673,7 +13703,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "0G",
@@ -18189,7 +18219,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798495252,
+   "at": 1798496154,
    "source": "own",
    "known": [
     "0G",
