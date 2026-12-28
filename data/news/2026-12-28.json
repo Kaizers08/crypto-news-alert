@@ -2192,5 +2192,45 @@
    "origin": "Al Jazeera"
   },
   "story": "902fb92d59cc"
+ },
+ {
+  "id": "352bd8c14101",
+  "title": "Ousted PM Sheikh Hasina vows to try again after failed attempt to return to Bangladesh",
+  "summary": "Despite facing a death sentence, the 79-year-old leader has said she wants to return from exile.",
+  "link": "https://www.bbc.co.uk/news/articles/cm755z9y31plo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798455533,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "352bd8c14101"
+ },
+ {
+  "id": "a694377ea823",
+  "title": "Kremlin condemns US strike on Cuba, calling it ‘unprovoked’",
+  "summary": "Kremlin aide Yuri Ushakov has called the US strikes on Cuba ‘unprecedented’.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/kremlin-condemns-us-strike-on-cuba-calling-it?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798455617,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a694377ea823"
  }
 ]
