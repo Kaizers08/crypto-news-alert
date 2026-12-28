@@ -1759,5 +1759,25 @@
    "origin": "Al Jazeera"
   },
   "story": "1e48d296dc5a"
+ },
+ {
+  "id": "a54fc5ece211",
+  "title": "China warns of crypto mining malware targeting AI developers",
+  "summary": "The malware can mine more than 30 cryptocurrencies and steal login credentials from AI coding tools including Claude Code and Cursor.",
+  "link": "https://cointelegraph.com/news/china-ai-malware-mine-30-cryptocurrencies?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798446825,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "a54fc5ece211"
  }
 ]
