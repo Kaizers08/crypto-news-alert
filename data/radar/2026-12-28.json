@@ -242,5 +242,18 @@
   "due": 1798545850,
   "entry": 0.01151,
   "result": null
+ },
+ {
+  "id": "1798466402-TRX",
+  "symbol": "TRX",
+  "class": "crypto",
+  "pair": "TRXUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798466402,
+  "due": 1798552802,
+  "entry": 0.2833,
+  "result": null
  }
 ]
