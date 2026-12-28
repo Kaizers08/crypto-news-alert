@@ -1907,6 +1907,26 @@
   "story": "8cfd106261cb"
  },
  {
+  "id": "af99229c0275",
+  "title": "Frank Gardner: Cuba strike 'hasn't come out of nowhere'",
+  "summary": "In the hours before the attack, Cuba had accused the US of \"dangerously\" presenting the country as a security threat.",
+  "link": "https://www.bbc.co.uk/news/videos/cm0llzyw4p6wo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798450535,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "af99229c0275"
+ },
+ {
   "id": "8b754a3b5502",
   "title": "Basketball court set on fire by flares during Turkish women’s cup final",
   "summary": "Women’s basketball cup final in Kocaeli province descended into chaos on Sunday after flares were thrown onto the court.",
@@ -2045,5 +2065,87 @@
    "origin": "Cointelegraph"
   },
   "story": "85bec4857f91"
+ },
+ {
+  "id": "356bc1126dd1",
+  "title": "As Yemen’s war escalates, consumers cut spending and businesses suffer",
+  "summary": "Yemen's purchasing power collapses as war and economic challenges push basic goods and services out of reach for many.",
+  "link": "https://www.aljazeera.com/features/2026/12/28/as-yemens-war-escalates-consumers-cut-spending-and-businesses-suffer?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798452952,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "356bc1126dd1"
+ },
+ {
+  "id": "e86326c14521",
+  "title": "Cuba’s ambassador to Qatar strongly condemns US attack on Cuba",
+  "summary": "Cuba’s ambassador to Qatar tells Al Jazeera he strongly condemns US military strikes on Cuba as a ‘crime'.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubas-ambassador-to-qatar-strongly-condemns-us-attack-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798453772,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e86326c14521"
+ },
+ {
+  "id": "649149912335",
+  "title": "My brother took in our father — now he’s evicting my sisters from our family home. What can I do?",
+  "summary": "“He has given them until March 2027 to move out.”",
+  "link": "https://www.marketwatch.com/story/my-brother-took-in-our-father-now-hes-evicting-my-sisters-from-our-family-home-what-can-i-do-6a3a19cf?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798453800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "649149912335"
+ },
+ {
+  "id": "95ee904067c8",
+  "title": "Cuba strike clouds $50K BTC price outlook: Three things to know in Bitcoin this week",
+  "summary": "Bitcoin retreated from two-week highs as traders weighed US military strikes on Cuba and the transfer of $1.66 billion in Bitcoin from Mt. Gox-linked wallets.",
+  "link": "https://cointelegraph.com/markets/cuba-strike-btc-price-three-things-bitcoin-this-week?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798454195,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "95ee904067c8"
  }
 ]
