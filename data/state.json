@@ -1075,6 +1075,21 @@
    ],
    "engine": "local",
    "time": 1798487321
+  },
+  "1be9c5b5f681": {
+   "what_happened": "Aave approved funding to settle a Kelp exploit debt on Ethereum.",
+   "already_known": "This event is confirmed by the news source.",
+   "next_effects": "The news involves a DeFi protocol and Ethereum. It does not directly impact BTC, SP500, GOLD, or OIL.",
+   "case_up": "The news mentions funding for future growth and token buybacks. This could be positive for Aave's token, but Aave is not in the allowed asset list.",
+   "case_down": "Past data shows crypto hacks often cause a small drop. However, this news is about settling debt, not a new hack.",
+   "would_prove_wrong": "If the settlement is seen as a sign of financial weakness, prices could drop. If it is seen as a positive step, prices could rise.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "1be9c5b5f681"
+   ],
+   "engine": "local",
+   "time": 1798492107
   }
  },
  "alerts": [
@@ -1923,8 +1938,8 @@
    "stock": 1798486524,
    "exchange": 1798486524,
    "infra": 1798487358,
-   "depin": 1798448906,
-   "storage": 1798448906,
+   "depin": 1798492144,
+   "storage": 1798492144,
    "oracle": 1798462833,
    "zk": 1798462833,
    "interop": 1798475983,
@@ -6249,7 +6264,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7327,7 +7342,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "0G",
@@ -8439,7 +8454,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9523,7 +9538,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "0G",
@@ -10182,6 +10197,7 @@
     "HYPER",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10444,7 +10460,6 @@
     "IDOL",
     "ILY",
     "IN",
-    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13653,7 +13668,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "0G",
@@ -18169,7 +18184,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798491295,
+   "at": 1798492144,
    "source": "own",
    "known": [
     "0G",
@@ -22348,15 +22363,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798480800,
+   "3h": 1798491600,
    "4h": 1798488000
   },
   "looks": {
    "3h": {
-    "at": 1798480800,
+    "at": 1798491600,
     "coins": 61,
-    "setups": 33,
-    "pick": "SKY"
+    "setups": 29,
+    "pick": null
    },
    "4h": {
     "at": 1798488000,

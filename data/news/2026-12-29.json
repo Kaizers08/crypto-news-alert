@@ -828,6 +828,26 @@
   "story": "57d060b401c1"
  },
  {
+  "id": "f17db186c95f",
+  "title": "What difficulties does Sheikh Hasina pose for Bangladesh and India?",
+  "summary": "Ousted prime minister seeks to return despite facing death sentence at home.",
+  "link": "https://www.aljazeera.com/video/inside-story/2026/12/28/what-difficulties-does-sheikh-hasina-pose-for-bangladesh-and-india?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798489694,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f17db186c95f"
+ },
+ {
   "id": "141500553a16",
   "title": "China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules",
   "summary": "China’s 81-article bill would set safety rules from development through deployment, leaving open how far developers’ responsibilities extend once someone overseas downloads and modifies a model like DeepSeek’s V4 Pro.",
@@ -846,5 +866,71 @@
    "origin": "Decrypt"
   },
   "story": "141500553a16"
+ },
+ {
+  "id": "e1e9ccc0bd93",
+  "title": "Who are January’s top 10 transfer window targets? Vinicius, Nusa, Rashford?",
+  "summary": "Manchester United expected to dominate the transfer window, but Real Madrid, Barcelona and Arsenal are also on the move.",
+  "link": "https://www.aljazeera.com/sports/2026/12/28/who-are-the-top-ten-transfer-targets-in-the-january-transfer-window?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798490521,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e1e9ccc0bd93"
+ },
+ {
+  "id": "1be9c5b5f681",
+  "title": "Aave approves up to $63M to settle Kelp exploit debt on Ethereum",
+  "summary": "The contribution could reduce Aave’s treasury holdings outside its native token, raising questions about funding future growth and token buybacks.",
+  "link": "https://cointelegraph.com/news/aave-approves-up-to-63m-settle-kelp-exploit-debt-ethereum?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798491372,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "ETH": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "1be9c5b5f681"
+ },
+ {
+  "id": "22dc55a2dc5e",
+  "title": "Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.",
+  "summary": "President Donald Trump says the biggest danger to the U.S. is the Federal Reserve. But is anyone listening? Wall Street has tuned out the president’s attacks, and Democrats are vowing to block any Trump moves to exert influence.",
+  "link": "https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798491540,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "22dc55a2dc5e"
  }
 ]

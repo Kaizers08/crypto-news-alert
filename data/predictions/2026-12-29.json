@@ -187,5 +187,32 @@
   "due": 1798567090,
   "entry": 3600.89990234375,
   "result": null
+ },
+ {
+  "id": "1be9c5b5f681-ETH",
+  "story": "1be9c5b5f681",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.5,
+  "group": "hack|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798492144,
+  "news_time": 1798491372,
+  "due": 1798578544,
+  "entry": 1559.24,
+  "result": null
  }
 ]
