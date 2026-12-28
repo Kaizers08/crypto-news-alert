@@ -85,15 +85,21 @@ function dipHistory(id, s, st) { const old = dipPastOf.get(id); if (old && Date.
 /* What the chart draws and says for one coin on one timeframe. */
 function dipItem(id, parts) {
   const [k, s] = id.split("|"), st = DIP_STYLES[k], part = parts.find((x) => x.k === k), r = part?.rows.find((x) => x.s === s), side = st.trend === "down" ? "below" : "above", big = st.trend === "own" ? st.frame : "4h", open = r && r.state !== "waiting", over = r && ["stop", "time", "target"].includes(r.state);
-  const item = { id, s, frame: st.frame, title: `${st.strategy} ${st.frame}`, plan: r && !over ? { way: 1, entry: r.entry, target: r.target, stop: r.stop, from: r.at, live: open } : null, loadPast: () => dipHistory(id, s, st),
-    extra: () => (r && st.low && !open ? [{ v: r.base, text: `Lowest price of ${st.low} candles ${price(r.base)}`, kind: "look" }] : []) };
+  const item = { id, s, frame: st.frame, title: `${st.strategy} ${st.frame}`, plan: r && !over ? { way: 1, at: r.at, entry: r.entry, target: r.target, stop: r.stop, from: r.at, live: open } : null, loadPast: () => dipHistory(id, s, st),
+    trend: big, extra: () => (r && st.low && !open ? [baseLine(r)] : []) };
+  const baseLine = (o) => ({ v: o.base, text: `Lowest price of ${st.low} candles ${price(o.base)}`, kind: "look" }), plural = (n) => `${n} normal candle${n === 1 ? "" : "s"} (ATR)`;
+  const until = (o) => o.at + DIP.hold * st.step;
+  /* What the chart shows for this order or for an earlier trade: the trend, the candles that were measured, and the distances. */
+  item.study = (t) => { const o = t || (over ? null : r); return { trend: true, n: 2, first: 3, ...(o ? { many: st.low > 0, base: o.base, from: o.at - (st.low || 1) * st.step, to: o.at, until: until(o), far: [`−${st.deep} ATR`, `+${st.gain} ATR`, `−${st.room} ATR`], extra: st.low ? [baseLine(o)] : [] } : {}) }; };
+  const steps = (o, was) => [[2, st.low ? `The lowest price of the last ${st.low} candles ${was ? "was" : "is"} ${price(o.base)}.` : `The last ${st.frame} candle closed at ${price(o.base)}.`]];
+  const after = (o, t) => planSteps(4, { way: 1, entry: o.entry, target: o.target, stop: o.stop, frame: st.frame, until: t ? until(o) : 0, hold: `${st.step * DIP.hold / 3600} hours`, atr: st.gain, closes: true });
+  item.story = (t) => [[1, `${s === "BTC" ? "Bitcoin was" : `${s} and Bitcoin were`} ${side} the MA 200 on ${big}, so orders were on.`], ...steps(t, true), [3, `The buy order waited ${plural(st.deep)} lower, at ${price(t.entry)}. The price fell to it on ${when(t.bought)}.`], ...after(t, true), `${endName[t.how]} on ${when(t.end)}: ${share(t.made)} after fees.`];
   item.words = (p) => {
     const t = item.past?.trades.filter((x) => x.end), sum = t && sumTrades(t), out = [];
     if (!r) out.push(part?.up ? (part.sides[s] === (side === "above") ? `No order for ${s} now: the bounce would be too small to pay the fees, or the coin is too new.` : `No order for ${s} now: Bitcoin is ${side} its MA 200 on ${big}, but ${s} is not.`) : `No order now. The strategy waits until Bitcoin is ${side} its MA 200 on ${big}.`);
     else {
-      out.push(`${s === "BTC" ? "Bitcoin is" : `${s} and Bitcoin are`} ${side} the MA 200 on ${big}, so orders are on.`);
-      if (r.state === "waiting") out.push(`${st.low ? `The lowest price of the last ${st.low} candles is ${price(r.base)}. The buy order waits ${st.deep} normal candles (ATR) under it` : `The buy order waits ${st.deep} normal candles (ATR) under the last close`}, at ${price(r.entry)}. The price must fall ${plain1(1 - r.entry / p)} first.`, `After buying: take profit at ${price(r.target)}, ${pct(r.target / r.entry - 1 - TRADE_FEE, 2)} after fees. Give up if a ${st.frame} candle closes under ${price(r.stop)}, ${pct(r.stop / r.entry - 1 - TRADE_FEE, 1)}, or after ${st.step * DIP.hold / 3600} hours.`);
-      else out.push(dipSay({ ...r, p })[0]);
+      out.push([1, `${s === "BTC" ? "Bitcoin is" : `${s} and Bitcoin are`} ${side} the MA 200 on ${big}, so orders are on.`]);
+      if (!over) out.push(...steps(r), [3, r.state === "waiting" ? `The buy order waits ${plural(st.deep)} lower, at ${price(r.entry)}. The price must fall ${plain1(1 - r.entry / p)} first.` : dipSay({ ...r, p })[0]], ...after(r, open)); else out.push(dipSay({ ...r, p })[0]);
     }
     out.push(!sum ? "Looking for its earlier trades…" : sum.n ? `Since ${when(item.past.since, { month: "short", day: "numeric" })} it would have made ${tradeCount(sum.n)} with ${s}: ${sum.won} made money, ${share(sum.made / sum.n)} each after fees.` : `Since ${when(item.past.since, { month: "short", day: "numeric" })} no crash was deep enough to buy ${s}.`);
     return out;

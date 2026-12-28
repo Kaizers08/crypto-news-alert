@@ -291,7 +291,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
   let first = Math.min(...all.map((p) => p[0])), last = Math.max(...all.map((p) => p[0])) + size / 2, following = false, moving = false, view = null, manual = null, scale = null, hover = null, frame = 0;
   const near = (pts, t) => pts.reduce((a, b) => (Math.abs(b[0] - t) < Math.abs(a[0] - t) ? b : a));
-  const start = () => { const w = recent * size; return recent ? (deep ? [last - w * (trades ? 0.8 : 1), last + w * (trades ? 0.2 : 0.06)] : [Math.max(first, last - w), last]) : null; };
+  const start = () => { const w = recent * size; return recent ? (deep ? [last - w * (trades ? 0.73 : 1), last + w * (trades ? 0.27 : 0.06)] : [Math.max(first, last - w), last]) : null; };
   view = start();
   const level = (pts, t) => { const k = pts.findIndex((p) => p[0] >= t), i = k < 0 ? pts.length - 1 : Math.max(1, k), a = pts[i - 1], b = pts[i]; return a[1] + ((b[1] - a[1]) * (Math.max(a[0], Math.min(b[0], t)) - a[0])) / (b[0] - a[0] || 1); };
   function draw() {
