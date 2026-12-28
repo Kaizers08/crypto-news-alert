@@ -2336,6 +2336,26 @@
   "story": "18cd5f206f33"
  },
  {
+  "id": "55e2da6aa60e",
+  "title": "Israeli attacks on Gaza kill one person as hospital generators fail",
+  "summary": "Lack of fuel shuts off generators at two of enclave's main hospitals, putting patients at risk.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/israeli-attacks-on-gaza-kill-one-person-as-hospital-generators-fail?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798458824,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "55e2da6aa60e"
+ },
+ {
   "id": "720d198b062d",
   "title": "UK clarifies when 0.5% transfer tax applies to tokenized funds",
   "summary": "HMRC expects standard tokenized fund transfers to qualify for existing tax relief, provided ownership changes are reflected in official registers.",
@@ -2438,5 +2458,45 @@
    "origin": "BBC"
   },
   "story": "855b2c62d824"
+ },
+ {
+  "id": "e491477993b9",
+  "title": "U.S. strikes Cuba. Why tech stocks were already falling.",
+  "summary": "Who will get chips now that U.S. restrictions look like they’re here to stay. Also, U.S. strikes on Cuba come as Wall Street kicks off its final trading week of 2026.",
+  "link": "https://www.marketwatch.com/story/u-s-strikes-cuba-why-tech-stocks-were-already-falling-04261818?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798460160,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "e491477993b9"
+ },
+ {
+  "id": "d7ab2a7cabe6",
+  "title": "eCash warns Cashtab breach may have exposed users’ seed phrases",
+  "summary": "eCash urged users who accessed its Cashtab web wallet during a nearly five-hour window on Sunday to move their funds to newly created wallets.",
+  "link": "https://cointelegraph.com/news/ecash-warns-malicious-wallet-exposed-users-seed-phrases?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798460169,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "d7ab2a7cabe6"
  }
 ]
