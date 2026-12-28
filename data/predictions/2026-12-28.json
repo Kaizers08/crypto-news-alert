@@ -109,7 +109,10 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 140.85000610351562,
-  "result": null
+  "result": null,
+  "also": [
+   "0862546fecb9"
+  ]
  },
  {
   "id": "6ac3000b5733-SP500",

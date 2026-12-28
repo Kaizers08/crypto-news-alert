@@ -659,6 +659,26 @@
    ],
    "engine": "local",
    "time": 1798425084
+  },
+  "0862546fecb9": {
+   "what_happened": "Singapore fined Nvidia for chip smuggling.",
+   "already_known": "The fine is confirmed by the BBC.",
+   "next_effects": "Nvidia may face regulatory pressure.",
+   "case_up": "The scandal involves an ex-executive.",
+   "case_down": "The firm is under scrutiny.",
+   "would_prove_wrong": "Nvidia denies the allegations.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "NVDA",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "0862546fecb9"
+   ],
+   "engine": "local",
+   "time": 1798426690
   }
  },
  "alerts": [
@@ -1438,8 +1458,8 @@
    "interop": 1798387844,
    "modular": 1798425900,
    "pay": 1798425900,
-   "pow": 1798383161,
-   "social": 1798383161,
+   "pow": 1798426727,
+   "social": 1798426727,
    "fan": 1798383927,
    "eth": 1798384048,
    "sol": 1798388626,
@@ -4461,7 +4481,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798421726,
+   "at": 1798426727,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5239,7 +5259,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798421726
+   "tried": 1798426727
   },
   "okx|spot": {
    "coins": [
@@ -5752,7 +5772,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6830,7 +6850,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "0G",
@@ -7942,7 +7962,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9027,7 +9047,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "0G",
@@ -13157,7 +13177,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "0G",
@@ -17673,7 +17693,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798425900,
+   "at": 1798426727,
    "source": "own",
    "known": [
     "0G",

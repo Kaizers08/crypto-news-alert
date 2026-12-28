@@ -1186,5 +1186,27 @@
    "origin": "Al Jazeera"
   },
   "story": "818f4e43bdf7"
+ },
+ {
+  "id": "0862546fecb9",
+  "title": "Singapore becomes first country to charge Megaspeed in Nvidia chip scandal",
+  "summary": "The firm is under scrutiny over alleged chip smuggling and an ex-executive's affair with Jensen Huang.",
+  "link": "https://www.bbc.co.uk/news/articles/c6wyy9080x2mo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798426051,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "0862546fecb9"
  }
 ]
