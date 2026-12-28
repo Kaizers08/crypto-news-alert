@@ -995,5 +995,31 @@
    "origin": "Al Jazeera"
   },
   "story": "46a8fbc48896"
+ },
+ {
+  "id": "2a4c30a9a617",
+  "title": "Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest",
+  "summary": "Crypto hackers didn’t take Christmas off, with Coinbase among the firms hit over the holiday. Meanwhile, Bitcoin briefly reclaimed $50,000 and Ethereum developers advanced plans to tackle quantum threats.",
+  "link": "https://cointelegraph.com/magazine/coinbases-christmas-exploit-bitcoins-santa-rally-hodlers-digest?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798422083,
+  "tags": {
+   "assets": [
+    "BTC",
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "BTC": -1,
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "2a4c30a9a617"
  }
 ]

@@ -612,6 +612,38 @@
    ],
    "engine": "local",
    "time": 1798420335
+  },
+  "2a4c30a9a617": {
+   "what_happened": "Hackers attacked Coinbase during the holidays. Bitcoin briefly touched $50,000. ETH developers are working on quantum security.",
+   "already_known": "Bitcoin and Ethereum prices are already down slightly over 24 hours. COIN is up significantly today.",
+   "next_effects": "This is likely already priced in. The brief $50k spike suggests the market reacted quickly. Past crypto hack news has caused small price drops.",
+   "case_up": "A major breach could trigger a sell-off in COIN and BTC.",
+   "case_down": "If Coinbase fixes the issue quickly, the market may ignore the news.",
+   "would_prove_wrong": "If Coinbase announces a full fix within hours, prices might stabilize or rise.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "2a4c30a9a617"
+   ],
+   "engine": "local",
+   "time": 1798422292
   }
  },
  "alerts": [
@@ -5693,7 +5725,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6771,7 +6803,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "0G",
@@ -7883,7 +7915,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8968,7 +9000,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "0G",
@@ -13098,7 +13130,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "0G",
@@ -17614,7 +17646,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798421535,
+   "at": 1798422345,
    "source": "own",
    "known": [
     "0G",

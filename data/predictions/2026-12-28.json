@@ -202,7 +202,10 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 1590.76,
-  "result": null
+  "result": null,
+  "also": [
+   "2a4c30a9a617"
+  ]
  },
  {
   "id": "9113d04d8c1e-USDJPY",
@@ -229,6 +232,64 @@
   "news_time": 1798416135,
   "due": 1798506781,
   "entry": 162.01300048828125,
+  "result": null
+ },
+ {
+  "id": "2a4c30a9a617-BTC",
+  "story": "2a4c30a9a617",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.81,
+  "group": "hack|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798422345,
+  "news_time": 1798422083,
+  "due": 1798508745,
+  "entry": 48920.01,
+  "result": null
+ },
+ {
+  "id": "2a4c30a9a617-COIN",
+  "story": "2a4c30a9a617",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 1,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.81,
+  "group": "hack|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798422345,
+  "news_time": 1798422083,
+  "due": 1798508745,
+  "entry": 100.78520202636719,
   "result": null
  }
 ]
