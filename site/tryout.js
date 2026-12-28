@@ -12,7 +12,7 @@ function tryChoices(v) {
   if (v !== "tryout" && !play) return;
   const { frame, chartFrame, exit, proof, bidPicks, off, group } = kit;
   kit.before = { frame, chartFrame, exit, proof, bidPicks, off, group };
-  if (play) { kit.frame = kit.chartFrame = PLAY_FRAME; plays.open = ""; return; }
+  if (play) { kit.before.on = kit.on; kit.on = []; kit.frame = kit.chartFrame = PLAY_FRAME; kit.group = plays.open = ""; return; }
   Object.assign(kit, { frame: TRY_FRAME, chartFrame: TRY_FRAME, exit: "half", proof: "all", bidPicks: [], off: kit.off.filter((id) => !TRY_OUTS[`${id}-1`]), group: "" });
 }
 function tryPanel(live, loading) {

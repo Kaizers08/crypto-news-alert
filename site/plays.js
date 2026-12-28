@@ -42,11 +42,11 @@ function playBids(bars, done, finders) {
 
 /* ---- The two tabs ---- */
 /* pick: the chosen setup of each tab. open: the row whose large chart is open. */
-const plays = { pick: { range: "rtrend", rektproof: "two" }, placed: "all", result: "all", open: "", made: new Map() };
+const plays = { pick: { range: "all", rektproof: "all" }, placed: "all", result: "all", open: "", made: new Map() };
 const PLAY_TABS = { range: () => RANGE_TAB, rektproof: () => REKT_TAB }, playing = () => Boolean(PLAY_TABS[kit.view]), playTab = () => PLAY_TABS[kit.view]();
-const playPrice = (b, v) => b.way * v, playName = (id) => playTab().setups[id].name, playKey = (b) => [b.s, b.id, b.way, b.t, b.at].join("|");
+const playPrice = (b, v) => b.way * v, playKey = (b) => [b.s, b.id, b.way, b.t, b.at].join("|");
 const playLost = (x) => x.tests.every(([, , avg]) => avg < 0), playBadge = (x) => h("span", { class: "badge practice" }, playLost(x) ? "Lost in tests" : "Not proven");
-const playIds = () => { const tab = playTab(), id = plays.pick[kit.view]; return tab.groups?.[id] || [id]; };
+const playIds = () => { const id = plays.pick[kit.view]; return id === "all" ? Object.keys(playTab().setups) : [id]; };
 /* The bids of one coin. They change only when a candle makes a new high or low, or a new one opens. */
 function playsOf(s) {
   const bars = barsNow(s, PLAY_FRAME), last = bars.at(-1);
@@ -57,39 +57,49 @@ function playsOf(s) {
   plays.made.set(key, { sign, list });
   return list;
 }
+/* The same page as Setup bids: the strategies, and under each one its coins. Only the setups are different. */
 function playsView() {
-  const e = kit.el, tab = playTab(), again = () => { kit.limit = pageSize(); plays.open = ""; paintKit(true); };
-  e.top = h("div", {}); e.scores = h("div", { class: "scores" }); e.list = h("ul", { class: "list coins bid-list with-charts" });
-  e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed = plays.placed === "Forming" && !tab.forming ? "all" : plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
+  const e = kit.el, tab = playTab(), again = () => { kit.limit = pageSize(); plays.open = kit.open = ""; kit.detail = null; paintKit(true); };
+  e.top = h("div", {}); e.scores = h("div", { class: "scores" }); e.list = h("ul", { class: "list group-list" }); e.inner = h("ul", { class: "list coins bid-list with-charts" }); e.groupRows = new Map();
+  if (plays.placed === "Forming" && !tab.forming) plays.placed = "all";
+  e.pick = dropdown([["all", "All strategies"], ...Object.entries(tab.setups).map(([id, x]) => [id, x.name])], plays.pick[kit.view], (k) => { plays.pick[kit.view] = k; kit.group = ""; again(); }, "Strategy");
+  e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
-  const pick = (k) => { plays.pick[kit.view] = k; again(); };
-  if (tab.groups) { e.pick = dropdown(tab.choices(), plays.pick[kit.view], pick, "Setup"); } else { e.pick = button(tab.choices(), plays.pick[kit.view], pick, "Setup"); e.pick.classList.add("fit"); }
-  return [h("div", { class: "picks bid-picks play-picks" }, e.pick, e.placed, e.result, finder()), e.top, e.list, e.scores];
+  return [h("div", { class: "picks bid-picks play-picks" }, e.pick, e.placed, e.result, finder()), e.top, e.scores, e.list];
 }
 function paintPlays(force) {
   const e = kit.el, tab = playTab(), ids = playIds(), every = kitCoins().filter(sought).flatMap(playsOf).filter((b) => ids.includes(b.id)), now = (b) => kitPrice(b.s) || kit.data.get(`${PLAY_FRAME}|${b.s}`)?.bars.at(-1)?.[3];
-  const isIn = (b, k) => (k === "all" ? b.state === "Working" || b.state === "Waiting" : b.state === k), kind = (b) => (b.made > 0 ? "good" : "bad"), far = (b) => Math.abs(b.entry / now(b) - 1), rank = { Working: 0, Waiting: 1, Forming: 2 };
-  const past = every.filter((b) => b.state === "Ended"), list = every.filter((b) => isIn(b, plays.placed) && (plays.placed !== "Ended" || plays.result === "all" || kind(b) === plays.result)).sort((a, b) => (b.endT || 0) - (a.endT || 0) || rank[a.state] - rank[b.state] || (a.state === "Working" ? b.at - a.at : far(a) - far(b)));
-  const loading = kit.waiting > 0, key = [kit.view, ids, plays.placed, plays.result, plays.open, kit.query, kit.limit, loading, plays.map, every.length, list.length, ...list.slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
+  const isIn = (b, k) => (k === "all" ? b.state === "Working" || b.state === "Waiting" : b.state === k), far = (b) => Math.abs(b.entry / now(b) - 1), rank = { Waiting: 0, Working: 1, Forming: 2 }, old = plays.placed === "Ended";
+  const past = every.filter((b) => b.state === "Ended"), list = every.filter((b) => isIn(b, plays.placed) && (!old || plays.result === "all" || (b.made > 0 ? "good" : "bad") === plays.result)).sort((a, b) => (b.endT || 0) - (a.endT || 0) || rank[a.state] - rank[b.state] || (a.state === "Working" ? b.at - a.at : far(a) - far(b)));
+  const groups = new Map(), order = Object.keys(tab.setups);
+  for (const b of list) { const k = `${b.id}${b.way}`; (groups.get(k) || groups.set(k, { k, id: b.id, way: b.way, l: [], all: [] }).get(k)).l.push(b); }
+  for (const b of every) groups.get(`${b.id}${b.way}`)?.all.push(b);
+  const rows = [...groups.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || b.way - a.way), shown = groups.get(kit.group)?.l || [];
+  const loading = kit.waiting > 0, key = [kit.view, ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...shown.slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   [...e.placed.children].forEach((b) => { const name = b.textContent.split(" (")[0], k = { Current: "all", History: "Ended" }[name] || name, text = `${name} (${every.filter((x) => isIn(x, k)).length})`; if (b.textContent !== text) b.textContent = text; });
-  e.result.hidden = plays.placed !== "Ended";
-  const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past), old = plays.placed === "Ended", signed = (v) => h("span", { class: v > 0 ? "up" : "down" }, share(v));
+  e.result.hidden = !old;
+  const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past);
   e.top.replaceChildren(h("section", { class: "panel" },
     h("p", { class: "leader" }, !old ? `${n("Working")} working and ${n("Waiting")} waiting on ${PLAY_FRAME} now` : sum.n ? `${sum.won} win${sum.won === 1 ? "" : "s"}, ${sum.n - sum.won} loss${sum.n - sum.won === 1 ? "" : "es"}` : loading ? "Looking for the earlier bids…" : "No finished bid yet"),
     h("p", { class: "note" }, "Practice only. These bids did not make a steady profit in our tests, so do not follow them with real money."),
-    old && sum.n > 0 && h("p", {}, `${whole(sum.won / sum.n)} won, and each bid made `, signed(sum.made / sum.n), ` on average after fees, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric" })}.`),
+    old && sum.n > 0 && h("p", {}, `${whole(sum.won / sum.n)} won, and each bid made `, h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)), ` on average after fees, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric" })}.`),
     old && h("p", { class: "small muted" }, "Worked out from past candles with the rules of today, so it also has bids from before you opened the page. These are only the last weeks. Many coins move together, so a good result here can come from one strong move. The long tests count more. All bids are pretend."),
-    ids.length < 3 && ids.map((id) => playTestLine(id)), h("p", { class: "small muted" }, tab.about, loading ? " Still checking more coins…" : "")));
-  paintPlayTests(tab, ids);
-  putList(e.list, list, (b) => playRow(b, now(b)), loading ? loadingText() : old ? "No finished bid like this yet." : "No coin has a bid like this now.");
+    !old && h("p", { class: "small muted" }, tab.about, loading ? " Still checking more coins…" : ""),
+    tuck("play-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins. Then press a coin for its live chart, with the setup drawn on it and numbered steps."), h("p", {}, "The box is the zone of the setup. The blue line is the price to bid, green is take profit and red is give up."), h("p", {}, "The chart starts without indicators, so the candles are easy to see. Add them above the chart. They are not saved for your other pages."))));
+  paintPlayTests(tab);
+  putGroups(e.list, rows, shown, (b) => playRow(b, now(b)), loading ? loadingText() : old ? "No finished bid like this yet." : "No coin has a bid like this now.");
 }
-const playTestText = ([n, won, avg]) => [`${whole(won)} won, `, h("span", { class: avg > 0 ? "up" : "down" }, `${share(avg)} each`), ` (${n.toLocaleString("en-US")} bids)`];
-const playTestLine = (id) => { const x = playTab().setups[id]; return h("p", {}, h("strong", {}, x.name), " in our tests. To September 2024: ", playTestText(x.tests[0]), ". After it: ", playTestText(x.tests[1]), "."); };
+/* One strategy in the list. */
+function playCells(g) {
+  const x = playTab().setups[g.id], old = plays.placed === "Ended", sum = old && sumTrades(g.all.filter((b) => b.state === "Ended")), n = (state) => String(g.all.filter((b) => b.state === state).length), [, won, avg] = x.tests[1], signed = (v) => h("span", { class: v > 0 ? "up" : "down" }, share(v));
+  return [h("span", { class: "score-name" }, h("strong", {}, x.name), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", playBadge(x))),
+    (old ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", whole(sum.won / sum.n)], ["Each", signed(sum.made / sum.n)]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], ["Test, both ways", [h("span", {}, `${whole(won)} won`), h("span", { class: avg > 0 ? "up" : "down" }, `${share(avg)} each`)]]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
+}
 /* The test results of every setup of this tab, good or bad, and the ideas in short. */
-function paintPlayTests(tab, ids) {
-  const e = kit.el, sign = [kit.view, ids].join(); // Drawn once for each choice, so an open part stays open.
+function paintPlayTests(tab) {
+  const e = kit.el, sign = kit.view; // Drawn once, so an open part stays open.
   if (e.testsFor === sign) return;
   e.testsFor = sign;
   const num = (k, v, up) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), h("span", { class: up === undefined ? null : up ? "up" : "down" }, v));
@@ -103,25 +113,49 @@ function playRow(b, p) {
   const cell = (k, v, more) => h("span", { class: "bid-num" }, h("span", { class: "small muted" }, k), h("span", { class: "num" }, price(v)), more && h("span", { class: "small muted" }, more));
   const row = h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": playKey(b), onclick: () => openPlay(b) }, nameCell(b.s, p),
     h("span", { class: [b.entry, b.target, b.stop].some((v) => price(v).length > 10) ? "bid-cells long" : "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, x.name), h("span", { class: "bid-marks" }, playBadge(x))),
-      cell(b.forming ? "Possible bid" : "Bid", b.entry), b.exit === undefined ? cell("Take profit", b.target, `${plain1(Math.abs(b.target / b.entry - 1))} away`) : cell("Closed at", b.exit), cell("Give up", b.stop, `${plain1(size)} away`)),
-    playChart(b, p, false),
+      cell(b.forming ? "Possible bid" : "Bid", b.entry), b.exit === undefined ? cell("Take profit", b.target, `${plain1(Math.abs(b.target / b.entry - 1))} away`) : cell("Closed at", b.exit), cell("Give up", b.stop, `${plain1(size)} away`), h("span", { class: "bid-why small muted" }, `Why: ${b.way > 0 ? x.why : x.short}`)),
+    playChart(b),
     h("span", { class: "coin-side small" }, b.state === "Ended" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, `${made > 0 ? "Win" : "Loss"} ${share(made)}`), h("span", {}, endName[b.how]), h("span", { class: "muted" }, when(b.endT + step))]
       : b.state === "Working" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, made === null ? "–" : share(made)), h("span", { class: "muted" }, `Since ${when(b.at)}`)]
         : [h("strong", {}, b.state), h("span", { class: "num muted" }, `${plain1(Math.abs(off))} ${off < 0 ? "lower" : "higher"}`), b.state === "Waiting" && h("span", { class: "muted" }, `Until ${when(b.t + (b.until - b.sig + 1) * step)}`)]));
-  return h("li", { class: open ? "coin-open" : null }, row, open && playDetail(b, p));
+  return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, row, favButton(b.s), noteRow(b.s), open && playDetail(b));
 }
 function openPlay(b) {
-  const k = playKey(b);
-  plays.open = plays.open === k ? "" : k; paintKit(true);
-  const row = [...kit.el.list.querySelectorAll("[data-coin]")].find((x) => x.dataset.coin === k);
-  row?.focus({ preventScroll: true });
-  if (plays.open) { row?.scrollIntoView({ block: "start", behavior: "instant" }); playTab().load?.(b.s); }
+  const k = playKey(b), same = plays.open === k;
+  plays.open = same ? "" : k; kit.open = same ? "" : b.s; kit.chartFrame = PLAY_FRAME; kit.detail = kit.chart = null; kit.detailKey = "";
+  paintKit(true);
+  [...kit.el.list.querySelectorAll("[data-coin]")].find((x) => x.dataset.coin === k)?.focus({ preventScroll: true });
+  center();
+  if (same) return;
+  kit.moved = false; seeChart(); loadOpen(b.s, true); playTab().load?.(b.s);
 }
-function playDetail(b, p) {
-  const steps = playLook(b).steps, map = playTab().map?.(b.s) || [];
-  return h("div", { class: "play-detail" }, playChart(b, p, true, map), h("div", { class: "reads" }, steps.map((x, i) => h("p", { class: "step" }, h("span", { class: "step-n" }, String(i + 1)), h("span", {}, x.text)))),
-    map.length > 0 && h("p", { class: "small muted" }, "The thin dotted lines are places to watch, not bids: ", map.map((m) => `${m.name} ${price(m.v)}`).join(", "), "."),
-    h("p", {}, h("a", { href: chartHref(b.s) }, `Open the live chart of ${b.s}`)));
+/* The same coin page as in Setup bids. It is kept while the prices move, so the zoom is not lost. */
+function playDetail(b) {
+  if (!kit.detail || kit.detailKey !== playKey(b)) { kit.detail = coinDetail(b.s, PLAY_FRAME); kit.detailKey = playKey(b); }
+  return kit.detail;
+}
+const shownPlay = (s) => playsOf(s).find((b) => playKey(b) === plays.open);
+function refreshPlay(s) { if (kit.open === s && kit.chart?.box.isConnected) refreshChart(); }
+/* What the live chart draws for the open bid. Everything is a time and a price, so it stays in place on every timeframe. */
+function playDrawing(s, frame) {
+  const b = shownPlay(s), bars = kit.data.get(`${PLAY_FRAME}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[PLAY_FRAME];
+  if (!b) return { list: [], words: ["This bid is not on the list any more. Choose another one."], draw: null, from: 0 };
+  const look = playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
+  const seen = [b.entry, b.stop, b.target, ...look.boxes.flatMap((q) => [q.lo, q.hi])], lo = Math.min(...seen), hi = Math.max(...seen), room = (hi - lo) * 0.25, map = playTab().map?.(s) || [];
+  const words = look.steps.map((x, i) => [i + 1, x.text]);
+  if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`);
+  else if (b.state === "Working") words.push(`${share(b.way * (p / b.entry - 1) - TRADE_FEE)} if closed now, after fees.`);
+  words.push("Practice only. This setup is not proven, so do not follow it with real money.");
+  if (map.length) words.push(`Places to watch, not bids: ${map.map((m) => `${m.name} ${price(m.v)}`).join(", ")}.`);
+  const far = (v) => plain1(Math.abs(v / b.entry - 1)), first = Math.min(...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), b.sig), from = at(Math.max(0, first - 6));
+  return { list: [], words, from, end: over ? b.endT : 0, draw: tradeDrawing({ boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: b.t, name: "", lines: look.lines.map((q) => [[at(q.a), q.v], [at(q.b), q.v]]) },
+    notes: look.steps.map((x, i) => ({ n: i + 1, t: at(x.i), v: x.v, side: x.side, tag: x.tag })), plan: { way: b.way, entry: b.entry, target: b.target, stop: b.stop, from: b.state === "Working" || over ? b.at : 0, live: b.state === "Working", over: over || b.state === "Forming", until: b.state === "Working" ? b.at + b.hold * own : over ? b.endT : 0, far: ["", far(b.target), far(b.stop)] },
+    past: over ? [{ ...b, t: b.at }] : [], extra: map.filter((m) => m.v > lo - room && m.v < hi + room).map((m) => ({ v: m.v, text: m.name, kind: "look" })), now, step }) };
+}
+/* A finished bid opens in the middle of the chart. The others open at the newest candle. */
+function playView(s, frame) {
+  const d = playDrawing(s, frame), first = barsNow(s, frame)[0]?.[0], own = KIT_FRAMES[PLAY_FRAME];
+  return d.end && first <= d.from ? [[d.from, d.end + 16 * own], null] : null;
 }
 /* The drawing of a bid: boxes, lines and numbered steps, at candle numbers and real prices. The last three steps are the same for every setup. */
 function playLook(b) {
@@ -130,21 +164,19 @@ function playLook(b) {
     { i: (b.j >= 0 ? b.j : bars.length - 1) + 3, v: b.target, text: `Take profit at ${price(b.target)}, ${plain1(Math.abs(b.target / b.entry - 1))} away.` }, { i: (b.j >= 0 ? b.j : bars.length - 1) + 3, v: b.stop, text: `Give up at ${price(b.stop)}, ${plain1(Math.abs(b.stop / b.entry - 1))} away. This is the most you should lose, plus fees.${b.state === "Forming" ? "" : ` It also closes after ${b.hold} candles.`}` });
   return look;
 }
-function playChart(b, p, large, map = []) {
-  const all = kit.data.get(`${PLAY_FRAME}|${b.s}`).bars, look = playLook(b), W = large ? Math.min(980, Math.max(330, kit.el.body.clientWidth - 28)) : 380, H = large ? (W < 600 ? 330 : 420) : 190, R = Math.max(94, 12 + (5 + price(b.entry).length) * 6.7), T = 18, B = 16;
-  const firsts = [...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), ...look.steps.slice(0, -3).map((q) => q.i)], end = b.endAt === undefined ? all.length - 1 : Math.min(all.length - 1, b.endAt + 5), i0 = Math.max(0, Math.min(Math.min(...firsts) - 3, b.sig - 40), large ? 0 : end - 130), i1 = Math.max(end, b.sig + 8) + (b.endAt === undefined ? 6 : 1);
+/* The small drawing in the list. */
+function playChart(b) {
+  const all = kit.data.get(`${PLAY_FRAME}|${b.s}`).bars, look = playLook(b), W = 380, H = 190, R = Math.max(94, 12 + (5 + price(b.entry).length) * 6.7), T = 18, B = 16;
+  const firsts = [...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), ...look.steps.slice(0, -3).map((q) => q.i)], end = b.endAt === undefined ? all.length - 1 : Math.min(all.length - 1, b.endAt + 5), i0 = Math.max(0, Math.min(Math.min(...firsts) - 3, b.sig - 40), end - 130), i1 = Math.max(end, b.sig + 8) + (b.endAt === undefined ? 6 : 1);
   const bars = all.slice(i0, end + 1), shown = [...look.boxes.flatMap((q) => [q.lo, q.hi]), b.entry, b.stop, b.target, ...bars.flatMap((q) => [q[1], q[2]])], lo = Math.min(...shown), hi = Math.max(...shown), f = (v) => v.toFixed(1), x = (i) => 4 + ((i - i0 + 0.5) / (i1 - i0 + 1)) * (W - R - 4), y = (v) => T + ((hi - v) / (hi - lo || 1)) * (H - T - B), cut = (i) => x(Math.max(i0, i));
   const w = Math.max(1, ((W - R) / (i1 - i0 + 1)) * 0.65), candle = (up) => bars.map((q, n) => [q, x(i0 + n)]).filter(([q]) => (q[3] >= (q[4] ?? q[3])) === up).map(([q, X]) => { const a = y(Math.max(q[3], q[4] ?? q[3])), c = Math.max(a + 1, y(Math.min(q[3], q[4] ?? q[3]))); return `M${f(X)},${f(y(q[1]))}V${f(y(q[2]))}M${f(X - w / 2)},${f(a)}h${f(w)}V${f(c)}h${f(-w)}z`; }).join("");
-  const from = x(b.j >= 0 ? b.j : all.length - 1), to = b.endAt === undefined ? W - R : x(b.endAt), names = [], put = [];
-  let said = 0;
+  const from = x(b.j >= 0 ? b.j : all.length - 1), to = b.endAt === undefined ? W - R : x(b.endAt), names = [];
   for (const [text, v, tone] of [["Take profit", b.target, "good"], [`${b.state === "Working" || b.state === "Ended" ? "In" : b.way > 0 ? "Buy" : "Sell"} ${price(b.entry)}`, b.entry, "entry"], ["Give up", b.stop, "bad"]].sort((m, n) => n[1] - m[1])) names.push([text, Math.max(y(v) + 4, names.length ? names.at(-1)[1] + 13 : 10), tone, v]);
   const zone = (v, tone) => h("rect", { class: `mini-zone ${tone}`, x: f(from), y: f(Math.min(y(b.entry), y(v))), width: f(Math.max(3, to - from)), height: f(Math.abs(y(v) - y(b.entry))) });
-  const badge = (s, n) => { let X = Math.max(12, Math.min(W - R - 12, x(s.i))), Y = Math.max(12, Math.min(H - 12, y(s.v) + (s.side || 0) * 15)); for (let k = 0; k < 10 && put.some(([a, c]) => Math.hypot(a - X, c - Y) < 21); k++) X += X > W - R - 34 || s.left ? -22 : 22; put.push([X, Y]); return h("g", { class: "step-dot" }, h("circle", { cx: f(X), cy: f(Y), r: 9.5 }), h("text", { x: f(X), y: f(Y + 4), "text-anchor": "middle" }, String(n + 1))); };
-  return h("svg", { class: `bid-chart${large ? " chart play-chart" : ""}`, viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, look.boxes.map((q) => h("rect", { class: "span-box", x: f(cut(q.a) - w), y: f(y(q.hi)), width: f(Math.max(2 * w, x(q.b) - cut(q.a) + 2 * w)), height: f(Math.max(2, y(q.lo) - y(q.hi))), rx: 2 })), zone(b.target, "good"), zone(b.stop, "bad"),
+  return h("svg", { class: "bid-chart", viewBox: `0 0 ${W} ${H}`, "aria-hidden": "true" }, look.boxes.map((q) => h("rect", { class: "span-box", x: f(cut(q.a) - w), y: f(y(q.hi)), width: f(Math.max(2 * w, x(q.b) - cut(q.a) + 2 * w)), height: f(Math.max(2, y(q.lo) - y(q.hi))), rx: 2 })), zone(b.target, "good"), zone(b.stop, "bad"),
     h("path", { class: "mini-candle good", d: candle(true) }), h("path", { class: "mini-candle bad", d: candle(false) }),
-    map.filter((m) => m.v <= hi && m.v >= lo).sort((m, n) => n.v - m.v).map((m) => { said = Math.max(said + 13, y(m.v) - 4); return [h("line", { class: "play-map", x1: 4, x2: W - R, y1: f(y(m.v)), y2: f(y(m.v)) }), h("text", { class: "setup-name", x: 8, y: f(said) }, m.name)]; }),
     names.map(([, , tone, v]) => h("line", { class: `mini-level ${tone}`, x1: f(from), x2: W - R + 4, y1: f(y(v)), y2: f(y(v)) })),
     look.lines.map((q) => h("path", { class: "setup-line", d: `M${f(cut(q.a))},${f(y(q.v))}H${f(x(q.b))}` })),
     b.exit !== undefined && h("circle", { class: `mini-end ${b.made > 0 ? "good" : "bad"}`, cx: f(to), cy: f(y(b.exit)), r: 4 }),
-    large && look.steps.map(badge), names.map(([text, Y, tone]) => h("text", { class: `mini-name ${tone}`, x: W - R + 8, y: f(Math.min(H - 3, Y)) }, text)));
+    names.map(([text, Y, tone]) => h("text", { class: `mini-name ${tone}`, x: W - R + 8, y: f(Math.min(H - 3, Y)) }, text)));
 }

@@ -17,8 +17,8 @@ const sumTrades = (l) => ({ n: l.length, won: l.filter((x) => x.made > 0).length
 
 /* ---- What chart() draws ---- */
 /* plan: { way, entry, target, stop, from, live, until, over, far, first }. past: finished trades. extra: other lines the app looks at. notes: numbered steps, { n, t, v }. span: the candles that were measured. */
-function tradeDrawing({ plan, past = [], extra = [], notes = [], span = null, look = null, bids = [], now, step }) {
-  const out = { levels: [...extra], zones: [], links: [], marks: [], notes: [...notes], span, look, bids, rulers: [], limit: null, path: null };
+function tradeDrawing({ plan, past = [], extra = [], notes = [], span = null, look = null, bids = [], boxes = [], now, step }) {
+  const out = { levels: [...extra], zones: [], links: [], marks: [], notes: [...notes], span, look, bids, boxes, rulers: [], limit: null, path: null };
   for (const [i, x] of past.entries()) {
     out.links.push({ from: x.t, a: x.entry, to: x.endT, b: x.exit, good: x.made > 0 });
     out.marks.push({ t: x.t, v: x.entry, up: x.way > 0, good: null }, { t: x.endT, v: x.exit, dot: true, good: x.made > 0, text: i >= past.length - 5 ? share(x.made) : "" });
@@ -44,9 +44,10 @@ function tradeShapes(d, g) {
   const { x, y, L, X1 } = g, names = [], clampX = (v) => Math.max(L, Math.min(X1, v));
   for (const l of [...d.levels].sort((a, b) => y(a.v) - y(b.v))) if (l.text && (l.kind !== "look" || g.W >= 500)) names.push([l, Math.max(y(l.v) + (l.under ? 15 : -5), names.length ? names.at(-1)[1] + 14 : 0)]);
   const put = [];
-  const badge = (n) => { let X = x(n.t), Y = n.top ? g.T + 12 : y(n.v); if (X < L - 10 || X > X1 + 10) return null; X = Math.max(L + 10, Math.min(X1 - 10, X)); for (let i = 0; i < 8 && put.some(([a, b]) => Math.hypot(a - X, b - Y) < 21); i++) X += X > X1 - 40 ? -22 : 22; put.push([X, Y]); return h("g", { class: "step-dot" }, h("circle", { cx: X, cy: Y, r: 9.5 }), h("text", { x: X, y: Y + 4, "text-anchor": "middle" }, n.n)); };
+  const badge = (n) => { let X = x(n.t), Y = n.top ? g.T + 12 : y(n.v) + (n.side || 0) * 16; if (X < L - 10 || X > X1 + 10) return null; X = Math.max(L + 10, Math.min(X1 - 10, X)); for (let i = 0; i < 8 && put.some(([a, b]) => Math.hypot(a - X, b - Y) < 21); i++) X += X > X1 - 40 ? -22 : 22; put.push([X, Y]); return [h("g", { class: "step-dot" }, h("circle", { cx: X, cy: Y, r: 9.5 }), h("text", { x: X, y: Y + 4, "text-anchor": "middle" }, n.n)), n.tag && g.W >= 500 && h("text", { class: "setup-name", x: X + (X > X1 - 130 ? -14 : 14), y: Y + 4, "text-anchor": X > X1 - 130 ? "end" : "start" }, n.tag)]; };
   return [
     ...d.bids.map((k) => h("line", { class: `bid-line ${k.kind}`, x1: x(k.from), x2: Math.max(x(k.to), x(k.from) + 3), y1: y(k.v), y2: y(k.v) })),
+    ...d.boxes.map((q) => h("rect", { class: "span-box", x: clampX(x(q.from)), y: y(q.hi), width: Math.max(0, clampX(x(q.to)) - clampX(x(q.from))), height: Math.max(3, y(q.lo) - y(q.hi)), rx: 2 })),
     d.span && h("rect", { class: "span-box", x: clampX(x(d.span.from)), y: y(d.span.high) - 4, width: Math.max(0, clampX(x(d.span.to)) - clampX(x(d.span.from))), height: y(d.span.low) - y(d.span.high) + 8, rx: 4 }),
     d.limit && h("line", { class: "time-end", x1: x(d.limit), x2: x(d.limit), y1: g.T, y2: g.H - g.B }),
     ...d.zones.map((z) => h("rect", { x: clampX(x(z.from)), y: Math.min(y(z.a), y(z.b)), width: Math.max(0, clampX(x(z.to)) - clampX(x(z.from))), height: Math.abs(y(z.a) - y(z.b)), fill: z.good ? "var(--pos)" : "var(--neg)", "fill-opacity": 0.12 })),
@@ -60,7 +61,8 @@ function tradeShapes(d, g) {
     ...names.map(([l, at]) => h("text", { class: `zone-name level ${l.kind}`, x: l.kind === "look" ? L + 6 : X1 - (g.W < 500 && d.notes.length ? 72 : 6), y: at, "text-anchor": l.kind === "look" ? "start" : "end" }, g.W < 500 ? l.text.split(", ")[0] : l.text)),
     ...(d.look ? lookShapes(d.look, g) : []),
     ...d.rulers.map((r) => { const X = x(r.t), a = y(r.a), b = y(r.b), k = Math.sign(b - a) * Math.min(6, Math.abs(b - a) / 2); return h("path", { class: "ruler", d: `M${X - 5},${a}h10M${X},${a}V${b}M${X - 4},${b - k}L${X},${b}L${X + 4},${b - k}` }); }),
-    ...d.notes.map(badge)].filter(Boolean);
+    ...d.boxes.filter((q) => q.name && x(q.to) > L + 30 && x(q.from) < X1 - 30).map((q) => h("text", { class: "setup-name", x: (clampX(x(q.from)) + clampX(x(q.to))) / 2, y: y(q.lo) - y(q.hi) > 40 ? y(q.hi) + 16 : (y(q.lo) + y(q.hi)) / 2 + 4, "text-anchor": "middle" }, q.name)),
+    ...d.notes.flatMap(badge)].filter(Boolean);
 }
 /* The setup itself: its lines, its candle and its name. */
 function lookShapes(k, { x, y, L, X1, T, H, B }) {
@@ -69,7 +71,7 @@ function lookShapes(k, { x, y, L, X1, T, H, B }) {
     h("text", { class: "setup-name large", x: X + (side === "end" ? -6 : side === "start" ? 6 : 0), y: k.way > 0 ? H - B - 8 : T + 14, "text-anchor": side }, k.name)];
 }
 /* The prices that must fit in the chart: those of the plan while it is in view, and the earlier bids in view. */
-const tradeValues = (d, t0, t1) => [...(!d.zones.length || d.zones.some((z) => z.to >= t0 && z.from <= t1) ? d.levels.map((l) => l.v) : []), ...d.bids.filter((k) => k.to >= t0 && k.from <= t1).map((k) => k.v)];
+const tradeValues = (d, t0, t1) => [...d.boxes.filter((q) => q.to >= t0 && q.from <= t1).flatMap((q) => [q.lo, q.hi]), ...(!d.zones.length || d.zones.some((z) => z.to >= t0 && z.from <= t1) ? d.levels.map((l) => l.v) : []), ...d.bids.filter((k) => k.to >= t0 && k.from <= t1).map((k) => k.v)];
 
 /* ---- Crash buy and Panic buy ---- */
 /* Follows one order with closed 5m candles, which show what came first. */
@@ -547,13 +549,13 @@ function groupCells(g) {
 /* The rows are kept and only changed where needed, so an open chart does not move and no click is lost. */
 function putGroups(ul, groups, shown, make, none) {
   if (kitFull()) { kit.key = ""; return; }
-  const e = kit.el, now = [kit.frame, kit.placed, kit.result, kit.proof, kit.exit, kit.query, kit.bidPicks].join("|"), spot = (g) => { const i = e.order.indexOf(g.k); return i < 0 ? 999 : i; };
+  const e = kit.el, now = [kit.view, plays.placed, plays.result, kit.frame, kit.placed, kit.result, kit.proof, kit.exit, kit.query, kit.bidPicks].join("|"), spot = (g) => { const i = e.order.indexOf(g.k); return i < 0 ? 999 : i; };
   if (kit.group && e.orderFor === now) groups.sort((a, b) => spot(a) - spot(b)); // While a strategy is open, the others keep their places.
   e.orderFor = now; e.order = groups.map((g) => g.k);
   const rows = groups.map((g) => {
     let li = e.groupRows.get(g.k);
     if (!li) { const row = h("button", { type: "button", class: "score-row group-row", "data-group": g.k, onclick: () => pressGroup(g.k, row) }); e.groupRows.set(g.k, li = h("li", {}, row)); }
-    const cells = groupCells(g).flat(), row = li.firstChild, said = cells.map((c) => c.innerHTML).join("");
+    const cells = (playing() ? playCells(g) : groupCells(g)).flat(), row = li.firstChild, said = cells.map((c) => c.innerHTML).join("");
     if (li.said !== said) { li.said = said; row.replaceChildren(...cells); }
     row.setAttribute("aria-expanded", String(g.k === kit.group));
     return li;
