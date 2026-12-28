@@ -779,6 +779,38 @@
    ],
    "engine": "local",
    "time": 1798443565
+  },
+  "986c3c0b0421": {
+   "what_happened": "European stocks opened flat or slightly positive while US futures suggest a weaker US market.",
+   "already_known": "The news is already priced in. US futures are down 0.5% and European stocks are reacting calmly.",
+   "next_effects": "US markets may open lower, but the European data does not confirm a crash.",
+   "case_up": "If US futures drop further before the open, SP500 could fall.",
+   "case_down": "If US futures stabilize, the European flat open suggests no major shift.",
+   "would_prove_wrong": "A sudden spike in US futures or a major US economic report contradicting the current trend.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "SP500",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "GOLD",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "986c3c0b0421"
+   ],
+   "engine": "local",
+   "time": 1798448876
   }
  },
  "alerts": [
@@ -1563,8 +1595,8 @@
    "stock": 1798442721,
    "exchange": 1798442721,
    "infra": 1798443597,
-   "depin": 1798405345,
-   "storage": 1798405345,
+   "depin": 1798448906,
+   "storage": 1798448906,
    "oracle": 1798419385,
    "zk": 1798419385,
    "interop": 1798432268,

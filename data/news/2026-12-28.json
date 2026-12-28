@@ -1761,6 +1761,28 @@
   "story": "1e48d296dc5a"
  },
  {
+  "id": "986c3c0b0421",
+  "title": "European stock market open: A cautious start to the final trading week of the year",
+  "summary": "Eurostoxx flat Germany DAX +0.3% France CAC 40 +0.1% Spain IBEX flat Italy FTSE MIB +0.2% European stocks are holding their own to start the final trading week of the year, even as US futures are pointing to a rougher session on Wall Street. S&P 500 futures are down 0.5% while Nasdaq futures are do…",
+  "link": "https://investinglive.com/stocks/european-stock-market-open-a-cautious-start-to-the-final-trading-week-of-the-year/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798446430,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "986c3c0b0421"
+ },
+ {
   "id": "a54fc5ece211",
   "title": "China warns of crypto mining malware targeting AI developers",
   "summary": "The malware can mine more than 30 cryptocurrencies and steal login credentials from AI coding tools including Claude Code and Cursor.",
@@ -1799,5 +1821,25 @@
    "origin": "Al Jazeera"
   },
   "story": "7e28c041e3e3"
+ },
+ {
+  "id": "91e210d02468",
+  "title": "Central Bank Decisions in December 2026: Insights from Fortrade",
+  "summary": "Three of the world's major central banks announce their final decisions of 2026 this month. The Federal Reserve decides on December 9, and the European Central Bank and the Bank of England both announce on December 17. Each is coming off a different October or November decision, and the three commi…",
+  "link": "https://investinglive.com/central-bank-decisions-december-2026-insights-fortrade/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798447123,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "91e210d02468"
  }
 ]
