@@ -3179,5 +3179,45 @@
    "origin": "Decrypt"
   },
   "story": "ba73e76a32c8"
+ },
+ {
+  "id": "f4efc4dbd7b1",
+  "title": "Indian students detained during protest against US strike on Cuba",
+  "summary": "Indian police detained students in New Delhi as they protested the US attack on Cuba.",
+  "link": "https://www.aljazeera.com/video/2026/12/28/indian-students-detained-during-protest-against-us-strike-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798470283,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f4efc4dbd7b1"
+ },
+ {
+  "id": "f25f8f4ffe1d",
+  "title": "These are the surprising, affordable places with strong job markets that young families are moving to as living costs climb",
+  "summary": "Go West? Maybe. Go to a military town? Think about it.",
+  "link": "https://www.marketwatch.com/story/these-are-the-surprising-affordable-places-with-strong-job-markets-that-young-families-are-moving-to-as-living-costs-climb-7584188d?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798470900,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "f25f8f4ffe1d"
  }
 ]
