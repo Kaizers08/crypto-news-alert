@@ -62,5 +62,31 @@
   "due": 1798485154,
   "entry": 0.00923,
   "result": null
+ },
+ {
+  "id": "1798419385-THE",
+  "symbol": "THE",
+  "class": "crypto",
+  "pair": "THEUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798419385,
+  "due": 1798505785,
+  "entry": 0.0234,
+  "result": null
+ },
+ {
+  "id": "1798419385-ZRO",
+  "symbol": "ZRO",
+  "class": "crypto",
+  "pair": "ZROUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798419385,
+  "due": 1798505785,
+  "entry": 0.573,
+  "result": null
  }
 ]

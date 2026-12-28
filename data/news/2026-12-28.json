@@ -891,5 +891,65 @@
    "origin": "Al Jazeera"
   },
   "story": "2f11bda43c91"
+ },
+ {
+  "id": "d2e1eb927e74",
+  "title": "After France, who will shape the Sahel?",
+  "summary": "Mali, Burkina Faso and Niger seek greater independence but remain reliant on foreign powers.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/after-france-who-will-shape-the-sahel?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798417987,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d2e1eb927e74"
+ },
+ {
+  "id": "e7619d9dd2f9",
+  "title": "Serbia’s Saicic set to win presidential vote",
+  "summary": "Radomir Saicic, a university professor backed by Serbia’s student-led protest movement, has declared victory.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/serbias-saicic-set-to-win-presidential-vote?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798418234,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f3bef16703b4"
+ },
+ {
+  "id": "1409ea313149",
+  "title": "You don't need a receipt - your rights to return Christmas presents",
+  "summary": "Consumers have various rights for returns, exchanges or refunds - but shops often go the extra mile at this time of year.",
+  "link": "https://www.bbc.co.uk/news/articles/cj5y1z6kzzxro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798418730,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "1409ea313149"
  }
 ]
