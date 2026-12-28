@@ -618,5 +618,25 @@
    "origin": "The Block"
   },
   "story": "dab8ed40d93d"
+ },
+ {
+  "id": "dbd3e4bc8f8f",
+  "title": "Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test",
+  "summary": "Claude Desktop could count keystrokes and mouse movements and check whether your antivirus was running. Anthropic says it switched off the “experiment” after developers uncovered the hidden Windows device checks.",
+  "link": "https://decrypt.co/385700/claude-desktop-spyware-keystrokes-scan-pc-anthropic",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798484190,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "dbd3e4bc8f8f"
  }
 ]

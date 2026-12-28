@@ -44,7 +44,11 @@
   "created": 1798394836,
   "due": 1798481236,
   "entry": 0.00443,
-  "result": null
+  "result": {
+   "move": -0.05192,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798394836-DYM-trade",
@@ -57,7 +61,11 @@
   "created": 1798394836,
   "due": 1798481236,
   "entry": 0.00888,
-  "result": null
+  "result": {
+   "move": -0.06081,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798398754-HOME-big",
