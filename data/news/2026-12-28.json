@@ -1358,5 +1358,25 @@
    "origin": "Al Jazeera"
   },
   "story": "761887eb6903"
+ },
+ {
+  "id": "e0d837cb9674",
+  "title": "Residents flee flooded homes in Paraguay as river rises to a record level",
+  "summary": "Residents in Asuncion are fleeing their submerged homes after the Paraguay River surpasses its highest record level.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/residents-flee-flooded-homes-in-paraguay-as-river-rises-to-a-record-level?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798439499,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e0d837cb9674"
  }
 ]
