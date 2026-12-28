@@ -1120,6 +1120,21 @@
    ],
    "engine": "local",
    "time": 1798496091
+  },
+  "dafad71eb831": {
+   "what_happened": "Google states it will stop Gemini from assisting users in breaking encryption.",
+   "already_known": "The news is already priced in. Google stock rose 0.6% today. Crypto assets fell slightly earlier today.",
+   "next_effects": "No immediate market reaction is expected. The event list for the next 24 hours is empty.",
+   "case_up": "No. This is a regulatory or policy update that does not directly impact supply, demand, or earnings.",
+   "case_down": "No. The lack of test results mentioned is a minor detail that does not change the core business model.",
+   "would_prove_wrong": "A sudden regulatory ban on all AI encryption tools or a major Google earnings miss.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "dafad71eb831"
+   ],
+   "engine": "local",
+   "time": 1798496950
   }
  },
  "alerts": [
@@ -5008,7 +5023,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798492929,
+   "at": 1798496993,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5786,7 +5801,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798492929
+   "tried": 1798496993
   },
   "okx|spot": {
    "coins": [
@@ -6299,7 +6314,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7377,7 +7392,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "0G",
@@ -8021,6 +8036,7 @@
     "ENJ",
     "ENS",
     "ENSO",
+    "ERA",
     "ESP",
     "ETC",
     "ETH",
@@ -8303,7 +8319,6 @@
     "ELON",
     "ELSA",
     "EPIC",
-    "ERA",
     "ESE",
     "ETHW",
     "EVA",
@@ -8489,7 +8504,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9573,7 +9588,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "0G",
@@ -13703,7 +13718,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "0G",
@@ -18219,7 +18234,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798496154,
+   "at": 1798496993,
    "source": "own",
    "known": [
     "0G",

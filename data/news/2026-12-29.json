@@ -1021,5 +1021,89 @@
    "origin": "investingLive"
   },
   "story": "348926563d68"
+ },
+ {
+  "id": "4ba59843b6e7",
+  "title": "World reacts to US strikes on Cuba",
+  "summary": "Protests have erupted around the world following US strikes on Cuba.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/world-reacts-to-us-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798494877,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4ba59843b6e7"
+ },
+ {
+  "id": "5427d1d10538",
+  "title": "Five key takeaways from Donald Trump’s speech about the US strikes in Cuba",
+  "summary": "Trump invokes Monroe Doctrine, asserts regional dominance and defends Cuba strikes as necessary for homeland security.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/five-key-takeaways-from-donald-trumps-speech-about-the-us-strikes-in-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798495024,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5427d1d10538"
+ },
+ {
+  "id": "5da0ded1ef14",
+  "title": "75,000 Palestinians killed in Israel’s genocidal war on Gaza",
+  "summary": "The killing of Anwar Abu Rayala brings the death toll in Israel’s war on Gaza to 75,000 Palestinians since October 2023.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/75000-palestinians-killed-in-israels-genocidal-war-on-gaza?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798495172,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5da0ded1ef14"
+ },
+ {
+  "id": "dafad71eb831",
+  "title": "Google Moves to Stop Gemini From Helping Users Break Encryption",
+  "summary": "Google says Gemini will still help developers secure their software and students study cryptography. It offered no test results showing how well its new models can tell those requests apart.",
+  "link": "https://decrypt.co/385712/google-stop-gemini-helping-users-break-encryption",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798495921,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "dafad71eb831"
  }
 ]
