@@ -50,7 +50,7 @@ const GUIDES = {
   ma200: ["MA 200", "price above it", "price below it", ""],
   divergence: ["RSI divergence", "bullish", "bearish", "none now"],
 };
-const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", bidPicks: [], sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", div: "", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", one: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", bidPicks: [], sort: "best", timing: 0, sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", div: "", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", one: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
 try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (typeof s.tv === "string") kit.tv = s.tv; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g) || (g === "divergence" && s.added.length && !(s.v >= 47))); /* New in version 47. */ setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
 const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 47, tv: kit.tv, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
@@ -288,11 +288,13 @@ function watch(s, frame, candle, on, found) {
   kit.watched.set(id, { at: now, candle, on });
 }
 /* Plays one candle back and gives the time from which each setup stayed as it was at the end. */
-async function playBack(s, frame, candle, end, keys) {
+async function playBack(s, frame, candle, end, keys, rush = true) {
   const small = SMALLER[frame], before = barsNow(s, frame).filter((b) => b[0] < candle).slice(-KIT_BARS), size = KIT_FRAMES[small], over = end <= Date.now() / 1000;
-  const parts = (await feedCandles(s, small, Math.ceil((Math.min(end, Date.now() / 1000) - candle) / size) + 1, over ? end : 0, true)).filter((b) => b[0] >= candle && b[0] < end), out = new Map(keys.map((k) => [k, { on: null, at: candle }]));
+  const parts = (await feedCandles(s, small, Math.ceil((Math.min(end, Date.now() / 1000) - candle) / size) + 1, over ? end : 0, rush)).filter((b) => b[0] >= candle && b[0] < end), out = new Map(keys.map((k) => [k, { on: null, at: candle }]));
   let now = null;
+  let step = 0;
   for (const b of parts) {
+    if (!rush && ++step % 6 === 0) await new Promise((go) => setTimeout(go)); // The page stays quick while many coins are played back.
     now = now ? [candle, Math.max(now[1], b[1]), Math.min(now[2], b[2]), b[3], now[4]] : [candle, b[1], b[2], b[3], b[4]];
     const x = kitLines([...before, now]), on = [1, -1].flatMap((w) => setupsAt(x[w], before.length).map((id) => `${id}${w}`));
     for (const [k, v] of out) { const yes = on.includes(k); if (v.on !== null && yes !== v.on) v.at = Math.min(b[0] + size, Date.now() / 1000); v.on = yes; }
@@ -312,6 +314,34 @@ async function findTimes(rows, frame) {
     } catch { /* Shown without a time. */ }
   }));
   if (run === feed.run) { paintKit(); paintTimes(); }
+}
+/* To sort by time, every coin needs its times and not only those on screen. They are found in the background, and the list is sorted again on the way. */
+const missingTime = (r, frame) => r.open && !kit.played.has(turnKey(r.s, frame, r.candle, "")) && r.found.some((f) => stateOf(f) !== "Confirmed" && !turnedAt(r, frame, f));
+let timingRun = 0;
+async function findAllTimes(rows, frame) {
+  if (kit.timing || !SMALLER[frame]) return;
+  const queue = rows.filter((r) => missingTime(r, frame)), run = feed.run, mine = ++timingRun, go = () => run === feed.run && mine === timingRun && kit.sort !== "best" && kit.frame === frame && kit.view === "setups" && kit.root?.isConnected;
+  if (!queue.length) return;
+  kit.timing = queue.length;
+  let shown = Date.now();
+  await Promise.all(Array.from({ length: 8 }, async () => {
+    for (let r; go() && (r = queue.shift());) {
+      r = coinKit(r.s, frame) || r; // It may have changed while it waited.
+      const id = turnKey(r.s, frame, r.candle, "");
+      if (!kit.played.has(id)) {
+        kit.played.add(id);
+        try {
+          const open = r.found.filter((f) => stateOf(f) !== "Confirmed"), seen = await playBack(r.s, frame, r.candle, closeOf(frame, r.candle), open.map((f) => f.key), false);
+          for (const f of open) { const k = turnKey(r.s, frame, r.candle, f.key), v = seen.get(f.key); if (v && !kit.turned.has(k)) kit.turned.set(k, v.on === f.still ? v.at : Date.now() / 1000); }
+          const last = seen.size && coinKit(r.s, frame);
+          if (last && last.candle === r.candle) for (const f of last.found) { const k = turnKey(r.s, frame, r.candle, f.key); if (stateOf(f) !== "Confirmed" && !kit.turned.has(k)) kit.turned.set(k, Date.now() / 1000); } // It changed while the candle was played back.
+        } catch { /* Shown without a time. */ }
+      }
+      kit.timing = Math.max(1, queue.length);
+      if (go() && Date.now() - shown > 2000) { shown = Date.now(); paintKit(); }
+    }
+  }));
+  if (mine === timingRun) { kit.timing = 0; if (kit.view === "setups") paintKit(true); }
 }
 const clock = (t) => when(t, new Date(t * 1000).toDateString() === new Date().toDateString() ? { hour: "numeric", minute: "2-digit" } : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const turnedAt = (r, frame, f) => kit.turned.get(turnKey(r.s, frame, r.candle, f.key));
@@ -667,8 +697,8 @@ function setupsView() {
   const e = kit.el;
   e.top = h("div", {}); e.signals = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
-  const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
-  return [h("div", { class: "picks bid-picks" }, frameButtons(), strategy, e.states, h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), sorter = dropdown([["best", "Best match"], ["new", "Latest first"], ["old", "Oldest first"]], kit.sort, (k) => { kit.sort = k; kit.limit = pageSize(); paintKit(true); }, "Sort by time", "wide-name"), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
+  return [h("div", { class: "picks bid-picks" }, frameButtons(), strategy, e.states, sorter, h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = pageSize(); keepKit(); paintKit(true); }
@@ -698,13 +728,16 @@ function paintSetups(force) {
   /* The open coin stays when its setup ends by itself, but not when another filter is chosen. */
   const filter = [kit.state, kit.kind, kit.way, kit.match, picks].join(); if (filter !== kit.filter) { if (kit.filter !== undefined && kit.open && !rows.some((r) => r.s === kit.open && r.found.some((f) => wanted(f, r)))) kit.open = ""; kit.filter = filter; }
   const list = rows.map((r) => ({ ...r, mine: r.found.filter((f) => wanted(f, r)) })).filter((r) => (r.mine.length || r.s === kit.open) && sought(r.s));
+  /* The time of a setup as it is written in the list. A time that is not known yet lies in the running candle, so it comes after the known ones. */
+  const newest = kit.sort === "new", timeOf = (r, f) => (stateOf(f) === "Confirmed" ? f.confirmed : turnedAt(r, frame, f) || (newest ? r.candle : Date.now() / 1000)), timeAt = (r) => (!r.mine.length ? (newest ? 0 : Infinity) : newest ? Math.max(...r.mine.map((f) => timeOf(r, f))) : Math.min(...r.mine.map((f) => timeOf(r, f))));
   const rank = (r) => (r.mine.some(good) ? 100 : 0) + (r.mine.some((f) => f.id === "bounce") ? 20 : 0) + (r.mine.some((f) => f.closed) ? 10 : 0) + r.mine.length;
   list.sort((a, b) => rank(b) - rank(a) || Math.abs(b.move) - Math.abs(a.move));
+  if (kit.sort !== "best") { for (const r of list) r.at = timeAt(r); list.sort((a, b) => (a.at === b.at ? 0 : newest ? b.at - a.at : a.at - b.at)); }
   /* How many coins have a setup now or, once some are chosen, how many would have it together with those. */
   const coinsWith = (need) => rows.filter((r) => [1, -1].some((w) => (!kit.way || w === kit.way) && need.every((id) => r.found.some((f) => f.id === id && f.way === w)))).length;
   const joins = (id) => picks.length > 0 && kit.match === "all" && !picks.includes(id), sums = ids.map((id) => coinsWith(joins(id) ? [...picks, id] : [id]));
   const withAny = rows.filter((r) => r.found.some((f) => inKind(f) && (!kit.way || f.way === kit.way))).length, side = `${kit.state === "all" ? "" : ` ${kit.state.toLowerCase()}`}${kit.way ? (kit.way > 0 ? " long" : " short") : ""}`;
-  const all = rows.flatMap((r) => r.found.filter(inKind)), key = [sums, withAny, rows.length, coins.length, frame, kit.kind, kit.state, kit.off, picks, kit.match, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, whole.filter((r) => openBid(r.s, frame)).length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
+  const all = rows.flatMap((r) => r.found.filter(inKind)), key = [sums, withAny, rows.length, coins.length, frame, kit.kind, kit.state, kit.sort, kit.timing > 0 && Math.ceil(kit.timing / 25), kit.off, picks, kit.match, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, whole.filter((r) => openBid(r.s, frame)).length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   const count = (id, w) => all.filter((f) => f.id === id && f.way === w).length, name = frameName(frame), best = rows.filter((r) => r.found.some(good));
@@ -715,7 +748,7 @@ function paintSetups(force) {
     e.sum = h("p", {}), tuck("setups-test", "Did these setups work before?", h("p", { class: "small muted" }, `${proven.length ? `Only ${proven.join(" and ")} did clearly better than the average coin on ${name} in our past test${proven.length === 1 && proven[0] === "Momentum long" ? `, by ${pct(testOf(frame, "momentum", 1).gap, 2)} per ${app.setups.look} candles` : ""}.` : `${app.setups?.frames[frame] ? `None of these setups did clearly better than the average coin on ${name} and made money after fees in our past test.` : `We have not tested ${name}.`}`} Use the rest to find coins to look at, not as a reason to enter.${proven.length || !ids.includes("momentum") || !passed(testOf("4h", "momentum", 1)) ? "" : " On 4h, Momentum long did."}`))));
   const held = whole.filter((r) => openBid(r.s, frame));
   const plural = (n) => `${n} coin${n === 1 ? "" : "s"}`, tally = `Checked ${rows.length} of ${plural(coins.length)} on ${name}. ${withAny} ${withAny === 1 ? "has" : "have"} a${side} setup now.`;
-  e.sum.append(`${withAny} of ${plural(rows.length)}${rows.length < coins.length ? " checked so far" : ""} ${withAny === 1 ? "has" : "have"} a${side} setup now. `, held.length ? `The app has a bid on ${held.length}. ` : "The app has no bid now. ", held.length ? h("a", { href: "#/tools/setupbids" }, "See the bids") : "");
+  e.sum.append(`${withAny} of ${plural(rows.length)}${rows.length < coins.length ? " checked so far" : ""} ${withAny === 1 ? "has" : "have"} a${side} setup now. `, held.length ? `The app has a bid on ${held.length}. ` : "The app has no bid now. ", held.length ? h("a", { href: "#/tools/setupbids" }, "See the bids") : "", kit.sort !== "best" ? h("span", { class: "muted" }, ` ${newest ? "Latest" : "Oldest"} time first.${kit.waiting || kit.timing ? " Still finding the exact times, so the order can change." : ""}`) : "");
   e.tally.textContent = picks.length && kit.match === "all" ? `Checked ${plural(rows.length)}. Your choice: ${plural(coinsWith(picks))}. Below is how many stay if you add another.` : tally;
   const like = kit.liked.filter((id) => !kit.off.includes(id)), at = e.liked.contains(document.activeElement) && document.activeElement.dataset.like, slid = e.liked.scrollLeft;
   e.liked.hidden = !like.length;
@@ -726,8 +759,9 @@ function paintSetups(force) {
   e.tiles.replaceChildren(...(ids.length ? ids.map((id, i) => h("div", { class: joins(id) && !sums[i] ? "drop-row none" : "drop-row" }, h("button", { type: "button", "data-tile": id, "aria-pressed": String(picks.includes(id)), onclick: () => pickSetup(id) }, h("span", {}, SETUPS[id][4] ? `${SETUPS[id][0]}, ${SETUPS[id][4].toLowerCase()}` : SETUPS[id][0], h("span", { class: "small muted" }, joins(id) ? (sums[i] ? `Can combine: ${plural(sums[i])}` : "No coin together now") : `${plural(sums[i])}${side} now`))), h("span", { class: "num small" }, h("span", { class: "up" }, `▲ ${count(id, 1)}`), "  ", h("span", { class: "down" }, `▼ ${count(id, -1)}`)), h("button", { type: "button", class: "star", "data-tile": `star-${id}`, "aria-label": `Star ${SETUPS[id][0]}`, "aria-pressed": String(kit.liked.includes(id)), onclick: () => starSetup(id) }, kit.liked.includes(id) ? "★" : "☆"))) : [h("p", { class: "muted" }, "No setup is added here.")]));
   e.tiles.scrollTop = place;
   if (tile) e.tiles.querySelector(`[data-tile="${tile}"]`)?.focus({ preventScroll: true });
-  const worth = { Confirmed: 2, Forming: 1, Weakening: 0 }, top3 = (r) => [...r.mine].sort((a, b) => good(b) - good(a) || worth[stateOf(b)] - worth[stateOf(a)]).slice(0, 3); // The rest is shown when the coin is opened.
+  const worth = { Confirmed: 2, Forming: 1, Weakening: 0 }, top3 = (r) => [...r.mine].sort((a, b) => (kit.sort === "best" ? 0 : newest ? timeOf(r, b) - timeOf(r, a) : timeOf(r, a) - timeOf(r, b)) || good(b) - good(a) || worth[stateOf(b)] - worth[stateOf(a)]).slice(0, 3); // The rest is shown when the coin is opened.
   findTimes(list.slice(0, kit.limit).map((r) => ({ ...r, found: r.every })), frame);
+  if (kit.sort !== "best" && !kit.waiting) setTimeout(() => findAllTimes(whole, frame));
   putList(e.list, list, (r) => coinItem(r.s, frame, r.every.filter(added).map((f) => f.id + f.way), nameCell(r.s, r.p),
     h("span", { class: "setup-tags" }, top3(r).map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, stateText(r, frame, f)))), !r.mine.length && h("span", { class: "small muted" }, `No setup like this on ${name} any more`), r.mine.length > 3 && h("span", { class: "small muted" }, `${r.mine.length - 3} more`)),
     h("span", { class: "coin-side small" }, openBid(r.s, frame) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"), h("span", { class: "muted" }, r.mine.length ? agrees(r, top3(r)[0]) : ""))), kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
