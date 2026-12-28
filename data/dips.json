@@ -30,7 +30,25 @@
  "listed": 20815,
  "hour": {
   "start": 1798416000,
-  "looked": 1798412400,
+  "looked": 1798416000,
+  "open": [],
+  "done": []
+ },
+ "panic15": {
+  "start": 1798419600,
+  "looked": 1798418700,
+  "open": [],
+  "done": []
+ },
+ "panic2h": {
+  "start": 1798416000,
+  "looked": 1798408800,
+  "open": [],
+  "done": []
+ },
+ "panic4h": {
+  "start": 1798416000,
+  "looked": 1798401600,
   "open": [],
   "done": []
  }

@@ -951,5 +951,25 @@
    "origin": "BBC"
   },
   "story": "1409ea313149"
+ },
+ {
+  "id": "46a8fbc48896",
+  "title": "Key Malaysian political coalition heeds king, agrees to stay in government",
+  "summary": "The king has ordered ministers from the Barisan Nasional coalition to remain in office to ensure stability.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/key-malaysian-political-coalition-heeds-king-agrees-to-stay-in-government?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798419179,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "46a8fbc48896"
  }
 ]
