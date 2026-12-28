@@ -4,7 +4,8 @@
 const USDT_END = /^(.+?)[-_]?USDT$/;
 /* rush is read at the moment of the call. */
 async function getFrom(g, url, units = 1, rush = feed.rush) { const r = await ask(g, url, units, rush); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-const limits = { futures: newGate("futuresPause", 1100, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 125, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate"), htx: newGate("htxPause", 100, 3000, "https://api.hbdm.com/api/v1/timestamp", "HTX") };
+const limits = { futures: newGate("futuresPause", 1750, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network. All coins of one timeframe need about 1700, so they fit without a wait. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 170, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate"), htx: newGate("htxPause", 100, 3000, "https://api.hbdm.com/api/v1/timestamp", "HTX") };
+limits.futures.front = 1.2; limits.gate.front = 1.1;
 const table1 = (o) => (f) => o[f];
 const listRow = (id, s, p, q) => ({ id, s, p: +p, q: +q || 0 });
 /* BTC-USDT-270326 and BTCUSDT_270326 are contracts that end on 26 March 2027. */
@@ -18,7 +19,7 @@ const PLATFORMS = {
   binance: { name: "Binance", kinds: ["perp", "spot"], max: 1000,
     native: (f) => (f === "45m" || f === "3h" ? null : f),
     list: async (kind) => (kind === "spot" ? rowsOf((await getFrom(gate, `${REST}/ticker/24hr?type=MINI`, 80)).filter((r) => r.count && Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")
-      : rowsOf((await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/24hr`, 40)).filter((r) => Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")),
+      : rowsOf((await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/24hr`, 40, true)).filter((r) => Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")),
     prices: async (kind) => (kind === "spot" ? await getFrom(gate, `${REST}/ticker/price`, 4, true) : await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/price`, 2, true)).map((r) => [r.symbol, +r.price]),
     candles: async (id, kind, f, n, end) => (await getFrom(kind === "spot" ? gate : limits.futures, `${kind === "spot" ? REST : `${FUTURES}/fapi/v1`}/klines?symbol=${encodeURIComponent(id)}&interval=${f}&limit=${n}${end ? `&endTime=${end * 1000 - 1}` : ""}`, kind === "spot" ? 2 : n < 100 ? 1 : n < 500 ? 2 : 5)).map((r) => [r[0] / 1000, +r[2], +r[3], +r[4], +r[1]]) },
   okx: { name: "OKX", kinds: ["perp", "spot"], max: 300,
@@ -98,7 +99,7 @@ function openFeed() {
   const job = (async () => {
     let rows = null, src = ex, srcKind = kind, missing = [], note = "";
     if (own.list && ex !== "binance") rows = await ownList(ex, kind);
-    else if (own.list) try { rows = await twice(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
+    else if (own.list) try { if (kind === "perp" && paused(limits.futures)) throw new Error("paused"); rows = await twice(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
     const other = !rows && ex === "binance" && await backup(kind);
     if (other) [src, rows, note] = other;
     if (!rows && ex === "binance" && kind === "perp") {

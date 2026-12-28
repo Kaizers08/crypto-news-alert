@@ -214,13 +214,14 @@ async function readJobs(jobs, step = () => {}, rush = false, go = () => true) {
   /* The live prices keep the open candle current, so candles are read again only when a new one has opened, or after 10 minutes. */
   const run = feed.run, queue = jobs.filter(([f, s, n]) => { const old = kit.data.get(`${f}|${s}`), last = old && old.bars.at(-1), age = old && Date.now() - old.at; return !old || old.n < n || age > (kitPrice(s) ? 600000 : 120000) || ((old.rolled || (last && Date.now() / 1000 >= closeOf(f, last[0]) + 2)) && age > (KIT_FRAMES[f] < 900 && jobs.length > 200 ? 240000 : 20000)); });
   let failed = 0, sent = 0; // The largest coins come first and do not wait in line, so a new timeframe shows something at once.
-  await Promise.all(Array.from({ length: 16 }, async () => {
+  await Promise.all(Array.from({ length: 32 }, async () => {
     for (let job; run === feed.run && go() && (job = queue.shift());) {
-      const [f, s, n] = job, key = `${f}|${s}`, old = kit.data.get(key), fast = rush || (jobs.length > 150 && sent++ < 150 ? "front" : false);
+      const [f, s, n] = job, key = `${f}|${s}`, old = known(f, s), fast = rush || (jobs.length > 150 && sent++ < 150 ? "front" : false);
       try {
         let bars = null;
         if (old && old.n >= n && old.bars.length) {
-          const fresh = await feedCandles(s, f, 3, 0, fast), at = old.bars.findIndex((b) => b[0] === fresh[0]?.[0]);
+          const gap = Math.ceil((Date.now() / 1000 - old.bars.at(-1)[0]) / KIT_FRAMES[f]) + 2; // Only what is missing.
+          const fresh = gap < 99 ? await feedCandles(s, f, Math.max(3, gap), 0, fast) : [], at = old.bars.findIndex((b) => b[0] === fresh[0]?.[0]);
           if (at >= 0) bars = [...old.bars.slice(0, at), ...fresh].slice(-old.n);
         }
         const all = Math.max(n, old ? old.n : 0);
@@ -1066,11 +1067,17 @@ async function loadKit() {
     const names = view === "coin" ? [kit.open].filter(Boolean) : kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...(view === "setups" || view === "setupbids" ? signalJobs(names, need) : []), ...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, view === "setupbids" && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
+    await useSaved(jobs.length > 60 ? jobs.map(([f]) => f) : []);
+    if (!here()) return;
+    paintKit();
+    for (const ms of [700, 1500, 3000]) setTimeout(() => { if (here() && kit.waiting) paintKit(); }, ms); // The first coins show while the rest wait in line.
     const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, view === "coin", here);
     if (!here()) return;
-    kit.waiting = 0; kit.problem = failed > 5 ? whyNot(`Could not load ${failed} coins from ${PLATFORMS[feed.src].name}. It will try again by itself.`, gateOf()) : "";
+    if (jobs.length > 60 && failed < 5) for (const f of new Set(jobs.map(([f]) => f))) saveCandles(f);
+    kit.waiting = 0; kit.problem = failed > 5 && feed.at !== 1 ? whyNot(`Could not load ${failed} coins from ${PLATFORMS[feed.src].name}. It will try again by itself.`, gateOf()) : "";
     paintKit();
     if (kit.open) loadOpen(kit.open);
+    if (failed && feed.at === 1) setTimeout(() => { if (here()) loadKit(); }, 50); // Refused halfway, so another platform takes over now.
   } finally { if (kit.busy === sign) kit.busy = ""; }
 }
 /* Prices for the whole list in one request, every few seconds. */

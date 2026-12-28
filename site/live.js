@@ -6,7 +6,8 @@ const live = { coins: new Map(), full: false, socket: null, want: "", at: 0, tri
 /* Requests to an exchange go through a guard. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
    So we stay well under the limit of each exchange, and after a refusal we stop and then try with one request. */
 function newGate(key, budget, span, ping, name = "Binance") {
-  const g = { key, budget, span, ping, name, ok: false, probe: null, check: null, lost: false, losses: 0, until: 0, wait: 60, spent: [] };
+  const g = { key, budget, span, ping, name, ok: false, probe: null, check: null, lost: false, losses: 0, until: 0, wait: 60, spent: [], fresh: 0, shared: 0 };
+  addEventListener("pagehide", () => countSent(g));
   try { g.until = Math.min(+localStorage.getItem(key) || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
   if (g.until > Date.now()) setTimeout(resume, g.until - Date.now() + 300);
   return g;
@@ -32,12 +33,20 @@ function resume() {
   if (dom.root?.isConnected) paintDominance();
   if (sp.root?.isConnected) start();
 }
+/* What this browser sent lately, counted together over all open tabs and also after a refresh. The exchange counts them together too. */
+function countSent(g) {
+  const now = Date.now(), key = `${g.key}Spent`;
+  let list = g.spent;
+  try { list = JSON.parse(localStorage.getItem(key) || "[]"); } catch { /* Only this page is counted. */ }
+  list = list.filter(([at]) => now - at < g.span && at <= now);
+  if (g.fresh) { list.push([now, g.fresh]); g.fresh = 0; try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* Only this page is counted. */ } }
+  g.spent = list; g.shared = now;
+}
 /* rush "front": the coins that make the chart appear. They may use half as much again as the usual share, which is still under the limit of Binance. */
 async function room(g, units, rush) {
   for (;;) {
-    const now = Date.now();
-    g.spent = g.spent.filter(([t]) => now - t < g.span);
-    if (rush === true || g.spent.reduce((t, [, u]) => t + u, 0) + units <= g.budget * (rush ? 1.5 : 1)) return g.spent.push([now, units]);
+    if (Date.now() - g.shared > 300) countSent(g);
+    if (rush === true || g.spent.reduce((t, [, u]) => t + u, g.fresh) + units <= g.budget * (rush ? g.front || 1.5 : 1)) { g.fresh += units; return; }
     await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }
