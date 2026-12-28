@@ -1484,5 +1484,114 @@
    "origin": "The Block"
   },
   "story": "e0b52a72e429"
+ },
+ {
+  "id": "bdca4e5c1c17",
+  "title": "Glimmer of hope for Manchester United amid fan protests",
+  "summary": "Protest groups have called for Manchester United fans worldwide to boycott sponsors of the English Premier League club.",
+  "link": "https://www.aljazeera.com/sports/2026/12/28/glimmer-of-hope-for-manchester-united-amid-fan-protests?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798441807,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bdca4e5c1c17"
+ },
+ {
+  "id": "a7cf06494661",
+  "title": "Former Bangladeshi Prime Minister Sheikh Hasina arrives at India border",
+  "summary": "Former Bangladeshi Prime Minister Sheikh Hasina arrives at India border",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/former-bangladeshi-prime-minister-sheikh-hasina-arrives-at-india-border?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798441889,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a7cf06494661"
+ },
+ {
+  "id": "765ffa7565cc",
+  "title": "Israeli air strike interrupts live report in eastern Lebanon",
+  "summary": "An Israeli air strike hit a building in Nabi Sheet, eastern Lebanon, interrupting a live television report.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/israeli-air-strike-interrupts-live-report-in-eastern-lebanon?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798441934,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "765ffa7565cc"
+ },
+ {
+  "id": "4d0212dfb13a",
+  "title": "Trump says US launched strike against Cuba",
+  "summary": "This is a breaking news story.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798442066,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4d0212dfb13a"
+ },
+ {
+  "id": "eae22fd77285",
+  "title": "LIVE: Trump says US launched strike against Cuba",
+  "summary": "US President Donald Trump has said the United States has launched a strike against Cuba.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-trump-says-us-launched-strike-against-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798442158,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4d0212dfb13a"
  }
 ]
