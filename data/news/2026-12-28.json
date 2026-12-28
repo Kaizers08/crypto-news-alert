@@ -2887,6 +2887,28 @@
   "story": "4a91e274f7fb"
  },
  {
+  "id": "57eae7517b54",
+  "title": "EURUSD tests the floor. Can buyers hold 1.06626?",
+  "summary": "The EURUSD continues to trade with a negative technical bias, but there is a floor that is giving the buyers something to lean against. The price has been moving lower since the November 25 consolidation high near 1.09907 (it was an area of consolidation), and the subsequent rebounds have generally…",
+  "link": "https://investinglive.com/technical-analysis/eurusd-tests-the-floor-can-buyers-hold-1-06626/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798467716,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "57eae7517b54"
+ },
+ {
   "id": "b7b45f6924ab",
   "title": "‘No joy’: Russia steps up attacks on Ukrainians, economy",
   "summary": "In 2026, civilians across Ukraine bore the brunt of intensifying attacks amid mounting economic woes.",
@@ -2949,6 +2971,30 @@
    "origin": "Al Jazeera"
   },
   "story": "13a5e40740a3"
+ },
+ {
+  "id": "4bdb802e6674",
+  "title": "Trump says there \"could be more\" strikes against Cuba",
+  "summary": "The FIFA Peace Prize winner says he could attack Cuba again. So far, the US has characterized the strikes as a one-off and a report even says that Cuba's leadership was warned in advance. S&P 500 futures are down 0.5% just after the open and eyes are on Cuba to see if we get any retaliation or the…",
+  "link": "https://investinglive.com/news/trump-says-there-could-be-more-strikes-against-cuba/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798468541,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "4d0212dfb13a"
  },
  {
   "id": "5069b296f5c6",
@@ -3029,5 +3075,109 @@
    "origin": "BBC"
   },
   "story": "b1ddd3256a36"
+ },
+ {
+  "id": "2eb1888201b6",
+  "title": "Jerusalem Daily: political divisions spill into Israeli classrooms",
+  "summary": "A teacher’s remarks about Arabs and anti-government protests have sparked a brawl between students in Israel.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/jerusalem-daily-political-divisions-spill-into-israeli-classrooms?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798469728,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2eb1888201b6"
+ },
+ {
+  "id": "fd221a5927af",
+  "title": "Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC",
+  "summary": "Bitcoin Magazine Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC Strive bought 94 bitcoin at an average of $48,344 between Dec. 19 and Dec. 24, lifting its holdings to 44,444 BTC, and sold $26.7 million of Class A stock. This post Strive (ASST) Buys 94 Bitcoin at $48,344, L…",
+  "link": "https://bitcoinmagazine.com/news/strive-asst-buys-94-bitcoin-at-48344",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798469878,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "big_buy",
+   "strength": 0.6,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "fd221a5927af"
+ },
+ {
+  "id": "555697f3023e",
+  "title": "Here are the painful amounts you need to save in 2027 if you really want to be wealthy — 15% won’t cut it",
+  "summary": "The path starts with saving so much that it “hurts,” says one financial guru who retired at 34.",
+  "link": "https://www.marketwatch.com/story/here-are-the-painful-amounts-you-need-to-save-in-2027-if-you-really-want-to-be-wealthy-15-wont-cut-it-ba1ab0f4?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798470000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "555697f3023e"
+ },
+ {
+  "id": "8b1cdba0c26a",
+  "title": "Two Fed hikes, then a surprise cut? Here’s Goldman Sachs’s new 2027 playbook.",
+  "summary": "Goldman Sachs expects the Fed will squeeze in a rate cut by the end of 2027, but the bank is less cheery about the labor and housing markets.",
+  "link": "https://www.marketwatch.com/story/two-fed-hikes-then-a-surprise-cut-heres-goldman-sachss-new-2027-playbook-06ca0f1c?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798470060,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "8b1cdba0c26a"
+ },
+ {
+  "id": "ba73e76a32c8",
+  "title": "The Year in Quantum Computing 2026: Forcing Crypto's Hand",
+  "summary": "In 2026, quantum computers got more reliable and estimates for cracking modern cryptography fell sharply, pushing crypto to prepare.",
+  "link": "https://decrypt.co/385036/the-year-in-quantum-computing-2026-forcing-cryptos-hand",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798470063,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "ba73e76a32c8"
  }
 ]

@@ -453,5 +453,32 @@
   "due": 1798517104,
   "entry": 140.85000610351562,
   "result": null
+ },
+ {
+  "id": "fd221a5927af-BTC",
+  "story": "fd221a5927af",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "big_buy",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "big_buy|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798470602,
+  "news_time": 1798469878,
+  "due": 1798557002,
+  "entry": 48492.24,
+  "result": null
  }
 ]
