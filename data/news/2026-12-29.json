@@ -1105,5 +1105,27 @@
    "origin": "Decrypt"
   },
   "story": "dafad71eb831"
+ },
+ {
+  "id": "8c3ca466c766",
+  "title": "Why did Trump strike Cuba now?",
+  "summary": "The Trump administration's latest move builds on an ongoing US campaign against Havana.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/why-did-trump-strike-cuba-now?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798497265,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8c3ca466c766"
  }
 ]
