@@ -1843,6 +1843,26 @@
   "story": "91e210d02468"
  },
  {
+  "id": "704e5b577e68",
+  "title": "Sudan recalls ambassador to Ethiopia as border tensions escalate",
+  "summary": "Sudan’s foreign minister has announced plans to shut the Gallabat-Metema border crossing over security concerns.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sudan-recalls-ambassador-to-ethiopia-as-border-tensions-escalate?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798448121,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "704e5b577e68"
+ },
+ {
   "id": "01aa850fa43c",
   "title": "Why has the US struck Cuba and what do we know so far?",
   "summary": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
@@ -1863,5 +1883,27 @@
    "origin": "BBC"
   },
   "story": "01aa850fa43c"
+ },
+ {
+  "id": "8cfd106261cb",
+  "title": "Taiwan rejects ‘erroneous remarks’ after Trump calls it part of China",
+  "summary": "Foreign Ministry insists Taiwan's identity is separate to China, emphasising 'made in Taiwan means made in Taiwan.'",
+  "link": "https://www.aljazeera.com/news/2026/12/28/taiwan-rejects-erroneous-remarks-after-trump-post-calls-it-part-of-china?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798448786,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8cfd106261cb"
  }
 ]
