@@ -24,6 +24,26 @@
   "story": "00b8c380e0f8"
  },
  {
+  "id": "56a079aa8630",
+  "title": "Did Cuba’s missiles, drones really pose a threat to the US?",
+  "summary": "Experts note no evidence has been presented to back up US claims that Havana possesses offensive drone capabilities.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/did-cubas-missiles-drones-really-pose-a-threat-to-the-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798474016,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "56a079aa8630"
+ },
+ {
   "id": "e445bd808567",
   "title": "Michael Saylor’s Strategy Raises $300 Million, Buys Zero Bitcoin",
   "summary": "The world's largest corporate Bitcoin holder raised $300 million selling common shares last week, spending most of the proceeds on preferred stock buybacks and keeping the rest in cash reserves.",
