@@ -63,5 +63,32 @@
   "entry": 1540.47,
   "result": null,
   "alerted": 1798473854
+ },
+ {
+  "id": "00b8c380e0f8-COIN",
+  "story": "00b8c380e0f8",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.88,
+  "group": "hack|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798474732,
+  "news_time": 1798473821,
+  "due": 1798561132,
+  "entry": 97.36009979248047,
+  "result": null
  }
 ]

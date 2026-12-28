@@ -1,0 +1,26 @@
+[
+ {
+  "id": "00b8c380e0f8",
+  "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
+  "summary": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counte…",
+  "link": "https://bitcoinmagazine.com/news/coinbase-coin-confirms-christmas-exploit",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798473821,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "00b8c380e0f8"
+ }
+]
