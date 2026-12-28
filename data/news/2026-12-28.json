@@ -2272,5 +2272,87 @@
    "origin": "Cointelegraph"
   },
   "story": "a02528063907"
+ },
+ {
+  "id": "f2a12eb7dac7",
+  "title": "Who is Radomir Saicic, Serbia’s new president?",
+  "summary": "Chemistry professor's decisive first-round victory caps change of power in Serbia.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/who-is-radomir-saicic-serbias-new-president?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798458055,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f2a12eb7dac7"
+ },
+ {
+  "id": "18cd5f206f33",
+  "title": "World reacts to US military attack on Cuba",
+  "summary": "US strikes condemned as a violation of international law and an attack on Cuba's sovereignty.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/world-reacts-to-us-military-attack-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798458184,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "18cd5f206f33"
+ },
+ {
+  "id": "720d198b062d",
+  "title": "UK clarifies when 0.5% transfer tax applies to tokenized funds",
+  "summary": "HMRC expects standard tokenized fund transfers to qualify for existing tax relief, provided ownership changes are reflected in official registers.",
+  "link": "https://cointelegraph.com/news/uk-tokenized-fund-tax-rules-05-transfer-tax?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798458991,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "720d198b062d"
+ },
+ {
+  "id": "5280f127f550",
+  "title": "Google just pulled off a surprising AI comeback. Here’s how.",
+  "summary": "After missed deadlines and a selloff in Alphabet shares, Google’s Gemini models are back in the AI race — for now",
+  "link": "https://www.marketwatch.com/story/google-just-pulled-off-a-surprising-ai-comeback-heres-how-67907b40?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798459200,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "5280f127f550"
  }
 ]

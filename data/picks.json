@@ -130,5 +130,51 @@
   "target": 0.17024,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798459200-3h-TRUMP",
+  "s": "TRUMP",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "level"
+  ],
+  "chance": 0.4782,
+  "facts": {
+   "above": 0.066,
+   "btc": 1,
+   "rank": 0.574,
+   "volume": 1.29
+  },
+  "at": 1798459459,
+  "due": 1798977600,
+  "entry": 0.727,
+  "stop": 0.7017142857142856,
+  "target": 0.7775714285714286,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798459200-4h-ADA",
+  "s": "ADA",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "level"
+  ],
+  "chance": 0.5723,
+  "facts": {
+   "above": 0.131,
+   "btc": -1,
+   "rank": 0.41,
+   "volume": 0.79
+  },
+  "at": 1798459459,
+  "due": 1798804800,
+  "entry": 0.1231,
+  "stop": 0.11888571428571429,
+  "target": 0.1273142857142857,
+  "proven": false,
+  "result": null
  }
 ]
