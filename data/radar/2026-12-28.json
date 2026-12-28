@@ -10,7 +10,11 @@
   "created": 1798387844,
   "due": 1798474244,
   "entry": 2.201,
-  "result": null
+  "result": {
+   "move": -0.0309,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798391003-PUMP",

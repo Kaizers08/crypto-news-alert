@@ -90,5 +90,34 @@
   "due": 1798561132,
   "entry": 97.36009979248047,
   "result": null
+ },
+ {
+  "id": "507a585b1e3c-BTC",
+  "story": "507a585b1e3c",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798478009,
+  "news_time": 1798477081,
+  "due": 1798564409,
+  "entry": 48637.68,
+  "result": null
  }
 ]

@@ -1,5 +1,25 @@
 [
  {
+  "id": "81cecdb4a32b",
+  "title": "Nasdaq composite tests key swing area after falling short of the 200-day MA",
+  "summary": "The Nasdaq Composite is back on the defensive after Friday's rally fell short of the 200-day moving average. The index reached a high of 25,258 on Friday, but the buyers could not extend the move to the 200-day MA, which comes in at 25,333.14 on the chart. The inability to reach and break above tha…",
+  "link": "https://investinglive.com/technical-analysis/nasdaq-tests-key-swing-area-after-falling-short-of-the-200-day-ma/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798473807,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "81cecdb4a32b"
+ },
+ {
   "id": "00b8c380e0f8",
   "title": "Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals",
   "summary": "Bitcoin Magazine Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals Coinbase said a deposit processing bug let attackers take “a small amount” of its corporate cash on Christmas Day, while on-chain trackers counte…",
@@ -68,6 +88,48 @@
   "story": "e445bd808567"
  },
  {
+  "id": "6d1073cd23f1",
+  "title": "US markets dip amid geopolitical tensions and Cuba military strike",
+  "summary": "Defence stocks outperform as broader market drops; Lockheed Martin, Northrop Grumman, and RTX see slight gains.",
+  "link": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798475706,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "6d1073cd23f1"
+ },
+ {
+  "id": "836f0f49175f",
+  "title": "US Congress reacts to Trump’s military attack on Cuba",
+  "summary": "Democratic lawmakers accuse president of bypassing Congress, escalating tensions and dragging US into another conflict.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/us-congress-reacts-to-trumps-military-attack-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798475977,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "18cd5f206f33"
+ },
+ {
   "id": "357f4a19e226",
   "title": "Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks",
   "summary": "The US dollar held near a 21-month high, while Bitcoin traders faced potential short liquidations around $49,000 as geopolitical uncertainty weighed on markets.",
@@ -88,6 +150,66 @@
    "origin": "Cointelegraph"
   },
   "story": "357f4a19e226"
+ },
+ {
+  "id": "7e6437bdf464",
+  "title": "Al Jazeera visits a cafe overlooking the battle for Hormuz",
+  "summary": "Al Jazeera’s Malik Traina visits a cafe where tourists are flocking for a front-row seat of the Strait of Hormuz.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/al-jazeera-visits-a-cafe-overlooking-the-battle-for-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798476353,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7e6437bdf464"
+ },
+ {
+  "id": "a0bce59512a2",
+  "title": "Cuba is forced to fight on two fronts",
+  "summary": "A cruel dictatorship and a hostile superpower have devastated the lives of the Cuban people.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/28/cuba-is-forced-to-fight-on-two-fronts?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798476479,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a0bce59512a2"
+ },
+ {
+  "id": "df3cd733a492",
+  "title": "A happy memory turned into an obituary: The wedding photos of Gaza",
+  "summary": "Gaza photographer captures wedding joy, but some of her photographs later become tributes to husbands killed during war.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/a-happy-memory-turned-into-an-obituary-the-wedding-photos-of-gaza?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798476792,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "df3cd733a492"
  },
  {
   "id": "de9561480e4b",
@@ -130,5 +252,87 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "cc0d25bea358"
+ },
+ {
+  "id": "507a585b1e3c",
+  "title": "Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash",
+  "summary": "Mt. Gox-linked wallets sent about 34,358 BTC to new, unlabeled addresses late Sunday, according to Arkham, which would leave the estate with just 28.8 BTC if the coins have left its control.",
+  "link": "https://decrypt.co/385679/mt-gox-wallets-move-billion-bitcoin-nearly-emptying-stash",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798477081,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "507a585b1e3c"
+ },
+ {
+  "id": "3c12b55e2a02",
+  "title": "Displaced Darfur mothers sell children’s food paste to cover family needs",
+  "summary": "In Sudanese displacement camp, destitute mothers divide and sell prescribed malnutrition paste to buy basic items.",
+  "link": "https://www.aljazeera.com/features/2026/12/28/displaced-darfur-mothers-sell-childrens-food-paste-to-cover-family-needs?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798477129,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3c12b55e2a02"
+ },
+ {
+  "id": "aa9d46bcf473",
+  "title": "Greek Migration Minister makes no apologies for ‘protecting its borders’",
+  "summary": "Greece's migration minister defends his country’s policy to crackdown on asylum seekers and undocumented migrants.",
+  "link": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/28/greek-migration-minister-makes-no-apologies-for-protecting-its?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798477200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "aa9d46bcf473"
+ },
+ {
+  "id": "280b474fecd9",
+  "title": "Social Security’s new name for age 62 comes with a warning — a ‘minimum’ claim could now lock in a 45% cut for life",
+  "summary": "The new names are honest. The trust fund is not: the “standard” benefit is scheduled to pay 78% in late 2032.",
+  "link": "https://www.marketwatch.com/story/social-securitys-new-name-for-age-62-comes-with-a-warning-a-minimum-claim-could-now-lock-in-a-45-cut-for-life-2e40860f?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798477560,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "280b474fecd9"
  }
 ]

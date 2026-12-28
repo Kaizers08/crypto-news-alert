@@ -895,6 +895,26 @@
    ],
    "engine": "local",
    "time": 1798477120
+  },
+  "507a585b1e3c": {
+   "what_happened": "Mt. Gox wallets moved $1.66 billion in Bitcoin.",
+   "already_known": "The move was confirmed by Arkham data.",
+   "next_effects": "Prices may drop due to supply shock.",
+   "case_up": "Market could ignore the news if it is already priced in.",
+   "case_down": "Large sell-off could trigger panic if buyers are exhausted.",
+   "would_prove_wrong": "If Bitcoin price rises despite the news.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "507a585b1e3c"
+   ],
+   "engine": "local",
+   "time": 1798477968
   }
  },
  "alerts": [
@@ -1710,7 +1730,7 @@
  "categories": {
   "at": {
    "ai": 1798477159,
-   "agents": 1798434083,
+   "agents": 1798478009,
    "meme": 1798441934,
    "l1": 1798434302,
    "l2": 1798434302,
@@ -1754,7 +1774,7 @@
    "btc": 1798475983,
    "sui": 1798476285,
    "ton": 1798477159,
-   "near": 1798434083
+   "near": 1798478009
   },
   "coins": {
    "ai": [
@@ -6054,7 +6074,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7132,7 +7152,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "0G",
@@ -8244,7 +8264,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9328,7 +9348,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "0G",
@@ -13458,7 +13478,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "0G",
@@ -17974,7 +17994,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798477159,
+   "at": 1798478009,
    "source": "own",
    "known": [
     "0G",
@@ -21371,7 +21391,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798456183
+   "tried": 1798458209
   }
  },
  "dominance": {
@@ -22173,7 +22193,7 @@
   }
  },
  "emotion": {
-  "at": 1798473854,
+  "at": 1798478009,
   "days": [
    [
     1795478400,
