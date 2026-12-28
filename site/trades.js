@@ -451,7 +451,7 @@ const byTime = () => kit.bidSort !== "setup";
 const bidTime = (b) => (b.state === "Ended" ? b.at : b.closes || b.bid.placed);
 const sortByTime = (list, timeOf) => list.sort((a, b) => (kit.bidSort === "new" ? timeOf(b) - timeOf(a) : timeOf(a) - timeOf(b)));
 function bidSorter() {
-  return dropdown([["setup", "Strategy"], ["new", "Latest first"], ["old", "Oldest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by");
+  return h("div", { class: "sort-row" }, h("span", { class: "small muted" }, "Sort by"), button([["setup", "Strategy"], ["new", "Latest first"], ["old", "Oldest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by"));
 }
 /* How many of the large coins gave a signal in the last 24 hours. In our test, 10 or more at the same time did worse in both periods. */
 const CROWD = 10;
@@ -533,8 +533,8 @@ function bidsView() {
   if (tools) { e.exit = button(Object.entries(SETUP_EXITS).map(([k, x]) => [k, x.name]), kit.exit, (k) => { kit.exit = k; kit.back = 0; kit.detailKey = ""; keepKit(); paintKit(true); }, "Exit"); e.exit.classList.add("fit"); }
   if (tools) { e.bidChosen = h("span", {}); e.bidTiles = h("div", { class: "drop-list" }); e.strategy = dropPanel("Strategy", e.bidChosen, h("p", { class: "drop-top small muted" }, "Choose one or more. You see the bids that came from any of them."), e.bidTiles); e.strategy.classList.add("strategy"); }
   e.scores = h("div", { class: "scores" });
-  if (trying()) return [h("div", { class: "picks bid-picks" }, e.sort, e.placed, e.result, finder()), e.top, e.scores, e.list, e.flat];
-  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.strategy, e.sort, e.from, e.frame, e.placed, e.result, e.proof, e.exit, finder()), e.top, e.scores, e.list, ...(tools ? [e.flat] : [])];
+  if (trying()) return [h("div", { class: "picks bid-picks" }, e.placed, e.result, finder()), e.top, e.scores, e.sort, e.list, e.flat];
+  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.strategy, e.from, e.frame, e.placed, e.result, e.proof, e.exit, finder()), e.top, e.scores, e.sort, e.list, ...(tools ? [e.flat] : [])];
 }
 /* ---- The strategies of Setup bids. Press one and its coins open under it. A bid that came from more than one setup is under each of them. ---- */
 const groupIds = (b) => b.ids.filter((id) => !kit.bidPicks.length || kit.bidPicks.includes(id)), groupOf = (b) => { const ids = groupIds(b); return `${proven(b.frame, ids, b.way, b.s)[0] || ids[0]}${b.way}`; };

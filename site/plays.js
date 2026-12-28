@@ -67,7 +67,7 @@ function playsView() {
   e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
   e.which = button([["all", "All coins"], ["mine", "★ Watchlist"]], kit.onlyFavs ? "mine" : "all", (k) => { plays.mine[kit.view] = kit.onlyFavs = k === "mine"; again(); }, "Coins"); e.which.classList.add("fit");
-  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, bidSorter(), e.which, e.placed, e.result, finder()), e.times, e.top, e.scores, e.list, e.own];
+  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, e.which, e.placed, e.result, finder()), e.times, e.top, e.scores, bidSorter(), e.list, e.own];
 }
 function paintPlays(force) {
   const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => playsOf(s)).filter((b) => ids.includes(b.id)), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];

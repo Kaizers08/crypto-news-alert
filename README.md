@@ -144,7 +144,7 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 
 ### Market emotions
 
-Nasa **Market** ang tab. Ipinapakita kung aling coins ang greedy at alin ang fearful, mula 0 (takot) hanggang 100 (greed), sa napiling timeframe. Galing ang score sa RSI, sa puwesto ng presyo sa huling 50 candles, at sa layo nito sa EMA 36. Katabi nito ang Fear & Greed Index ng alternative.me, na binabasa ng GitHub isang beses bawat oras. Hindi ito signal: sa test sa 61 coins, halos walang pinagkaiba sa ibang coins ang sumunod na galaw ng greedy at fearful.
+Nasa **Market** ang tab, sa dulo pagkatapos ng Spaghetti. May gauge na may karayom para sa lahat ng coins ngayon at isa para sa Fear & Greed Index. Ipinapakita kung aling coins ang greedy at alin ang fearful, mula 0 (takot) hanggang 100 (greed), sa napiling timeframe. Galing ang score sa RSI, sa puwesto ng presyo sa huling 50 candles, at sa layo nito sa EMA 36. Katabi nito ang Fear & Greed Index ng alternative.me, na binabasa ng GitHub isang beses bawat oras. Hindi ito signal: sa test sa 61 coins, halos walang pinagkaiba sa ibang coins ang sumunod na galaw ng greedy at fearful.
 
 ## BTC.D (Bitcoin dominance)
 

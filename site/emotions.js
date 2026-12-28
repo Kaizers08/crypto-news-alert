@@ -36,27 +36,37 @@ function marketMood(rows) {
   for (const r of rows) for (const x of r.line) { const a = sum.get(x.t); if (a) { a[0] += x.v; a[1]++; } }
   return [...sum].filter(([, [, n]]) => n >= rows.length / 2).map(([t, [v, n]]) => [t, v / n]);
 }
-const moodScale = (v) => h("div", { class: "mood" }, h("div", { class: "mood-bar", role: "img", "aria-label": `${Math.round(v)} of 100, ${MOODS[moodOf(v)][0]}` }, h("i", { style: `left:${v}%` })), h("div", { class: "mood-ends small muted", "aria-hidden": "true" }, h("span", {}, "0, fear"), h("span", {}, "100, greed")));
+/* The dial: five equal parts with a needle. The needle moves inside its part, so 50 points straight up. */
+const MOOD_FROM = [0, 24.5, 44.5, 55.5, 75.5, 100];
+function moodDial(v) {
+  const m = moodOf(v), at = (r, turn) => { const a = Math.PI * (1 - turn); return `${(200 + r * Math.cos(a)).toFixed(1)} ${(206 - r * Math.sin(a)).toFixed(1)}`; };
+  const turn = Math.max(0, Math.min(1, (m + (v - MOOD_FROM[m]) / (MOOD_FROM[m + 1] - MOOD_FROM[m])) / 5));
+  return h("div", { class: "dial" }, h("svg", { viewBox: "0 0 400 238", role: "img", "aria-label": `${Math.round(v)} of 100, ${MOODS[m][0]}` }, MOODS.map(([name], i) => {
+    const [x, y] = at(146, (i + .5) / 5).split(" "), words = name.split(" ");
+    return [h("path", { class: `mood-${i}${i === m ? " now" : ""}`, d: `M${at(192, i / 5)}A192 192 0 0 1 ${at(192, (i + 1) / 5)}L${at(100, (i + 1) / 5)}A100 100 0 0 0 ${at(100, i / 5)}Z` }), words.map((w, k) => h("text", { x, y: +y + 6 + (k - (words.length - 1) / 2) * 19 }, w))];
+  }), h("g", { class: "needle", transform: `rotate(${(180 * turn - 90).toFixed(1)} 200 206)` }, h("path", { d: "M200 82L222 204A22 22 0 1 1 178 204Z" }))));
+}
+const moodKey = () => h("ul", { class: "mood-key" }, MOODS.map(([name, top], i) => h("li", {}, h("span", { class: `num mood-${i}` }, `${i ? MOODS[i - 1][1] + 1 : 0}–${top}`), name)));
 const moodWord = (v) => h("strong", { class: moodTone(v) }, MOODS[moodOf(v)][0]);
 const moodWhy = (r) => `RSI ${Math.round(r.rsi)}, ${r.place >= 85 ? "near its highest price" : r.place <= 15 ? "near its lowest price" : `${Math.round(r.place)}% up its range`}`;
 
 function emotionsView() {
   const e = kit.el;
   Object.assign(e, { top: h("div", {}, h("p", { class: "empty" }, "Loading…")), index: h("section", { class: "panel" }), movers: h("div", { class: "two" }), lines: h("div", {}), list: h("ul", { class: "list coins" }), box: null, boxFrame: "" });
-  return [howTo("emotions"), h("div", { class: "picks" }, frameButtons()), h("div", { class: "dash-top" }, e.top, e.index), e.movers, e.lines,
+  return [howTo("emotions"), h("div", { class: "picks" }, frameButtons()), h("div", { class: "dials" }, e.top, e.index), moodKey(), e.movers, e.lines,
     h("h2", {}, "Every coin"), h("div", { class: "picks" }, dropdown([["greed", "Most greedy"], ["fear", "Most fearful"]], kit.moodSort || "greed", (k) => { kit.moodSort = k; paintKit(true); }, "Order"), finder()), e.list,
     h("details", {}, h("summary", {}, "Does greed or fear say where the price goes?"), h("p", {}, "Not by itself. We tested this same score on 61 large coins with 4h candles, from May 2023 to December 2026. This is what the coins did in the next 24 hours, before fees."),
       h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Emotion", "Rose, before Feb 2025", "Average", "Rose, after", "Average"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, MOOD_TEST.map(([a, b], i) => h("tr", {}, h("th", { scope: "row" }, MOODS[i][0]), h("td", {}, whole(a[0])), h("td", {}, pct(a[1], 2)), h("td", {}, whole(b[0])), h("td", {}, pct(b[1], 2))))))),
       h("p", {}, "Coins in extreme fear rose a little more often, but coins in extreme greed made larger moves when they rose. Compared with the other coins at the same time, the difference was close to zero. So use this page to see the mood, not as a reason to buy or sell.")),
-    h("details", {}, h("summary", {}, "How the score is made"), h("dl", {}, [["Score of a coin", `The average of three things, each from 0 to 100: the RSI, where the price is between its highest and lowest price of the last ${MOOD_RANGE} candles, and how far it is above or below its EMA 36.`], ["Market now", "The average score of all the coins in this list. Every coin counts the same."], ["The five levels", "0 to 24 is extreme fear, 25 to 44 fear, 45 to 55 neutral, 56 to 75 greed, and 76 to 100 extreme greed."], ["Fear & Greed Index", "A daily number from alternative.me, mostly about Bitcoin. It uses price swings, volume, social media and Bitcoin's share of the market, so it can differ from our score."], ["Crowded", "On Binance futures, one side pays the other 0.03% or more every 8 hours. It is a warning beside the score and is not part of it."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
+    h("details", {}, h("summary", {}, "How the score is made"), h("dl", {}, [["Score of a coin", `The average of three things, each from 0 to 100: the RSI, where the price is between its highest and lowest price of the last ${MOOD_RANGE} candles, and how far it is above or below its EMA 36.`], ["All coins now", "The average score of all the coins in this list. Every coin counts the same."], ["The five levels", "0 to 24 is extreme fear, 25 to 44 fear, 45 to 55 neutral, 56 to 75 greed, and 76 to 100 extreme greed."], ["Fear & Greed Index", "A daily number from alternative.me, mostly about Bitcoin. It uses price swings, volume, social media and Bitcoin's share of the market, so it can differ from our score."], ["Crowded", "On Binance futures, one side pays the other 0.03% or more every 8 hours. It is a warning beside the score and is not part of it."]].map(([a, b]) => [h("dt", {}, a), h("dd", {}, b)])))];
 }
 /* The daily index of alternative.me. The robot reads it, because some networks block that site. */
 function paintIndex() {
   const x = app.emotion, now = x?.days?.at(-1);
-  const head = h("p", { class: "small muted" }, "Fear & Greed Index, once a day");
-  if (!now) return kit.el.index.replaceChildren(head, h("p", {}, "Not available yet. It comes with the next update of the app."));
+  const head = [h("h2", {}, "Fear & Greed Index"), h("p", { class: "small muted" }, "Once a day, mostly about Bitcoin")];
+  if (!now) return kit.el.index.replaceChildren(...head, h("p", {}, "Not available yet. It comes with the next update of the app."));
   const back = (n) => x.days.findLast(([t]) => t <= now[0] - n * 86400 + 3600), cell = (name, n) => { const d = back(n); return metric(name, d ? `${d[1]}` : "–", d ? MOODS[moodOf(d[1])][0] : ""); };
-  kit.el.index.replaceChildren(head, h("p", { class: `answer ${moodTone(now[1])}` }, `${now[1]}`, h("span", { class: "answer-note" }, ` ${MOODS[moodOf(now[1])][0]}`)), moodScale(now[1]), h("div", { class: "metrics three" }, cell("Yesterday", 1), cell("Last week", 7), cell("Last month", 30)),
+  kit.el.index.replaceChildren(...head, moodDial(now[1]), h("p", { class: "answer" }, `${now[1]}`, h("span", { class: "answer-note" }, ` ${MOODS[moodOf(now[1])][0]}`)), h("div", { class: "metrics three" }, cell("Yesterday", 1), cell("Last week", 7), cell("Last month", 30)),
     h("p", { class: "small muted" }, `Number of ${when(now[0], { month: "short", day: "numeric" })}, from `, h("a", { href: "https://alternative.me/crypto/fear-and-greed-index/", target: "_blank", rel: "noopener" }, "alternative.me"), ".", Date.now() / 1000 - now[0] > 2 * 86400 && " This is an old number."));
 }
 function paintEmotions(force) {
@@ -75,7 +85,7 @@ function paintEmotions(force) {
   if (!force && key === kit.key) return;
   kit.key = key;
   const n = (f) => rows.filter((r) => f(moodOf(r.v))).length, greedy = n((m) => m > 2), afraid = n((m) => m < 2), calm = rows.length - greedy - afraid, btc = rows.find((r) => r.s === "BTC"), eth = rows.find((r) => r.s === "ETH"), d = then === undefined ? 0 : Math.round(v) - Math.round(then);
-  e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "small muted" }, `Market now, ${name} candles`), h("p", { class: `answer ${moodTone(v)}` }, `${Math.round(v)}`, h("span", { class: "answer-note" }, ` ${MOODS[moodOf(v)][0]}`)), moodScale(v),
+  e.top.replaceChildren(h("section", { class: "panel" }, h("h2", {}, "All coins now"), h("p", { class: "small muted" }, `Live, on ${name} candles`), moodDial(v), h("p", { class: "answer" }, `${Math.round(v)}`, h("span", { class: "answer-note" }, ` ${MOODS[moodOf(v)][0]}`)),
     h("p", {}, h("strong", {}, greedy > afraid ? "Greed is stronger. " : afraid > greedy ? "Fear is stronger. " : "Greed and fear are equal. "), `Of ${rows.length} coins, ${greedy} are greedy, ${afraid} are fearful and ${calm} are neutral.`),
     h("div", { class: "split-bar", "aria-hidden": "true" }, h("span", { style: `flex:${greedy};background:var(--pos)` }), h("span", { style: `flex:${calm};background:var(--axis)` }), h("span", { style: `flex:${afraid};background:var(--neg)` })),
     h("div", { class: "metrics three" }, btc && metric("BTC", `${Math.round(btc.v)}`, MOODS[moodOf(btc.v)][0], moodTone(btc.v)), eth && metric("ETH", `${Math.round(eth.v)}`, MOODS[moodOf(eth.v)][0], moodTone(eth.v)), metric(`Change, ${LOOK} candles`, d ? `${d > 0 ? "+" : "−"}${Math.abs(d)}` : "0", d > 0 ? "more greed" : d < 0 ? "more fear" : "no change"))));
