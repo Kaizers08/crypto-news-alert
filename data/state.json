@@ -582,6 +582,21 @@
    ],
    "engine": "local",
    "time": 1798409269
+  },
+  "be0b47cdb45c": {
+   "what_happened": "Japan factory output rose 0.2%, missing forecasts. Retail sales also lagged.",
+   "already_known": "The data is confirmed. It is not a rumor.",
+   "next_effects": "The news is a mild negative for the yen. This slightly weakens the case for a quick interest rate rise.",
+   "case_up": "A softer yen normally cushions Japanese exporters' shares.",
+   "case_down": "The BOJ's Summary of Opinions is due at the same time and likely carries more weight than the factory data.",
+   "would_prove_wrong": "If the BOJ raises rates despite the weak data, the yen could strengthen.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "be0b47cdb45c"
+   ],
+   "engine": "local",
+   "time": 1798416836
   }
  },
  "alerts": [
@@ -5655,7 +5670,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6733,7 +6748,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "0G",
@@ -7845,7 +7860,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8930,7 +8945,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "0G",
@@ -13060,7 +13075,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "0G",
@@ -17576,7 +17591,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798415430,
+   "at": 1798416870,
    "source": "own",
    "known": [
     "0G",
@@ -20575,6 +20590,7 @@
     "USAT",
     "USDG",
     "USDTB",
+    "USDY",
     "VELO",
     "VERONA",
     "VOOI",
@@ -20590,7 +20606,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798394836,
+   "at": 1798416870,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20971,7 +20987,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798394836
+   "tried": 1798416870
   }
  },
  "dominance": {

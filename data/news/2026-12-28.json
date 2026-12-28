@@ -785,5 +785,27 @@
    "origin": "Bank of Japan"
   },
   "story": "b6e5ddcfc380"
+ },
+ {
+  "id": "be0b47cdb45c",
+  "title": "Japan factory output rises just 0.2% in November, missing forecasts as retail sales lag",
+  "summary": "Market impact: The double miss is a mild negative for the yen, as it slightly weakens the case for a quick follow-up rate rise, though the BOJ's Summary of Opinions was due at the same time and is likely to carry more weight. A softer yen would normally cushion Japanese exporters' shares, while wea…",
+  "link": "https://investinglive.com/news/japan-factory-output-rises-just-0-2-in-november-missing-forecasts-as-retail-sales-lag/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798415672,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "be0b47cdb45c"
  }
 ]
