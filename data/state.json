@@ -880,6 +880,21 @@
    ],
    "engine": "local",
    "time": 1798475181
+  },
+  "cc0d25bea358": {
+   "what_happened": "A Bitcoin Magazine article discusses a trust network in Kibera, Kenya, that uses Bitcoin to survive.",
+   "already_known": "This topic is already priced in. The article is a long-form feature, not a breaking development.",
+   "next_effects": "No significant price movement is expected over the next 24 hours.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A sudden, massive adoption of this specific trust protocol by global institutions.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "cc0d25bea358"
+   ],
+   "engine": "local",
+   "time": 1798477120
   }
  },
  "alerts": [
@@ -1694,7 +1709,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798433302,
+   "ai": 1798477159,
    "agents": 1798434083,
    "meme": 1798441934,
    "l1": 1798434302,
@@ -1738,7 +1753,7 @@
    "cosmos": 1798474732,
    "btc": 1798475983,
    "sui": 1798476285,
-   "ton": 1798433302,
+   "ton": 1798477159,
    "near": 1798434083
   },
   "coins": {
@@ -6039,7 +6054,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7117,7 +7132,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "0G",
@@ -8229,7 +8244,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9313,7 +9328,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "0G",
@@ -13443,7 +13458,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "0G",
@@ -17959,7 +17974,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798475983,
+   "at": 1798477159,
    "source": "own",
    "known": [
     "0G",
