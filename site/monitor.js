@@ -7,11 +7,22 @@ const TURNS = { hue: "Hue", hull: "Hull", agree: "All 5 indicators", pulse: "Pul
 const pickName = (id, way) => (SETUPS[id] ? setupName(id, way) : TURNS[id]), signed = (x, d = 2) => pct(x, d);
 /* Where the price is now: its result after fees if the trade closed at this moment. */
 function pickNow(p) { const c = live.coins.get(p.s); return c ? { p: c.p, made: p.way * (c.p / p.entry - 1) - 0.002, hit: p.way * (c.p - p.stop) <= 0 ? "stop" : p.way * (c.p - p.target) >= 0 ? "target" : "" } : null; }
+/* A pick that touched its target or stop is over, also when the price comes back. The robot confirms it at its next update. */
+let pickHits = {};
+try { pickHits = JSON.parse(localStorage.getItem("pickHits") || "{}"); } catch { /* They are found again. */ }
+function pickHit(p) {
+  const how = !pickHits[p.id] && pickNow(p)?.hit;
+  if (how) {
+    pickHits = Object.fromEntries([...Object.entries(pickHits).slice(-50), [p.id, { how, at: Math.floor(Date.now() / 1000), made: p.way * (p[how] / p.entry - 1) - 0.002 }]]);
+    try { localStorage.setItem("pickHits", JSON.stringify(pickHits)); } catch { /* Only for this visit. */ }
+  }
+  return pickHits[p.id] || null;
+}
 function pickState(p) {
-  const now = pickNow(p);
+  const now = pickNow(p), over = pickHit(p);
+  if (over) return [`${over.how === "stop" ? "It touched the stop" : "It took profit"} on ${when(over.at)}: ${signed(over.made)} after fees. This setup is finished.`, over.made > 0 ? "up" : "down"];
   if (Date.now() / 1000 > p.due) return ["Time is over. The result comes with the next update.", ""];
   if (!now) return ["Waiting for the live price.", ""];
-  if (now.hit) return [now.hit === "stop" ? "At the stop. This setup is finished." : "At the target. This setup is finished.", now.hit === "stop" ? "down" : "up"];
   return [`${signed(now.made)} if closed now, after fees`, now.made > 0 ? "up" : "down"];
 }
 function pickRow(p) {

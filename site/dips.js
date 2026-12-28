@@ -33,7 +33,7 @@ function dipWalk(bars, fits, st, done = new Set(), robot = null) { // robot: { l
     ended = null;
     if (bid && low <= bid.entry * 0.9995) { trade = close >= bid.target || done.has(t) ? null : { ...bid, at: t }; bid = null; } // Often it bounces in the same candle. The robot saw that in smaller candles.
     else if (trade && high >= trade.target) trade = null;
-    if (trade && (close < trade.stop || t >= trade.at + (DIP.hold - 1) * st.step)) { ended = { ...trade, state: close < trade.stop ? "stop" : "time" }; trade = null; }
+    if (trade && (close < trade.stop || t >= trade.at + (DIP.hold - 1) * st.step)) { ended = { ...trade, exit: close, state: close < trade.stop ? "stop" : "time" }; trade = null; }
     const o = orders[i];
     if (robot?.looked === t) bid = robot.bid && !trade ? { ...robot.bid, placed: robot.bid.at } : null;
     if (trade || (bid && !dipStays(bid, o))) bid = null;

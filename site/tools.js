@@ -46,7 +46,7 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "yes", one: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "yes", one: "", result: "all", bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
 try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
 const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
@@ -460,7 +460,7 @@ function plotWords(p, i, open, frame) {
 }
 /* The buttons that let the app draw. They stay on for the next coin. */
 function plotPicker(redraw) {
-  const names = [["trend", "Trendlines"], ["levels", "Support and resistance"], ["setups", "Setup bids"]];
+  const names = [["trend", "Trendlines"], ["levels", "Support and resistance"], ["setups", "Setup trades"]];
   return h("div", { class: "pick plots" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Draw for me"), h("div", { class: "chips", role: "group", "aria-label": "Draw for me" }, names.map(([id, name]) => h("button", { type: "button", "data-plot": id, "aria-pressed": String(kit.plots.includes(id)), onclick: (e) => {
     const on = !kit.plots.includes(id);
     kit.plots = names.map(([k]) => k).filter((k) => (k === id ? on : kit.plots.includes(k)));
@@ -578,11 +578,20 @@ function coinItem(s, frame, stamp, ...cells) {
   if (open && (kit.detailKey !== key || !kit.detail)) { kit.detail = coinDetail(s, frame); kit.detailKey = key; }
   return h("li", { class: open ? "coin-open" : null }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": s, onclick: () => openCoin(s) }, cells), open && kit.detail);
 }
+function pastItem(b, ...cells) {
+  const id = `${b.s}|${b.t}`, open = kit.open === b.s && kit.bidOpen === id, key = `${id}|${b.frame}`;
+  if (open && (kit.detailKey !== key || !kit.detail)) { kit.detail = coinDetail(b.s, b.frame); kit.detailKey = key; }
+  return h("li", { class: open ? "coin-open" : null }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": id, onclick: () => openCoin(b.s, b.t) }, cells), open && kit.detail);
+}
 const framed = () => kit.view === "setups" || kit.view === "setupbids" || kit.view === "guides"; // The views with their own timeframe buttons.
-function openCoin(s) {
-  kit.open = kit.open === s ? "" : s; kit.back = 0; kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.own;
+/* back: an earlier bid to show, from the history. One coin can have many there, so bidOpen remembers which row is open. */
+function openCoin(s, back = 0) {
+  const row = back ? `${s}|${back}` : "", same = kit.open === s && kit.bidOpen === row;
+  kit.open = same ? "" : s; kit.bidOpen = same ? "" : row; kit.back = back;
+  if (kit.view === "setupbids" && !kit.plots.includes("setups")) { kit.plots.push("setups"); keepKit(); }
+  kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.own;
   paintKit(true);
-  document.querySelector(`[data-coin="${s}"]`)?.focus({ preventScroll: true });
+  document.querySelector(`[data-coin="${row || s}"]`)?.focus({ preventScroll: true });
   center();
   if (kit.open) loadOpen(s, true);
 }
@@ -1032,7 +1041,7 @@ function refreshChart() {
 }
 async function loadKit() {
   if (ownPrices()) return dipKeys().length ? loadDips() : undefined;
-  const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
+  const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame), view === "setupbids" && kit.placed === "Ended"].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
   const run = ++kit.run, here = () => run === kit.run && kit.root?.isConnected;
@@ -1040,7 +1049,7 @@ async function loadKit() {
   try {
     try { await openFeed(); } catch { if (here()) { kit.problem = whyNot(`Could not load the coins of ${feedName()}. It will try again by itself.`, gateOf()); paintKit(true); setTimeout(() => { if (here() && !document.hidden) loadKit(); }, 10000); } return; }
     if (!here()) return;
-    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
+    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, view === "setupbids" && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
     const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, false, here);
