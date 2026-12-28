@@ -178,5 +178,31 @@
   "due": 1798534999,
   "entry": 40.61,
   "result": null
+ },
+ {
+  "id": "1798456260-FF",
+  "symbol": "FF",
+  "class": "crypto",
+  "pair": "FFUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798456260,
+  "due": 1798542660,
+  "entry": 0.03253,
+  "result": null
+ },
+ {
+  "id": "1798456260-FF-trade",
+  "symbol": "FF",
+  "class": "crypto",
+  "pair": "FFUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798456260,
+  "due": 1798542660,
+  "entry": 0.03253,
+  "result": null
  }
 ]

@@ -885,6 +885,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798441934
+  },
+  {
+   "symbol": "FF",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798456260
   }
  ],
  "gemini": {
@@ -1566,6 +1578,10 @@
    "THE": {
     "name": "Thena",
     "rank": 1572
+   },
+   "FF": {
+    "name": "Falcon Finance",
+    "rank": 192
    }
   },
   "unknown": [],
@@ -5918,7 +5934,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6996,7 +7012,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "0G",
@@ -8108,7 +8124,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9192,7 +9208,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "0G",
@@ -13322,7 +13338,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "0G",
@@ -17838,7 +17854,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798455495,
+   "at": 1798456260,
    "source": "own",
    "known": [
     "0G",
