@@ -1061,5 +1061,65 @@
    "origin": "Al Jazeera"
   },
   "story": "9d4f190f6bd5"
+ },
+ {
+  "id": "b10ce93d096f",
+  "title": "LIVE: Bangladesh on edge before Sheikh Hasina’s potential return from India",
+  "summary": "Authorities say ousted PM, who faces death sentence, will be immediately arrested if she returns.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/28/live-bangladesh-sheikh-hasina?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798423239,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b10ce93d096f"
+ },
+ {
+  "id": "cff1521f4cf4",
+  "title": "China’s economy is entering 2027 burdened by consumers who won’t spend",
+  "summary": "The world's second-largest economy is increasingly reliant on exports, leaving it vulnerable to rising protectionism.",
+  "link": "https://www.aljazeera.com/economy/2026/12/28/chinas-economy-is-entering-2027-burdened-by-consumers-who-wont-spend?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798423475,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cff1521f4cf4"
+ },
+ {
+  "id": "94ad3edd31e5",
+  "title": "Israeli officer indicted for Iran strike Polymarket bets also wagered on Yemen strike 23 minutes before public warning",
+  "summary": "The Yemen bets have gone apparently unreported by Israeli media covering the soldier's indictment by Israeli prosecutors.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-27-israeli-officer-polymarket-bets-457888",
+  "source": "The Block",
+  "official": false,
+  "time": 1798423749,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "94ad3edd31e5"
  }
 ]
