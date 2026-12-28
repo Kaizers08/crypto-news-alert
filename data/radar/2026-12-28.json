@@ -165,5 +165,18 @@
   "due": 1798528334,
   "entry": 0.05667,
   "result": null
+ },
+ {
+  "id": "1798448599-LTC",
+  "symbol": "LTC",
+  "class": "crypto",
+  "pair": "LTCUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798448599,
+  "due": 1798534999,
+  "entry": 40.61,
+  "result": null
  }
 ]
