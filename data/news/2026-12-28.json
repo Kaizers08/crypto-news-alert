@@ -1274,5 +1274,27 @@
    "origin": "Al Jazeera"
   },
   "story": "7c9f9ab48e08"
+ },
+ {
+  "id": "d943f802b60f",
+  "title": "Trump says US Federal Reserve more ‘dangerous’ enemy than China or Russia",
+  "summary": "The US president resumes attacks on the central bank, demanding lower interest rates.",
+  "link": "https://www.aljazeera.com/economy/2026/12/28/trump-says-us-federal-reserve-more-dangerous-enemy-than-china-or-russia?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798430121,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "d943f802b60f"
  }
 ]
