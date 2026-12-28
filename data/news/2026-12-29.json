@@ -638,5 +638,47 @@
    "origin": "Decrypt"
   },
   "story": "dbd3e4bc8f8f"
+ },
+ {
+  "id": "3f49e20b62d7",
+  "title": "This map shows why the strike on Cuba is rattling the natural-gas market",
+  "summary": "Oil and liquefied natural gas that are shipped from the Gulf of Mexico, also known as the Gulf of America, have to run past Cuba to reach the world.",
+  "link": "https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798485000,
+  "tags": {
+   "assets": [
+    "NATGAS"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "3f49e20b62d7"
+ },
+ {
+  "id": "7594bdc00ed4",
+  "title": "Medicare Advantage to cut back on drugstore freebies, from bandages to vitamins — what’s next?",
+  "summary": "Coverage for first aid and safety supplies dropped the most, followed by eyewear",
+  "link": "https://www.marketwatch.com/story/medicare-advantage-to-cut-back-on-drugstore-freebies-from-bandages-to-vitamins-whats-next-3e0ce678?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798485300,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "7594bdc00ed4"
  }
 ]

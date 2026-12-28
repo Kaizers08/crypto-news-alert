@@ -75,5 +75,17 @@
   "due": 1798567090,
   "entry": 0.0863,
   "result": null
+ },
+ {
+  "id": "1798485657-HOME-big",
+  "symbol": "HOME",
+  "class": "crypto",
+  "pair": "HOMEUSDT",
+  "kind": "big",
+  "p": 0.832,
+  "created": 1798485657,
+  "due": 1798572057,
+  "entry": 0.01385,
+  "result": null
  }
 ]

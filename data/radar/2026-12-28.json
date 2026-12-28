@@ -77,7 +77,11 @@
   "created": 1798398754,
   "due": 1798485154,
   "entry": 0.00923,
-  "result": null
+  "result": {
+   "move": 0.8169,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798419385-THE",

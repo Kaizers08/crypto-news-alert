@@ -1002,6 +1002,21 @@
    ],
    "engine": "local",
    "time": 1798482392
+  },
+  "3f49e20b62d7": {
+   "what_happened": "A map shows Cuba's location relative to Gulf of Mexico gas shipments.",
+   "already_known": "The text states the map shows why strikes rattle the market. It does not confirm a new strike.",
+   "next_effects": "No new events are scheduled for the next 24 hours.",
+   "case_up": "No new events are scheduled for the next 24 hours.",
+   "case_down": "No new events are scheduled for the next 24 hours.",
+   "would_prove_wrong": "A confirmed strike would move prices.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "3f49e20b62d7"
+   ],
+   "engine": "local",
+   "time": 1798485627
   }
  },
  "alerts": [
@@ -1826,7 +1841,7 @@
   "at": {
    "ai": 1798477159,
    "agents": 1798478009,
-   "meme": 1798441934,
+   "meme": 1798485657,
    "l1": 1798478171,
    "l2": 1798478171,
    "smart": 1798483209,
@@ -1840,7 +1855,7 @@
    "perp": 1798484001,
    "lend": 1798484001,
    "stake": 1798484808,
-   "restake": 1798440537,
+   "restake": 1798485657,
    "rwa": 1798445159,
    "token": 1798445159,
    "stock": 1798442721,
@@ -6170,7 +6185,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7248,7 +7263,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "0G",
@@ -8360,7 +8375,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9444,7 +9459,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "0G",
@@ -13574,7 +13589,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "0G",
@@ -18090,7 +18105,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798484808,
+   "at": 1798485657,
    "source": "own",
    "known": [
     "0G",
@@ -19871,7 +19886,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798478959,
+   "at": 1798485657,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20723,7 +20738,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798481409
+   "tried": 1798485657
   },
   "bybit|spot": {
    "coins": [
