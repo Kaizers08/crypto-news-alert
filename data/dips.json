@@ -1,0 +1,28 @@
+{
+ "start": 1798416000,
+ "done": [],
+ "open": [],
+ "looked": 1798416000,
+ "coins": [
+  "BTC",
+  "ETH",
+  "SOL",
+  "ZEC",
+  "XRP",
+  "BNB",
+  "NEAR",
+  "HYPE",
+  "NVDAB",
+  "SOXLB",
+  "PEPE",
+  "DOGE",
+  "STRK",
+  "ENA",
+  "TRX",
+  "UNI",
+  "SUI",
+  "LTC",
+  "ADA",
+  "EDEN"
+ ]
+}
