@@ -1597,6 +1597,10 @@
    "FF": {
     "name": "Falcon Finance",
     "rank": 192
+   },
+   "BANK": {
+    "name": "Lorenzo Protocol",
+    "rank": 862
    }
   },
   "unknown": [],
@@ -4658,7 +4662,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798454724,
+   "at": 1798458623,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5436,7 +5440,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798454724
+   "tried": 1798458623
   },
   "okx|spot": {
    "coins": [
@@ -5949,7 +5953,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7027,7 +7031,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "0G",
@@ -8139,7 +8143,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9223,7 +9227,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "0G",
@@ -13353,7 +13357,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "0G",
@@ -17869,7 +17873,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798457858,
+   "at": 1798458623,
    "source": "own",
    "known": [
     "0G",

@@ -204,5 +204,30 @@
   "due": 1798542660,
   "entry": 0.03253,
   "result": null
+ },
+ {
+  "id": "1798458623-BANK",
+  "symbol": "BANK",
+  "class": "crypto",
+  "pair": "BANKUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798458623,
+  "due": 1798545023,
+  "entry": 0.0179,
+  "result": null
+ },
+ {
+  "id": "1798458623-BANK-big",
+  "symbol": "BANK",
+  "class": "crypto",
+  "pair": "BANKUSDT",
+  "kind": "big",
+  "p": 0.82,
+  "created": 1798458623,
+  "due": 1798545023,
+  "entry": 0.0179,
+  "result": null
  }
 ]

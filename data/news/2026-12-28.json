@@ -2232,5 +2232,45 @@
    "origin": "Al Jazeera"
   },
   "story": "a694377ea823"
+ },
+ {
+  "id": "de39444f936c",
+  "title": "Bernie Sanders calls for urgent guardrails on AI",
+  "summary": "Senator Bernie Sanders has renewed his calls for the US Congress to pass an immediate AI ‘guardrail regulation’ bill.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/bernie-sanders-calls-for-urgent-guardrails-on-ai?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798457052,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "de39444f936c"
+ },
+ {
+  "id": "39e57978601c",
+  "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
+  "summary": "Nomura plans to continue expanding its digital asset business despite selling Laser Digital, which incurred trading losses in late 2025.",
+  "link": "https://cointelegraph.com/news/nomura-sell-crypto-subsidiary-laser-digital-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798457987,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "a02528063907"
  }
 ]
