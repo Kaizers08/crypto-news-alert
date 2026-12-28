@@ -746,5 +746,45 @@
    "origin": "Cointelegraph"
   },
   "story": "b3f7e996197a"
+ },
+ {
+  "id": "cd051d48d098",
+  "title": "Why is Sudan accusing Ethiopia of supporting the RSF?",
+  "summary": "Sudan has declared Ethiopia an aggressor state, accusing it of facilitating cross-border RSF attacks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/why-is-sudan-accusing-ethiopia-of-supporting-the-rsf?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798487862,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cd051d48d098"
+ },
+ {
+  "id": "f99e79b1dd5e",
+  "title": "Experts say US strike on Cuba violates domestic and international law",
+  "summary": "Congressional Democrats vow action as international law experts call on the international community to condemn.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/experts-say-us-strike-on-cuba-violates-domestic-and-international-law?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798488131,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f99e79b1dd5e"
  }
 ]
