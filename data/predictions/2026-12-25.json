@@ -61,7 +61,13 @@
   "news_time": 1798188891,
   "due": 1798292251,
   "entry": 140.85000610351562,
-  "result": null
+  "result": {
+   "time": 1798468200,
+   "price": 138.65499877929688,
+   "move": -0.01558,
+   "vs_market": -0.01558,
+   "hit": true
+  }
  },
  {
   "id": "700616ca4445-COIN",
@@ -90,7 +96,13 @@
   "news_time": 1798205501,
   "due": 1798292324,
   "entry": 100.78520202636719,
-  "result": null
+  "result": {
+   "time": 1798468200,
+   "price": 97.2300033569336,
+   "move": -0.03528,
+   "vs_market": -0.03528,
+   "hit": true
+  }
  },
  {
   "id": "700616ca4445-BTC",
@@ -189,7 +201,13 @@
   "news_time": 1798205501,
   "due": 1798292324,
   "entry": 7430.93017578125,
-  "result": null
+  "result": {
+   "time": 1798468200,
+   "price": 7395.0,
+   "move": -0.00484,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "0fc2241268da-BTC",
@@ -259,7 +277,13 @@
   "news_time": 1798211400,
   "due": 1798299169,
   "entry": 7430.93017578125,
-  "result": null,
+  "result": {
+   "time": 1798468200,
+   "price": 7395.0,
+   "move": -0.00484,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "93c2a75d138d",
    "90a9125620ae"

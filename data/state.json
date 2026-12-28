@@ -873,6 +873,38 @@
    ],
    "engine": "local",
    "time": 1798460273
+  },
+  "d61ad526841d": {
+   "what_happened": "Bitcoin dropped 2% after US sanctions on Cuba and China chip limits.",
+   "already_known": "The price drop is already reflected in current market data.",
+   "next_effects": "No new events are scheduled for the next 24 hours.",
+   "case_up": "Prices could rise if the sanctions are lifted quickly.",
+   "case_down": "Prices could fall if the sanctions are permanent.",
+   "would_prove_wrong": "A sudden market rally would show the news was already priced in.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    },
+    {
+     "symbol": "GOLD",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "d61ad526841d"
+   ],
+   "engine": "local",
+   "time": 1798468745
   }
  },
  "alerts": [
@@ -6004,7 +6036,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6606,7 +6638,6 @@
     "HYPE",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -6863,6 +6894,7 @@
     "IBM",
     "ILMN",
     "INFQ",
+    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7082,7 +7114,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "0G",
@@ -8194,7 +8226,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9278,7 +9310,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "0G",
@@ -9937,7 +9969,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10200,6 +10231,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13408,7 +13440,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "0G",
@@ -17924,7 +17956,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798467918,
+   "at": 1798468794,
    "source": "own",
    "known": [
     "0G",

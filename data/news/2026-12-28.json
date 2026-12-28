@@ -2845,5 +2845,27 @@
    "origin": "BBC"
   },
   "story": "844c0b284e6f"
+ },
+ {
+  "id": "d61ad526841d",
+  "title": "Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000",
+  "summary": "Bitcoin Magazine Bitcoin Price Slides to $47,646 After U.S. Strike on Cuba and China Chip Curbs, Surrendering Its Christmas Move Above $50,000 The bitcoin price fell to $47,646.46 early Monday after a U.S. strike on Cuba and tighter U.S. chip export limits on China, surrendering a Christmas Day cli…",
+  "link": "https://bitcoinmagazine.com/markets/bitcoin-price-slides-to-47646-strike",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798467990,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "d61ad526841d"
  }
 ]
