@@ -180,26 +180,26 @@ function shapesAt(s, i) {
   if (d && d[3] >= 3 && d[2] * (d[4] - d[0]) >= s.atr[i - 1]) out.push({ id: "tline", hit: bouncedLine(s, i, d, near), lines: [drawnLine(d, i)], at: lineAt(d, i), touches: d[3] });
   return out;
 }
-/* Whether candle i held a support, or came back to a broken resistance and held it. */
+/* Whether candle i held a support, or came back to a broken resistance and held it: the setup and its level, [bottom, top, first candle]. */
 function levelTurns(s, i) {
-  const { close: c, low } = s, out = new Set(), atr = s.atr[i - 1];
+  const { close: c, low } = s, out = new Map(), atr = s.atr[i - 1];
   if (c[i] <= c[i - 1]) return out;
-  for (const [a, b] of s.levels(i)) {
+  for (const [a, b, , first] of s.levels(i)) {
     const [bottom, top] = s.way < 0 ? [-b, -a] : [a, b];
     if (!(low[i] <= top + atr / 10 && c[i] > top && c[i - 1] >= bottom)) continue;
     let j = i - 3, before = 0, above = 0;
     while (j > i - 21 && !(c[j - 1] <= top && top < c[j])) j--;
     for (let n = j - 10; n < j; n++) if (c[n] <= top) before++;
     for (let n = i - 10; n < i; n++) if (c[n] > top) above++;
-    if (j > i - 21 && leastIn(c, j, i) >= bottom && mostIn(c, j, i) >= top + atr / 2 && before >= 8) out.add("retest");
-    else if (above >= 8) out.add("level");
+    if (j > i - 21 && leastIn(c, j, i) >= bottom && mostIn(c, j, i) >= top + atr / 2 && before >= 8) { if (!out.has("retest")) out.set("retest", [bottom, top, first]); }
+    else if (above >= 8 && !out.has("level")) out.set("level", [bottom, top, first]);
   }
   return out;
 }
 /* The names of the signals that candle i gives, for the side s. All of them need a close above the last one. */
 function patternsAt(s, i) {
   if (s.close[i] <= s.close[i - 1]) return [];
-  const hits = levelTurns(s, i);
+  const hits = new Set(levelTurns(s, i).keys());
   for (const f of shapesAt(s, i)) if (f.hit) hits.add(f.id);
   return PATTERN_IDS.filter((id) => hits.has(id));
 }
