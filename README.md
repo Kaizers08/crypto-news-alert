@@ -68,6 +68,8 @@ Magkakasama ang mga coin sa iisang chart, live mula sa Binance. Pumili ng timefr
 
 - Live ang presyo at chart. Ang balita, LONG, SHORT at WAIT ay sumusunod pa rin sa update ng GitHub.
 - Mga 45 MB bawat oras ang gamit na data habang bukas ang page na ito, kaya mas mainam sa Wi-Fi.
+- **Timeframe:** dropdown na tulad ng sa TradingView (Minutes, Hours, Days). Ang may star ay nananatiling button sa tabi. Naaalala ang huling pinili.
+- **Find a coin in the chart:** i-type ang coin at piliin. Lilinaw ang linya nito at lalabo ang iba. Kung wala pa sa chart, idadagdag ito. Burahin ang nakasulat para bumalik sa dati.
 - Hango ang ayos sa "Multi-Asset Performance [Spaghetti]" ni Leviathan sa TradingView. Sariling code ito.
 
 ## Exchange at category (Spaghetti Chart)

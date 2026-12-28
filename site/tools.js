@@ -578,9 +578,11 @@ function guideDialog(which, opener) {
 function framePicker(list, current, pick, label = "Timeframe") {
   const stars = h("div", { class: "chips seg stars", role: "group", "aria-label": "Starred timeframes" }), chosen = h("span", {});
   const go = (f) => { drop.open = false; if (f !== current()) pick(f); paintFrames(); };
-  const rows = list.map((f) => h("div", { class: "drop-row" }, h("button", { type: "button", "data-frame": f, onclick: () => { go(f); drop.firstChild.focus(); } }, frameName(f)),
-    h("button", { type: "button", class: "star", "data-star": f, "aria-label": `Star ${frameName(f)}`, onclick: () => { kit.stars = Object.keys(KIT_FRAMES).filter((x) => kit.stars.includes(x) !== (x === f)); keepKit(); paintFrames(); } })));
-  const panel = dropPanel(label, chosen, h("div", { class: "drop-list in-two" }, rows), h("p", { class: "drop-end small muted" }, "Star a timeframe to keep it as a button.")), drop = panel.querySelector("details");
+  const row = (f) => h("div", { class: "drop-row" }, h("button", { type: "button", "data-frame": f, onclick: () => { go(f); drop.firstChild.focus(); } }, frameName(f)),
+    KIT_FRAMES[f] && h("button", { type: "button", class: "star", "data-star": f, "aria-label": `Star ${frameName(f)}`, onclick: () => { kit.stars = Object.keys(KIT_FRAMES).filter((x) => kit.stars.includes(x) !== (x === f)); keepKit(); paintFrames(); } }));
+  /* In groups, as on TradingView. */
+  const parts = [["Minutes", (f) => KIT_FRAMES[f] < 3600], ["Hours", (f) => KIT_FRAMES[f] >= 3600 && KIT_FRAMES[f] < 86400], ["Days", (f) => !(KIT_FRAMES[f] < 86400)]].map(([name, fits]) => [name, list.filter(fits)]).filter(([, l]) => l.length);
+  const panel = dropPanel(label, chosen, h("div", { class: "drop-list" }, parts.map(([name, l]) => h("section", { class: "frame-part", "aria-label": name }, h("p", { class: "small muted" }, name), h("div", { class: "in-two" }, l.map(row))))), h("p", { class: "drop-end small muted" }, "Star a timeframe to keep it as a button.")), drop = panel.querySelector("details");
   const box = h("div", { class: "frames" }, stars, panel);
   box.paint = () => {
     const now = current(), show = list.filter((f) => kit.stars.includes(f));

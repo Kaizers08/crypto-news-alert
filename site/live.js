@@ -150,9 +150,9 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { connect(""); live.want = want; } else if (want) { live.want = ""; connect(want); if (sp.root && sp.root.isConnected) start(); }
 });
 
-/* name: candle size, number of candles, seconds per candle, period covered. "days" starts again at 0% every day (UTC). */
-const SPANS = { "1m": ["1 min", "1m", 90, 60, "90 minutes"], "5m": ["5 min", "5m", 96, 300, "8 hours"], "15m": ["15 min", "15m", 96, 900, "24 hours"], "30m": ["30 min", "30m", 96, 1800, "2 days"], "1h": ["1 hour", "1h", 96, 3600, "4 days"],
-  "4h": ["4 hours", "4h", 90, 14400, "15 days"], "1d": ["1 day", "1d", 90, 86400, "90 days"], "1w": ["1 week", "1w", 52, 604800, "1 year"], days: ["Day by day", "15m", 288, 900, "today"] };
+/* id: name, candle size, number of candles, seconds per candle, period covered. "days" starts again at 0% every day (UTC). */
+const SPANS = { "1m": ["1 min", "1m", 90, 60, "90 minutes"], "3m": ["3 min", "3m", 100, 180, "5 hours"], "5m": ["5 min", "5m", 96, 300, "8 hours"], "15m": ["15 min", "15m", 96, 900, "24 hours"], "30m": ["30 min", "30m", 96, 1800, "2 days"], "1h": ["1 hour", "1h", 96, 3600, "4 days"],
+  "2h": ["2 hours", "2h", 84, 7200, "7 days"], "4h": ["4 hours", "4h", 90, 14400, "15 days"], "8h": ["8 hours", "8h", 90, 28800, "30 days"], "1d": ["1 day", "1d", 90, 86400, "90 days"], "1w": ["1 week", "1w", 52, 604800, "1 year"], days: ["Day by day", "15m", 288, 900, "today"] };
 const ORDERS = [["strong", "Strongest"], ["weak", "Weakest"], ["volume", "Most traded"], ["new", "New coins"]], SIZES = [["40", "Top 40"], ["100", "Top 100"], ["all", "Show all"]], LOOKS = [["color", "All colors"], ["ends", "Strongest and weakest"]];
 const MIN_VOLUME = 1e6;
 const sp = { mode: "coins", set: "all", tag: "", root: null, span: "15m", size: "40", cat: "all", look: "color", sort: ["v", -1], order: "strong", query: "", limit: 30, picked: null, hover: null, view: null, range: null, big: false, table: true, data: new Map(), saved: new Map(), sorted: 0, drawn: 0, run: 0, loaded: 0, waiting: 0, problem: "" };
@@ -423,7 +423,7 @@ function spaghetti() {
           if (on && !sp.big) { sp.tableBefore = sp.table; showTable(false); } else if (!on) showTable(sp.tableBefore);
           sp.big = on; redraw();
         }))),
-      button(Object.entries(SPANS).map(([k, v]) => [k, v[0]]), sp.span, (k) => { sp.span = k; sp.view = sp.range = null; series(); }, "Timeframe"),
+      h("div", { class: "picks line-picks" }, framePicker(Object.keys(SPANS), () => sp.span, (k) => { sp.span = k; sp.view = sp.range = null; try { localStorage.setItem("chartSpan", k); } catch { /* Lasts until the app is closed. */ } series(); }), e.find = lineSearch()),
       h("div", { class: "extra" }, e.sizes, e.sets, dropdown(LOOKS, sp.look, (k) => { sp.look = k; sp.drawn = 0; paint(); }, "Colors"))),
       e.cats, h("div", { class: "spag" }, h("div", { class: "panel" }, box, e.wait = h("p", { class: "wait", role: "status" }, "Loading the chart…")), h("div", { class: "screener", tabindex: 0, role: "region", "aria-label": "Coins from the chart" }, h("table", {}, h("thead", {}, head), e.body)))), e.note, e.detail, e.heat = heatmap(), e.market,
     h("details", {}, h("summary", {}, "What do the words and numbers mean?"), h("dl", {}, [["Spot and perpetual", "Spot means you buy the coin itself, so you gain only when it rises. A perpetual, also called futures, lets you go long or short, often with borrowed money, so you can lose your whole deposit quickly."], ["Categories", "Groups of similar coins, from CoinGecko. The number is the 24-hour change of the middle coin: half of the group did better and half did worse. A coin can be in several groups."], ["Category rotation", `Each line is one category: the average of all its coins together, without the most extreme tenth on each side, so one wild coin does not bend it. When one line climbs while others fall, traders may be moving between them.`], ["Buyers", "How far buying is ahead of selling on Binance spot in this view, counting trades that took the offered price. Above 0% means more buying."], ["Volume", "How much the category's share of all trading changed in the last quarter of this view, compared with the rest of it."], ["Heatmap", "One box is one category. Green rose and red fell since the start of the chosen time, and stronger color means a bigger move. A category's number is the average of all its coins, without the top and bottom tenth. Tap a box for its coins. The volume number compares trading with the usual pace of the last 7 days. In the coin list, a bold outline means at least 3 times the usual volume: somebody is trading much more than normal, but nobody can see who."], ["Moving into, out of", "Into: the line is above the average, buyers lead and its share of trading is growing. Out of: the line is below the average and sellers lead. It describes what already happened and is not a forecast."], ["Δ", "Price change in this view. The top coins are the strongest and the bottom coins are the weakest."], ["r", "Correlation. Near 1 means the coin moves together with the average of the charted coins. Near 0 means it goes its own way."],
@@ -440,6 +440,35 @@ function spaghetti() {
   start();
   return sp.root;
 }
+/* Finds one coin and makes its line stand out. A coin that is not in the chart yet is loaded for it. */
+function lineSearch() {
+  let found = [], at = 0;
+  const list = h("ul", { class: "found", id: "found", role: "listbox", "aria-label": "Coins", hidden: true }), box = h("input", { type: "search", role: "combobox", placeholder: "Find a coin in the chart", autocomplete: "off", spellcheck: "false", "aria-expanded": "false", "aria-controls": "found", "aria-autocomplete": "list" });
+  const close = () => { list.hidden = true; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); };
+  const mark = () => { [...list.children].forEach((li, i) => li.setAttribute("aria-selected", String(i === at))); if (found.length) { box.setAttribute("aria-activedescendant", `found-${at}`); list.children[at].scrollIntoView({ block: "nearest" }); } };
+  const take1 = (s) => { close(); box.value = s; if (rotating()) { sp.el.show("coins"); sp.picked = null; } if (sp.picked !== s) pick(s, true); };
+  const look = () => {
+    const q = box.value.trim().toUpperCase();
+    if (!q) { close(); if (sp.picked && !rotating()) pick(sp.picked, true); return; }
+    const rank = (s) => (s === q ? 0 : s.startsWith(q) ? 1 : s.includes(q) ? 2 : nameOf(s).toUpperCase().includes(q) ? 3 : 9);
+    found = tradable().map(([s, c]) => [s, c, rank(s)]).filter((x) => x[2] < 9).sort((a, b) => a[2] - b[2] || b[1].q - a[1].q).slice(0, 8); at = 0;
+    list.replaceChildren(...(found.length ? found.map(([s, c], i) => h("li", { id: `found-${i}`, role: "option", onpointerdown: (e) => e.preventDefault(), onclick: () => take1(s) }, h("span", {}, h("strong", {}, s), h("span", { class: "small muted" }, nameOf(s))), h("span", { class: "small num" }, change(change24(c)), h("span", { class: "muted" }, " 24 hr"))))
+      : [h("li", { class: "empty", role: "presentation" }, live.full ? `No coin with that name on ${marketName()} here.` : "The coins are still loading.")]));
+    list.hidden = false; box.setAttribute("aria-expanded", "true"); mark();
+  };
+  box.addEventListener("input", look);
+  box.addEventListener("focus", () => box.select());
+  box.addEventListener("blur", close);
+  box.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !list.hidden) { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === "Enter" && !list.hidden && found[at]) { e.preventDefault(); take1(found[at][0]); }
+    else if ((e.key === "ArrowDown" || e.key === "ArrowUp") && !list.hidden && found.length) { e.preventDefault(); at = (at + (e.key === "ArrowDown" ? 1 : -1) + found.length) % found.length; mark(); }
+  });
+  const wrap = h("div", { class: "search line-search" }, h("label", {}, h("span", { class: "sr" }, "Find a coin in the chart"), box), list);
+  wrap.sync = () => { const s = rotating() ? "" : sp.picked || ""; if (document.activeElement !== box && box.value !== s) box.value = s; }; // It also follows a press on a line.
+  return wrap;
+}
+try { const k = localStorage.getItem("chartSpan"); if (SPANS[k]) sp.span = k; } catch { /* Starts on 15m. */ }
 /* Reads the coins of the chart ahead, once another page has settled, so the chart is ready when it is opened. */
 function readAhead() {
   if (live.full || document.hidden || paused() || navigator.connection?.saveData || sp.root?.isConnected || rotating()) return;
@@ -480,7 +509,7 @@ function standing() {
 }
 function paint() {
   const e = sp.el, period = SPANS[sp.span][4], size = sp.data.size, resort = Date.now() - sp.sorted > 5000; // Rows change place every 5 seconds, not every second, so they can be tapped.
-  e.problem.hidden = !sp.problem; e.problem.textContent = sp.problem;
+  e.problem.hidden = !sp.problem; e.problem.textContent = sp.problem; e.find.sync();
   if (Date.now() - sp.drawn >= (rotating() ? 2000 : size > 150 ? 5000 : size > 60 ? 3000 : 900)) { sp.drawn = Date.now(); sp.rows = standing(); paintBack(); paintFront(); }
   const rows = sp.rows || [], names = (list) => list.map((r) => `${r.s} ${pct(r.v)}`).join(", ");
   e.summary.textContent = rows.length > 5 ? `Strongest: ${names(rows.slice(0, 3))}. Weakest: ${names(rows.slice(-3).reverse())}.` : "";

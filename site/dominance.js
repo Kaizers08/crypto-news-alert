@@ -8,7 +8,7 @@ const SHEET = [[1, 1, -1, "Decrease", "altcoins fall while Bitcoin rises"], [1, 
 /* name: Binance candle, how many make one, seconds, candles */
 const FRAMES = { "1m": ["1m", 1, 60, 120], "3m": ["3m", 1, 180, 120], "5m": ["5m", 1, 300, 120], "15m": ["15m", 1, 900, 120], "30m": ["30m", 1, 1800, 120], "45m": ["15m", 3, 2700, 120], "1h": ["1h", 1, 3600, 120], "2h": ["2h", 1, 7200, 120],
   "3h": ["1h", 3, 10800, 120], "4h": ["4h", 1, 14400, 120], "1d": ["1d", 1, 86400, 120], "1w": ["1w", 1, 604800, 120], "1M": ["1M", 1, 2592000, 60], day: ["1h", 1, 3600, 240] }; // "day" is for the daily winner and has no button.
-const frameName = (f) => ({ "1d": "1D", "1w": "1W" })[f] || f;
+const frameName = (f) => ({ "1d": "1D", "1w": "1W", days: "Day by day" })[f] || f;
 const dom = { frame: "4h", root: null, saved: new Map(), share: null, shareAt: 0, asked: 0, prices: new Map(), polled: 0, scale: null, moved: 0, box: null, shown: "", works: new Map(), calls: new Map(), strip: [], scanned: 0, tv: "", run: 0, drawn: "" };
 try { const f = localStorage.getItem("dominance"); if (FRAMES[f] && f !== "day") dom.frame = f; } catch { /* Starts on 4h. */ }
 
