@@ -186,7 +186,13 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 49810.95,
-  "result": null
+  "result": {
+   "time": 1798498800,
+   "price": 48712.98,
+   "move": -0.02204,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "6ac3000b5733-ETH",
@@ -217,7 +223,13 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 1590.76,
-  "result": null,
+  "result": {
+   "time": 1798498800,
+   "price": 1559.76,
+   "move": -0.01949,
+   "vs_market": -0.00205,
+   "hit": true
+  },
   "also": [
    "2a4c30a9a617"
   ]
