@@ -32,7 +32,7 @@ async function loadDips() {
 function dipsView() {
   const e = kit.el;
   e.top = h("div", { class: "dips" }); e.list = h("ul", { class: "pick-list" }); e.dipKey = ""; e.score = h("div", {});
-  return [howTo("dips"), e.top, e.list, e.score];
+  return [howTo("dips"), h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.list, e.score];
 }
 /* Every coin with an order or an open trade now. */
 function dipRows() {

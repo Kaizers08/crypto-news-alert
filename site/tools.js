@@ -610,7 +610,7 @@ function setupsView() {
   e.top = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
   return [h("div", { class: "picks" }, frameButtons(), dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), dropPanel("Setups", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a setup to keep it as a button."), e.choose)),
-    h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), guidePicker(), finder()), e.liked, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+    h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), guidePicker(), finder()), e.liked, e.crash = h("p", { class: "crash-link" }, h("strong", {}, "Crash buy"), " is a strategy with its own page. It waits for a sudden crash in a strong coin and buys the bounce. ", h("a", { href: "#/tools/dips" }, "Open Crash buy")), e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = 60; keepKit(); paintKit(true); }
@@ -626,6 +626,7 @@ function paintMix(n, name) {
   if (had) (box.querySelector('.seg [aria-pressed="true"]') || box.querySelector("button")).focus({ preventScroll: true });
 }
 function paintSetups(force) {
+  kit.el.crash.hidden = !["all", "strategy"].includes(kit.kind);
   const e = kit.el, frame = kit.frame, coins = kitCoins(), rows = coins.map((s) => coinKit(s, frame)).filter(Boolean);
   if (rows.length < Math.min(10, coins.length) && (kit.waiting || !rows.length)) { kit.key = ""; e.top.replaceChildren(); e.mix.replaceChildren(); return e.list.replaceChildren(h("li", { class: "empty" }, loadingText())); }
   const agrees = (r, f) => { if (!kit.on.length) return ""; const g = guidesOf(r, frame); return `${f.way > 0 ? g.up : g.down} of ${g.each.length} indicators agree`; };
