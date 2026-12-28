@@ -2500,6 +2500,26 @@
   "story": "d7ab2a7cabe6"
  },
  {
+  "id": "ea284335bb0b",
+  "title": "Cubo Markets Closes 2026 With a Brand-New Licence From the Mauritius FSC",
+  "summary": "Cubo Markets ends the year with news from Mauritius. On 21 December 2026 the Financial Services Commission (FSC) licensed Cubo Markets (MU) Ltd as an investment dealer, in the category Full Service Dealer, excluding Underwriting. The licence number is GB26206992 and the category code is SEC-2.1B. T…",
+  "link": "https://investinglive.com/education/cubo-markets-closes-2026-with-a-brand-new-licence-from-the-mauritius-fsc/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798460833,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "ea284335bb0b"
+ },
+ {
   "id": "37de10b33139",
   "title": "US strikes Cuba: What we know so far",
   "summary": "US strikes Cuba: What we know so far",
@@ -2518,5 +2538,45 @@
    "origin": "Al Jazeera"
   },
   "story": "01aa850fa43c"
+ },
+ {
+  "id": "31def364c19d",
+  "title": "How a Demo Trading Account Helps Explain Order Execution",
+  "summary": "A demo trading account can help explain why a share’s last-traded price is not necessarily the price at which an order executes. Comparing bid and ask quotes, order types and transaction records in a simulated environment makes the distinction easier to understand, without treating virtual results…",
+  "link": "https://investinglive.com/education/how-a-demo-trading-account-helps-explain-order-execution/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798462311,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "31def364c19d"
+ },
+ {
+  "id": "1dcd61d20a1f",
+  "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
+  "summary": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
+  "link": "https://cointelegraph.com/news/south-korea-quantum-risk-checks-crypto-listings-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798462944,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "1dcd61d20a1f"
  }
 ]
