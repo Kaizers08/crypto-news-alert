@@ -2803,5 +2803,47 @@
    "origin": "Al Jazeera"
   },
   "story": "191e96452a74"
+ },
+ {
+  "id": "fa569c1000fb",
+  "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
+  "summary": "Strategy raised $300 million through common stock sales, using the proceeds to repurchase preferred shares and add $57.4 million to its cash balance.",
+  "link": "https://cointelegraph.com/news/strategy-skips-bitcoin-buy-243m-strc-repurchase?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798467423,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "big_buy",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "db04f90093aa"
+ },
+ {
+  "id": "844c0b284e6f",
+  "title": "Why has the US launched an attack on Cuba?",
+  "summary": "BBC security correspondent Frank Gardner analyses why the US attacked Cuba and what comes next.",
+  "link": "https://www.bbc.co.uk/news/videos/ckr553070prvo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798467547,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "844c0b284e6f"
  }
 ]
