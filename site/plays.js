@@ -76,12 +76,13 @@ function paintPlays(force) {
   const past = every.filter((b) => b.state === "Ended"), list = every.filter((b) => isIn(b, plays.placed) && (!old || plays.result === "all" || (b.made > 0 ? "good" : "bad") === plays.result)).sort((a, b) => (b.endT || 0) - (a.endT || 0) || rank[a.state] - rank[b.state] || (a.state === "Working" ? b.at - a.at : far(a) - far(b)));
   /* The watchlist shows its coins right away, also without a bid. A coin that you search for shows too, so you can add it there. */
   const own = mine ? [...favs, ...(kit.query.trim() ? coins : [])].filter((s, i, l) => sought(s) && l.indexOf(s) === i && !list.some((b) => b.s === s)).map((s) => ({ s, none: true, id: "none", way: 0, t: 0, at: 0 })) : [];
-  const flat = byTime(), placed = (b) => (old ? b.endT : b.t);
-  if (flat) sortByTime(list, placed); else if (mine && !old) list.sort((a, b) => coins.indexOf(a.s) - coins.indexOf(b.s)); // The bids of one coin stay together. The order inside a coin does not change.
+  const flat = oneList(), placed = (b) => (old ? b.endT : b.t);
+  if (byTime()) sortByTime(list, placed); else if (mine && !old) list.sort((a, b) => coins.indexOf(a.s) - coins.indexOf(b.s)); // The bids of one coin stay together. The order inside a coin does not change.
   const groups = new Map(), order = Object.keys(tab.setups);
   for (const b of list) { const k = `${b.id}${b.way}`; (groups.get(k) || groups.set(k, { k, id: b.id, way: b.way, l: [], all: [] }).get(k)).l.push(b); }
   for (const b of every) groups.get(`${b.id}${b.way}`)?.all.push(b);
   const rows = [...groups.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || b.way - a.way), shown = groups.get(kit.group)?.l || [];
+  if (byTime()) sortByTime(rows, (g) => placed(g.l[0]));
   const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, mine, [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
   if (!force && key === kit.key) return;
   kit.key = key;
@@ -94,7 +95,7 @@ function paintPlays(force) {
     old && sum.n > 0 && h("p", {}, `${whole(sum.won / sum.n)} won, and each bid made `, h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)), ` on average after fees, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric" })}.`),
     old && h("p", { class: "small muted" }, "Worked out from past candles with the rules of today, so it also has bids from before you opened the page. These are only the last weeks. Many coins move together, so a good result here can come from one strong move. The long tests count more. All bids are pretend."),
     !old && h("p", { class: "small muted" }, tab.about, loading ? " Still checking more coins…" : ""),
-    tuck("play-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins, or choose “Latest first” to see all bids by time. Then press a coin for its live chart, with the setup drawn on it and numbered steps."), h("p", {}, "The box is the zone of the setup. The blue line is the price to bid, green is take profit and red is give up."), h("p", {}, "The chart starts without indicators, so the candles are easy to see. Add them above the chart. They are not saved for your other pages."))));
+    tuck("play-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins, or choose “One list, latest first” to see all bids together. Then press a coin for its live chart, with the setup drawn on it and numbered steps."), h("p", {}, "The box is the zone of the setup. The blue line is the price to bid, green is take profit and red is give up."), h("p", {}, "The chart starts without indicators, so the candles are easy to see. Add them above the chart. They are not saved for your other pages."))));
   paintPlayTests(tab);
   e.list.hidden = mine || flat; e.own.hidden = !mine && !flat;
   if (mine) return putList(e.own, [...list, ...own], (b) => (b.none ? playNone(b, now(b), old, loading) : playRow(b, now(b), list.find((x) => x.s === b.s) === b)), favs.size ? "No coin on this watchlist has that name." : `Your ${favName()} is empty. Press ☆ beside a coin, or find a coin above and add it. This list is only for ${playTitle()}.`, (b) => playKey(b) === plays.open);
@@ -105,7 +106,7 @@ function paintPlays(force) {
 /* One strategy in the list. */
 function playCells(g) {
   const x = playTab().setups[g.id], old = plays.placed === "Ended", sum = old && sumTrades(g.all.filter((b) => b.state === "Ended")), n = (state) => String(g.all.filter((b) => b.state === state).length), t = playTests(g.id), [, won, avg] = t?.[1] || [], signed = (v) => h("span", { class: v > 0 ? "up" : "down" }, share(v));
-  return [h("span", { class: "score-name" }, h("strong", {}, x.name), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", playBadge(g.id))),
+  return [h("span", { class: "score-name" }, h("strong", {}, x.name), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", playBadge(g.id)), groupTime(g, (b) => (old ? b.endT : b.t) + KIT_FRAMES[kit.frame])),
     (old ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", whole(sum.won / sum.n)], ["Each", signed(sum.made / sum.n)]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], ["Test, both ways", playFew(t) ? "Too few" : [h("span", {}, `${whole(won)} won`), h("span", { class: avg > 0 ? "up" : "down" }, `${share(avg)} each`)]]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
 }
 /* The test results of every setup of this tab, good or bad, and the ideas in short. */

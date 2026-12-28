@@ -446,12 +446,14 @@ function setupBidsNow() {
     return b ? [{ ...bidRow(s, frame, b), at: b.at, state: b.bought ? "Working" : "Waiting", ends: b.placed + SETUP_PLAN.wait * KIT_FRAMES[frame] }] : next ? [{ ...bidRow(s, frame, next), at: 0, closes: next.closes, state: "Waiting" }] : [];
   });
 }
-/* The order of Setup bids, Try-out, Range play and RektProof: under their strategy, or all in one list by time. The time is when a bid was placed, and for a finished one when it closed. */
-const byTime = () => kit.bidSort !== "setup";
+/* The order of Setup bids, Try-out, Range play and RektProof: always under their strategy, unless one list is chosen. By time, the strategy with the newest or oldest bid comes first, and so do the coins in it. The time is when a bid was placed, and for a finished one when it closed. */
+const byTime = () => kit.bidSort !== "setup", oneList = () => kit.bidSort === "list";
 const bidTime = (b) => (b.state === "Ended" ? b.at : b.closes || b.bid.placed);
-const sortByTime = (list, timeOf) => list.sort((a, b) => (kit.bidSort === "new" ? timeOf(b) - timeOf(a) : timeOf(a) - timeOf(b)));
+const sortByTime = (list, timeOf) => list.sort((a, b) => (kit.bidSort === "old" ? timeOf(a) - timeOf(b) : timeOf(b) - timeOf(a)));
+/* Beside the name of a strategy, while the list is sorted by time. */
+const groupTime = (g, timeOf) => byTime() && h("span", { class: "muted group-time" }, `${kit.bidSort === "old" ? "Oldest" : "Latest"} ${when(timeOf(g.l[0]))}`);
 function bidSorter() {
-  return dropdown([["setup", "By strategy"], ["new", "Latest first"], ["old", "Oldest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by time", "wide-name");
+  return dropdown([["setup", "By strategy"], ["new", "Latest first"], ["old", "Oldest first"], ["list", "One list, latest first"]], kit.bidSort, (k) => { kit.bidSort = k; kit.group = kit.open = kit.bidOpen = plays.open = ""; kit.back = 0; kit.detail = null; kit.limit = pageSize(); keepKit(); paintKit(true); }, "Sort by time", "wide-name");
 }
 /* How many of the large coins gave a signal in the last 24 hours. In our test, 10 or more at the same time did worse in both periods. */
 const CROWD = 10;
@@ -552,13 +554,13 @@ function pressGroup(k, row) {
 function groupCells(g) {
   const past = kit.placed === "Ended", t = setupTest(kit.frame, g.id, g.way), sum = past && sumTrades(g.all.filter((b) => b.state === "Ended" && b.made !== undefined)), n = (state) => String(g.all.filter((b) => b.state === state).length), told = (won, avg) => [h("span", {}, `${whole(won)} won`), h("span", { class: avg > 0 ? "up" : "down" }, `${share(avg)} each`)];
   const sure = exitNow().tests, last = t?.[1] || t?.[0], tryOut = trying() && TRY_OUTS[g.k], test = tryOut ? told(tryOut[1][1], tryOut[1][2]) : !t?.[2] ? null : sure ? told(...sure[1]) : told(last[1], last[2]); // Only a setup that passed shows its numbers here.
-  return [h("span", { class: "score-name" }, h("strong", {}, setupName(g.id, g.way)), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", h("span", { class: g.sure ? "badge green" : "badge practice" }, g.sure ? `${g.sure} signal${g.sure === 1 ? "" : "s"}` : trying() ? "Not proven" : "Practice"))),
-    (past ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", sum.n ? whole(sum.won / sum.n) : "–"], ["Each", sum.n ? h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)) : "–"]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], [tryOut ? "Later training" : "Our test", test || h("span", { class: "muted" }, t ? "Not passed" : "No test")]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
+  return [h("span", { class: "score-name" }, h("strong", {}, setupName(g.id, g.way)), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", trying() ? h("span", { class: "badge practice" }, "Not proven") : h("span", { class: t?.[2] ? "badge green" : "muted" }, t?.[2] ? "Passed" : "Not passed"), g.sure > 0 && h("span", { class: "muted" }, ` ${g.sure} signal${g.sure === 1 ? "" : "s"}`)), groupTime(g, bidTime)),
+    (past ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", sum.n ? whole(sum.won / sum.n) : "–"], ["Each", sum.n ? h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)) : "–"]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], [tryOut ? "Later training" : "Our test", test || h("span", { class: "muted" }, t ? "–" : "No test")]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
 }
 /* The rows are kept and only changed where needed, so an open chart does not move and no click is lost. */
 function putGroups(ul, groups, shown, make, none) {
   if (kitFull()) { kit.key = ""; return; }
-  const e = kit.el, now = [kit.view, plays.placed, plays.result, kit.frame, kit.placed, kit.result, kit.proof, kit.exit, kit.query, kit.bidPicks].join("|"), spot = (g) => { const i = e.order.indexOf(g.k); return i < 0 ? 999 : i; };
+  const e = kit.el, now = [kit.view, kit.bidSort, plays.placed, plays.result, kit.frame, kit.placed, kit.result, kit.proof, kit.exit, kit.query, kit.bidPicks].join("|"), spot = (g) => { const i = e.order.indexOf(g.k); return i < 0 ? 999 : i; };
   if (kit.group && e.orderFor === now) groups.sort((a, b) => spot(a) - spot(b)); // While a strategy is open, the others keep their places.
   e.orderFor = now; e.order = groups.map((g) => g.k);
   const rows = groups.map((g) => {
@@ -616,10 +618,12 @@ function paintBids(force) {
   e.result.hidden = kit.placed !== "Ended"; e.result.children[3].hidden = !tools;
   RESULTS.forEach(([k, name], i) => { const text = `${name} (${past.filter((b) => resultOf(b, k)).length})`; if (e.result.children[i].textContent !== text) e.result.children[i].textContent = text; });
   const list = all.filter((b) => fits(b, kit.from, kit.placed) && (kit.placed !== "Ended" || resultOf(b, kit.result))).sort((a, b) => (tools && kit.placed !== "Ended" ? Boolean(b.passed) - Boolean(a.passed) || Boolean(a.closes) - Boolean(b.closes) || (b.state === "Waiting") - (a.state === "Waiting") : Boolean(a.closes) - Boolean(b.closes) || (a.state === "Waiting") - (b.state === "Waiting")) || (a.state === "Waiting" ? off(a) - off(b) : b.at - a.at));
-  const flat = tools && byTime();
-  if (flat) sortByTime(list, bidTime);
+  const flat = tools && oneList();
+  if (tools && byTime()) sortByTime(list, bidTime);
   if (tools && !flat && kit.open && !kit.group) { const b = list.find((x) => x.s === kit.open && (!kit.back || x.t === kit.back)); if (b) kit.group = groupOf(b); }
-  const groups = tools ? bidGroups(list, all) : [], shown = tools && !flat ? groups.find((g) => g.k === kit.group)?.l || [] : list;
+  const groups = tools ? bidGroups(list, all) : [];
+  if (tools && byTime()) sortByTime(groups, (g) => bidTime(g.l[0]));
+  const shown = tools && !flat ? groups.find((g) => g.k === kit.group)?.l || [] : list;
   const loading = tools ? kit.waiting > 0 : kit.placed === "Ended" && pastBids.busy, key = [kit.view, kit.bidSort, kit.bidFrame, pastBids.left, kit.frame, kit.exit, kit.proof, kit.group, kit.bidPicks, groups.map((g) => `${g.k}${g.l.length}`), open.length, kit.allScores, kit.off, kit.from, kit.placed, kit.result, kit.query, kit.open, kit.bidOpen, kit.limit, loading, all.length, list.length, ...shown.slice(0, kit.limit).map((b) => `${b.from}${b.s}${b.frame}${b.entry}${b.state}${b.p}`)].join();
   if (!force && key === kit.key) return;
   kit.key = key;
@@ -633,7 +637,7 @@ function paintBids(force) {
     h("p", {}, ready.length ? [`You can still bid on ${ready.length === 1 ? "1 signal" : `${ready.length} signals`}: `, ...ready.slice(0, 8).flatMap((b, i) => [i ? ", " : "", h("button", { type: "button", class: "chart-link", onclick: () => showBid(b.s) }, b.s)]), "."] : `${!signalFrames().includes(kit.frame) ? `No setup on ${frameName(kit.frame)} passed our test, so every bid here is practice. Do not follow them. Only ${signalFrames().map(frameName).join(" and ")} has signals.` : good.length ? "There is no new signal to bid on now. The signals here are already filled or too old." : "There is no signal to follow now. Waiting is better than a weak bid."}`, loading ? " Still checking more coins…" : ""),
     good.length > 0 && h("p", { class: "small muted" }, `Bid within ${frameName(kit.frame)} after a signal comes. In our tests, a bid placed one candle later made less than half of the profit with every exit.${late ? ` ${late} older signal${late === 1 ? " still waits, but it is" : "s still wait, but they are"} late now.` : ""}`),
     crowd >= CROWD && h("p", { class: "note" }, `Be careful: ${crowd} large coins gave a signal in the last 24 hours. In our tests, when it was ${CROWD} or more, the Balanced exit won only 44% and 56%, and made −0.02% and +0.53% each. With fewer it won 62% and 60%, and made +1.01% and +0.97%.`),
-    exitNote, tuck("setup-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins, or choose “Latest first” to see all bids by time. One bid can come from more than one strategy, and then the coin is under each of them."), h("p", {}, "The thick line and the name show where the setup is. The blue line is the price to bid, green is take profit and red is give up. Press a coin for its large chart and every reason."), h("p", {}, `Waiting: the bid sits at a fixed price. Planned: the setup is still forming, so the bid is placed when the ${frameName(kit.frame)} candle closes, if it still holds. Working: the price came to the bid.`), h("p", { class: "small muted" }, `A signal needs a setup that passed our test. Every other bid is practice, so do not follow it. ${tapped} All bids are pretend.`)))); }
+    exitNote, tuck("setup-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins, or choose “One list, latest first” to see all bids together. One bid can come from more than one strategy, and then the coin is under each of them."), h("p", {}, "The thick line and the name show where the setup is. The blue line is the price to bid, green is take profit and red is give up. Press a coin for its large chart and every reason."), h("p", {}, `Waiting: the bid sits at a fixed price. Planned: the setup is still forming, so the bid is placed when the ${frameName(kit.frame)} candle closes, if it still holds. Working: the price came to the bid.`), h("p", { class: "small muted" }, `A signal needs a setup that passed our test. Every other bid is practice, so do not follow it. ${tapped} All bids are pretend.`)))); }
   else if (kit.placed !== "Ended") e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${some(on.length)} working now, ${wait} waiting`),
     h("p", {}, `${on.some((b) => made(b) === null) ? "Loading the live prices…" : `${on.filter((b) => made(b) > 0).length} of ${on.length} are in profit now, after fees.`}${loading ? " Still checking more coins…" : ""}`),
     tuck("bids-help", "What the words mean", h("p", {}, "Working: the app is already in. Waiting: the bid is placed, but the price has not come down to it yet."), h("p", { class: "small muted" }, "Press a coin to see its chart. All bids are pretend. The number in profit is not a win rate, because finished bids are under History."), h("p", { class: "small muted" }, tapped))));
