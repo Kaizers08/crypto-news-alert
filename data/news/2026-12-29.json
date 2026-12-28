@@ -558,5 +558,65 @@
    "origin": "Al Jazeera"
   },
   "story": "18516b92df7c"
+ },
+ {
+  "id": "d36b7ace1a0d",
+  "title": "‘Treacherous attack’: Cuba severs diplomatic ties with US",
+  "summary": "Cuba’s foreign minister Bruno Rodriguez says the country’s leaders will not leave the island after a US air strike.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/treacherous-attack-cuba-severs-diplomatic-ties-with-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798483256,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d36b7ace1a0d"
+ },
+ {
+  "id": "634323cb22de",
+  "title": "Thailand’s Supreme Court suspends 25 senators in alleged vote-rigging case",
+  "summary": "The Election Commission accused 77 people of colluding to buy and rig votes in the 2024 Senate election.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/thailands-supreme-court-suspends-25-senators-in-alleged-vote-rigging-case?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798483267,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "634323cb22de"
+ },
+ {
+  "id": "4756caa907d1",
+  "title": "Vietnam grants SCEX its first crypto exchange license as regulated market takes shape",
+  "summary": "Vietnam has licensed its first cryptocurrency exchange, approving Sacom Crypto Asset Exchange (SCEX), the company announced Monday.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-28-vietnam-grants-scex-first-crypto-exchange-license-regulated-market-takes-shape-457936",
+  "source": "The Block",
+  "official": false,
+  "time": 1798483516,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "dab8ed40d93d"
  }
 ]
