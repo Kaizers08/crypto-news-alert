@@ -724,5 +724,27 @@
    "origin": "MarketWatch"
   },
   "story": "ac5b63f24657"
+ },
+ {
+  "id": "b3f7e996197a",
+  "title": "Ethereum L2 HPP to shut down mainnet, migrate to Base",
+  "summary": "The project will retire its blockchain in February, joining a growing number of crypto projects shifting resources from network infrastructure to application development.",
+  "link": "https://cointelegraph.com/news/ethereum-l2-hpp-shut-down-mainnet-migrate-base?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798486806,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "b3f7e996197a"
  }
 ]
