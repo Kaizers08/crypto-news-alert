@@ -1,137 +1,5 @@
 {
  "analyses": {
-  "0bf1fef14593": {
-   "what_happened": "Bitcoin ETFs showed net inflows of $7.6 million on Christmas Eve after significant outflows earlier in the week.",
-   "already_known": "The market has already reacted to this news, as Bitcoin is up 3.6% in the last 24 hours.",
-   "next_effects": "No major events are scheduled for the next 24 hours.",
-   "case_up": "The news is likely priced in. The small inflow amount is not a major market mover.",
-   "case_down": "If the trend of outflows continues, prices could drop, but there is no evidence of this yet.",
-   "would_prove_wrong": "A sudden surge in ETF inflows or a major regulatory announcement would change the outcome.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "0bf1fef14593"
-   ],
-   "engine": "local",
-   "time": 1798205715
-  },
-  "640e4d5809e6": {
-   "what_happened": "Bitcoin hit $50,000 on Christmas Day, ending a two-week decline.",
-   "already_known": "The price action is already reflected in the current +3.6% daily gain.",
-   "next_effects": "A potential 'death cross' in January may cause selling pressure, but no immediate catalyst exists.",
-   "case_up": "Santa rally sentiment could sustain gains if traders fear a drop.",
-   "case_down": "Technical weakness in January might trigger profit-taking.",
-   "would_prove_wrong": "If Bitcoin breaks $50,000 and holds, the 'death cross' fear is irrelevant.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "640e4d5809e6"
-   ],
-   "engine": "local",
-   "time": 1798205715
-  },
-  "cc724598aee9": {
-   "what_happened": "Trump plans to sign a bill restricting AI chip exports to China.",
-   "already_known": "The bill is described as an 'overhaul' prompted by a 'scandal'. The summary implies the decision is imminent.",
-   "next_effects": "This targets Nvidia's revenue from China. It does not directly mention US domestic chip makers or other sectors.",
-   "case_up": "Nvidia faces a potential loss of a major export market. This could hurt its quarterly earnings outlook.",
-   "case_down": "US export controls often benefit domestic manufacturers by limiting competition. However, the headline focuses on curbs, not subsidies.",
-   "would_prove_wrong": "If the bill is delayed, if China finds workarounds, or if the scandal is resolved without new restrictions.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "NVDA",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "cc724598aee9"
-   ],
-   "engine": "local",
-   "time": 1798205715
-  },
-  "700616ca4445": {
-   "what_happened": "Coinbase admits a bug allowed corporate cash theft but denies customer account access.",
-   "already_known": "The incident is confirmed by the company. It is not a rumor.",
-   "next_effects": "Market volatility is likely. Fear of contagion to other exchanges could spike.",
-   "case_up": "If the theft amount is small and customer funds are truly safe, the market may calm quickly.",
-   "case_down": "If the corporate cash loss is large, it could signal broader systemic risk.",
-   "would_prove_wrong": "If customer funds are compromised, the market will crash. If the loss is negligible, prices may stay flat.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "700616ca4445"
-   ],
-   "engine": "local",
-   "time": 1798205860
-  },
-  "cb209eb59e3c": {
-   "what_happened": "A Decrypt article reviews Dogecoin's 2026 performance.",
-   "already_known": "The article confirms DOGE ended the year below a nickel.",
-   "next_effects": "No immediate price movement is expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden regulatory announcement or major exchange outage.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "cb209eb59e3c"
-   ],
-   "engine": "local",
-   "time": 1798208151
-  },
-  "3b631cd065cd": {
-   "what_happened": "A Bitcoin Magazine writer published an opinion piece claiming the Federal Reserve stole Christmas.",
-   "already_known": "The article is confirmed and published. It is not a rumor.",
-   "next_effects": "This story is unlikely to move prices significantly.",
-   "case_up": "The article is a holiday joke with no economic data or policy changes.",
-   "case_down": "The Fed has not announced any rate cuts or stimulus.",
-   "would_prove_wrong": "A sudden Fed rate cut announcement or a major Bitcoin hack.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "3b631cd065cd"
-   ],
-   "engine": "local",
-   "time": 1798208151
-  },
-  "81e0c1f63a71": {
-   "what_happened": "A financial blog asks readers to guess the S&P 500 end-of-year forecast.",
-   "already_known": "The market has already priced in the 2027 target.",
-   "next_effects": "No immediate price movement is expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden shift in long-term economic policy.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "81e0c1f63a71"
-   ],
-   "engine": "local",
-   "time": 1798211714
-  },
   "0fc2241268da": {
    "what_happened": "Finland claims a Russian missile was shot down.",
    "already_known": "This event is new but lacks confirmation.",
@@ -920,6 +788,51 @@
    ],
    "engine": "local",
    "time": 1798470561
+  },
+  "db04f90093aa": {
+   "what_happened": "MicroStrategy paused Bitcoin purchases and spent $243 million buying back STRC preferred stock.",
+   "already_known": "This event is confirmed by multiple sources and occurred between Dec 21 and Dec 27.",
+   "next_effects": "MSTR stock rose 7.7% in the last 24 hours. BTC and ETH fell 2.8% and 3.6% respectively.",
+   "case_up": "MSTR may rise further if the buyback is viewed as a capital efficiency move.",
+   "case_down": "BTC and ETH could fall if investors interpret the pause as a lack of conviction.",
+   "would_prove_wrong": "MSTR stock drops if the market sees the buyback as a distraction from Bitcoin accumulation.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "MSTR",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "ce69ef95d5c6",
+    "db04f90093aa",
+    "fa569c1000fb"
+   ],
+   "engine": "local",
+   "time": 1798473804
+  },
+  "78579329143e": {
+   "what_happened": "A generic daily crypto summary was published.",
+   "already_known": "Yes, this is a routine recap of past events.",
+   "next_effects": "None.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A major regulatory announcement or a new exchange collapse.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "78579329143e"
+   ],
+   "engine": "local",
+   "time": 1798473804
   }
  },
  "alerts": [
@@ -1006,17 +919,28 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798456260
+  },
+  {
+   "symbol": "ETH",
+   "direction": -1,
+   "story": "db04f90093aa",
+   "score": 0.67,
+   "pred": "db04f90093aa-ETH",
+   "confidence": null,
+   "why": "“Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Mil…”; 3 sources",
+   "class": "crypto",
+   "time": 1798473854
   }
  ],
  "gemini": {
-  "day": "2026-12-28",
+  "day": "2026-12-29",
   "count": 0
  },
  "tried": {
   "3e0d8a6fa54e": 1
  },
  "calendar": {
-  "fetched": 1798451955,
+  "fetched": 1798473775,
   "events": [
    {
     "time": 1798401600,
@@ -1123,6 +1047,19 @@
     "previous": "0.9%",
     "sources": [
      "Forex Factory"
+    ],
+    "high": []
+   },
+   {
+    "time": 1798468200,
+    "title": "President Trump Speaks",
+    "country": "USD",
+    "impact": "Medium",
+    "forecast": "",
+    "previous": "",
+    "sources": [
+     "Forex Factory",
+     "CryptoCraft"
     ],
     "high": []
    },
@@ -1748,8 +1685,8 @@
    "base": 1798471399,
    "arb": 1798439882,
    "op": 1798435893,
-   "matic": 1798429856,
-   "avax": 1798429856,
+   "matic": 1798473854,
+   "avax": 1798473854,
    "dot": 1798435056,
    "cosmos": 1798431483,
    "btc": 1798432268,
@@ -6055,7 +5992,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7133,7 +7070,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "0G",
@@ -8245,7 +8182,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9329,7 +9266,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "0G",
@@ -9988,7 +9925,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10251,6 +10187,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13459,7 +13396,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "0G",
@@ -17975,7 +17912,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798472955,
+   "at": 1798473854,
    "source": "own",
    "known": [
     "0G",
@@ -21374,7 +21311,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798451599
+   "tried": 1798454054
   }
  },
  "dominance": {
@@ -22158,7 +22095,7 @@
  "monitor": {
   "seen": {
    "3h": 1798470000,
-   "4h": 1798459200
+   "4h": 1798473600
   },
   "looks": {
    "3h": {
@@ -22168,15 +22105,15 @@
     "pick": null
    },
    "4h": {
-    "at": 1798459200,
+    "at": 1798473600,
     "coins": 61,
-    "setups": 33,
-    "pick": "ADA"
+    "setups": 28,
+    "pick": null
    }
   }
  },
  "emotion": {
-  "at": 1798469765,
+  "at": 1798473854,
   "days": [
    [
     1795478400,

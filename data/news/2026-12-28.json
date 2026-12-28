@@ -2700,6 +2700,28 @@
   "story": "c303031f089f"
  },
  {
+  "id": "78579329143e",
+  "title": "Here’s what happened in crypto today",
+  "summary": "Need to know what happened in crypto today? Here is the latest news on daily trends and events impacting Bitcoin price, blockchain, DeFi, Web3 and crypto regulation.",
+  "link": "https://cointelegraph.com/news/what-happened-in-crypto-today?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798464605,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "78579329143e"
+ },
+ {
   "id": "3c22192e7908",
   "title": "US advanced good trade balance -162.7B vs -147.2B estimate",
   "summary": "The US advanced goods trade balance balloons to -162.7B vs estimate of -147.20B. Advance goods trade deficit: $162.7 billion vs $149.7 billion last month. Goods exports: $210.9 billion, down $6.6 billion or 3.0%. Goods imports: $373.6 billion, up $6.5 billion or 1.8%. In other data: Wholesale inven…",
@@ -2823,6 +2845,26 @@
    "origin": "Al Jazeera"
   },
   "story": "70544be6f406"
+ },
+ {
+  "id": "367425e00cd8",
+  "title": "My brother is broke. My parents are selling him their $850,000 house at a discount. Am I selfish to object?",
+  "summary": "“My father has diabetes, my mother has arthritis, and neither has long-term-care insurance.”",
+  "link": "https://www.marketwatch.com/story/my-brother-is-broke-my-parents-are-selling-him-their-850-000-house-at-a-discount-am-i-selfish-to-object-463404b8?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798467300,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "367425e00cd8"
  },
  {
   "id": "fa569c1000fb",
@@ -2949,6 +2991,26 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "d61ad526841d"
+ },
+ {
+  "id": "94be8db68f15",
+  "title": "The year’s most popular Moneyist letter came from a Walmart worker in his 70s",
+  "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
+  "link": "https://www.marketwatch.com/story/the-most-popular-moneyist-column-of-2026-came-from-a-man-in-his-70s-working-at-walmart-f471edcb?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798468320,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "94be8db68f15"
  },
  {
   "id": "13a5e40740a3",
@@ -3221,6 +3283,26 @@
   "story": "f25f8f4ffe1d"
  },
  {
+  "id": "e358868757b8",
+  "title": "US launches strike on Cuba: What we know",
+  "summary": "Cuban officials denounce US strike as unjustified, assert military readiness to repel aggression and defend sovereignty.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/us-launches-strike-on-cuba-what-we-know?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798471377,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "01aa850fa43c"
+ },
+ {
   "id": "c651208abe37",
   "title": "This retirement tax move spiked 25% over the past year — but millions still risk missing the Dec. 31 deadline",
   "summary": "You’re not too late yet, but it’s time to get those RMDs done and make charitable donations",
@@ -3241,6 +3323,28 @@
   "story": "c651208abe37"
  },
  {
+  "id": "6da17c35f7cd",
+  "title": "From Roosevelt to Trump, what’s behind the US’ anti-Cuba policy?",
+  "summary": "The US has long maintained an anti-Cuba policy and also sought control over the island.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/from-roosevelt-to-trump-whats-behind-the-us-anti-cuba-policy?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798472064,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6da17c35f7cd"
+ },
+ {
   "id": "50a803534612",
   "title": "Markets face two new threats as a wild year draws to a close",
   "summary": "New export controls on chips and a U.S. strike against Cuba rattled investors on Monday.",
@@ -3259,5 +3363,29 @@
    "origin": "MarketWatch"
   },
   "story": "50a803534612"
+ },
+ {
+  "id": "ce69ef95d5c6",
+  "title": "Strategy skips bitcoin purchases, spends $243 million on STRC buyback as Strive adds 94 BTC",
+  "summary": "Strategy and Strive take different approaches to deploying capital as both sell more common stock.",
+  "link": "https://www.theblock.co/news/markets/2026-12-28-strategy-skips-bitcoin-purchases-spends-243-million-strc-buyback-strive-adds-94-btc-457923",
+  "source": "The Block",
+  "official": false,
+  "time": 1798473508,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "big_buy",
+   "strength": 0.6,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "db04f90093aa"
  }
 ]

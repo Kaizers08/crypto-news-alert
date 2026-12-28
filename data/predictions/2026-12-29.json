@@ -1,0 +1,67 @@
+[
+ {
+  "id": "db04f90093aa-MSTR",
+  "story": "db04f90093aa",
+  "symbol": "MSTR",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.6,
+  "group": "ai|stock|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Strategy"
+  ],
+  "confirmed": true,
+  "sources": [
+   "Bitcoin Magazine",
+   "Cointelegraph",
+   "The Block"
+  ],
+  "created": 1798473854,
+  "news_time": 1798473508,
+  "due": 1798560254,
+  "entry": 62.869998931884766,
+  "result": null
+ },
+ {
+  "id": "db04f90093aa-ETH",
+  "story": "db04f90093aa",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.67,
+  "group": "ai|crypto|DOWN",
+  "notes": [],
+  "people": [
+   "Strategy"
+  ],
+  "confirmed": true,
+  "sources": [
+   "Bitcoin Magazine",
+   "Cointelegraph",
+   "The Block"
+  ],
+  "created": 1798473854,
+  "news_time": 1798473508,
+  "due": 1798560254,
+  "entry": 1540.47,
+  "result": null,
+  "alerted": 1798473854
+ }
+]

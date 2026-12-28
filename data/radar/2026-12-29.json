@@ -1,0 +1,41 @@
+[
+ {
+  "id": "1798473854-SNDKB",
+  "symbol": "SNDKB",
+  "class": "crypto",
+  "pair": "SNDKBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798473854,
+  "due": 1798560254,
+  "entry": 86.09,
+  "result": null
+ },
+ {
+  "id": "1798473854-SOXSB",
+  "symbol": "SOXSB",
+  "class": "crypto",
+  "pair": "SOXSBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798473854,
+  "due": 1798560254,
+  "entry": 38.41,
+  "result": null
+ },
+ {
+  "id": "1798473854-CATI",
+  "symbol": "CATI",
+  "class": "crypto",
+  "pair": "CATIUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798473854,
+  "due": 1798560254,
+  "entry": 0.04794,
+  "result": null
+ }
+]
