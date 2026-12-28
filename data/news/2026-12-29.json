@@ -1169,5 +1169,25 @@
    "origin": "Al Jazeera"
   },
   "story": "c3124d72fb3b"
+ },
+ {
+  "id": "528d539086be",
+  "title": "British couple imprisoned in Iran plead for international help",
+  "summary": "Craig and Lindsay Foreman, on hunger strike in Evin Prison, urge governments and global bodies to help free them.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/british-couple-imprisoned-in-iran-plead-for-international-help?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798500853,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "528d539086be"
  }
 ]
