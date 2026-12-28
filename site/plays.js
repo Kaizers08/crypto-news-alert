@@ -131,7 +131,7 @@ function playRow(b, p, noted = true) {
     h("span", { class: "coin-side small" }, b.state === "Ended" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, `${made > 0 ? "Win" : "Loss"} ${share(made)}`), h("span", {}, endName[b.how]), h("span", { class: "muted" }, when(b.endT + step))]
       : b.state === "Working" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, made === null ? "–" : share(made)), h("span", { class: "muted" }, `Placed ${when(b.t + step)}`), h("span", { class: "muted" }, `In since ${when(b.close ? b.at + step : b.at)}`)]
         : [h("strong", {}, b.state), h("span", { class: "num muted" }, `${plain1(Math.abs(off))} ${off < 0 ? "lower" : "higher"}`), b.state === "Waiting" && h("span", { class: "muted" }, `Placed ${when(b.t + step)}`), b.state === "Waiting" && h("span", { class: "muted" }, `Until ${when(b.t + (b.until - b.sig + 1) * step)}`)]));
-  return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, row, favButton(b.s), noted && noteRow(b.s), open && playDetail(b));
+  return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, row, favButton(b.s), tvGo(tvName(b.s), b.s, kit.frame, "in-row"), noted && noteRow(b.s), open && playDetail(b));
 }
 /* A coin of the watchlist without a bid. Its chart can still be opened. */
 function playNone(b, p, old, loading) {

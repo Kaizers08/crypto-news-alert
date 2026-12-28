@@ -212,7 +212,7 @@ function nowText(r, c) {
 /* The same indicator on the main timeframes, side by side. */
 const scanText = () => SCAN.map((f) => { const c = dom.calls.get(f), way = c ? Math.sign(c.side) : 0; return h("div", {}, h("span", { class: "small muted" }, frameName(f)), h("strong", { class: !c ? "muted" : way > 0 ? "up" : way < 0 ? "down" : "mixed" }, !c ? "…" : way > 0 ? "▲ Bullish" : way < 0 ? "▼ Bearish" : "◆ Mixed"), h("span", { class: "small num" }, c ? `${c.up} up, ${c.down} down` : "")); });
 /* TradingView's own chart. The app can show it but is not allowed to read its numbers. */
-const TV = { "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "45m": "45", "1h": "60", "2h": "120", "3h": "180", "4h": "240", "1d": "D", "1w": "W", "1M": "M" };
+const TV = { "1m": "1", "3m": "3", "5m": "5", "15m": "15", "30m": "30", "45m": "45", "1h": "60", "2h": "120", "3h": "180", "4h": "240", "8h": "480", "1d": "D", "1w": "W", "1M": "M" };
 function tradingView() {
   if (dom.el.tv.hidden) return; // Loaded only when it is opened.
   const dark = document.documentElement.dataset.theme === "dark", set = { symbol: "CRYPTOCAP:BTC.D", interval: TV[dom.frame], theme: dark ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_top_toolbar: true, hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
@@ -254,7 +254,7 @@ function paintLive(r) {
   dom.drawn = r.frame;
   const digits = r.frame.endsWith("m") ? 2 : 1;
   dom.box = chart(LINES.map(([n, color], i) => ({ name: n, color, points: lines[i] })), { fmt: (v) => pct(v, digits), zero: true, strip: () => dom.strip, label: `BTC.D, BTC and altcoins, change on ${name} candles` });
-  e.charts.replaceChildren(chartPanel(`Compare BTC.D, BTC and altcoins, ${name}`, "All lines start at 0%. When BTC.D rises, Bitcoin is doing better than the altcoins. The bar at the bottom is the cheat sheet at that time: green for altcoins up, red for down, gray for neither.", legend(LINES), dom.box, e.table = h("div", {})));
+  e.charts.replaceChildren(chartPanel(`Compare BTC.D, BTC and altcoins, ${name}`, "All lines start at 0%. When BTC.D rises, Bitcoin is doing better than the altcoins. The bar at the bottom is the cheat sheet at that time: green for altcoins up, red for down, gray for neither.", legend(LINES), dom.box, e.table = h("div", {}), null, tvGo("CRYPTOCAP:BTC.D", "BTC.D", r.frame)));
 }
 function paintTable(r) {
   if (dom.el.table.querySelector("details[open]")) return;

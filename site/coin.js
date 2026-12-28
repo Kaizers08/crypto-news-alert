@@ -5,6 +5,20 @@ const chartHref = (s) => (app.assets.some((a) => a.symbol === s && a.class !== "
 const chartLink = (s, text = s) => h("a", { class: "chart-link", href: chartHref(s) }, text);
 /* The same coin can have another name here, such as 1000PEPE for PEPE. */
 const coinHere = (s) => (feed.list.has(s) ? s : [...feed.list.keys()].find((k) => bare(k)[0] === bare(s)[0]) || "");
+/* The name of a coin on TradingView. Most exchanges count a pack such as 1000PEPE as PEPE. */
+function tvName(s, from = feed.ex, spot = feed.kind === "spot") {
+  const [coin, size] = bare(s);
+  return `${TV_FROM[from][1]}:${size > 1 && (spot || !["binance", "bybit", "bingx"].includes(from)) ? coin : s}USDT${spot ? "" : ".P"}`;
+}
+/* The news assets that are not coins have their own names there. Stocks keep theirs. */
+const TV_OTHER = { SP500: "SP:SPX", GOLD: "TVC:GOLD", SILVER: "TVC:SILVER", OIL: "TVC:USOIL", NATGAS: "NYMEX:NG1!", COPPER: "COMEX:HG1!" };
+const tvAsset = (a) => (a.class === "crypto" ? tvName(a.symbol, "binance", true) : TV_OTHER[a.symbol] || (a.class === "forex" ? `FX_IDC:${a.symbol}` : a.symbol));
+/* The arrow on a chart. It opens the same coin and timeframe on TradingView, in a new tab. */
+const tvUrl = (name, frame) => `https://www.tradingview.com/chart/?symbol=${encodeURIComponent(name)}&interval=${TV[frame] || "240"}`;
+function tvGo(name, title, frame, kind = "") {
+  const a = h("a", { class: `tv-go ${kind}`.trim(), href: tvUrl(name, frame), target: "_blank", rel: "noopener noreferrer", title: `Open ${title} on TradingView`, "aria-label": `Open ${title} on TradingView, in a new tab` }, h("svg", { viewBox: "0 0 20 20", "aria-hidden": "true" }, h("path", { d: "M6 14 14.5 5.5M7.5 5H15v7.5" })));
+  return a;
+}
 function coinView() {
   const e = kit.el, s = kit.coinAt;
   e.top = h("div", {}); kit.open = coinHere(s); kit.bidOpen = ""; kit.back = 0; kit.chartFrame = kit.own;
@@ -21,14 +35,15 @@ function paintCoin(force) {
 }
 /* TradingView's own chart shows every exchange, also those this app cannot read. The app may show it, but not read its numbers. */
 function tvPanel(s) {
-  const box = h("div", { class: "tv" }), [coin, size] = bare(s);
+  const box = h("div", { class: "tv" }), go = h("span", {});
   let from = TV_FROM[kit.tv] ? kit.tv : feed.ex, frame = kit.chartFrame;
   const draw = () => {
-    const name = size > 1 && !["binance", "bybit", "bingx"].includes(from) ? coin : s, set = { symbol: `${TV_FROM[from][1]}:${name}USDT.P`, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
+    const name = tvName(s, from, false), set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
+    go.replaceChildren(tvGo(name, `${s} on ${TV_FROM[from][0]}`, frame));
     box.replaceChildren(h("iframe", { title: `${s} on ${TV_FROM[from][0]}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" }));
   };
   draw();
-  return h("section", { class: "panel tv-panel" }, h("h2", {}, `${s} on TradingView`), h("div", { class: "picks" }, dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), from, (id) => { from = kit.tv = id; keepKit(); draw(); }, "Exchange")), box,
+  return h("section", { class: "panel tv-panel" }, h("div", { class: "tv-head" }, h("h2", {}, `${s} on TradingView`), go), h("div", { class: "picks" }, dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), from, (id) => { from = kit.tv = id; keepKit(); draw(); }, "Exchange")), box,
     h("p", { class: "small muted" }, `Live futures price of the exchange you choose. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
 }
 

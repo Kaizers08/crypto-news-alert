@@ -400,12 +400,12 @@ function bandShapes(b, x, y, t0, t1) {
   }
   return out;
 }
-/* A chart with its title and its own zoom and full screen buttons. stage() gives a larger part to fill the screen with, which stays when the chart in it is replaced. */
-function chartPanel(title, about, lines, box, table, stage) {
+/* A chart with its title and its own zoom and full screen buttons. stage() gives a larger part to fill the screen with, which stays when the chart in it is replaced. go is the arrow to TradingView. */
+function chartPanel(title, about, lines, box, table, stage, go) {
   const c = box.control, panel = h("section", { class: "panel chart-panel" });
   const full = tool("Full screen", () => fullScreen(stage ? stage() : panel, full, c.draw));
   if (stage && bigger && bigger.part === stage()) { full.textContent = "Exit full screen"; Object.assign(bigger, { button: full, after: c.draw }); }
-  panel.append(h("div", { class: "chart-head" }, h("div", {}, h("h2", {}, title), about && h("p", { class: "small muted" }, about)), h("div", { class: "chips", role: "group", "aria-label": `View of ${title}` }, tool("+", () => c.zoom(0.7), "Zoom in"), tool("−", () => c.zoom(1.4), "Zoom out"), tool("Reset", c.reset), full)), ...(lines ? [lines] : []), box, table);
+  panel.append(h("div", { class: "chart-head" }, h("div", {}, h("h2", {}, title), about && h("p", { class: "small muted" }, about)), h("div", { class: "chips", role: "group", "aria-label": `View of ${title}` }, tool("+", () => c.zoom(0.7), "Zoom in"), tool("−", () => c.zoom(1.4), "Zoom out"), tool("Reset", c.reset), full, go)), ...(lines ? [lines] : []), box, table);
   return panel;
 }
 const legend = (rows) => h("div", { class: "legend" }, rows.map(([n, c, k]) => h("span", { style: `--c:${c}`, class: k || "" }, n)));
@@ -433,7 +433,7 @@ async function asset(sym) {
         h("details", {}, h("summary", {}, "Read why"), p.event && h("p", {}, `Type of news: ${app.labels[p.event]}`), analysis(s.analysis), articles(s))))),
     chartPanel(`30-day trend: ${trend}`, null, legend([["Price", "var(--s1)"], ["Trendline", "var(--ink-2)", "dash"], ...(marks.length ? [["News signal", "var(--ink)", "dot"]] : [])]),
       priceLine = chart([{ name: "Price", color: "var(--s1)", points: [...d.series] }, ...(d.trend ? [{ name: "Trendline", color: "var(--ink-2)", dash: true, points: [[d.series[0][0], d.trend[0]], [d.series.at(-1)[0], d.trend[1]]] }] : [])], { fmt: price, axis: (v) => v.toLocaleString("en-US", { maximumSignificantDigits: 5 }), marks, label: `${sym} price over 30 days, ${trend}` }),
-      asTable(["Date", "Price"], d.series.filter((_, i) => i % 6 === 0).map((p) => [when(p[0]), price(p[1])])))];
+      asTable(["Date", "Price"], d.series.filter((_, i) => i % 6 === 0).map((p) => [when(p[0]), price(p[1])])), null, tvGo(tvAsset(a), a.name, "4h"))];
   if (d.class === "crypto" && !d.stale) { priceLine.dataset.line = sym; }
   if (d.peer) {
     const p = d.peer, b2 = p.series[0][1], rel = (s, b) => s.map(([t, v]) => [t, v / b - 1]), roll = p.rolling.map(([t, v]) => [Date.parse(t) / 1000, v]);

@@ -494,7 +494,7 @@ function kitChart(s, frame) {
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
   const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : ""} Drag right to go back in time.`.trim() : "Drag right to go back in time.", legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
-    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage);
+    asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage, tvGo(tvName(s), s, frame));
   if (ready) panel.querySelector(".chart").before(reads);
   if (trading && fixedBids() && away) panel.querySelector(".chart").before(h("p", { class: "fixed-bid small" }, away ? [h("span", {}, `Bids stay on ${frameName(kit.frame)}. You are only viewing ${name}.`), h("button", { type: "button", onclick: () => viewFrame(kit.frame) }, `Back to ${frameName(kit.frame)}`)] : ""));
   if (trading) { panel.querySelector(".chart").before(which); panel.querySelector(".chart").after(said); }
@@ -667,12 +667,15 @@ function paintEmaRows() {
 function coinItem(s, frame, stamp, ...cells) {
   const open = kit.open === s, key = `${s}|${frame}|${stamp}`;
   if (open && (kit.detailKey !== key || !kit.detail)) { kit.detail = coinDetail(s, frame); kit.detailKey = key; }
-  return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": s, onclick: () => openCoin(s) }, cells), favButton(s), noteRow(s), open && kit.detail);
+  return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": s, onclick: () => openCoin(s) }, cells), favButton(s), rowGo(s, frame, cells), noteRow(s), open && kit.detail);
 }
+/* A row with a small chart gets the same arrow. It stands beside the row button, because a link cannot be inside a button. */
+const rowGo = (s, frame, cells) => cells.some((c) => c?.classList?.contains("bid-chart")) && tvGo(tvName(s), s, frame, "in-row");
 function pastItem(b, ...cells) {
   const id = `${b.s}|${b.t}`, open = kit.open === b.s && kit.bidOpen === id, key = `${id}|${b.frame}`;
   if (open && (kit.detailKey !== key || !kit.detail)) { kit.detail = coinDetail(b.s, b.frame); kit.detailKey = key; }
-  return h("li", { class: open ? "coin-open" : null }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": id, onclick: () => openCoin(b.s, b.t) }, cells), open && kit.detail);
+  const go = rowGo(b.s, b.frame, cells);
+  return h("li", { class: [go && "has-fav", open && "coin-open"].filter(Boolean).join(" ") || null }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": id, onclick: () => openCoin(b.s, b.t) }, cells), go, open && kit.detail);
 }
 const framed = () => kit.view === "setups" || kit.view === "watch" || bidDesk() || kit.view === "guides"; // The views with their own timeframe buttons.
 /* back: an earlier bid to show, from the history. One coin can have many there, so bidOpen remembers which row is open. */

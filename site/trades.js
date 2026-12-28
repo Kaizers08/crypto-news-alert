@@ -365,7 +365,7 @@ function tradeDesk(bar) {
     desk.drawn = key;
     const rows = (it.past?.trades || []).filter((x) => x.end).reverse();
     place.replaceChildren(chartPanel(`${it.s}, ${it.title}`, "The app draws its own plan here. These are pretend trades: no order is sent.", h("div", {}, legend([["Price now", "var(--s1)"], ma.length > 1 && [maName, "var(--k2)"], ["Earlier bid that worked", "var(--pos)", "dash"], ["Did not work", "var(--neg)", "dash"], it.past?.bids && ["Not bought", "var(--ink-2)"]].filter(Boolean))), box,
-      rows.length ? asTable(["Bought", "Price", "Closed", "Price", "Result"], rows.map((x) => [when(x.bought), price(x.entry), when(x.end), price(x.exit), share(x.made)])) : "", () => root));
+      rows.length ? asTable(["Bought", "Price", "Closed", "Price", "Result"], rows.map((x) => [when(x.bought), price(x.entry), when(x.end), price(x.exit), share(x.made)])) : "", () => root, tvGo(tvName(it.s, "binance", true), it.s, desk.frame)));
     desk.box.after(words);
     desk.paint();
   };
