@@ -307,7 +307,7 @@ function dominance() {
   dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), pickers, e.status, e.problem, e.verdict, h("h2", {}, "Confluence on the main timeframes"), e.scan, h("h2", {}, "What is moving"), e.stats, e.over, h("h2", {}, "Cheat sheet"), e.sheet,
     e.charts, e.tvButton, e.tv, e.days,
     h("details", {}, h("summary", {}, "Past test results"), e.tested),
-    h("p", { class: "small muted" }, "The BTC.D chart comes straight from TradingView. TradingView does not let apps read its numbers, so the words, the cheat sheet and the comparison chart use live Binance prices with coin sizes from CoinGecko. The direction is nearly always the same, but the BTC.D percentage differs because each site counts different coins."), e.crowd);
+    h("details", {}, h("summary", {}, "Where the numbers come from"), h("p", { class: "small muted" }, "The BTC.D chart comes straight from TradingView. TradingView does not let apps read its numbers, so the words, the cheat sheet and the comparison chart use live Binance prices with coin sizes from CoinGecko. The direction is nearly always the same, but the BTC.D percentage differs because each site counts different coins.")), e.crowd);
   setTimeout(() => paintDominance().finally(paintCrowd));
   return dom.root;
 }

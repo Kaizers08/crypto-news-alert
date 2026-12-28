@@ -174,6 +174,9 @@ function dropPanel(label, chosen, ...parts) {
 const closeDrops = (but) => { for (const d of document.querySelectorAll("details.drop[open]")) if (!but || !d.contains(but)) d.open = false; };
 document.addEventListener("pointerdown", (e) => { if (!e.target.closest?.("dialog")) closeDrops(e.target); });
 document.addEventListener("keydown", (e) => { const d = document.querySelector("details.drop[open]"); if (e.key === "Escape" && d && !document.querySelector("dialog[open]")) { e.stopPropagation(); d.open = false; d.firstChild.focus(); } });
+/* Text that is only needed now and then. It stays open or closed when the page is drawn again. */
+const folds = new Set();
+const tuck = (key, title, ...kids) => h("details", { class: "fold", open: folds.has(key), ontoggle: (e) => { folds[e.currentTarget.open ? "add" : "delete"](key); } }, h("summary", {}, title), kids);
 /* The choice of platform, kind and number of coins. */
 function feedPicker(changed) {
   const keep = () => { try { localStorage.setItem("toolsMarket", `${feed.ex}|${feed.kind}|${feed.top}`); } catch { /* Lasts until the app is closed. */ } };

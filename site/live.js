@@ -625,10 +625,9 @@ function marketNote() {
   box.dataset.key = key;
   if (!key) return box.replaceChildren();
   if (!all.length) return box.replaceChildren(h("p", {}, `The list of ${marketName()} coins is still being collected.`));
-  box.replaceChildren(h("p", {}, `${all.length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
-    h("p", {}, fresh.length ? `New on ${marketName()}, found in the last 3 days: ${fresh.map((s) => { const x = k === "perp" && own?.found?.get(s); return x ? `${s} at ${price(x.p)} (${pct(x.move)} in 24 hours)` : s; }).join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`),
+  box.replaceChildren(h("p", {}, fresh.length ? `New on ${marketName()}, found in the last 3 days: ${fresh.map((s) => { const x = k === "perp" && own?.found?.get(s); return x ? `${s} at ${price(x.p)} (${pct(x.move)} in 24 hours)` : s; }).join(", ")}.` : `No new coins found on ${marketName()} in the last 3 days.`), tuck("market", `About the coins on ${marketName()}`, h("p", {}, `${all.length} coins on ${marketName()} are also on Binance spot, so they have live prices here. The price on ${marketName()} can differ a little.`),
     k === "perp" ? h("p", { class: "small muted" }, own?.at ? `Coin list checked at ${when(own.at / 1000, { hour: "numeric", minute: "2-digit" })}. It is checked every 10 minutes while this page is open, and new coins are added by themselves.` : "Checking for new coins…") : "",
-    rest.length ? h("details", {}, h("summary", {}, `${others} more on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}${others > rest.length ? ` and ${others - rest.length} more` : ""}.`)) : "");
+    rest.length ? h("details", {}, h("summary", {}, `${others} more on ${marketName()} without a live price here`), h("p", { class: "small muted" }, `Binance spot does not sell these, so they are not in the chart: ${rest.join(", ")}${others > rest.length ? ` and ${others - rest.length} more` : ""}.`)) : ""));
 }
 function screener(rows, resort) {
   const body = sp.el.body, by = new Map(rows.map((r) => [r.s, r])), [k, way] = sp.sort, have = new Map([...body.children].map((tr) => [tr.dataset.s, tr]));

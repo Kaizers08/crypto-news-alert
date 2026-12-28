@@ -299,7 +299,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 .kit:has(.coin-open) { overflow-anchor: none; }
 @media (max-width: 899px) { .chart.drawing .tip { display: none; } }
 .pick-list:empty { display: none; }
-.kit:has(.dips) > .picks { display: none; }
+.kit:has(.dips) > .source { display: none; }
 .crash-link { margin: 14px 0; max-width: 72ch; }
 .tool-groups { display: flex; flex-wrap: wrap; gap: 4px 48px; margin: 8px 0 14px; } .tool-groups > div { min-width: 0; max-width: 100%; } .tool-groups .chips.seg { width: fit-content; margin: 0; gap: 22px; background: none; border-radius: 0; box-shadow: inset 0 -1px var(--line); } .tool-groups .chips.seg button { min-width: 0; padding: 0 1px; font-size: 15px; background: none !important; } .tool-groups button[aria-pressed="true"] { color: var(--ink); box-shadow: inset 0 -3px var(--ink); }
 .picks.one { display: flex; }
@@ -331,3 +331,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 .mini-spot { fill: var(--ink); fill-opacity: .1; } .mini-zone.good { fill: var(--pos); fill-opacity: .12; } .mini-zone.bad { fill: var(--neg); fill-opacity: .12; } .mini-candle { stroke-width: 1; } .mini-candle.good { fill: var(--pos); stroke: var(--pos); } .mini-candle.bad { fill: var(--neg); stroke: var(--neg); } .mini-candle { opacity: .75; }
 .mini-level { stroke-width: 1.5; stroke-dasharray: 5 4; } .mini-level.good { stroke: var(--pos); } .mini-level.bad { stroke: var(--neg); } .mini-level.entry { stroke: var(--s1); stroke-dasharray: none; stroke-width: 2.25; } .mini-name { font-size: 11.5px; fill: var(--ink-2); } .mini-name.entry { fill: var(--ink); font-weight: 700; } .mini-end { stroke: var(--surface); stroke-width: 1.5; } .mini-end.good { fill: var(--pos); } .mini-end.bad { fill: var(--neg); }
 .badge.practice { background: var(--control); color: var(--ink-2); } .scores summary { font-weight: 600; cursor: pointer; }
+/* Less at once: one line about each page, and the rest behind one press. */
+.about { margin: 2px 0 6px; } .kit > h1 { margin: 6px 0 0; } .source > summary { display: flex; gap: 10px; align-items: baseline; list-style: none; width: fit-content; padding: 6px 0; font-weight: 400; } .source > summary::-webkit-details-marker { display: none; } .change { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.fold > summary { width: fit-content; color: var(--ink-2); font-size: 14px; padding: 8px 0; } .fold > summary:hover { color: var(--ink); } .filters { margin: -4px 0 4px; } .filters > .picks { margin-top: 4px; }
+.scores > details.panel { padding-block: 0; } .scores > details.panel:not([open]) { background: none; margin: -6px 0; } .scores > details.panel > summary { font-size: 14px; color: var(--ink-2); } .with-charts .bid-why { font-size: 13.5px; }

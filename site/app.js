@@ -17,7 +17,7 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 const pct = (x, d = 1) => (x === null || x === undefined ? "–" : `${x > 0 ? "+" : x < 0 ? "−" : ""}${Math.abs(x * 100).toFixed(d)}%`);
-const price = (x) => (x === null || x === undefined ? "–" : x.toLocaleString("en-US", { maximumSignificantDigits: x >= 1000 ? 7 : 5 }));
+const price = (x) => (x === null || x === undefined ? "–" : x.toLocaleString("en-US", { maximumSignificantDigits: x >= 1000 ? 6 : 5 }));
 const when = (t, o) => new Date(t * 1000).toLocaleString("en-US", o || { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 function ago(t) {
   const m = Math.max(0, Math.round((Date.now() / 1000 - t) / 60));
@@ -180,9 +180,9 @@ function radarRow(r) {
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
     r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol)), helper(r, plan(r.symbol))] : null,
     r.suspicious && h("p", { class: "wide small mixed" }, "⚠ Small coin, sharp move and no news found. This can be a pump-and-dump."),
-    h("p", { class: "wide" }, `${r.happened} ${r.why}`),
+    h("p", { class: "wide" }, r.happened),
     h("details", { class: "wide" }, h("summary", {}, "Full explanation"),
-      h("dl", {}, r.class === "crypto" && catsOf(r.symbol).length > 0 && [h("dt", {}, "Categories"), h("dd", {}, catsOf(r.symbol).slice(0, 6).join(", "))], h("dt", {}, "What we measured"), h("dd", {}, `${r.facts.join("; ")}.`.replace(/^./, (c) => c.toUpperCase())),
+      h("dl", {}, r.why && [h("dt", {}, "What it may mean"), h("dd", {}, r.why)], r.class === "crypto" && catsOf(r.symbol).length > 0 && [h("dt", {}, "Categories"), h("dd", {}, catsOf(r.symbol).slice(0, 6).join(", "))], h("dt", {}, "What we measured"), h("dd", {}, `${r.facts.join("; ")}.`.replace(/^./, (c) => c.toUpperCase())),
         p && [h("dt", {}, "What happened after similar moves"), h("dd", {}, `Within 24 hours, ${Math.round(p.up * 100)}% rose and ${Math.round(p.down * 100)}% fell. ${Math.round(p.big_up * 100)}% rose 5% or more, and ${Math.round(p.big_down * 100)}% fell 5% or more.`)],
         !r.direction && [h("dt", {}, "Why there is no call"), h("dd", {}, p ? (p.n < 150 ? `Only ${p.n} similar past cases, which is too few to trust.` : "Past cases did not lean clearly or steadily enough to one side.") : "The past study covers crypto coins only.")],
         r.wrong && [h("dt", {}, "What could prove this wrong"), h("dd", {}, r.wrong)],
