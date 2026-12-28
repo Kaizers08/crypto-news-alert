@@ -2805,6 +2805,26 @@
   "story": "191e96452a74"
  },
  {
+  "id": "70544be6f406",
+  "title": "Protesters demolish party office of ousted Bangladeshi PM Sheikh Hasina",
+  "summary": "Protesters used an excavator to demolish an Awami League office in Bangladesh’s capital, Dhaka.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/protesters-demolish-party-office-of-ousted-bangladeshi-pm-sheikh-hasina?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798467085,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "70544be6f406"
+ },
+ {
   "id": "fa569c1000fb",
   "title": "Strategy pauses Bitcoin purchases, buys back $243M in STRC shares",
   "summary": "Strategy raised $300 million through common stock sales, using the proceeds to repurchase preferred shares and add $57.4 million to its cash balance.",
@@ -2845,6 +2865,46 @@
    "origin": "BBC"
   },
   "story": "844c0b284e6f"
+ },
+ {
+  "id": "4a91e274f7fb",
+  "title": "Sikh temple shooting in California leaves multiple injured",
+  "summary": "Six people have been injured after a shooting occurred at a Sikh temple in California’s San Joaquin County.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/sikh-temple-shooting-in-california-leaves-multiple-injured?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798467578,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4a91e274f7fb"
+ },
+ {
+  "id": "b7b45f6924ab",
+  "title": "‘No joy’: Russia steps up attacks on Ukrainians, economy",
+  "summary": "In 2026, civilians across Ukraine bore the brunt of intensifying attacks amid mounting economic woes.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/no-joy-russia-steps-up-attacks-on-ukrainians-economy?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798467955,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b7b45f6924ab"
  },
  {
   "id": "d61ad526841d",
