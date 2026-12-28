@@ -1,4 +1,5 @@
 """Crash buy: a buy limit order far under the price of a strong, much traded coin, which only a sudden crash fills. On 1h (intraday) and on 4h (day trade).
+Panic buy: the same idea, but the order waits far under the lowest price of the last candles. On 15m (scalp) in a rising market, on 2h (intraday) and 4h (day trade) in a falling one.
 
 The score uses only closed candles and fixed rules, so a late run changes nothing. The test is in tools/study_crash.mjs."""
 import math
@@ -9,9 +10,16 @@ from urllib.parse import quote
 from .prices import BINANCE
 from .util import HttpError, http_json
 
-GAIN, ROOM, HOLD, FEE, TOP, MONTH, NEED, THROUGH = 1, 3, 12, 0.002, 20, 180, 206, 0.0005
-STYLES = {"hour": {"frame": "1h", "step": 3600, "deep": 6}, "day": {"frame": "4h", "step": 14400, "deep": 4}}
-SIZE = {"5m": 300, "1h": 3600, "4h": 14400}
+HOLD, FEE, TOP, MONTH, NEED, THROUGH = 12, 0.002, 20, 180, 206, 0.0005
+# low: the order waits under the lowest price of so many candles, not under the last close. trend: the coin and Bitcoin against their MA 200, on the same candles or on 4h.
+STYLES = {
+    "hour": {"frame": "1h", "step": 3600, "low": 0, "deep": 6, "gain": 1, "room": 3, "trend": "own"},
+    "day": {"frame": "4h", "step": 14400, "low": 0, "deep": 4, "gain": 1, "room": 3, "trend": "own"},
+    "panic15": {"frame": "15m", "step": 900, "low": 24, "deep": 10, "gain": 2, "room": 6, "trend": "up"},
+    "panic2h": {"frame": "2h", "step": 7200, "low": 96, "deep": 3, "gain": 1, "room": 6, "trend": "down"},
+    "panic4h": {"frame": "4h", "step": 14400, "low": 24, "deep": 3, "gain": 1, "room": 6, "trend": "down"},
+}
+SIZE = {"5m": 300, "15m": 900, "1h": 3600, "2h": 7200, "4h": 14400}
 SKIP = re.compile(r"^(USDC|TUSD|BUSD|FDUSD|DAI|SUSD|UST|USTC|EUR|GBP|AUD|AEUR|EURI|USD.*|XUSD|BFUSD|RLUSD|RWUSD|PAXG|XAUT|WBTC|WBETH|BNSOL|U|KGST|.*(UP|DOWN|BULL|BEAR))$")
 
 
@@ -71,8 +79,14 @@ def run(book, now, get=http_json):
             return book  # Tried again on the next run.
         ready = [s for s, r in data.items() if len(r) >= NEED]
         book.update(coins=sorted(ready, key=lambda s: -math.fsum(r[4] for r in data[s][-MONTH:]))[:TOP], listed=day)
+    kept = {}  # Each kind of candle is loaded once in a run.
+
+    def rows_of(frame):
+        if frame not in kept:
+            kept[frame] = read(["BTC", *book["coins"]], frame, now, get)
+        return kept[frame]
     for style, rule in STYLES.items():
-        one(book.setdefault(style, {}), style, rule, book["coins"], now, get)
+        one(book.setdefault(style, {}), style, rule, book["coins"], now, get, rows_of)
     return book
 
 
@@ -86,13 +100,21 @@ def read(names, frame, now, get, start=None):
         return {s: r for s, r in pool.map(ask, dict.fromkeys(names)) if r}
 
 
-def one(log, style, rule, coins, now, get):
+def above(rows, t):
+    """Was the last 4h candle that closed before t above its MA 200? None when that is not known."""
+    i = place(rows, t // 14400 * 14400 - 14400)
+    return rows[i][3] > sum(r[3] for r in rows[i - 199:i + 1]) / 200 if i >= 199 else None
+
+
+def one(log, style, rule, coins, now, get, rows_of):
     step = rule["step"]
     last = int(now) // step * step - step  # The start of the newest closed candle.
     log.setdefault("start", last + step)
     looked, held, done = log.setdefault("looked", last), log.setdefault("open", []), log.setdefault("done", [])
     if looked < last:
-        data = read(["BTC", *coins], rule["frame"], now, get)
+        data, big = rows_of(rule["frame"]), rows_of("4h") if rule["trend"] != "own" else {}
+        if big and (not big.get("BTC") or big["BTC"][-1][0] != int(now) // 14400 * 14400 - 14400):
+            return
         if not data.get("BTC") or data["BTC"][-1][0] != last or len(data) < 0.8 * len({"BTC", *coins}):
             return
         for t in range(max(looked + step, last - 100 * step), last + 1, step):
@@ -103,9 +125,11 @@ def one(log, style, rule, coins, now, get):
                 if busy or i < NEED or k < NEED:
                     continue
                 up, a = level(rows[:i])
-                entry = rows[i - 1][3] - rule["deep"] * a
-                if entry > 0 and GAIN * a > FEE * entry and up and rows[i][2] <= entry * (1 - THROUGH) and level(data["BTC"][:k])[0]:
-                    held.append({"s": s, "at": t, "entry": entry, "target": entry + GAIN * a, "stop": entry - ROOM * a})
+                entry = (min(r[2] for r in rows[i - rule["low"]:i]) if rule["low"] else rows[i - 1][3]) - rule["deep"] * a
+                if entry <= 0 or rule["gain"] * a <= FEE * entry or rows[i][2] > entry * (1 - THROUGH):
+                    continue
+                if (up and level(data["BTC"][:k])[0]) if rule["trend"] == "own" else above(big.get(s, []), t) is above(big["BTC"], t) is (rule["trend"] == "up"):
+                    held.append({"s": s, "at": t, "entry": entry, "target": entry + rule["gain"] * a, "stop": entry - rule["room"] * a})
             log["looked"] = t
     for p in list(held):
         try:

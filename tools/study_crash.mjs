@@ -1,13 +1,15 @@
-/* The test of Crash buy (tracker/dips.py, site/dips.js).
+/* The test of Crash buy and Panic buy (tracker/dips.py, site/dips.js).
    Run: node --max-old-space-size=6000 tools/study_crash.mjs 60     (or 240 for the 4h orders; any number of minutes from 15 to 720)
+   For Panic buy add the word panic, with 15, 120 or 240. Add next to test the coins ranked 21 to 40, which were not used to choose any rule. Add all to see every rule.
    The first run downloads 4h candles of every USDT coin and 5m candles of the most traded ones, about 700 MB, into .cache/crash.
    Rules of the test: the 20 most traded coins are chosen with what was known before each month, removed coins stay in, 5m candles show what came first,
    the price must go 0.05% through an order to fill it, and candles are tried with three start times. An order whose target would not pay the fees is skipped. The rules were chosen on trades before September 2024 only. */
 import fs from "fs";
 import zlib from "zlib";
 import { pathToFileURL } from "url";
+const WORDS = process.argv.slice(3), PANIC = WORDS.includes("panic"), NEXT = WORDS.includes("next"), ALL = WORDS.includes("all"), FOLDER = WORDS.find((w) => !["panic", "next", "all"].includes(w));
 const TF = +process.argv[2] || 60, B = TF / 5, FEE = 0.002, THROUGH = 0.0005, CUT = Date.UTC(2024, 8, 1) / 1000, DAY4 = 14400;
-const ROOT = process.argv[3] ? pathToFileURL(process.argv[3].replace(/[\\/]*$/, "/")) : new URL("../.cache/crash/", import.meta.url), A = new URL("all4h/", ROOT), O = new URL("five/", ROOT);
+const ROOT = FOLDER ? pathToFileURL(FOLDER.replace(/[\\/]*$/, "/")) : new URL("../.cache/crash/", import.meta.url), A = new URL("all4h/", ROOT), O = new URL(NEXT ? "five2/" : "five/", ROOT);
 const STABLE = /^(USDC|TUSD|BUSD|FDUSD|DAI|SUSD|UST|USTC|EUR|GBP|AUD|AEUR|EURI|USD.*|XUSD|BFUSD|RLUSD|RWUSD|PAX|PAXG|XAUT|WBTC|WBETH|BNSOL|U|KGST)$/;
 const tag = (t) => new Date(t * 1000).toISOString().slice(0, 7), start = (m) => Date.UTC(+m.slice(0, 4), +m.slice(5) - 1, 1) / 1000, before = (m) => tag(start(m) - 86400);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms)), json = (u) => JSON.parse(fs.readFileSync(u)), many = (list, work) => { const q = [...list]; return Promise.all(Array.from({ length: 10 }, async () => { for (let x; (x = q.shift()) !== undefined;) await work(x); })); };
@@ -53,7 +55,7 @@ function chooseCoins() {
     const b = json(f), at = new Map(b.map((x, i) => [x[0], i]));
     for (const t of b.length < 260 ? [] : months) { const i = at.get(t - DAY4); if (i >= 205) sold.get(t).push([b.slice(i - 179, i + 1).reduce((v, x) => v + x[4], 0), s]); }
   }
-  for (const t of months) { const top = sold.get(t).sort((a, b) => b[0] - a[0]).slice(0, 20).map((x) => x[1]); if (top.length === 20) use[tag(t)] = top.includes("BTC") ? top : [...top, "BTC"]; }
+  for (const t of months) { const top = sold.get(t).sort((a, b) => b[0] - a[0]).slice(NEXT ? 20 : 0, NEXT ? 40 : 20).map((x) => x[1]); if (top.length >= (NEXT ? 15 : 20)) use[tag(t)] = top.includes("BTC") ? top : [...top, "BTC"]; }
   return use;
 }
 async function download5m(use) {
@@ -112,7 +114,7 @@ function candles(d, o) {
 const starts = [0, Math.round(B / 3), Math.round(2 * B / 3)], own = TF <= 120, btc4 = up4h("BTC"), btcOwn = starts.map(() => new Map());
 for (const g of parts("BTC")) { const d = load("BTC", g); starts.forEach((o, j) => { const b = candles(d, o); for (let i = 199; i < b.n; i++) btcOwn[j].set(d.t0 + (o + (i + 1) * B) * 300, b.c[i] > b.m[i]); }); }
 const rules = [];
-for (const trend of own ? ["own", "4h"] : ["4h"]) for (const deep of [3, 4, 5, 6]) for (const gain of [0.5, 1, 2]) for (const room of [3, 6]) for (const hold of [12, 36]) rules.push({ trend, deep, gain, room, hold, busy: 0, trades: [] });
+for (const low of PANIC ? [24, 96] : [0]) for (const trend of PANIC ? ["4h", "4h down"] : own ? ["own", "4h"] : ["4h"]) for (const deep of PANIC ? [2, 3, 6, 10] : [3, 4, 5, 6]) for (const gain of [0.5, 1, 2]) for (const room of [3, 6]) for (const hold of [12, 36]) rules.push({ low, trend, deep, gain, room, hold, busy: 0, trades: [] });
 for (const s of new Set(months.flatMap((m) => use[m]))) {
   const big = up4h(s);
   for (const g of parts(s)) {
@@ -120,12 +122,13 @@ for (const s of new Set(months.flatMap((m) => use[m]))) {
     starts.forEach((o, j) => {
       const b = candles(d, o);
       for (const r of rules) r.busy = 0;
-      for (let i = 60; i < b.n - 1; i++) {
+      for (let i = PANIC ? 100 : 60; i < b.n - 1; i++) {
         const z = o + (i + 1) * B, t = d.t0 + z * 300, a = b.a[i], t4 = Math.floor(t / DAY4) * DAY4;
         if (t < d.from || !(b.c[i] > 0) || !(a > 0)) continue;
-        const ok = { own: b.c[i] > b.m[i] && btcOwn[j].get(t), "4h": big.get(t4) && btc4.get(t4) };
+        const ok = { own: b.c[i] > b.m[i] && btcOwn[j].get(t), "4h": big.get(t4) && btc4.get(t4), "4h down": big.get(t4) === false && btc4.get(t4) === false };
+        const lows = PANIC ? { 24: Math.min(...b.l.subarray(i - 23, i + 1)), 96: Math.min(...b.l.subarray(i - 95, i + 1)) } : { 0: b.c[i] };
         for (const r of rules) {
-          const entry = b.c[i] - r.deep * a;
+          const entry = lows[r.low] - r.deep * a;
           if (!ok[r.trend] || z < r.busy || entry <= 0 || r.gain * a <= FEE * entry || b.l[i + 1] > entry * (1 - THROUGH)) continue;
           let y = z, out = NaN;
           while (d.L[y] > entry * (1 - THROUGH)) y++;
@@ -149,8 +152,8 @@ function sum(l) {
   for (const [t, r] of l) (years[tag(t).slice(0, 4)] ||= []).push(r);
   return `${l.length} trades, won ${pct(l.filter((x) => x[1] > 0).length / l.length, 1)}, ${pct(mean)} each, worst ${pct(Math.min(...l.map((x) => x[1])), 1)} (${Object.entries(years).map(([y, v]) => `${y} ${pct(v.reduce((a, x) => a + x, 0) / v.length)}`).join(", ")})`;
 }
-const used = { 60: ["own", 6, 1, 3, 12], 240: ["4h", 4, 1, 3, 12], 15: ["4h", 6, 2, 6, 36] }[TF];
+const used = PANIC ? { 15: [24, "4h", 10, 2, 6, 12], 120: [96, "4h down", 3, 1, 6, 12], 240: [24, "4h down", 3, 1, 6, 12] }[TF] : { 60: [0, "own", 6, 1, 3, 12], 240: [0, "4h", 4, 1, 3, 12], 15: [0, "4h", 6, 2, 6, 36] }[TF];
 for (const r of rules) {
-  if (used && [r.trend, r.deep, r.gain, r.room, r.hold].join() !== used.join() && !process.argv.includes("all")) continue;
-  console.log(`${TF} minutes, trend ${r.trend}, buy ${r.deep} ATR under, target ${r.gain}, stop ${r.room}, ${r.hold} candles\n  older: ${sum(r.trades.filter((x) => x[0] < CUT))}\n  newer: ${sum(r.trades.filter((x) => x[0] >= CUT))}`);
+  if (used && [r.low, r.trend, r.deep, r.gain, r.room, r.hold].join() !== used.join() && !ALL) continue;
+  console.log(`${TF} minutes, trend ${r.trend}, buy ${r.deep} ATR under ${r.low ? `the low of ${r.low} candles` : "the close"}, target ${r.gain}, stop ${r.room}, ${r.hold} candles\n  older: ${sum(r.trades.filter((x) => x[0] < CUT))}\n  newer: ${sum(r.trades.filter((x) => x[0] >= CUT))}`);
 }

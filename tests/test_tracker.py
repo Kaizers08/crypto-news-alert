@@ -824,16 +824,16 @@ class Dips(unittest.TestCase):
         self.assertEqual(dips.follow(p, "hour", [(k * 300, 104, 99, 101, 1) for k in range(144)]), "done")
         self.assertEqual((p["result"]["how"], p["result"]["time"]), ("time", 12 * 3600))
 
-    def get(self, now, crash):
+    def get(self, now, crash, slope=1):
         """A slow rise in every frame. In the candle that starts at crash, the price falls far and comes back."""
         def get(url):
             if "24hr" in url:
                 return [{"symbol": s + "USDT", "quoteVolume": v} for s, v in (("BTC", "9"), ("AAA", "5"), ("USDC", "8"))]
-            step = {"5m": 300, "1h": 3600, "4h": 14400}[url.split("interval=")[1].split("&")[0]]
+            step = {"5m": 300, "15m": 900, "2h": 7200, "1h": 3600, "4h": 14400}[url.split("interval=")[1].split("&")[0]]
             first = int(url.split("startTime=")[1]) // 1000 if "startTime" in url else now // step * step - 400 * step
             out = []
             for t in range(first, now, step):
-                v, low = 1000 + (t - self.T) / 36000, 5
+                v, low = 1000 + slope * (t - self.T) / 36000, 5
                 if t <= crash < t + step and "AAA" in url:
                     low = 100
                 out.append([t * 1000, "0", str(v + 0.5), str(v - low), str(v), "1", 0, "1000"])
@@ -848,7 +848,15 @@ class Dips(unittest.TestCase):
             again = json.loads(json.dumps(book))
             dips.run(again, self.T + late, self.get(self.T + late, crash))
             self.assertEqual([(p["s"], p["at"], p["result"]["how"]) for p in again["hour"]["done"]], [("AAA", crash, "target")])
+        self.assertEqual([(len(again[k]["done"]) > 0) for k in ("panic15", "panic2h", "panic4h")], [True, False, False])
         self.assertEqual({k: dips.view(again)["hour"]["score"][k] for k in ("n", "won")}, {"n": 1, "won": 1})
+
+    def test_panic_buy_in_a_falling_market(self):
+        book, crash = {}, self.T + 3600 * 2
+        dips.run(book, self.T + 60, self.get(self.T + 60, crash, -1))
+        dips.run(book, self.T + 14400 + 60, self.get(self.T + 14400 + 60, crash, -1))
+        self.assertEqual({k: [(p["s"], p["result"]["how"]) for p in book[k]["done"]] for k in dips.STYLES},
+                         {"hour": [], "day": [], "panic15": [], "panic2h": [("AAA", "target")], "panic4h": [("AAA", "target")]})
 
 
 if __name__ == "__main__":

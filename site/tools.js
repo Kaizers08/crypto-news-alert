@@ -1,6 +1,6 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["dips1", "Crash buy 1h"], ["dips", "Crash buy 4h"], ["picks", "Monitor picks"]], KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES];
+const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["dips1", "Crash buy 1h"], ["dips", "Crash buy 4h"], ["panic15", "Panic buy 15m"], ["panic2h", "Panic buy 2h"], ["panic4h", "Panic buy 4h"], ["picks", "Monitor picks"]], KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES];
 const ownPrices = () => KIT_STRATEGIES.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
@@ -775,6 +775,21 @@ const HOW_TO = {
     ["Know when to give up", "Sell when a 4h candle closes under the stop, or after 2 days. Do not use a normal stop order: in a crash it often sells at the lowest price."],
     ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
     "Losses are rare but large. One loss can cancel several wins."],
+  panic15: ["How to use Panic buy 15m", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 6 hours, so only a panic can fill it. Most orders are never filled."],
+    ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. Half of the trades in the test ended within 20 minutes, so closing by hand is often too late."],
+    ["Change it every 15 minutes", "The prices are new after each 15m candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Know when to close", "Close when the page says so: a 15m candle closed under the stop, or 3 hours passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
+    "Losses are rare but large. One loss can cancel many wins."],
+  panic2h: ["How to use Panic buy 2h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 8 days, so only a panic can fill it. Most orders are never filled."],
+    ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. The bounce often comes within a few hours."],
+    ["Change it every 2 hours", "The prices are new after each 2h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Know when to close", "Close when the page says so: a 2h candle closed under the stop, or 1 day passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
+    "Losses are rare but large. One loss can cancel many wins."],
+  panic4h: ["How to use Panic buy 4h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 4 days, so only a panic can fill it. Most orders are never filled."],
+    ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. The bounce often comes within a few hours."],
+    ["Change it every 4 hours", "The prices are new after each 4h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Know when to close", "Close when the page says so: a 4h candle closed under the stop, or 2 days passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
+    "Losses are rare but large. One loss can cancel many wins."],
   pulse: ["How to use Pulse", [["Choose your timeframe", "Pick the one you trade on. The market pulse, sectors, gainers, losers and sentiment all follow it. Bitcoin trend always shows five timeframes."],
     ["Check Bitcoin first", "Many coins move with it. When 1h, 4h and 1D show the same trend, the direction is clearer. When they differ, be more careful."],
     ["Read the market pulse", "▲ Most coins in an uptrend fits longs better. ▼ Most coins in a downtrend fits shorts better. With ◆ No clear side, you can also wait."],
@@ -944,7 +959,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, dips1: paintDips, dips: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { setups: paintSetups, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -1020,7 +1035,7 @@ function openView(v) {
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote } = kit.el;
   kit.el = { problem, status, body, feedNote }; kit.limit = 60;
-  body.replaceChildren(...{ setups: setupsView, dips1: dipsView, dips: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ setups: setupsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want) {
   const v = KIT_VIEWS.some(([k]) => k === want) ? want : kit.view, e = kit.el = { status: h("p", { class: "small muted" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
