@@ -314,4 +314,6 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 .bid-cells { display: grid; grid-template-columns: 170px repeat(3, minmax(90px, 1fr)); gap: 4px 16px; align-items: center; } .bid-cells > span { display: grid; } @media (max-width: 899px) { .bid-cells { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 8px; font-size: 14px; } .bid-cells > :first-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .bid-list .coin-row { grid-template-columns: minmax(0, 1fr) auto; } .bid-list .bid-cells { grid-column: 1 / -1; } .bid-list .coin-side { grid-column: 2; grid-row: 1; } }
 .bid-coins { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 12px 0; } .bid-coins button { min-height: 38px; padding: 0 12px; border: 0; border-radius: 6px; background: var(--control); font-weight: 600; font-size: 14px; }
 .new-bid { justify-self: start; }
-@media (max-width: 899px) { .bid-picks { display: grid; grid-template-columns: 1fr 1fr; } .bid-picks > * { width: auto; min-width: 0; } .bid-picks > :nth-child(n+3) { grid-column: 1 / -1; } }
+@media (max-width: 899px) { .bid-picks { display: grid; grid-template-columns: minmax(0, 1fr); } .bid-picks > * { width: auto; min-width: 0; } }
+.bid-cells > .bid-later { grid-column: 2 / -1; } @media (max-width: 899px) { .bid-cells > .bid-later { grid-column: 1 / -1; } }
+.picks > .chips.seg { margin: 0; }

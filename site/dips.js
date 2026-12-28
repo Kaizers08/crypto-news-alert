@@ -148,4 +148,4 @@ function paintDips() {
       : table(["September 2024 to November 2026", "Trades", "Won", "Average after fees", "Worst"], keys.map((k) => [`${DIP_STYLES[k].frame}, ${DIP_STYLES[k].name.toLowerCase()}`, ...dipTest(DIP_STYLES[k].tests[1])])),
     only && h("p", {}, st.note), h("p", { class: "small muted" }, "Tested on the 20 most traded coins of each month, also those that Binance removed later, with 5-minute candles inside each trade. Candles were tried with three different start times, so one crash can count up to three times.")].filter(Boolean));
 }
-setInterval(() => { if (!document.hidden && kit.root?.isConnected && dipKeys().length && kit.view !== "bids") paintDips(); }, 3000);
+setInterval(() => { if (!document.hidden && kit.root?.isConnected && dipKeys().length) PAINTERS[kit.view](); }, 3000);
