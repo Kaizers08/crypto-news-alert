@@ -1,0 +1,45 @@
+name: Nightly training
+# Tries every setup on the new candles, without any computer or phone. See tools/nightly.mjs.
+# To stop it: Actions > Nightly training > "..." > Disable workflow.
+on:
+  schedule: # Binance adds a day around noon UTC. GitHub can skip a start, and a missed day is always caught up by the next run.
+    - cron: "41 12 * * *"
+    - cron: "11 17 * * *"
+    - cron: "23 23 * * *"
+  workflow_dispatch:
+  push: # A change to the training itself is tried at once.
+    branches: [main]
+    paths: ["tools/nightly.mjs", ".github/workflows/train.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: train
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Train
+        run: node tools/nightly.mjs
+
+      # The other robot can save at the same moment, so this one tries again. That robot puts the result on the site.
+      - name: Save results
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/training.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Update training"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0
+            sleep $((i * 5))
+          done
+          exit 1

@@ -87,3 +87,6 @@ def write(cfg, items, stories, preds, radar_rows, radar_error, big, plans, radar
                     "year": [e for e in dates.get("events", []) if now - 62 * 86400 < e[0] < now + 400 * 86400],
                     "sent": [{"name": a["symbol"], "at": a["at"], "stage": a["stage"], "time": a["time"]} for a in sorted(state.get("news_alerts", []), key=lambda a: -a["time"])[:10]]},
     }, compact=True)
+    training = load(ROOT / "data" / "training.json", None)  # Written by the nightly training, tools/nightly.mjs.
+    if training:
+        save(out / "training.json", training["shown"], compact=True)
