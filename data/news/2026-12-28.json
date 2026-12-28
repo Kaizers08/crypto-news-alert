@@ -2560,6 +2560,26 @@
   "story": "31def364c19d"
  },
  {
+  "id": "8d4465600c2f",
+  "title": "The slow death of media freedom in Pakistan",
+  "summary": "Growing censorship is stifling Pakistan’s media and hurting its democracy.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/28/the-slow-death-of-media-freedom-in-pakistan?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798462882,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8d4465600c2f"
+ },
+ {
   "id": "1dcd61d20a1f",
   "title": "South Korea plans quantum-risk checks for crypto listings in H2 2027",
   "summary": "Crypto exchanges could assess how projects protect private keys and whether they are implementing plans to adopt post-quantum cryptography.",
@@ -2578,5 +2598,25 @@
    "origin": "Cointelegraph"
   },
   "story": "1dcd61d20a1f"
+ },
+ {
+  "id": "a14677fe51a6",
+  "title": "Cuba warns it will respond forcefully to any further US attacks",
+  "summary": "Cuba's President Miguel Diaz-Canel says 'completely unjustified' US attack on Havana injured one person.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/cuba-warns-it-will-respond-forcefully-to-any-further-us-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798463038,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a14677fe51a6"
  }
 ]
