@@ -6,7 +6,7 @@ const live = { coins: new Map(), full: false, socket: null, want: "", at: 0, tri
 /* Requests to an exchange go through a guard. Binance allows a network 6000 units a minute, and blocks it for longer each time it is asked while refusing.
    So we stay well under the limit of each exchange, and after a refusal we stop and then try with one request. */
 function newGate(key, budget, span, ping, name = "Binance") {
-  const g = { key, budget, span, ping, name, ok: false, probe: null, check: null, lost: false, losses: 0, until: 0, wait: 60, spent: [], fresh: 0, shared: 0 };
+  const g = { key, budget, span, ping, name, ok: false, probe: null, check: null, lost: false, losses: 0, until: 0, wait: 30, calm: 0, spent: [], fresh: 0, shared: 0 };
   addEventListener("pagehide", () => countSent(g));
   try { g.until = Math.min(+localStorage.getItem(key) || 0, Date.now() + 300000); } catch { /* Starts without a pause. */ }
   if (g.until > Date.now()) setTimeout(resume, g.until - Date.now() + 300);
@@ -15,15 +15,16 @@ function newGate(key, budget, span, ping, name = "Binance") {
 const gate = newGate("binancePause", 3000, 60000, `${REST}/ping`);
 const unitsOf = (url) => (url.includes("windowSize=") ? 200 : url.includes("/ticker/24hr") ? 80 : url.includes("/ticker/price") ? 4 : 2);
 const paused = (g = gate) => Date.now() < g.until;
-const whyNot = (text, g = gate) => (paused(g) && g.lost ? `The connection to ${g.name} was cut. The app is trying again every few seconds.` : paused(g) ? `${g.name} is not accepting requests from your network right now, usually because too many were sent. The app will try again at ${new Date(g.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
+const whyNot = (text, g = gate) => (paused(g) && g.lost ? `The connection to ${g.name} was cut. The app is trying again every few seconds.` : paused(g) ? `${g.name} is busy: your network sent too many requests, which can happen when the app is open on more than one tab or phone.${tapeLive() ? " The prices stay live." : ""} The candles go on by themselves at ${new Date(g.until).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" })}.` : text);
 /* A cut connection is tried again after a few seconds. Only a real refusal needs a long pause. */
 function pause(g, lost = false) {
   g.ok = false;
   if (paused(g)) return;
   g.lost = lost; g.losses = lost ? g.losses + 1 : 0;
-  g.until = Date.now() + (lost ? Math.min(15, 3 * g.losses) : g.wait) * 1000;
+  /* The count of Binance starts again with every minute on the clock, so the first two refusals only need a wait until then. After one, this page asks for half as much for 15 minutes: another tab or phone on this network is using the limit too. */
+  g.until = Date.now() + (lost ? Math.min(15, 3 * g.losses) * 1000 : g.wait > 60 ? g.wait * 1000 : 63000 - (Date.now() % 60000));
+  if (!lost) g.calm = Date.now() + 900000;
   if (!lost) { g.wait = Math.min(300, g.wait * 2); try { localStorage.setItem(g.key, g.until); } catch { /* Only this page waits. */ } }
-  if (g === limits.futures && feed.src === "binance" && feed.srcKind === "perp" && (!lost || g.losses > 1)) feed.at = 1; // The next look opens Binance spot instead.
   setTimeout(resume, g.until - Date.now() + 300);
 }
 /* The open page loads again as soon as the pause is over. */
@@ -47,7 +48,7 @@ function countSent(g) {
 async function room(g, units, rush) {
   for (;;) {
     if (Date.now() - g.shared > 300) countSent(g);
-    if (rush === true || g.spent.reduce((t, [, u]) => t + u, g.fresh) + units <= g.budget * (rush === "back" ? 0.4 : rush ? g.front || 1.5 : 1)) { g.fresh += units; return; }
+    if (rush === true || g.spent.reduce((t, [, u]) => t + u, g.fresh) + units <= g.budget * (g.calm > Date.now() ? 0.5 : 1) * (rush === "back" ? 0.4 : rush ? g.front || 1.5 : 1)) { g.fresh += units; return; }
     await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }
@@ -76,7 +77,7 @@ async function ask(g, url, units, rush = false) {
       let r = null, why = "offline";
       try { r = await fetch(url, { cache: "no-cache", signal: AbortSignal.timeout?.(15000) }); } catch { /* Looked into below. */ }
       if (r && r.status < 500 && ![403, 418, 429].includes(r.status)) {
-        if (!paused(g)) { g.ok = true; g.losses = 0; g.wait = 60; }
+        if (!paused(g)) { g.ok = true; g.losses = 0; g.wait = 30; }
         return r;
       }
       if (r) why = r.status < 500 ? "refused" : tries < 2 ? "fine" : "lost";

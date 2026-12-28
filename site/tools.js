@@ -250,7 +250,7 @@ async function readJobs(jobs, step = () => {}, rush = false, go = () => true) {
   let failed = 0, sent = 0; // The largest coins come first and do not wait in line, so a new timeframe shows something at once.
   await Promise.all(Array.from({ length: 32 }, async () => {
     for (let job; run === feed.run && go() && (job = queue.shift());) {
-      const [f, s, n] = job, key = `${f}|${s}`, old = known(f, s), fast = rush || (jobs.length > 150 && sent++ < 150 ? "front" : false);
+      const [f, s, n] = job, key = `${f}|${s}`, old = known(f, s), fast = rush || (kit.data.get(key)?.at && old.n >= n ? "back" : jobs.length > 150 && sent++ < 150 ? "front" : false);
       try {
         let bars = null;
         if (old && old.n >= n && old.bars.length) {
@@ -1171,7 +1171,8 @@ async function loadKit() {
     try { await openFeed(); } catch { if (here()) { kit.problem = whyNot(`Could not load the coins of ${feedName()}. It will try again by itself.`, gateOf()); paintKit(true); setTimeout(() => { if (here() && !document.hidden) loadKit(); }, 10000); } return; }
     if (!here()) return;
     if (view === "coin") kit.open = coinHere(kit.coinAt);
-    const names = view === "coin" ? [kit.open].filter(Boolean) : kitCoins().sort((a, b) => favs.has(b) - favs.has(a)), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, bidDesk() && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
+    const names = view === "coin" ? [kit.open].filter(Boolean) : kitCoins().sort((a, b) => favs.has(b) - favs.has(a) || SETUP_COINS.has(b) - SETUP_COINS.has(a)), // The coins that can have a signal come first.
+       jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, bidDesk() && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
     await useSaved(jobs.length > 60 ? jobs.map(([f]) => f) : []);
@@ -1190,6 +1191,9 @@ async function loadKit() {
 }
 /* Prices for the whole list in one request, every few seconds. */
 setInterval(async () => {
+  runTape();
+  if (tapeLive() && tape.synced) { if (Date.now() - tape.painted > 1900) { tape.painted = Date.now(); moveKit(); } return; }
+  if (tapeLive() && !kit.polling) { tape.synced = true; feed.priced = 0; } // One full read first, for the coins that did not trade yet.
   if (document.hidden || !app || !kit.root?.isConnected || kit.polling || Date.now() - feed.priced < (EVERY[feed.src] || 3) * 1000 - 300) return;
   kit.polling = true;
   try { if (await pollPrices()) moveKit(); } catch { /* Tried again in a moment. */ } finally { kit.polling = false; }

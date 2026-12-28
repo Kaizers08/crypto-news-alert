@@ -4,7 +4,7 @@
 const USDT_END = /^(.+?)[-_]?USDT$/;
 /* rush is read at the moment of the call. */
 async function getFrom(g, url, units = 1, rush = feed.rush) { const r = await ask(g, url, units, rush); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-const limits = { futures: newGate("futuresPause", 1750, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network. All coins of one timeframe need about 1700, so they fit without a wait. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 170, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate"), htx: newGate("htxPause", 100, 3000, "https://api.hbdm.com/api/v1/timestamp", "HTX") };
+const limits = { futures: newGate("futuresPause", 1500, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network. So this page stays well below it, and leaves room for another tab or phone. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 170, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate"), htx: newGate("htxPause", 100, 3000, "https://api.hbdm.com/api/v1/timestamp", "HTX") };
 limits.futures.front = 1.2; limits.gate.front = 1.1;
 const table1 = (o) => (f) => o[f];
 const listRow = (id, s, p, q) => ({ id, s, p: +p, q: +q || 0 });
@@ -14,12 +14,48 @@ const named = (kind) => (id) => (kind === "futures" ? dated(id) : (USDT_END.exec
 const ok1 = (r) => { if (r.code !== undefined && !/^0+$/.test(String(r.code)) || r.retCode) throw new Error("refused"); return r; };
 const ok2 = (r) => { if (r.status !== "ok") throw new Error("refused"); return r; };
 const rowsOf = (rows, kind, id, p, q) => rows.map((r) => { const s = named(kind)(r[id]); return s && +r[p] > 0 ? listRow(r[id], s, r[p], typeof q === "function" ? q(r) : r[q]) : null; }).filter(Boolean);
+/* The futures coins of Binance. The last list is kept, so the page also opens in a minute when Binance is busy. After 5 minutes without an answer the list is not used any more. */
+async function keptList(kind, read) {
+  const key = `futuresList-${kind}`;
+  try {
+    const rows = await read();
+    feed.down = 0; feed.kept = false;
+    try { localStorage.setItem(key, JSON.stringify([Date.now(), rows.map((r) => [r.id, r.s, r.p, Math.round(r.q)])])); } catch { /* No room. */ }
+    return rows;
+  } catch (e) {
+    feed.down ||= Date.now();
+    let old = null;
+    try { old = JSON.parse(localStorage.getItem(key)); } catch { /* None yet. */ }
+    if (!old || Date.now() - old[0] > 259200000 || Date.now() - feed.down > 300000) throw e;
+    feed.kept = true;
+    return old[1].map((r) => listRow(...r));
+  }
+}
+/* The prices of all Binance futures, sent by Binance itself every second. They do not count as requests, so they stay live when Binance refuses requests. */
+const TAPE = "wss://fstream.binance.com/market/ws/!miniTicker@arr", tape = { ws: null, at: 0, synced: false, painted: 0, tries: 0, next: 0 };
+const tapeWanted = () => feed.src === "binance" && feed.srcKind === "perp" && feed.list.size > 0 && !document.hidden && kit.root?.isConnected;
+const tapeLive = () => Boolean(tape.ws) && Date.now() - tape.at < 6000 && tapeWanted();
+function runTape() {
+  if (tape.ws && (!tapeWanted() || Date.now() - tape.at > 20000)) { const old = tape.ws; tape.ws = null; old.close(); }
+  if (tape.ws || !tapeWanted() || Date.now() < tape.next) return;
+  const ws = tape.ws = new WebSocket(TAPE);
+  tape.at = Date.now() - 6000; tape.synced = false;
+  ws.onmessage = (e) => {
+    if (ws !== tape.ws || feed.src !== "binance" || feed.srcKind !== "perp") return;
+    let rows; try { rows = JSON.parse(e.data); } catch { return; }
+    if (!Array.isArray(rows)) return;
+    if (tape.list !== feed.list) { tape.list = feed.list; tape.names = new Map([...feed.list.values()].map((r) => [r.id, r.s])); }
+    for (const x of rows) { const s = tape.names.get(x.s); if (s && +x.c > 0) feed.prices.set(s, +x.c); }
+    tape.at = feed.priced = Date.now(); tape.tries = 0;
+  };
+  ws.onclose = () => { if (ws !== tape.ws) return; tape.ws = null; tape.next = Date.now() + Math.min(60, 2 ** tape.tries++) * 1000; };
+}
 /* native: the candle sizes the platform has, in its own words. The rest are joined from smaller ones. max: candles in one answer. Every candle becomes [time, high, low, close, open]. */
 const PLATFORMS = {
   binance: { name: "Binance", kinds: ["perp", "spot"], max: 1000,
     native: (f) => (f === "45m" || f === "3h" ? null : f),
     list: async (kind) => (kind === "spot" ? rowsOf((await getFrom(gate, `${REST}/ticker/24hr?type=MINI`, 80)).filter((r) => r.count && Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")
-      : rowsOf((await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/24hr`, 40, true)).filter((r) => Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume")),
+      : keptList(kind, async () => rowsOf((await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/24hr`, 40, true)).filter((r) => Date.now() - r.closeTime < 86400000), kind, "symbol", "lastPrice", "quoteVolume"))),
     prices: async (kind) => (kind === "spot" ? await getFrom(gate, `${REST}/ticker/price`, 4, true) : await getFrom(limits.futures, `${FUTURES}/fapi/v1/ticker/price`, 2, true)).map((r) => [r.symbol, +r.price]),
     candles: async (id, kind, f, n, end) => (await getFrom(kind === "spot" ? gate : limits.futures, `${kind === "spot" ? REST : `${FUTURES}/fapi/v1`}/klines?symbol=${encodeURIComponent(id)}&interval=${f}&limit=${n}${end ? `&endTime=${end * 1000 - 1}` : ""}`, kind === "spot" ? 2 : n < 100 ? 1 : n < 500 ? 2 : n <= 1000 ? 5 : 10)).map((r) => [r[0] / 1000, +r[2], +r[3], +r[4], +r[1]]) },
   okx: { name: "OKX", kinds: ["perp", "spot"], max: 300,
@@ -53,7 +89,7 @@ const PLATFORMS = {
 const EVERY = { binance: 3, okx: 5, bybit: 10, bitget: 10, gate: 10, htx: 10 };
 /* Futures with an end date can still be read, but no platform offers them now: too few have enough candles. To bring them back, add "futures" to its kinds. */
 const FEED_KINDS = { perp: "Perpetual", futures: "Futures with end date", spot: "Spot" };
-const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "perp", list: new Map(), prices: new Map(), priced: 0, missing: [], at: 0, run: 0, note: "", opening: null, rush: false, late: null, falls: 0 };
+const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "perp", list: new Map(), prices: new Map(), priced: 0, missing: [], at: 0, run: 0, note: "", opening: null, rush: false, late: null, falls: 0, down: 0, kept: false };
 try { const [ex, kind, top] = (localStorage.getItem("toolsMarket") || "").split("|"); if (PLATFORMS[ex]) Object.assign(feed, { ex, kind: PLATFORMS[ex].kinds.includes(kind) ? kind : "perp" }); if (top === "100") feed.top = top; } catch { /* Starts on Binance perpetual. */ }
 const feedName = () => `${PLATFORMS[feed.ex].name} ${{ perp: "perpetual", futures: "futures", spot: "spot" }[feed.kind]}`;
 const byVolume = (rows) => new Map([...rows].sort((a, b) => b.q - a.q).map((r) => [r.s, r]));
@@ -99,14 +135,16 @@ function openFeed() {
   const job = (async () => {
     let rows = null, src = ex, srcKind = kind, missing = [], note = "";
     if (own.list && ex !== "binance") rows = await ownList(ex, kind);
-    else if (own.list) try { if (kind === "perp" && paused(limits.futures)) throw new Error("paused"); rows = await twice(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
-    const other = !rows && ex === "binance" && await backup(kind);
-    if (other) [src, rows, note] = other;
-    if (!rows && ex === "binance" && kind === "perp") {
+    else if (own.list) try { rows = await (paused(limits.futures) ? (f) => f() : twice)(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
+    /* Prices must match Binance, so the app first waits for it. After 2.5 minutes it takes Binance spot, and another platform only when that is silent too. */
+    if (!rows && ex === "binance" && kind === "perp" && Date.now() - feed.down < 150000) throw new Error("wait");
+    if (!rows && ex === "binance" && kind === "perp") try {
       const all = app.live.markets?.find((x) => x.id === ex)?.perp || [];
       rows = await PLATFORMS.binance.list("spot"); srcKind = "spot"; missing = all.filter((s) => !rows.some((r) => bare(r.s)[0] === bare(s)[0])).sort();
-      note = "Binance futures did not answer, so the coins, prices and candles here come from Binance spot. The app will try futures again in 2 minutes.";
-    }
+      note = "Binance futures did not answer, so the coins, prices and candles here come from Binance spot. They can differ a little from the futures price. The app will try futures again in 2 minutes.";
+    } catch { rows = null; srcKind = kind; missing = []; }
+    const other = !rows && ex === "binance" && await backup(kind);
+    if (other) [src, rows, note] = other;
     if (!rows && ex !== "binance") {
       let off = null;
       const through = await throughBinance(ex, kind).catch(() => null), spare = through ? null : await backup(kind);
@@ -117,8 +155,8 @@ function openFeed() {
     if (run !== feed.run) return;
     if (!rows) throw new Error("no list");
     if (feed.at && (src !== feed.src || srcKind !== feed.srcKind)) { feed.run++; feed.prices = new Map(); kit.data = new Map(); } // Candles of two sources are never mixed.
-    if (other) feed.falls++; // Each time Binance refuses, the app stays longer on the other platform: 10 minutes, then 20, 40 and 60.
-    Object.assign(feed, { src, srcKind, missing, note, at: Date.now() + (other ? Math.min(60, 10 * 2 ** (feed.falls - 1)) * 60000 - 600000 : srcKind !== kind && ex === "binance" ? -480000 : 0), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
+    if (other) feed.falls++; // Each time Binance refuses, the app stays a little longer on the other platform: 2 minutes, then 4, 6, 8 and 10.
+    Object.assign(feed, { src, srcKind, missing, note, at: Date.now() + (other ? Math.min(10, 2 * feed.falls) * 60000 - 600000 : feed.kept && src === "binance" && srcKind === "perp" ? -540000 : srcKind !== kind && ex === "binance" ? -480000 : 0), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
     for (const r of feed.list.values()) feed.prices.set(r.s, r.p);
     feed.priced = Date.now();
   })().finally(() => { if (feed.opening === job) feed.opening = null; });
@@ -128,8 +166,9 @@ function openFeed() {
 async function throughBinance(ex, kind) {
   const asked = kind === "perp" && GECKO[ex] ? within(3000, get(`https://api.coingecko.com/api/v3/derivatives/exchanges/${GECKO[ex]}?include_tickers=unexpired`)).catch(() => null) : null;
   let kindHere = "perp", here = null, off = null;
-  const perp = twice(() => PLATFORMS.binance.list("perp")).catch(() => null);
-  here = await within(1500, perp).catch(() => null);
+  if (kind === "spot") { here = await twice(() => PLATFORMS.binance.list("spot")).catch(() => null); if (here) kindHere = "spot"; } // Spot is compared with spot.
+  const perp = here ? null : twice(() => PLATFORMS.binance.list("perp")).catch(() => null);
+  here ||= await within(1500, perp).catch(() => null);
   if (!here) { // Spot is asked while the futures get more time, so it is ready when they fail.
     const spot = PLATFORMS.binance.list("spot").catch(() => null);
     here = await within(2500, perp).catch(() => null);
