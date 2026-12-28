@@ -801,36 +801,54 @@ class Monitor(unittest.TestCase):
 class Dips(unittest.TestCase):
     """The crash buy orders."""
     T = NOW - NOW % 14400
+    S = 3600
 
-    def get(self, crash):
+    def order(self):
+        return {"s": "A", "at": 0, "entry": 100.0, "target": 105.0, "stop": 85.0}
+
+    def test_target_counts_only_after_the_buy(self):
+        self.assertEqual(dips.follow(self.order(), "hour", [(0, 120, 101, 110, 1), (3600, 120, 90, 110, 1)]), "gone")
+        p = self.order()
+        self.assertEqual(dips.follow(p, "hour", [(0, 120, 99, 102, 1)]), "open")
+        self.assertEqual(dips.follow(p, "hour", [(0, 120, 99, 102, 1), (300, 106, 80, 84, 1)]), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["made"], p["result"]["time"]), ("target", 0.048, 600))
+
+    def test_stop_counts_only_at_the_close_of_the_candle(self):
+        p, rows = self.order(), [(k * 300, 101, 70, 84, 1) for k in range(12)]
+        self.assertEqual(dips.follow(p, "hour", rows[:11]), "open")
+        self.assertEqual(dips.follow(p, "hour", rows), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["made"], p["result"]["time"]), ("stop", -0.162, 3600))
+
+    def test_time_runs_out(self):
+        p = self.order()
+        self.assertEqual(dips.follow(p, "hour", [(k * 300, 104, 99, 101, 1) for k in range(144)]), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["time"]), ("time", 12 * 3600))
+
+    def get(self, now, crash):
+        """A slow rise in every frame. In the candle that starts at crash, the price falls far and comes back."""
         def get(url):
             if "24hr" in url:
                 return [{"symbol": s + "USDT", "quoteVolume": v} for s, v in (("BTC", "9"), ("AAA", "5"), ("USDC", "8"))]
-            out = [[(self.T - k * 14400) * 1000, "0", str(500 - k + 1), str(500 - k - 1), str(500 - k), "1", 0, "1000"] for k in range(400, 0, -1)]
-            return [*out, *([[self.T * 1000, *x] for x in crash])]
+            step = {"5m": 300, "1h": 3600, "4h": 14400}[url.split("interval=")[1].split("&")[0]]
+            first = int(url.split("startTime=")[1]) // 1000 if "startTime" in url else now // step * step - 400 * step
+            out = []
+            for t in range(first, now, step):
+                v, low = 1000 + (t - self.T) / 36000, 5
+                if t <= crash < t + step and "AAA" in url:
+                    low = 100
+                out.append([t * 1000, "0", str(v + 0.5), str(v - low), str(v), "1", 0, "1000"])
+            return out
         return get
 
-    def test_orders_wait_far_below_and_stable_coins_are_left_out(self):
-        book = dips.run({}, self.T + 60, self.get([]))
-        self.assertEqual([p["s"] for p in book["open"]], ["BTC", "AAA"])
-        self.assertAlmostEqual(book["open"][0]["entry"], 499 - 4 * 2, places=3)
-        self.assertEqual(dips.view(book)["open"], [])
-
-    def test_no_orders_when_late(self):
-        self.assertEqual(dips.run({}, self.T + 7200, self.get([]))["open"], [])
-
-    def test_follow_counts_the_target_only_after_the_candle_that_bought(self):
-        order = lambda: {"s": "A", "at": 0, "entry": 100.0, "target": 105.0, "stop": 85.0}
-        S = 14400
-        p = order()
-        self.assertEqual(dips.follow(p, [(0, 120, 101, 110, 1)]), "gone")
-        self.assertEqual(dips.follow(p := order(), [(0, 120, 99, 102, 1)]), "open")
-        self.assertEqual(dips.follow(p, [(0, 120, 99, 102, 1), (S, 106, 80, 84, 1)]), "done")
-        self.assertEqual((p["result"]["how"], p["result"]["made"]), ("target", 0.048))
-        self.assertEqual(dips.follow(p := order(), [(0, 120, 70, 84, 1)]), "done")
-        self.assertEqual((p["result"]["how"], p["result"]["made"]), ("stop", -0.162))
-        self.assertEqual(dips.follow(p := order(), [(k * S, 104, 99, 101, 1) for k in range(12)]), "done")
-        self.assertEqual((p["result"]["how"], p["result"]["time"]), ("time", 12 * S))
+    def test_a_late_run_finds_the_same_trade(self):
+        book, crash = {}, self.T + 3600 * 2
+        dips.run(book, self.T + 60, self.get(self.T + 60, crash))
+        self.assertEqual((book["coins"], book["hour"]["open"], book["hour"]["done"]), (["BTC", "AAA"], [], []))
+        for late in (3600 * 3 + 60, 3600 * 7):
+            again = json.loads(json.dumps(book))
+            dips.run(again, self.T + late, self.get(self.T + late, crash))
+            self.assertEqual([(p["s"], p["at"], p["result"]["how"]) for p in again["hour"]["done"]], [("AAA", crash, "target")])
+        self.assertEqual({k: dips.view(again)["hour"]["score"][k] for k in ("n", "won")}, {"n": 1, "won": 1})
 
 
 if __name__ == "__main__":

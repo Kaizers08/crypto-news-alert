@@ -1,6 +1,6 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["dips", "Crash buy"], ["picks", "Monitor picks"]], KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES];
+const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["dips1", "Crash buy 1h"], ["dips", "Crash buy 4h"], ["picks", "Monitor picks"]], KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES];
 const ownPrices = () => KIT_STRATEGIES.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
@@ -611,7 +611,7 @@ function setupsView() {
   e.top = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
   return [h("div", { class: "picks" }, frameButtons(), dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), dropPanel("Setups", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a setup to keep it as a button."), e.choose)),
-    h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), guidePicker(), finder()), e.liked, e.crash = h("p", { class: "crash-link" }, h("strong", {}, "Crash buy"), " is a strategy with its own page. It waits for a sudden crash in a strong coin and buys the bounce. ", h("a", { href: "#/tools/dips" }, "Open Crash buy")), e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+    h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), guidePicker(), finder()), e.liked, e.crash = h("p", { class: "crash-link" }, h("strong", {}, "Crash buy"), " is a strategy with its own page. It waits for a sudden crash in a strong coin and buys the bounce. ", h("a", { href: "#/tools/dips1" }, "Open Crash buy")), e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = 60; keepKit(); paintKit(true); }
@@ -763,9 +763,15 @@ function paintEma(force) {
 
 /* ---- How to use a page ---- */
 const HOW_TO = {
-  dips: ["How to use Crash buy", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
+  dips1: ["How to use Crash buy 1h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
+    ["Let the sell order place itself", "The bounce often comes within minutes. Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. If your exchange does not have it, this strategy is hard to do by hand."],
+    ["Change it every hour", "The prices are new after each 1h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Know when to give up", "Sell when a 1h candle closes under the stop, or after 12 hours. Do not use a normal stop order: in a crash it often sells at the lowest price."],
+    ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
+    "Losses are rare but large. One loss can cancel several wins."],
+  dips: ["How to use Crash buy 4h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
+    ["Let the sell order place itself", "The bounce often comes within minutes. Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. If your exchange does not have it, this strategy is hard to do by hand."],
     ["Change it every 4 hours", "The prices are new after each 4h candle. Move your order, or cancel it when the coin is no longer listed here."],
-    ["Once bought, sell at the target", "Put a sell limit order at the target right away. The bounce often comes within a few hours."],
     ["Know when to give up", "Sell when a 4h candle closes under the stop, or after 2 days. Do not use a normal stop order: in a crash it often sells at the lowest price."],
     ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
     "Losses are rare but large. One loss can cancel several wins."],
@@ -938,7 +944,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, dips: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { setups: paintSetups, dips1: paintDips, dips: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -979,7 +985,7 @@ function refreshChart() {
   if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v)); else if (p) c.box.control.draw();
 }
 async function loadKit() {
-  if (ownPrices()) return kit.view === "dips" ? loadDips() : undefined;
+  if (ownPrices()) return dipStyle() ? loadDips() : undefined;
   const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
@@ -1014,7 +1020,7 @@ function openView(v) {
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote } = kit.el;
   kit.el = { problem, status, body, feedNote }; kit.limit = 60;
-  body.replaceChildren(...{ setups: setupsView, dips: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ setups: setupsView, dips1: dipsView, dips: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want) {
   const v = KIT_VIEWS.some(([k]) => k === want) ? want : kit.view, e = kit.el = { status: h("p", { class: "small muted" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
