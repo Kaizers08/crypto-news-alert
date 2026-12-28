@@ -829,6 +829,28 @@
   "story": "c7b59c414242"
  },
  {
+  "id": "df08c2a3f808",
+  "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
+  "summary": "The president accused the Export Controls Modernization Act of 2026 of harming the US's relationship with China.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/trump-refuses-to-sign-us-congresss-effort-to-restrict-chip-sales-to-china?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798416568,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "df08c2a3f808"
+ },
+ {
   "id": "3875c826716e",
   "title": "‘I’m tired of being gouged’: Buying an SUV could break my ‘rate lock’ and double my $1,700 car insurance. What can I do?",
   "summary": "“We have been under a rate lock with a major car-insurance company for a couple of years.”",
@@ -847,5 +869,27 @@
    "origin": "MarketWatch"
   },
   "story": "3875c826716e"
+ },
+ {
+  "id": "2f11bda43c91",
+  "title": "How Trump’s fuel embargo is devastating healthcare in Cuba",
+  "summary": "UN warns a deepening healthcare crisis under US sanctions has pushed Cuba into most difficult year in recent history.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/how-trumps-fuel-embargo-is-devastating-healthcare-in-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798417034,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2f11bda43c91"
  }
 ]

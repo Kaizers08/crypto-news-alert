@@ -1,8 +1,4 @@
 {
- "start": 1798416000,
- "done": [],
- "open": [],
- "looked": 1798416000,
  "coins": [
   "BTC",
   "ETH",
@@ -24,5 +20,18 @@
   "LTC",
   "ADA",
   "EDEN"
- ]
+ ],
+ "day": {
+  "start": 1798416000,
+  "looked": 1798401600,
+  "open": [],
+  "done": []
+ },
+ "listed": 20815,
+ "hour": {
+  "start": 1798416000,
+  "looked": 1798412400,
+  "open": [],
+  "done": []
+ }
 }
