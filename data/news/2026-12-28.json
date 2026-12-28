@@ -1779,5 +1779,25 @@
    "origin": "Cointelegraph"
   },
   "story": "a54fc5ece211"
+ },
+ {
+  "id": "7e28c041e3e3",
+  "title": "Smoke rises and explosions heard above Cuba after US strikes",
+  "summary": "Smoke rises and explosions heard above Cuba after US strikes",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/smoke-rises-and-explosions-heard-above-cuba-after-us-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798446944,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7e28c041e3e3"
  }
 ]
