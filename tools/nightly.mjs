@@ -1,4 +1,4 @@
-/* The nightly training. It runs on GitHub (.github/workflows/train.yml), so no computer or phone has to be on.
+/* The training. It runs every hour, as soon as a new 1h candle has closed. It runs on GitHub (.github/workflows/train.yml), so no computer or phone has to be on.
    It tries every setup of the app, with every exit, on candles that did not exist when the rules were made. That is the only fair test: the old candles have been studied too often.
    Rules, fixed on 2026-12-29 before the first run:
    - Setups count from START, new coins from NEW_START, because the study of new coins used candles up to November 30.
@@ -6,7 +6,9 @@
    - Something found here passes only with 100 trades or more, over 60 days or more, a profit, and t of 3.9 or more, because hundreds of things are tried at once. The setups in NAMED were chosen before, so for them t of 2 is enough.
    - Nothing becomes a signal by itself.
    Candles come from Binance's public archive. It is not the API, so there is no request limit, and a day is there around noon UTC of the next day.
+   The hours after that come from Binance spot, which GitHub may read. When the futures day arrives, it replaces them, and the results are worked out again.
    Run: node tools/nightly.mjs. It writes data/training.json. */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import vm from "node:vm";
 import zlib from "node:zlib";
@@ -18,8 +20,18 @@ const FRAMES = { "1h": 3600, "4h": 14400, "8h": 28800 }, WARM = 420, MONTHS = 7,
 const NAMED = [["4h|tbreak-1|rr", "Trendline break short, 4h, Small stop"], ["4h|tbreak-1|even", "Trendline break short, 4h, Balanced"], ["4h|tbreak-1|half", "Trendline break short, 4h, Take half early"], ["4h|tbreak-1|sure", "Trendline break short, 4h, High win rate"], ["8h|tbreak-1|half", "Trendline break short, 8h, Take half early"], ["8h|coil-1|half", "Symmetrical triangle short, 8h, Take half early"], ["4h|play:range:rtrend1", "Range play, with the trend, long, 4h"], ["4h|play:range:rtrend-1", "Range play, with the trend, short, 4h"]];
 const FILES = "https://data.binance.vision/data/futures/um/", LIST = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision";
 
+const KEPT = new URL(".cache/nightly/", ROOT), SPOT = "https://data-api.binance.vision/api/v3/klines", HOUR = 3600;
+
 /* ---- Reading the archive ---- */
+/* A file of the archive never changes, so it is kept and not read again. Lists do change. */
 async function fetchFile(url) {
+  const file = url.endsWith(".zip") && new URL(`${crypto.createHash("sha1").update(url).digest("hex")}.zip`, KEPT);
+  if (file && fs.existsSync(file)) return fs.readFileSync(file);
+  const got = await download(url);
+  if (file && got) { fs.mkdirSync(KEPT, { recursive: true }); fs.writeFileSync(file, got); }
+  return got;
+}
+async function download(url) {
   for (let k = 0; ; k++) {
     try {
       const r = await fetch(url, { signal: AbortSignal.timeout(30000) });
@@ -57,6 +69,17 @@ async function history(s, f) {
     return next < NOW - 10 * DAY ? [] : (await Promise.all(days(t, Math.min(next, NOW)).map((x) => daily(s, f, x)))).flat(); // An old month that is missing: the coin did not exist yet.
   })));
 }
+/* The closed hours that the archive does not have yet, from spot. pack: futures sell some coins in packs of 1,000. */
+async function newest(s, bars, pack) {
+  const from = bars.at(-1)[0] + HOUR, left = Math.floor((NOW - from) / HOUR);
+  if (left < 1 || left > 240) return bars;
+  try {
+    const r = await fetch(`${SPOT}?symbol=${s}USDT&interval=1h&startTime=${from * 1000}&limit=${left + 1}`, { signal: AbortSignal.timeout(20000) });
+    if (!r.ok) return bars; // Not every coin is on spot. It then waits for the archive.
+    const more = (await r.json()).map((c) => [c[0] / 1000, +c[2] * pack, +c[3] * pack, +c[4] * pack, +c[1] * pack]).filter((c) => c[0] >= from && c[0] + HOUR <= NOW);
+    return more[0]?.[0] === from && Math.abs(more[0][4] / bars.at(-1)[3] - 1) < 0.05 ? [...bars, ...more] : bars; // Another coin can have the same name on spot.
+  } catch { return bars; }
+}
 /* Larger candles from smaller ones. Only complete ones. */
 function larger(bars, size, small) {
   const out = [];
@@ -74,12 +97,13 @@ function appCode() {
 }
 
 const book = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, "utf8")) : { start: iso(START).slice(0, 10), newStart: iso(NEW_START).slice(0, 10), days: {}, coins: {} };
+if (book.shown && !process.env.TRAIN_FORCE && Math.floor(NOW / HOUR) * HOUR <= book.shown.through) { console.log("No new candle since the last training."); process.exit(0); }
 const app = appCode(), COINS = JSON.parse(app("JSON.stringify([...SETUP_COINS])")), started = Date.now(), log = (...x) => console.log(`${((Date.now() - started) / 1000).toFixed(0)}s`, ...x);
 
 /* ---- 1. Every setup on the large coins ---- */
-const hours = new Map((await each([...new Set(["BTC", ...COINS])], 6, async (s) => { /* Futures sell some coins in packs of 1,000. */ const own = await history(`${s}USDT`, "1h"); return [s, own.length ? own : await history(`1000${s}USDT`, "1h")]; })).filter(([, b]) => b.length));
+const hours = new Map((await each([...new Set(["BTC", ...COINS])], 6, async (s) => { /* Futures sell some coins in packs of 1,000. */ const own = await history(`${s}USDT`, "1h"), pack = own.length ? 1 : 1000, bars = pack === 1 ? own : await history(`1000${s}USDT`, "1h"); return [s, bars.length ? await newest(s, bars, pack) : bars]; })).filter(([, b]) => b.length));
 const last = Math.max(...[...hours.values()].map((b) => b.at(-1)[0] + 3600)), first = Math.max(START, Math.floor((last - AGAIN) / DAY) * DAY);
-log("coins with candles", hours.size, "of", COINS.length, "| candles until", iso(last));
+log("coins with candles", hours.size, "of", COINS.length, "| candles until", iso(last), "| up to date", [...hours.values()].filter((b) => b.at(-1)[0] + HOUR === last).length);
 if (hours.size < COINS.length * 0.8 || last < NOW - 4 * DAY) throw new Error("Too few candles, so nothing is counted today.");
 app(`function train(s, frame, bars, lead, from) {
   const out = [], x = kitLines(bars), sides = guideSides(bars, x[1], s, frame), ma = averageLine(lead.map((b) => b[3]), MA_LONG), btc = new Map(lead.map((b, i) => [b[0], b[3] > ma[i]]).slice(MA_LONG - 1));

@@ -1,8 +1,9 @@
-name: Nightly training
-# Tries every setup on the new candles, without any computer or phone. See tools/nightly.mjs.
-# To stop it: Actions > Nightly training > "..." > Disable workflow.
+name: Training
+# Tries every setup on the new candles every hour, without any computer or phone. See tools/nightly.mjs.
+# "Update signals" starts it after each of its runs, and it stops at once when no new 1h candle has closed.
+# To stop it: Actions > Training > "..." > Disable workflow.
 on:
-  schedule: # Binance adds a day around noon UTC. GitHub can skip a start, and a missed day is always caught up by the next run.
+  schedule: # Only a spare, for when the other robot stands still. Whatever was missed is caught up by the next run.
     - cron: "41 12 * * *"
     - cron: "11 17 * * *"
     - cron: "23 23 * * *"
@@ -27,7 +28,20 @@ jobs:
         with:
           ref: ${{ github.ref_name }}
 
+      - id: when
+        run: echo "part=$(date -u +%F)-$(( 10#$(date -u +%H) / 6 ))" >> "$GITHUB_OUTPUT"
+
+      # The candles that were read before, so that each run asks Binance only for new ones.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        continue-on-error: true
+        with:
+          path: .cache/nightly
+          key: candles-${{ steps.when.outputs.part }}
+          restore-keys: candles-
+
       - name: Train
+        env:
+          TRAIN_FORCE: ${{ github.event_name == 'push' && '1' || '' }}
         run: node tools/nightly.mjs
 
       # The other robot can save at the same moment, so this one tries again. That robot puts the result on the site.

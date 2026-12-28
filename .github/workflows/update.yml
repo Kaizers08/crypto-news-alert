@@ -135,5 +135,6 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          gh workflow run train.yml --repo "$GITHUB_REPOSITORY" --ref main || true # The training. It must never stop the updates.
           sleep 720
           gh workflow run update.yml --repo "$GITHUB_REPOSITORY" --ref main

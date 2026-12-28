@@ -274,7 +274,7 @@ function record() {
     running.length > 0 && sect("rec-next", "Next results", results(running.slice(0, 6))),
     sect("rec-alerts", "Alerts sent", app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, chartLink(a.symbol)), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet.")))), ...trainingPanel()];
 }
-/* The nightly training runs on GitHub (tools/nightly.mjs), so it goes on while every device here is off. */
+/* The training runs on GitHub (tools/nightly.mjs), so it goes on while every device here is off. */
 function trainedName(id) {
   const [frame, what, exit] = id.split("|"), way = what.endsWith("-1") ? -1 : 1, key = what.replace(/-?1$/, "");
   if (!key.startsWith("play:")) return `${setupName(key, way)} ${wayName(way)}, ${frameName(frame)}, ${SETUP_EXITS[exit]?.name || exit}`;
@@ -300,16 +300,16 @@ function trainingPanel() {
   get("data/training.json").then(async (t) => {
     const day = (s) => when(Date.parse(`${s}T00:00:00Z`) / 1000, { month: "short", day: "numeric", year: "numeric" }), good = [...t.named.filter((x) => x.ok), ...t.passed], fresh = h("div", {}, h("p", { class: "muted" }, "Loading…"));
     box.replaceChildren(...[h("p", { class: "leader" }, good.length ? `${good.length} setup${good.length === 1 ? "" : "s"} passed on new candles` : t.trades ? "Nothing has passed on new candles yet" : "The test has started"),
-      h("p", {}, t.trades ? `${t.trades.toLocaleString("en-US")} pretend trades of ${t.tried} setups and exits since ${day(t.start)}, on ${t.coins} large coins.` : `It counts signals from ${day(t.start)}. The first results come when those pretend trades end.`), h("p", { class: "small muted" }, `Last training ${when(t.at)}, with candles until ${when(t.through)}. It runs on GitHub every day, also when your laptop and phone are off.`),
+      h("p", {}, t.trades ? `${t.trades.toLocaleString("en-US")} pretend trades of ${t.tried} setups and exits since ${day(t.start)}, on ${t.coins} large coins.` : `It counts signals from ${day(t.start)}. The first results come when those pretend trades end.`), h("p", { class: "small muted" }, `Last training ${when(t.at)}, with candles until ${when(t.through)}. It runs on GitHub every hour, also when your laptop and phone are off.`),
       good.length > 0 && table(good), h("h3", {}, "The setups we follow"), table(t.named), h("h3", {}, "New coin short"), fresh,
       t.best.length > 0 && [h("h3", {}, "Doing best now"), h("p", { class: "small muted" }, `The best 5 of ${t.tried}. With so many, some look good by luck, so do not follow them yet.`), table(t.best)],
-      tuck("training-help", "How this test works", h("p", {}, "Our earlier tests used old candles, and those have been studied many times. This test uses only candles that came after the rules were made, so it cannot be fitted to the past."), h("p", {}, `To pass, a setup needs ${t.least} trades or more over at least 60 days, and a profit that is very unlikely to be luck. A setup that passes does not become a signal by itself.`), h("p", { class: "small muted" }, "Every signal counts by itself, also when the coin already has a bid, so the numbers differ a little from History. Results are after 0.2% fees, without funding. All trades are pretend."))].flat().filter(Boolean));
+      tuck("training-help", "How this test works", h("p", {}, "Our earlier tests used old candles, and those have been studied many times. This test uses only candles that came after the rules were made, so it cannot be fitted to the past."), h("p", {}, `To pass, a setup needs ${t.least} trades or more over at least 60 days, and a profit that is very unlikely to be luck. A setup that passes does not become a signal by itself.`), h("p", { class: "small muted" }, "Every signal counts by itself, also when the coin already has a bid, so the numbers differ a little from History. The newest hours use Binance spot prices. About a day later the futures prices replace them, so a result can still change a little. Results are after 0.2% fees, without funding. All trades are pretend."))].flat().filter(Boolean));
     try {
       const coins = await coinsOnly(t.fresh.map(([s]) => s)), rows = t.fresh.filter(([s]) => coins.includes(s)), open = rows.filter((x) => x[3] === null || x[4] === null).length;
       fresh.replaceChildren(table([some(rows.map((x) => x[3]), "Take profit 20%, stop 20%"), some(rows.map((x) => x[4]), "Take profit 20%, stop 10%")]), h("p", { class: "small muted" }, `Practice: a pretend short 12 to 28 hours after a coin is listed on Binance futures, when sellers are ahead. ${rows.length} coin${rows.length === 1 ? "" : "s"} since ${day(t.newStart)}, ${open} still open. Stocks are left out.`));
     } catch { fresh.replaceChildren(h("p", { class: "small muted" }, "Binance did not say which new listings are coins, so this part is empty for now.")); }
-  }).catch(() => box.replaceChildren(h("p", { class: "muted" }, "No training result yet. The first one comes within a day.")));
-  return [h("h2", {}, "Nightly training"), box];
+  }).catch(() => box.replaceChildren(h("p", { class: "muted" }, "No training result yet. The first one comes within an hour.")));
+  return [h("h2", {}, "Training"), box];
 }
 const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
   h("span", {}, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)), h("span", { class: "r" }, p.result ? (p.result.hit ? "✓ Right" : "✗ Wrong") : "Running"),
