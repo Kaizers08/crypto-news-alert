@@ -383,6 +383,28 @@
   "story": "902fb92d59cc"
  },
  {
+  "id": "7c4d7cc4cf20",
+  "title": "Todd Ault: The Quantum Scare Is a “Hit Job” on Bitcoin",
+  "summary": "▶ Bitcoin Magazine Todd Ault: The Quantum Scare Is a “Hit Job” on Bitcoin Hyperscale Data founder and co-executive chairman Todd Ault says the quantum scare is an effort to discredit Bitcoin, an innovation the government can't control. This post Todd Ault: The Quantum Scare Is a “Hit Job” on Bitcoi…",
+  "link": "https://bitcoinmagazine.com/videos/todd-ault-the-quantum-scare-is-a-hit-job-on-bitcoin",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798479023,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "7c4d7cc4cf20"
+ },
+ {
   "id": "d4a63178f15d",
   "title": "Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record",
   "summary": "Bitcoin Magazine Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record Bitcoin’s mining difficulty fell 5.94% to 126.67 trillion on Sunday, leaving it 14.6% below its 2025 close with one adjustment left before the year ends in January. This post Bit…",
@@ -469,5 +491,27 @@
    "origin": "Al Jazeera"
   },
   "story": "6a1f7c95b7dc"
+ },
+ {
+  "id": "1e735bf17f6d",
+  "title": "It’s not just chips — how new controls on exports to China could hit the broader AI trade",
+  "summary": "Optical stocks are falling and rare earth stocks are rallying as Trump’s comments about the bill to restrict AI chip exports could spark retaliation from China.",
+  "link": "https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798481580,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "1e735bf17f6d"
  }
 ]

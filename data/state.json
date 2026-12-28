@@ -987,6 +987,21 @@
    ],
    "engine": "local",
    "time": 1798481492
+  },
+  "7c4d7cc4cf20": {
+   "what_happened": "Todd Ault claims the quantum scare is a government attempt to discredit Bitcoin.",
+   "already_known": "The headline is from Bitcoin Magazine. It is an opinion piece, not a confirmed event.",
+   "next_effects": "This opinion piece is unlikely to move prices significantly.",
+   "case_up": "No new data or confirmed threat exists.",
+   "case_down": "No credible evidence supports the claim.",
+   "would_prove_wrong": "A government announcement confirming quantum threats would change the narrative.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "7c4d7cc4cf20"
+   ],
+   "engine": "local",
+   "time": 1798482392
   }
  },
  "alerts": [
@@ -6155,7 +6170,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6757,6 +6772,7 @@
     "HYPE",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7013,7 +7029,6 @@
     "IBM",
     "ILMN",
     "INFQ",
-    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7233,7 +7248,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "0G",
@@ -8345,7 +8360,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9429,7 +9444,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "0G",
@@ -10088,6 +10103,7 @@
     "HYPER",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10350,7 +10366,6 @@
     "IDOL",
     "ILY",
     "IN",
-    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13559,7 +13574,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "0G",
@@ -18075,7 +18090,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798481543,
+   "at": 1798482425,
    "source": "own",
    "known": [
     "0G",
@@ -20951,7 +20966,6 @@
    "rest": [
     "AAPLX",
     "ACS",
-    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -21091,8 +21105,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798470602,
-   "source": "own",
+   "at": 1798482425,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000CAT",
@@ -21472,7 +21486,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798460010
+   "tried": 1798482425
   }
  },
  "dominance": {
@@ -22274,7 +22288,7 @@
   }
  },
  "emotion": {
-  "at": 1798478009,
+  "at": 1798482425,
   "days": [
    [
     1795478400,
