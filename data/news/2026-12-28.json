@@ -2620,6 +2620,46 @@
   "story": "a14677fe51a6"
  },
  {
+  "id": "a21251000aca",
+  "title": "China warns of countermeasures over proposed US AI chip restrictions",
+  "summary": "China has warned of ‘resolute countermeasures’ if the US implements proposed restrictions on AI chip exports.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/china-warns-of-countermeasures-over-proposed-us-ai-chip-restrictions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798463495,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a21251000aca"
+ },
+ {
+  "id": "06c5b944d8b4",
+  "title": "Tribeca Loyal wins line honours in the Sydney-Hobart yacht race in Australia",
+  "summary": "Olympic champion Tom Slingsby helps Tribeca Loyal take line honours in one of the world's toughest ocean races.",
+  "link": "https://www.aljazeera.com/sports/2026/12/28/tribeca-loyal-wins-line-honours-in-the-sydney-hobart-yacht-race-in-australia?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798463567,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "06c5b944d8b4"
+ },
+ {
   "id": "c303031f089f",
   "title": "What student loan borrowers should be watching in 2027",
   "summary": "Borrowers and students using loans for their studies saw major changes in 2026 and they’ll keep feeling the impacts next year, experts say.",
@@ -2638,5 +2678,25 @@
    "origin": "MarketWatch"
   },
   "story": "c303031f089f"
+ },
+ {
+  "id": "faf2e0cd3e00",
+  "title": "CAF President Motsepe to lead AFCON inspection amid readiness concerns",
+  "summary": "The ​24-team Africa Cup of Nations is scheduled ⁠⁠to kick off in June, with fixtures in Kenya, Tanzania and Uganda.",
+  "link": "https://www.aljazeera.com/sports/2026/12/28/caf-president-motsepe-to-lead-afcon-inspection-amid-readiness-concerns?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798464790,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "faf2e0cd3e00"
  }
 ]
