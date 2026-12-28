@@ -126,7 +126,11 @@
   "created": 1798340892,
   "due": 1798427292,
   "entry": 0.004341,
-  "result": null
+  "result": {
+   "move": -0.06865,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798351641-AT",

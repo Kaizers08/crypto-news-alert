@@ -408,5 +408,34 @@
   "due": 1798511511,
   "entry": 3620.5,
   "result": null
+ },
+ {
+  "id": "852d439d307d-NVDA",
+  "story": "852d439d307d",
+  "symbol": "NVDA",
+  "class": "stock",
+  "rank": 0,
+  "event": "enforcement",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.23,
+  "group": "enforcement|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798430704,
+  "news_time": 1798428990,
+  "due": 1798517104,
+  "entry": 140.85000610351562,
+  "result": null
  }
 ]

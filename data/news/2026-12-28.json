@@ -1230,5 +1230,49 @@
    "origin": "Cointelegraph"
   },
   "story": "296341ed3bc0"
+ },
+ {
+  "id": "852d439d307d",
+  "title": "Singapore charges Megaspeed with illegally transferring Nvidia chips",
+  "summary": "City-state is first jurisdiction to bring charges against firm at centre of Nvidia chip smuggling scandal.",
+  "link": "https://www.aljazeera.com/economy/2026/12/28/singapore-charges-megaspeed-with-illegally-transferring-nvidia-chips?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798428990,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {
+    "NVDA": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "852d439d307d"
+ },
+ {
+  "id": "7c9f9ab48e08",
+  "title": "Japan executes two death-row inmates, local media report",
+  "summary": "Satoshi Uematsu, one of the two executed prisoners, killed 19 people in a 2016 stabbing rampage at a care home.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/japan-executes-two-death-row-inmates-local-media-report?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798429291,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c9f9ab48e08"
  }
 ]
