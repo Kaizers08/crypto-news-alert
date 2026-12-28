@@ -22,7 +22,12 @@
   "stop": 0.04339,
   "target": 0.045450000000000004,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.045450000000000004,
+   "made": 0.02119,
+   "time": 1798461000
+  }
  },
  {
   "id": "1798394400-3h-JST",
