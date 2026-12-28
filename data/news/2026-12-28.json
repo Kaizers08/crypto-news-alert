@@ -2660,6 +2660,26 @@
   "story": "06c5b944d8b4"
  },
  {
+  "id": "16bc9e1f77fa",
+  "title": "Morning Kickstart: US dollar rises and stocks slide as US strikes Cuba",
+  "summary": "The US dollar is higher against all the major currencies as the final trading week of 2026 gets underway. US stock futures are pointing to a lower open as traders return from the Christmas break to a fresh geopolitical headline out of Cuba and renewed uncertainty surrounding the AI trade. US strike…",
+  "link": "https://investinglive.com/technical-analysis/morning-kickstart-us-dollar-rises-and-stocks-slide-as-us-strikes-cuba/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798464525,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "16bc9e1f77fa"
+ },
+ {
   "id": "c303031f089f",
   "title": "What student loan borrowers should be watching in 2027",
   "summary": "Borrowers and students using loans for their studies saw major changes in 2026 and they’ll keep feeling the impacts next year, experts say.",
@@ -2678,6 +2698,26 @@
    "origin": "MarketWatch"
   },
   "story": "c303031f089f"
+ },
+ {
+  "id": "3c22192e7908",
+  "title": "US advanced good trade balance -162.7B vs -147.2B estimate",
+  "summary": "The US advanced goods trade balance balloons to -162.7B vs estimate of -147.20B. Advance goods trade deficit: $162.7 billion vs $149.7 billion last month. Goods exports: $210.9 billion, down $6.6 billion or 3.0%. Goods imports: $373.6 billion, up $6.5 billion or 1.8%. In other data: Wholesale inven…",
+  "link": "https://investinglive.com/news/us-advanced-good-trade-balance-162-7b-vs-147-2b-estimate/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798464730,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "3c22192e7908"
  },
  {
   "id": "faf2e0cd3e00",
@@ -2718,5 +2758,30 @@
    "origin": "Cointelegraph"
   },
   "story": "dab8ed40d93d"
+ },
+ {
+  "id": "db04f90093aa",
+  "title": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+  "summary": "Bitcoin Magazine Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock Strategy (MSTR), the largest corporate holder of bitcoin, bought no bitcoin between Dec. 21 and Dec. 27 and spent $242.6 million buying back shares of its STRC preferred stock, the comp…",
+  "link": "https://bitcoinmagazine.com/news/strategy-mstr-pauses-bitcoin-purchases",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798466654,
+  "tags": {
+   "assets": [
+    "BTC",
+    "MSTR"
+   ],
+   "event": "big_buy",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Strategy"
+   ],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "db04f90093aa"
  }
 ]
