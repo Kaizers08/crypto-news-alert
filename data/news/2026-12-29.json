@@ -1149,5 +1149,25 @@
    "origin": "Al Jazeera"
   },
   "story": "8c3ca466c766"
+ },
+ {
+  "id": "c3124d72fb3b",
+  "title": "Gunmen kill at least 21 in Nigeria’s northwest ahead of election rally",
+  "summary": "A wave of recent attacks in Nigeria's Zamfara State has killed dozens of people.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/gunmen-kill-at-least-21-in-nigerias-northwest-ahead-of-election-rally?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798498868,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c3124d72fb3b"
  }
 ]
