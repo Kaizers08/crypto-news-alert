@@ -343,7 +343,13 @@
   "news_time": 1798372872,
   "due": 1798460356,
   "entry": 49850.94,
-  "result": null,
+  "result": {
+   "time": 1798462800,
+   "price": 48325.0,
+   "move": -0.03061,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "4aec45d80a2f"
   ]

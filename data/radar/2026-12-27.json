@@ -177,7 +177,11 @@
   "created": 1798373140,
   "due": 1798459540,
   "entry": 4.271,
-  "result": null
+  "result": {
+   "move": -0.00328,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798377015-TRX",
