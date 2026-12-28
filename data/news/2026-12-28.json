@@ -2107,6 +2107,26 @@
   "story": "e86326c14521"
  },
  {
+  "id": "7f5b946cd213",
+  "title": "Patrick Mahomes inspires Kansas City Chiefs’ win over San Francisco 49ers",
+  "summary": "For the first time in NFL history, the league has games on five consecutive days over the Christmas period.",
+  "link": "https://www.aljazeera.com/sports/2026/12/28/patrick-mahomes-inspires-kansas-city-chiefs-win-over-san-francisco-49ers?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798453791,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7f5b946cd213"
+ },
+ {
   "id": "649149912335",
   "title": "My brother took in our father — now he’s evicting my sisters from our family home. What can I do?",
   "summary": "“He has given them until March 2027 to move out.”",
@@ -2147,5 +2167,30 @@
    "origin": "Cointelegraph"
   },
   "story": "95ee904067c8"
+ },
+ {
+  "id": "902fb92d59cc",
+  "title": "From the Bay of Pigs to Havana air strikes: A timeline of US-Cuba tensions",
+  "summary": "US-Cuba ties were snapped after Fidel Castro led Cuba's 1959 Communist revolution that toppled US-backed dictator.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/from-the-bay-of-pigs-to-havana-air-strikes-a-timeline-of-us-cuba-tensions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798454674,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "902fb92d59cc"
  }
 ]

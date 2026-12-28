@@ -811,6 +811,21 @@
    ],
    "engine": "local",
    "time": 1798448876
+  },
+  "902fb92d59cc": {
+   "what_happened": "Al Jazeera released a historical timeline about US-Cuba tensions from the 1950s.",
+   "already_known": "The market has no reaction to this specific news.",
+   "next_effects": "No price movement is expected over the next 24 hours.",
+   "case_up": "This is historical context, not a breaking event.",
+   "case_down": "No new threats or confirmed strikes are mentioned.",
+   "would_prove_wrong": "A sudden escalation of tensions would cause a move.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "902fb92d59cc"
+   ],
+   "engine": "local",
+   "time": 1798457044
   }
  },
  "alerts": [
@@ -5934,7 +5949,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7012,7 +7027,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "0G",
@@ -8124,7 +8139,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9208,7 +9223,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "0G",
@@ -13338,7 +13353,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "0G",
@@ -17854,7 +17869,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798456260,
+   "at": 1798457084,
    "source": "own",
    "known": [
     "0G",
