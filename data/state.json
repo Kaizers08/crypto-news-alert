@@ -858,6 +858,21 @@
    ],
    "engine": "local",
    "time": 1798459411
+  },
+  "108701b3871e": {
+   "what_happened": "USD/JPY rose slightly to 162.70 during thin holiday trading.",
+   "already_known": "The market is already pricing in this move as it is a continuation of a sixth week of gains.",
+   "next_effects": "No major events are scheduled for the next 24 hours.",
+   "case_up": "No new catalysts are present to drive prices higher.",
+   "case_down": "No negative triggers exist to cause a crash.",
+   "would_prove_wrong": "A sudden announcement of Japanese intervention or a major economic release would change the outcome.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "108701b3871e"
+   ],
+   "engine": "local",
+   "time": 1798460273
   }
  },
  "alerts": [
@@ -5985,7 +6000,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6587,7 +6602,6 @@
     "HYPE",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -6844,6 +6858,7 @@
     "IBM",
     "ILMN",
     "INFQ",
+    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7063,7 +7078,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "0G",
@@ -8175,7 +8190,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9259,7 +9274,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "0G",
@@ -13389,7 +13404,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "0G",
@@ -17905,7 +17920,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798459450,
+   "at": 1798460315,
    "source": "own",
    "known": [
     "0G",

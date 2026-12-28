@@ -2254,6 +2254,28 @@
   "story": "de39444f936c"
  },
  {
+  "id": "108701b3871e",
+  "title": "USD/JPY continues to test Tokyo's patience in thin holiday trading",
+  "summary": "USD/JPY is continuing to push higher again today, with the currency pair climbing above the 162.00 level to trade around 162.70 - its highest level in five months. That puts it on course for a sixth straight week of gains as traders continue to test Tokyo's appetite for intervention. From a technic…",
+  "link": "https://investinglive.com/forex/usd-jpy-continues-to-test-tokyo-s-patience-in-thin-holiday-trading/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798457366,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "108701b3871e"
+ },
+ {
   "id": "39e57978601c",
   "title": "Nomura agrees to sell crypto subsidiary Laser Digital to Marex",
   "summary": "Nomura plans to continue expanding its digital asset business despite selling Laser Digital, which incurred trading losses in late 2025.",
@@ -2354,5 +2376,67 @@
    "origin": "MarketWatch"
   },
   "story": "5280f127f550"
+ },
+ {
+  "id": "d29c97e8d2c2",
+  "title": "Can crypto self-custody survive the next decade?",
+  "summary": "After a turbulent year for crypto self-custody, experts see a need for stronger hardware wallet security and less reliance on traditional recovery phrases.",
+  "link": "https://cointelegraph.com/magazine/self-custody-hardware-wallets-next-decade?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798459200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "d29c97e8d2c2"
+ },
+ {
+  "id": "83077787dba4",
+  "title": "The Year in Stablecoins 2026: Wall Street Moves In as Supply Shrinks",
+  "summary": "Regulators finished most of the GENIUS Act rulebook and big banks lined up to issue coins, but stablecoin supply shrank over the year.",
+  "link": "https://decrypt.co/385639/the-year-in-stablecoins-2026-wall-street-moves-in-as-supply-shrinks",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798459263,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "83077787dba4"
+ },
+ {
+  "id": "855b2c62d824",
+  "title": "'Everyone woke up': Witnesses in Havana say they saw drones and felt explosions",
+  "summary": "Two witnesses describe hearing drones and impacts from Havana after Donald Trump said the US had carried out a 'precision strike' on the country.",
+  "link": "https://www.bbc.co.uk/news/videos/c6evvem420gro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798459620,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "855b2c62d824"
  }
 ]
