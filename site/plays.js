@@ -67,10 +67,10 @@ function playsView() {
   e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
   e.which = button([["all", "All coins"], ["mine", "★ Watchlist"]], kit.onlyFavs ? "mine" : "all", (k) => { plays.mine[kit.view] = kit.onlyFavs = k === "mine"; again(); }, "Coins"); e.which.classList.add("fit");
-  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, e.which, e.placed, bidSorter(), e.result, finder()), e.times, e.top, e.scores, e.list, e.own];
+  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.pick, e.which, e.placed, bidSorter(), bidWayButtons(), e.result, finder()), e.times, e.top, e.scores, e.list, e.own];
 }
 function paintPlays(force) {
-  const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => playsOf(s)).filter((b) => ids.includes(b.id)), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
+  const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => playsOf(s)).filter((b) => ids.includes(b.id) && rightWay(b)), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
   const isIn = (b, k) => (k === "all" ? b.state === "Working" || b.state === "Waiting" : b.state === k), far = (b) => Math.abs(b.entry / now(b) - 1), rank = { Waiting: 0, Working: 1, Forming: 2 }, old = plays.placed === "Ended";
   paintTimesOf(every);
   const past = every.filter((b) => b.state === "Ended"), list = every.filter((b) => isIn(b, plays.placed) && (!old || plays.result === "all" || (b.made > 0 ? "good" : "bad") === plays.result)).sort((a, b) => (b.endT || 0) - (a.endT || 0) || rank[a.state] - rank[b.state] || (a.state === "Working" ? b.at - a.at : far(a) - far(b)));
@@ -83,14 +83,14 @@ function paintPlays(force) {
   for (const b of every) groups.get(`${b.id}${b.way}`)?.all.push(b);
   const rows = [...groups.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || b.way - a.way), shown = groups.get(kit.group)?.l || [];
   if (byTime()) sortByTime(rows, (g) => placed(g.l[0]));
-  const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, mine, [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
+  const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, bidWay(), mine, [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   [...e.placed.children].forEach((b) => { const name = b.textContent.split(" (")[0], k = { Current: "all", History: "Ended" }[name] || name, text = `${name} (${every.filter((x) => isIn(x, k)).length})`; if (b.textContent !== text) b.textContent = text; });
   e.result.hidden = !old; const count = `★ Watchlist (${favs.size})`; if (e.which.lastChild.textContent !== count) e.which.lastChild.textContent = count;
   const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past);
   e.top.replaceChildren(h("section", { class: "panel" },
-    h("p", { class: "leader" }, !old ? `${n("Working")} working and ${n("Waiting")} waiting on ${frame} now${mine ? ", on your watchlist" : ""}` : sum.n ? `${sum.won} win${sum.won === 1 ? "" : "s"}, ${sum.n - sum.won} loss${sum.n - sum.won === 1 ? "" : "es"}` : loading ? "Looking for the earlier bids…" : "No finished bid yet"),
+    h("p", { class: "leader" }, !old ? `${n("Working")} working and ${n("Waiting")} waiting on ${frame} now${bidWay() ? `, ${waySaid()}only` : ""}${mine ? ", on your watchlist" : ""}` : sum.n ? `${sum.won} win${sum.won === 1 ? "" : "s"}, ${sum.n - sum.won} loss${sum.n - sum.won === 1 ? "" : "es"}` : loading ? "Looking for the earlier bids…" : "No finished bid yet"),
     h("p", { class: "note" }, "Practice only. These bids did not make a steady profit in our tests, so do not follow them with real money."),
     old && sum.n > 0 && h("p", {}, `${whole(sum.won / sum.n)} won, and each bid made `, h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)), ` on average after fees, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric" })}.`),
     old && h("p", { class: "small muted" }, "Worked out from past candles with the rules of today, so it also has bids from before you opened the page. These are only the last weeks. Many coins move together, so a good result here can come from one strong move. The long tests count more. All bids are pretend."),
@@ -100,7 +100,7 @@ function paintPlays(force) {
   e.list.hidden = mine || flat; e.own.hidden = !mine && !flat;
   if (mine) return putList(e.own, [...list, ...own], (b) => (b.none ? playNone(b, now(b), old, loading) : playRow(b, now(b), list.find((x) => x.s === b.s) === b)), favs.size ? "No coin on this watchlist has that name." : `Your ${favName()} is empty. Press ☆ beside a coin, or find a coin above and add it. This list is only for ${playTitle()}.`, (b) => playKey(b) === plays.open);
   const alone = ids.length === 1 && !playTests(ids[0]);
-  const none = alone ? `${tab.setups[ids[0]].name} needs a full Monday on the chart, so it does not work on ${frame}. Choose ${ids[0] === "po3" ? "1h" : "30m"} to 1D.` : loading ? loadingText() : old ? "No finished bid like this yet." : "No coin has a bid like this now.";
+  const none = alone ? `${tab.setups[ids[0]].name} needs a full Monday on the chart, so it does not work on ${frame}. Choose ${ids[0] === "po3" ? "1h" : "30m"} to 1D.` : loading ? loadingText() : bidWay() ? `No ${waySaid()}bid like this on ${frame} here. Choose “Both” to see the other direction too.` : old ? "No finished bid like this yet." : "No coin has a bid like this now.";
   if (flat) putList(e.own, list, (b) => playRow(b, now(b), list.find((x) => x.s === b.s) === b), none, (b) => playKey(b) === plays.open); else putGroups(e.list, rows, shown, (b) => playRow(b, now(b)), none);
 }
 /* One strategy in the list. */
@@ -136,7 +136,7 @@ function playRow(b, p, noted = true) {
 function playNone(b, p, old, loading) {
   const open = plays.open === playKey(b), bars = kit.data.get(`${kit.frame}|${b.s}`)?.bars.length || 0;
   return h("li", { class: open ? "has-fav coin-open" : "has-fav" }, h("button", { type: "button", class: "coin-row none-row", "aria-expanded": String(open), "data-coin": playKey(b), onclick: () => openPlay(b) }, nameCell(b.s, p),
-    h("span", { class: "muted" }, !kitCoins().includes(b.s) ? `Not on ${feedName()}` : !bars && loading ? "Loading…" : bars <= MA_LONG + 10 ? `Too new for ${frameName(kit.frame)}` : old ? `No finished bid on ${frameName(kit.frame)} yet` : `No bid on ${frameName(kit.frame)} now`)), favButton(b.s), noteRow(b.s), open && playDetail(b));
+    h("span", { class: "muted" }, !kitCoins().includes(b.s) ? `Not on ${feedName()}` : !bars && loading ? "Loading…" : bars <= MA_LONG + 10 ? `Too new for ${frameName(kit.frame)}` : old ? `No finished ${waySaid()}bid on ${frameName(kit.frame)} yet` : `No ${waySaid()}bid on ${frameName(kit.frame)} now`)), favButton(b.s), noteRow(b.s), open && playDetail(b));
 }
 /* ---- Every timeframe ---- The app also checks the timeframes that you do not look at, a little at a time, and shows how many bids each has. */
 async function scanPlays() {
@@ -153,7 +153,7 @@ async function scanPlays() {
       if (!here()) { done = false; break; }
       const found = { range: [], rektproof: [] };
       for (const s of names) {
-        for (const view of Object.keys(found)) for (const b of playsOf(s, f, view)) if (b.state === "Working" || b.state === "Waiting") found[view].push([b.id, s]);
+        for (const view of Object.keys(found)) for (const b of playsOf(s, f, view)) if (b.state === "Working" || b.state === "Waiting") found[view].push([b.id, s, b.way]);
         await new Promise((go) => setTimeout(go)); // The page stays quick between two coins.
       }
       plays.scan.set(`${run}|${f}`, { found, failed: failed > 5 });
@@ -165,7 +165,7 @@ async function scanPlays() {
 /* One button for each timeframe. The chosen strategy and the watchlist count here too. now: the bids of the chosen timeframe. */
 function paintTimesOf(now) {
   const e = kit.el, ids = playIds(), mine = kit.onlyFavs, one = ids.length === 1 && ids[0], tiles = PLAY_FRAMES.map((f) => {
-    const x = plays.scan.get(`${feed.run}|${f}`), n = f === kit.frame && !kit.query.trim() && !kit.waiting ? now.filter((b) => b.state === "Working" || b.state === "Waiting").length : x && x.found[kit.view].filter(([id, s]) => ids.includes(id) && (!mine || favs.has(s))).length;
+    const x = plays.scan.get(`${feed.run}|${f}`), n = f === kit.frame && !kit.query.trim() && !kit.waiting ? now.filter((b) => b.state === "Working" || b.state === "Waiting").length : x && x.found[kit.view].filter(([id, s, way]) => ids.includes(id) && rightWay({ way }) && (!mine || favs.has(s))).length;
     const t = one && playTests(one, f), good = ids.filter((id) => playGood(playTests(id, f))).length;
     return { f, bids: n === undefined ? "Checking…" : x?.failed ? "Could not load" : `${n} bid${n === 1 ? "" : "s"}`, test: one ? (playFew(t) ? "Too few tests" : `${whole(t[1][1])} won, ${share(t[1][2])}`) : `${good} of ${ids.length} in profit`, up: one ? !playFew(t) && t[1][2] > 0 : good > 0, known: n !== undefined };
   }), sign = JSON.stringify([kit.frame, tiles]);
