@@ -694,6 +694,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798394836
+  },
+  {
+   "symbol": "BIGTIME",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798423648
   }
  ],
  "gemini": {
@@ -1414,7 +1426,7 @@
    "pow": 1798383161,
    "social": 1798383161,
    "fan": 1798383927,
-   "eth": 1798380126,
+   "eth": 1798384048,
    "sol": 1798388626,
    "bsc": 1798408467,
    "base": 1798384256,

@@ -100,5 +100,18 @@
   "due": 1798506126,
   "entry": 0.00472,
   "result": null
+ },
+ {
+  "id": "1798423648-BIGTIME-trade",
+  "symbol": "BIGTIME",
+  "class": "crypto",
+  "pair": "BIGTIMEUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798423648,
+  "due": 1798510048,
+  "entry": 0.00464,
+  "result": null
  }
 ]

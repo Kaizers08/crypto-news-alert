@@ -1041,5 +1041,25 @@
    "origin": "Cointelegraph"
   },
   "story": "2a4c30a9a617"
+ },
+ {
+  "id": "9d4f190f6bd5",
+  "title": "Three blasts destroy buildings in Lebanon’s Beirut suburbs",
+  "summary": "Source of explosions in Hezbollah stronghold unclear as Lebanese and Israeli security sources offer conflicting reports.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/three-blasts-destroy-buildings-in-lebanons-beirut-suburbs?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798422736,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9d4f190f6bd5"
  }
 ]
