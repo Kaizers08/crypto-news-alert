@@ -9,7 +9,7 @@ const DIP_STYLES = {
   panic2h: { id: "panic2h", frame: "2h", step: 7200, low: 96, deep: 3, gain: 1, room: 6, trend: "down", strategy: "Panic buy", name: "Intraday", days: 55, tests: [[1027, 0.837, 0.0153, -0.208], [333, 0.901, 0.0163, -0.17], [332, 0.889, 0.0116, -0.458]], note: "It lost money in 2023, and in 2026 the other coins lost a little. The rule for a falling market was chosen after the newer trades were seen, so the last row is the fairest one." },
   panic4h: { id: "panic4h", frame: "4h", step: 14400, low: 24, deep: 3, gain: 1, room: 6, trend: "down", strategy: "Panic buy", name: "Day trade", days: 40, tests: [[695, 0.846, 0.0226, -0.37], [194, 0.912, 0.0257, -0.127], [185, 0.919, 0.0272, -0.428]], note: "It made money in 2025 and in 2026. The rule for a falling market was chosen after the newer trades were seen, so the last row is the fairest one." } };
 /* The timeframes on this page: one, or all of them. */
-const dipKeys = (view = kit.view) => (view.endsWith("All") ? KIT_TIMES[tabOf(view)].slice(1).map(([k]) => k) : DIP_STYLES[view] ? [view] : []);
+const dipKeys = (view = kit.view) => (view === "bids" ? Object.keys(DIP_STYLES) : view.endsWith("All") ? KIT_TIMES[tabOf(view)].slice(1).map(([k]) => k) : DIP_STYLES[view] ? [view] : []);
 const dipData = { bars: {}, big: {}, at: {}, busy: false, failed: false };
 /* The order that the rule gives after each closed [time, high, low, close] candle, for the next one. null while the trend is wrong. pays: the target is worth the fees. */
 function dipOrders(bars, fits, { low: n, deep, gain, room, step }) {
@@ -61,7 +61,7 @@ async function loadDips() {
     dipData.failed = false;
   } catch { dipData.failed = true; }
   dipData.busy = false;
-  if (dipKeys().length && kit.root?.isConnected) paintDips(true);
+  if (dipKeys().length && kit.root?.isConnected) paintKit(true);
 }
 function dipsView() {
   const e = kit.el, tab = tabOf(kit.view), one = DIP_STYLES[kit.view];
@@ -148,4 +148,4 @@ function paintDips() {
       : table(["September 2024 to November 2026", "Trades", "Won", "Average after fees", "Worst"], keys.map((k) => [`${DIP_STYLES[k].frame}, ${DIP_STYLES[k].name.toLowerCase()}`, ...dipTest(DIP_STYLES[k].tests[1])])),
     only && h("p", {}, st.note), h("p", { class: "small muted" }, "Tested on the 20 most traded coins of each month, also those that Binance removed later, with 5-minute candles inside each trade. Candles were tried with three different start times, so one crash can count up to three times.")].filter(Boolean));
 }
-setInterval(() => { if (!document.hidden && kit.root?.isConnected && dipKeys().length) paintDips(); }, 3000);
+setInterval(() => { if (!document.hidden && kit.root?.isConnected && dipKeys().length && kit.view !== "bids") paintDips(); }, 3000);

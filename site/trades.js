@@ -308,3 +308,37 @@ function pickItem(p) {
     story: () => [why, in1, ...planSteps(2, base), `${endName[over.how]} on ${when(over.time)}: ${share(over.made)} after fees.`, market],
     words: () => [why, `${in1} ${pickState(p)[0].replace(/\.$/, "")}.`, ...planSteps(2, base), market] };
 }
+
+/* ---- Bids now: every coin that has a bid, from all strategies ---- */
+const BID_FROM = ["Setups", "Crash buy", "Panic buy", "Monitor picks"], BID_STATES = ["Bought", "Waiting"], NEW_BID = 12 * 3600;
+/* The setup bid that is open for a coin now, or null. */
+function openBid(s) { const b = setupBids(s, BID_FRAME)?.list.at(-1); return b && b.end === undefined ? b : null; }
+function showBid(s) { location.hash = "#/tools/bids"; kit.from = kit.placed = "all"; kit.query = ""; const wait = (n) => { if (kit.view === "bids" && kit.el?.bids?.isConnected) { if (kit.open !== s) openCoin(s); } else if (n) setTimeout(() => wait(n - 1), 100); }; wait(30); }
+function bidsNow() {
+  const own = kitCoins().map((s) => [s, openBid(s)]).filter(([, b]) => b).map(([s, b]) => ({ from: "Setups", s, frame: BID_FRAME, way: b.way, entry: b.entry, target: b.target, stop: b.stop, at: b.at, p: coinKit(s, BID_FRAME).p, state: "Bought", why: b.ids.map((id) => setupName(id, b.way)).join(", ") }));
+  const dips = Object.keys(DIP_STYLES).filter((k) => app.dips?.coins?.length && dipData.at[k]).flatMap((k) => dipRows(k).rows.filter((r) => ["waiting", "filled", "open"].includes(r.state)).map((r) => ({ from: DIP_STYLES[k].strategy, s: r.s, frame: DIP_STYLES[k].frame, way: 1, entry: r.entry, target: r.target, stop: r.stop, at: r.state === "waiting" ? r.placed : r.at, p: coinPrice(r.s) || kitPrice(r.s) || r.p, state: r.state === "waiting" ? "Waiting" : "Bought", go: () => { kit.dip = `${k}|${r.s}`; kit.dipChosen = true; location.hash = `#/tools/${k}`; } })));
+  const picks = (app.monitor?.open || []).map((p) => ({ from: "Monitor picks", s: p.s, frame: p.frame, way: p.way, entry: p.entry, target: p.target, stop: p.stop, at: p.at, p: coinPrice(p.s) || kitPrice(p.s), state: "Bought", why: p.setups.map((id) => pickName(id, p.way)).join(", "), go: () => openPick(p.id) }));
+  return [...picks, ...dips, ...own];
+}
+function bidsView() {
+  const e = kit.el;
+  e.top = h("div", {}); e.bids = e.list = h("ul", { class: "list coins bid-list" });
+  return [h("div", { class: "picks bid-picks" }, e.from = statePicker("from", BID_FROM, "Strategy"), e.placed = statePicker("placed", BID_STATES, "Status"), finder()), e.top, e.list];
+}
+function paintBids(force) {
+  const e = kit.el, all = bidsNow().filter((b) => sought(b.s)), fits = (b, from, placed) => (from === "all" || b.from === from) && (placed === "all" || b.state === placed), made = (b) => (b.p ? b.way * (b.p / b.entry - 1) - TRADE_FEE : null), off = (b) => (b.p ? 1 - b.entry / b.p : 1), isNew = (b) => Date.now() / 1000 - b.at < NEW_BID;
+  countStates(e.from, BID_FROM, (x) => all.filter((b) => fits(b, x, kit.placed)).length); countStates(e.placed, BID_STATES, (x) => all.filter((b) => fits(b, kit.from, x)).length);
+  const list = all.filter((b) => fits(b, kit.from, kit.placed)).sort((a, b) => (a.state === "Waiting") - (b.state === "Waiting") || (a.state === "Waiting" ? off(a) - off(b) : b.at - a.at));
+  const loading = kit.waiting > 0, key = [kit.from, kit.placed, kit.query, kit.open, kit.limit, loading, list.length, ...list.slice(0, kit.limit).map((b) => `${b.from}${b.s}${b.frame}${b.entry}${b.state}${b.p}`)].join();
+  if (!force && key === kit.key) return;
+  kit.key = key;
+  const n = (x) => all.filter((b) => b.state === x).length;
+  e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${new Set(all.map((b) => b.s)).size} coins have a bid now`), h("p", {}, `${n("Bought")} bids are bought or sold already, and ${n("Waiting")} still wait for the price. ${all.filter((b) => made(b) > 0 && b.state === "Bought").length} of the bought ones are in profit now, after fees. ${all.filter(isNew).length} were placed in the last 12 hours.${loading ? " Still checking more coins…" : ""}`),
+    h("p", { class: "small muted" }, "Press a coin to see its bid on the chart. The app places, follows and closes these pretend bids by itself. No real order is sent. The number in profit is not a win rate, because bids that finished are not in this list. Setup bids are much weaker than Panic buy and Crash buy in our tests.")));
+  putList(e.list, list, (b) => {
+    const m = made(b), cells = [nameCell(b.s, b.p), h("span", { class: "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, `${b.from}, ${b.frame}`), isNew(b) && h("span", { class: "badge new-bid" }, "New")),
+      [["Bid", b.entry], ["Take profit", b.target], ["Give up", b.stop]].map(([k, v]) => h("span", { class: "bid-num" }, h("span", { class: "small muted" }, k), h("span", { class: "num" }, price(v))))),
+      h("span", { class: "coin-side small" }, b.state === "Waiting" ? [h("strong", {}, "Waiting"), h("span", { class: "num muted" }, `${plain1(off(b))} lower`)] : [h("strong", { class: `num ${m > 0 ? "up" : m < 0 ? "down" : ""}` }, m === null ? "–" : share(m)), h("span", { class: "muted" }, when(b.at))])];
+    return b.go ? h("li", {}, h("button", { type: "button", class: "coin-row", "data-coin": `${b.from}|${b.s}|${b.frame}`, onclick: b.go }, cells)) : coinItem(b.s, BID_FRAME, String(b.at), ...cells);
+  }, loading ? loadingText() : "No coin has a bid like this now. The app waits for a setup that passes its checks.");
+}

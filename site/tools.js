@@ -1,9 +1,9 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
+const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Bids now"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
 const KIT_TIMES = { crash: [["crashAll", "All"], ["dips1", "1h, intraday"], ["dips", "4h, day trade"]], panic: [["panicAll", "All"], ["panic15", "15m, scalp"], ["panic2h", "2h, intraday"], ["panic4h", "4h, day trade"]] }; // One tab, with a page for each timeframe.
 const KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES].flatMap(([k]) => KIT_TIMES[k]?.map(([v]) => v) || k), tabOf = (v) => Object.keys(KIT_TIMES).find((k) => KIT_TIMES[k].some(([x]) => x === v)) || v;
-const ownPrices = () => !KIT_TOOLS.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
+const ownPrices = () => kit.view !== "bids" && !KIT_TOOLS.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
 /* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
@@ -46,7 +46,7 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
 try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
 const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
@@ -311,7 +311,7 @@ const turnedAt = (r, frame, f) => kit.turned.get(turnKey(r.s, frame, r.candle, f
 function stateText(r, frame, f) { const state = stateOf(f), t = state === "Confirmed" ? f.confirmed : turnedAt(r, frame, f); return `${state}${t ? ` ${clock(t)}` : ""}`; }
 /* The Status dropdown. Each choice shows how many coins it has now. */
 const STATES = ["Confirmed", "Forming", "Weakening"];
-function statePicker(key, states) { const box = dropdown([["all", "All"], ...states.map((x) => [x, x])], kit[key], (k) => { kit[key] = k; paintKit(true); }, "Status"); box.classList.add("state"); return box; }
+function statePicker(key, states, label = "Status") { const box = dropdown([["all", "All"], ...states.map((x) => [x, x])], kit[key], (k) => { kit[key] = k; paintKit(true); }, label); box.classList.add("state"); return box; }
 function countStates(box, states, count) { states.forEach((x, i) => { const o = box.querySelectorAll("option")[i + 1], text = `${x} (${count(x)})`; if (o.text !== text) o.text = text; }); }
 /* The whole story of each setup of the open coin: formed, confirmed, weakening. */
 function paintTimes() {
@@ -548,7 +548,7 @@ const agreeWords = (g) => { const n = g.each.length; return g.all.now ? `${wayMa
 function coinDetail(s, frame) {
   const r = coinKit(s, frame), name = frameName(frame);
   const holder = kit.holder = h("div", {}, kitChart(s, kit.chartFrame)), swing = coinSwing(s), redraw = () => holder.replaceChildren(kitChart(s, kit.chartFrame));
-  const frames = framePicker(Object.keys(KIT_FRAMES), () => kit.chartFrame, async (f) => { kit.chartFrame = f; if (!framed()) { kit.own = f; keepKit(); } center(); redraw(); paintGuideRows(); await readChart(f, s); if (kit.chartFrame === f && holder.isConnected) { redraw(); paintGuideRows(); } });
+  const frames = framePicker(Object.keys(KIT_FRAMES), () => kit.chartFrame, async (f) => { kit.chartFrame = f; if (!framed() && kit.view !== "bids") { kit.own = f; keepKit(); } center(); redraw(); paintGuideRows(); await readChart(f, s); if (kit.chartFrame === f && holder.isConnected) { redraw(); paintGuideRows(); } });
   const times = kit.times = { s, frame, lines: [] }, timeOf = (f) => { const el = h("strong", { class: "small" }); times.lines.push([f.key, el]); return el; };
   setTimeout(paintTimes);
   const guides = kit.guideRows = h("section", { class: "guide-rows" });
@@ -580,7 +580,7 @@ function coinItem(s, frame, stamp, ...cells) {
 }
 const framed = () => kit.view === "setups" || kit.view === "guides"; // The views with their own timeframe buttons.
 function openCoin(s) {
-  kit.open = kit.open === s ? "" : s; kit.back = 0; kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.own;
+  kit.open = kit.open === s ? "" : s; kit.back = 0; kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.view === "bids" ? BID_FRAME : kit.own;
   paintKit(true);
   document.querySelector(`[data-coin="${s}"]`)?.focus({ preventScroll: true });
   center();
@@ -671,7 +671,7 @@ function paintSetups(force) {
   const coinsWith = (need) => rows.filter((r) => [1, -1].some((w) => (!kit.way || w === kit.way) && need.every((id) => r.found.some((f) => f.id === id && f.way === w)))).length;
   const joins = (id) => picks.length > 0 && kit.match === "all" && !picks.includes(id), sums = ids.map((id) => coinsWith(joins(id) ? [...picks, id] : [id]));
   const withAny = rows.filter((r) => r.found.some((f) => inKind(f) && (!kit.way || f.way === kit.way))).length, side = `${kit.state === "all" ? "" : ` ${kit.state.toLowerCase()}`}${kit.way ? (kit.way > 0 ? " long" : " short") : ""}`;
-  const all = rows.flatMap((r) => r.found.filter(inKind)), key = [sums, withAny, rows.length, coins.length, frame, kit.kind, kit.state, kit.off, picks, kit.match, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
+  const all = rows.flatMap((r) => r.found.filter(inKind)), key = [sums, withAny, rows.length, coins.length, frame, kit.kind, kit.state, kit.off, picks, kit.match, kit.way, kit.query, kit.open, kit.waiting > 0, rows.length, kit.limit, all.length, list.length, whole.filter((r) => frame === BID_FRAME && openBid(r.s)).length, list.slice(0, kit.limit).map((r) => r.s + r.mine.map((f) => f.key + stateText(r, frame, f) + agrees(r, f)))].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   const count = (id, w) => all.filter((f) => f.id === id && f.way === w).length, name = frameName(frame), best = rows.filter((r) => r.found.some(good));
@@ -680,6 +680,8 @@ function paintSetups(force) {
   paintMix(list.length, name);
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, best.length ? `${best.slice(0, 5).map((r) => r.s).join(", ")}${best.length > 5 ? ` and ${best.length - 5} more` : ""}: ${proven.join(", ")} on ${name}` : proven.length ? `No setup that passed our test on ${name} right now` : `${all.length}${kit.state === "all" ? "" : ` ${kit.state.toLowerCase()}`} setup${all.length === 1 ? "" : "s"} on ${name}, ${app.setups?.frames[frame] ? "none that passed our test" : "not tested"}`),
     h("p", { class: "small muted" }, `${proven.length ? `Only ${proven.join(" and ")} did clearly better than the average coin on ${name} in our past test${proven.length === 1 && proven[0] === "Momentum long" ? `, by ${pct(testOf(frame, "momentum", 1).gap, 2)} per ${app.setups.look} candles` : ""}.` : `${app.setups?.frames[frame] ? `None of these setups did clearly better than the average coin on ${name} and made money after fees in our past test.` : `We have not tested ${name}.`}`} Use the rest to find coins to look at, not as a reason to enter.${proven.length || !ids.includes("momentum") || !passed(testOf("4h", "momentum", 1)) ? "" : " On 4h, Momentum long did."}`)));
+  const held = frame === BID_FRAME ? whole.filter((r) => openBid(r.s)) : [];
+  e.top.firstChild.append(h("div", { class: "bid-coins" }, h("strong", {}, held.length ? `The app has a bid on ${held.length} coin${held.length === 1 ? "" : "s"} now:` : frame === BID_FRAME ? "The app has no setup bid now." : "The app places setup bids on 4h only."), held.slice(0, 24).map((r) => { const b = openBid(r.s); return h("button", { type: "button", onclick: () => showBid(r.s) }, h("span", { class: b.way > 0 ? "up" : "down" }, wayMark(b.way)), ` ${r.s}`); }), h("a", { href: "#/tools/bids" }, "See all bids now")));
   const plural = (n) => `${n} coin${n === 1 ? "" : "s"}`, tally = `Checked ${rows.length} of ${plural(coins.length)} on ${name}. ${withAny} ${withAny === 1 ? "has" : "have"} a${side} setup now.`;
   e.top.firstChild.append(h("p", { class: "small" }, tally));
   e.tally.textContent = picks.length && kit.match === "all" ? `Checked ${plural(rows.length)}. Your choice: ${plural(coinsWith(picks))}. Below is how many stay if you add another.` : tally;
@@ -695,7 +697,7 @@ function paintSetups(force) {
   findTimes(list.slice(0, kit.limit).map((r) => ({ ...r, found: r.every })), frame);
   putList(e.list, list, (r) => coinItem(r.s, frame, r.every.filter(added).map((f) => f.id + f.way), nameCell(r.s, r.p),
     h("span", { class: "setup-tags" }, r.mine.map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, [stateText(r, frame, f), agrees(r, f)].filter(Boolean).join(" · "))))),
-    h("span", { class: "coin-side small" }, r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"))), kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
+    h("span", { class: "coin-side small" }, frame === BID_FRAME && openBid(r.s) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"))), kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
   if (!e.tested.firstChild) e.tested.replaceChildren(...setupTests());
 }
 function setupTests() {
@@ -988,7 +990,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { setups: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -1030,7 +1032,8 @@ function refreshChart() {
 }
 async function loadKit() {
   if (ownPrices()) return dipKeys().length ? loadDips() : undefined;
-  const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
+  if (kit.view === "bids") loadDips();
+  const view = kit.view, need = framed() || view === "bids" ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
   const run = ++kit.run, here = () => run === kit.run && kit.root?.isConnected;
@@ -1038,7 +1041,7 @@ async function loadKit() {
   try {
     try { await openFeed(); } catch { if (here()) { kit.problem = whyNot(`Could not load the coins of ${feedName()}. It will try again by itself.`, gateOf()); paintKit(true); setTimeout(() => { if (here() && !document.hidden) loadKit(); }, 10000); } return; }
     if (!here()) return;
-    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
+    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" || view === "bids" ? "4h" : kit.frame, s, need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
     const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, false, here);
@@ -1066,7 +1069,7 @@ function openView(v) {
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote } = kit.el;
   kit.el = { problem, status, body, feedNote }; kit.limit = 60;
-  body.replaceChildren(...{ setups: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ setups: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want) {
   const v = KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || kit.view, e = kit.el = { status: h("p", { class: "small muted" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
