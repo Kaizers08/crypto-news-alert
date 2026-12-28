@@ -1907,6 +1907,26 @@
   "story": "8cfd106261cb"
  },
  {
+  "id": "8b754a3b5502",
+  "title": "Basketball court set on fire by flares during Turkish women’s cup final",
+  "summary": "Women’s basketball cup final in Kocaeli province descended into chaos on Sunday after flares were thrown onto the court.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/basketball-court-set-on-fire-by-flares-during-turkish-womens-cup-final?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798450907,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8b754a3b5502"
+ },
+ {
   "id": "a02528063907",
   "title": "Nomura to sell crypto subsidiary Laser Digital to UK firm due to low profitability",
   "summary": "Nomura reportedly plans to continue its cryptocurrency business through collaboration with Marex after the sale of Laser Digital.",
@@ -1925,5 +1945,45 @@
    "origin": "The Block"
   },
   "story": "a02528063907"
+ },
+ {
+  "id": "f50d2e3b9e8c",
+  "title": "US strikes Cuba: The Caribbean island explained in maps and charts",
+  "summary": "After US strikes on Havana, we break down the island's people, economy, leadership and long feud with Washington.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/us-strikes-cuba-the-caribbean-island-explained-in-maps-and-charts?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798451418,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f50d2e3b9e8c"
+ },
+ {
+  "id": "68b0c09e507f",
+  "title": "South Korea unveils post-quantum cryptography plans for financial and crypto sectors",
+  "summary": "The FSC plans to form a public-private consultative body in January 2027 and begin work on an industry-wide roadmap and guidelines.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-28-south-korea-post-quantum-cryptography-plans-457910",
+  "source": "The Block",
+  "official": false,
+  "time": 1798451483,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "68b0c09e507f"
  }
 ]
