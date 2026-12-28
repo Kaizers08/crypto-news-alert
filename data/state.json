@@ -734,6 +734,36 @@
    ],
    "engine": "local",
    "time": 1798438508
+  },
+  "beaed6f61f97": {
+   "what_happened": "The euro is expected to have its worst year since 2015.",
+   "already_known": "The 1.0700 level and 9% loss are already in the price data.",
+   "next_effects": "No price moves are expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden shift in central bank policy or a major economic report contradicting the trend.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "beaed6f61f97"
+   ],
+   "engine": "local",
+   "time": 1798441896
+  },
+  "0efa2bc95e97": {
+   "what_happened": "S&P 500 futures fell slightly overnight. A trader suggests waiting for a dip to buy.",
+   "already_known": "The price drop is already in the data. No new events are scheduled for the next 24 hours.",
+   "next_effects": "The market is likely to remain flat. The news is technical advice, not a fundamental event.",
+   "case_up": "Prices rise if the S&P 500 rallies strongly tomorrow morning.",
+   "case_down": "Prices fall if the S&P 500 continues to drop.",
+   "would_prove_wrong": "A major economic report or earnings release would change the outcome.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "0efa2bc95e97"
+   ],
+   "engine": "local",
+   "time": 1798441896
   }
  },
  "alerts": [
@@ -796,6 +826,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798423648
+  },
+  {
+   "symbol": "STRK",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798441934
   }
  ],
  "gemini": {
@@ -1486,7 +1528,7 @@
   "at": {
    "ai": 1798433302,
    "agents": 1798434083,
-   "meme": 1798397921,
+   "meme": 1798441934,
    "l1": 1798434302,
    "l2": 1798434302,
    "smart": 1798439378,
@@ -4536,7 +4578,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798435056,
+   "at": 1798441934,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5314,7 +5356,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798437578
+   "tried": 1798441934
   },
   "okx|spot": {
    "coins": [
@@ -5827,7 +5869,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6905,7 +6947,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "0G",
@@ -7549,7 +7591,6 @@
     "ENJ",
     "ENS",
     "ENSO",
-    "ERA",
     "ESP",
     "ETC",
     "ETH",
@@ -7832,6 +7873,7 @@
     "ELON",
     "ELSA",
     "EPIC",
+    "ERA",
     "ESE",
     "ETHW",
     "EVA",
@@ -8017,7 +8059,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9035,7 +9077,6 @@
     "OPENEDEN",
     "OPENLEDGER",
     "ORDER",
-    "PEARL",
     "PHAROS",
     "PI",
     "PIEVERSE",
@@ -9102,7 +9143,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "0G",
@@ -13232,7 +13273,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "0G",
@@ -17748,7 +17789,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798440537,
+   "at": 1798441934,
    "source": "own",
    "known": [
     "0G",

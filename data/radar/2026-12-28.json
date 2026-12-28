@@ -139,5 +139,31 @@
   "due": 1798520483,
   "entry": 36.72,
   "result": null
+ },
+ {
+  "id": "1798441934-STRK",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798441934,
+  "due": 1798528334,
+  "entry": 0.05667,
+  "result": null
+ },
+ {
+  "id": "1798441934-STRK-trade",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798441934,
+  "due": 1798528334,
+  "entry": 0.05667,
+  "result": null
  }
 ]

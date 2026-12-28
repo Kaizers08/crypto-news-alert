@@ -1360,6 +1360,48 @@
   "story": "761887eb6903"
  },
  {
+  "id": "7fdaa36a4725",
+  "title": "UK Rates Could Near 5% in 2027. What Would It Mean for CFD Traders?",
+  "summary": "Bank Rate hit 4% at the November 2026 meeting, and the forward curve that came out alongside the decision has it at roughly 4.9% by the end of 2027. Energy prices are behind most of the inflation pressure driving that path. For a CFD trader, this matters more than the headlines suggest, because Ban…",
+  "link": "https://investinglive.com/education/uk-rates-could-near-5-in-2027-what-would-it-mean-for-cfd-traders/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798438180,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "7fdaa36a4725"
+ },
+ {
+  "id": "0efa2bc95e97",
+  "title": "S&P 500 futures analysis: Sellers have the edge after the Christmas weekend, but here’s where I’d look to buy the dip",
+  "summary": "S&P 500 futures fell 39 points overnight. Why I’m still waiting to buy the dip Sellers have the upper hand after Christmas, but the next opportunity for day and prop traders could come from a failed attempt to push prices lower. Here are the levels and the reasoning behind my moderately bearish ass…",
+  "link": "https://investinglive.com/news/s-p-500-futures-analysis-sellers-have-the-edge-after-the-christmas-weekend-but-here-s-where-i-d-look-to-buy-the-dip/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798438945,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "0efa2bc95e97"
+ },
+ {
   "id": "e0d837cb9674",
   "title": "Residents flee flooded homes in Paraguay as river rises to a record level",
   "summary": "Residents in Asuncion are fleeing their submerged homes after the Paraguay River surpasses its highest record level.",
@@ -1378,5 +1420,69 @@
    "origin": "Al Jazeera"
   },
   "story": "e0d837cb9674"
+ },
+ {
+  "id": "beaed6f61f97",
+  "title": "FX chart of the day: The euro is heading for its worst year in more than a decade",
+  "summary": "What a difference a year can make. From trading above 1.2000 in January to hovering just under 1.0700 now, the euro is on course to record its worst annual performance against the dollar since 2015 with losses of roughly 9%. The chart above tells quite a story. The dollar started the year on the ba…",
+  "link": "https://investinglive.com/forex/fx-chart-of-the-day-the-euro-is-heading-for-its-worst-year-in-more-than-a-decade/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798439852,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "beaed6f61f97"
+ },
+ {
+  "id": "a913bddf7127",
+  "title": "2026 was the year of protest; 2027 can be the year of solutions",
+  "summary": "Governments can and must go beyond taxing the rich and investing in social services.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/28/2026-was-the-year-of-protest-2027-can-be-the-year-of-solutions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798440740,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a913bddf7127"
+ },
+ {
+  "id": "e0b52a72e429",
+  "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
+  "summary": "The receiving wallets have since forwarded the bitcoin to other fresh addresses with no prior transaction history.",
+  "link": "https://www.theblock.co/news/business/2026-12-28-mt-gox-moves-bitcoin-to-fresh-wallets-457896",
+  "source": "The Block",
+  "official": false,
+  "time": 1798441302,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "e0b52a72e429"
  }
 ]
