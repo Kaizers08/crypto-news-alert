@@ -162,7 +162,7 @@ function startOf(frame, t) {
   const step = KIT_FRAMES[frame], from = frame === "1w" ? 345600 : 0;
   return Math.floor((t - from) / step) * step + from;
 }
-const JOIN = { "3m": ["1m", 3], "45m": ["15m", 3], "2h": ["1h", 2], "3h": ["1h", 3], "1w": ["1d", 7], "1M": ["1d", 31] };
+const JOIN = { "3m": ["1m", 3], "45m": ["15m", 3], "2h": ["1h", 2], "3h": ["1h", 3], "8h": ["4h", 2], "1w": ["1d", 7], "1M": ["1d", 31] };
 /* The last n candles of a coin, or the last n before end. */
 async function feedCandles(s, frame, n, end = 0, rush = false) {
   const row = feed.list.get(s), p = PLATFORMS[feed.src], own = p.native(frame, feed.srcKind);

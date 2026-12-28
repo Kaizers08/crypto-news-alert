@@ -6,11 +6,11 @@ const TRADE_FEE = 0.002, SETUP_PLAN = { better: 0.25, wait: 6 }, DESK_DRAW = [["
    Both were tested for Trendline break short on 4h only: the older period to September 2024, then the later one, after fees and funding. The high win rate wins more often, but one loss is as big as about three wins.
    Take half early: half is sold at half ATR (1). When that candle closes, the give up price moves to the entry, and the rest goes for reach. It was chosen on the older period out of 29 ways to close, and it also held later, on both groups of coins. */
 const SETUP_EXITS = {
-  even: { name: "Balanced", reach: 2, risk: 2, hold: 24, note: "Balanced exit: take profit and give up are both 2 ATR away, 24 candles at most. In our tests the 4h signal won about 58% and made about +0.9% each after fees." },
   rr: { name: "Small stop", reach: 3, risk: 1.5, hold: 48, tests: [[0.427, 0.0097], [0.440, 0.0101]], note: "Small stop: give up at 1.5 ATR, take profit at 3 ATR, so a full win is twice as big as a full loss (RR 1:2). 48 candles at most. In our tests the 4h signal won 43% and 44%, and made +0.97% and +1.01% each after fees. You lose more often than you win, but each loss is smaller." },
+  even: { name: "Balanced", reach: 2, risk: 2, hold: 24, note: "Balanced exit: take profit and give up are both 2 ATR away, 24 candles at most. In our tests the 4h signal won about 58% and made about +0.9% each after fees." },
   half: { name: "Take half early", reach: 3, risk: 2, hold: 48, half: 1, tests: [[0.726, 0.0060], [0.740, 0.0065]], note: "Take half early: take profit on half at 1 ATR. When that candle closes, move the give up price to your entry, and let the rest go for 3 ATR. In our tests the 4h signal won 73% and 74%, and made +0.60% and +0.65% each after fees. Many of these wins are small." },
   sure: { name: "High win rate", reach: 1, risk: 3, hold: 48, tests: [[0.778, 0.0032], [0.829, 0.0081]], note: "High win rate exit: take profit at 1 ATR, give up at 3 ATR, 48 candles at most. In our tests the 4h signal won 78% and 83%, and made +0.32% and +0.81% each after fees. One full loss is as big as about 3 wins, and the first result is not clearly more than luck." } };
-const exitNow = () => SETUP_EXITS[kit.exit] || SETUP_EXITS.even, exitKey = () => (kit.exit === "even" ? "" : `|${kit.exit}`); // Each choice keeps its own open bids.
+const exitNow = () => SETUP_EXITS[kit.exit] || SETUP_EXITS.even, exitKey = () => `${kit.exit === "even" ? "" : `|${kit.exit}`}${trying() ? "|try" : ""}`; // Each choice keeps its own open bids.
 const share = (x) => pct(x, 2), tradeCount = (n) => `${n} pretend trade${n === 1 ? "" : "s"}`;
 const sumTrades = (l) => ({ n: l.length, won: l.filter((x) => x.made > 0).length, made: l.reduce((a, x) => a + x.made, 0) });
 
@@ -137,7 +137,7 @@ function setupBids(s, frame) {
   if (entry.bidSign === sign) return touched(entry.bids, r, key);
   guidesOf(r, frame);
   const bars = all.slice(0, n), x = kitLines(bars), ma = averageLine(lead.map((b) => b[3]), MA_LONG), btc = new Map(lead.map((b, i) => [b[0], b[3] > ma[i]]).slice(MA_LONG - 1)), kept = keptBids.get(key), list = [], known = new Map();
-  const names = (way, i) => { const k = way * i; if (!known.has(k)) known.set(k, setupsAt(x[way], i).filter((id) => !kit.off.includes(id))); return known.get(k); };
+  const names = (way, i) => { const k = way * i; if (!known.has(k)) known.set(k, setupsAt(x[way], i).filter((id) => !kit.off.includes(id) && mayBid(id, way))); return known.get(k); };
   let last = null;
   for (let i = MA_LONG + 1; i < n; i++) {
     const t = bars[i][0], a = x[1].atr[i], busy = last && (last.endT === undefined || last.endT > t);
@@ -226,6 +226,8 @@ const checkLines = (l) => l.map(([ok, text]) => [ok ? "✓" : "✗", text]);
 /* The result of one setup in our test, as [passed, sentence]. */
 function proofLine(frame, id, way, s) {
   const sure = exitNow().tests, t = setupTest(frame, id, way), name = `${setupName(id, way)} ${wayName(way)}`, on = frameName(frame), told = (x) => `${whole(x[1])} won, ${share(x[2])} each`;
+  const tryOut = trying() && frame === TRY_FRAME && TRY_OUTS[`${id}${way}`];
+  if (tryOut) return [false, `${name} on ${on} is a try-out, not proven: ${told(tryOut[0])} in the older period, and ${told(tryOut[1])} in the later one, after fees.`];
   if (!t || !(t[0] || t[1])) return [false, `We have no test of ${name} on ${on}, so it is only practice.`];
   if (t[2] && !SETUP_COINS.has(s)) return [false, `${name} on ${on} passed on the ${SETUP_COINS.size} large coins of our test. On other coins, like ${s}, only 52% won and it made about nothing after fees, so here it is only practice.`];
   if (sure && t[2]) return [true, `${name} on ${on} passed our test. With the “${exitNow().name}” exit: ${told([0, ...sure[0]])} in the older period, and ${told([0, ...sure[1]])} in the later one, after fees.`];
@@ -414,7 +416,7 @@ const planned = new Map(); // The planned price is set when the app first sees t
 function nextBid(s, btc, frame = kit.frame) {
   const r = coinKit(s, frame);
   if (!r?.open) return null;
-  const fresh = r.found.filter((f) => f.still && !f.closed && !kit.off.includes(f.id)), i = r.bars.length - 1;
+  const fresh = r.found.filter((f) => f.still && !f.closed && !kit.off.includes(f.id) && mayBid(f.id, f.way)), i = r.bars.length - 1;
   if (!fresh.length) return null;
   guidesOf(r, frame);
   const good = [1, -1].map((way) => {
@@ -504,7 +506,7 @@ function paintBidPicks(bids) {
   e.bidTiles.scrollTop = place; if (at) e.bidTiles.querySelector(`[data-tile="${at}"]`)?.focus({ preventScroll: true });
 }
 function bidsView() {
-  const e = kit.el, tools = kit.view === "setupbids";
+  const e = kit.el, tools = bidDesk();
   e.top = h("div", {}); e.bids = e.list = h("ul", { class: tools ? "list group-list" : "list coins bid-list" });
   if (tools) { e.inner = h("ul", { class: "list coins bid-list with-charts" }); e.groupRows = new Map(); }
   if (tools) kit.from = "all";
@@ -517,6 +519,7 @@ function bidsView() {
   if (tools) { e.exit = button(Object.entries(SETUP_EXITS).map(([k, x]) => [k, x.name]), kit.exit, (k) => { kit.exit = k; kit.back = 0; kit.detailKey = ""; keepKit(); paintKit(true); }, "Exit"); e.exit.classList.add("fit"); }
   if (tools) { e.bidChosen = h("span", {}); e.bidTiles = h("div", { class: "drop-list" }); e.strategy = dropPanel("Strategy", e.bidChosen, h("p", { class: "drop-top small muted" }, "Choose one or more. You see the bids that came from any of them."), e.bidTiles); e.strategy.classList.add("strategy"); }
   e.scores = h("div", { class: "scores" });
+  if (trying()) return [h("div", { class: "picks bid-picks" }, e.placed, e.result, finder()), e.top, e.scores, e.list];
   return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.strategy, e.from, e.frame, e.placed, e.result, e.proof, e.exit, finder()), e.top, e.scores, e.list];
 }
 /* ---- The strategies of Setup bids. Press one and its coins open under it. A bid that came from more than one setup is under each of them. ---- */
@@ -534,9 +537,9 @@ function pressGroup(k, row) {
 }
 function groupCells(g) {
   const past = kit.placed === "Ended", t = setupTest(kit.frame, g.id, g.way), sum = past && sumTrades(g.all.filter((b) => b.state === "Ended" && b.made !== undefined)), n = (state) => String(g.all.filter((b) => b.state === state).length), told = (won, avg) => [h("span", {}, `${whole(won)} won`), h("span", { class: avg > 0 ? "up" : "down" }, `${share(avg)} each`)];
-  const sure = exitNow().tests, last = t?.[1] || t?.[0], test = !t?.[2] ? null : sure ? told(...sure[1]) : told(last[1], last[2]); // Only a setup that passed shows its numbers here.
-  return [h("span", { class: "score-name" }, h("strong", {}, setupName(g.id, g.way)), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", h("span", { class: g.sure ? "badge green" : "badge practice" }, g.sure ? `${g.sure} signal${g.sure === 1 ? "" : "s"}` : "Practice"))),
-    (past ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", sum.n ? whole(sum.won / sum.n) : "–"], ["Each", sum.n ? h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)) : "–"]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], ["Our test", test || h("span", { class: "muted" }, t ? "Not passed" : "No test")]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
+  const sure = exitNow().tests, last = t?.[1] || t?.[0], tryOut = trying() && TRY_OUTS[g.k], test = tryOut ? told(tryOut[1][1], tryOut[1][2]) : !t?.[2] ? null : sure ? told(...sure[1]) : told(last[1], last[2]); // Only a setup that passed shows its numbers here.
+  return [h("span", { class: "score-name" }, h("strong", {}, setupName(g.id, g.way)), h("span", { class: "small" }, h("span", { class: g.way > 0 ? "up" : "down" }, g.way > 0 ? "▲ Long" : "▼ Short"), " ", h("span", { class: g.sure ? "badge green" : "badge practice" }, g.sure ? `${g.sure} signal${g.sure === 1 ? "" : "s"}` : trying() ? "Not proven" : "Practice"))),
+    (past ? [["Wins", String(sum.won)], ["Losses", String(sum.n - sum.won)], ["Won", sum.n ? whole(sum.won / sum.n) : "–"], ["Each", sum.n ? h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)) : "–"]] : [["Coins", String(g.l.length)], ["Working", n("Working")], ["Waiting", n("Waiting")], [tryOut ? "Later training" : "Our test", test || h("span", { class: "muted" }, t ? "Not passed" : "No test")]]).map(([k, v]) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), Array.isArray(v) ? v : h("span", {}, v)))];
 }
 /* The rows are kept and only changed where needed, so an open chart does not move and no click is lost. */
 function putGroups(ul, groups, shown, make, none) {
@@ -580,7 +583,7 @@ function paintHistory(past, tools, loading) {
   const rows = [...groups.values()].map((g) => ({ ...g, ...sumTrades(g.l) })).sort((a, b) => b.n - a.n || b.made - a.made), show = kit.allScores ? rows : rows.slice(0, 6), signed = (v) => h("span", { class: v > 0 ? "up" : "down" }, share(v));
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, !all.n && loading ? "Looking for the earlier bids…" : all.n ? `${all.won} win${all.won === 1 ? "" : "s"}, ${all.n - all.won} loss${all.n - all.won === 1 ? "" : "es"}` : "No finished bid yet"),
     all.n > 0 && h("p", {}, `${whole(all.won / all.n)} won, and each bid made `, signed(all.made / all.n), ` on average after fees, since ${when(first, { month: "short", day: "numeric" })}.${missed ? ` ${missed} more were not bought, because the price did not come to them.` : ""}${loading ? " Still loading more." : ""}`),
-    tools && kit.proof === "all" && h("p", {}, sure.n ? `Signals only: ${sure.won} win${sure.won === 1 ? "" : "s"}, ${sure.n - sure.won} loss${sure.n - sure.won === 1 ? "" : "es"}, ${whole(sure.won / sure.n)} won and ${share(sure.made / sure.n)} each after fees. The rest is practice.` : "All of these are practice bids. No signal has finished here."),
+    tools && !trying() && kit.proof === "all" && h("p", {}, sure.n ? `Signals only: ${sure.won} win${sure.won === 1 ? "" : "s"}, ${sure.n - sure.won} loss${sure.n - sure.won === 1 ? "" : "es"}, ${whole(sure.won / sure.n)} won and ${share(sure.made / sure.n)} each after fees. The rest is practice.` : "All of these are practice bids. No signal has finished here."),
     h("p", { class: "small muted" }, tools ? `Worked out from past candles with the rules of today, so it also has bids from before you opened the page. ${all.n < 100 ? "This is a small number of bids, so it can still change a lot. " : ""}All bids are pretend.` : `Crash buy and Panic buy are worked out from past candles with the rules of today: about 10 days back on 15m, 6 weeks on 1h, 12 weeks on 2h and 5 months on 4h. Monitor picks are only those that the robot saved. Many coins crash together, so many wins or losses can come from one bad day. All bids are pretend.`)));
   const box = h("section", { class: "panel" }, h("h2", {}, "Wins and losses of each strategy"),
     h("div", { class: "score-list" }, show.map((g) => h("div", { class: "score-row" },
@@ -590,7 +593,7 @@ function paintHistory(past, tools, loading) {
   e.scores.replaceChildren(...(rows.length ? [box] : []));
 }
 function paintBids(force) {
-  const e = kit.el, tools = kit.view === "setupbids", bids = tools ? [...setupBidsNow(), ...setupBidsEnded()] : strategyBidsNow(), found = bids.filter((b) => sought(b.s)), open = found.filter((b) => (tools || kit.bidFrame === "all" || b.frame === kit.bidFrame) && (!tools || (kit.proof === "all" || b.passed))), all = open.filter((b) => !tools || !kit.bidPicks.length || b.ids.some((id) => kit.bidPicks.includes(id))), fits = (b, from, placed) => (from === "all" || b.from === from) && (placed === "all" ? b.state !== "Ended" : b.state === placed), resultOf = (b, k) => k === "all" || bidKind(b) === k;
+  const e = kit.el, tools = bidDesk(), bids = tools ? [...setupBidsNow(), ...setupBidsEnded()] : strategyBidsNow(), found = bids.filter((b) => sought(b.s)), open = found.filter((b) => (tools || kit.bidFrame === "all" || b.frame === kit.bidFrame) && (!tools || (kit.proof === "all" || b.passed))), all = open.filter((b) => !tools || !kit.bidPicks.length || b.ids.some((id) => kit.bidPicks.includes(id))), fits = (b, from, placed) => (from === "all" || b.from === from) && (placed === "all" ? b.state !== "Ended" : b.state === placed), resultOf = (b, k) => k === "all" || bidKind(b) === k;
   const made = (b) => (b.state === "Ended" ? b.made : b.p && b.entry ? madeBy(b, b.p) : null), off = (b) => (b.p && b.entry ? b.way * (1 - b.entry / b.p) : 1), isNew = (b) => b.state !== "Ended" && b.at > 0 && Date.now() / 1000 - b.at < NEW_BID;
   if (e.frame) countStates(e.frame, BID_TIMES, (x) => found.filter((b) => b.frame === x && fits(b, kit.from, kit.placed)).length);
   if (e.from) countStates(e.from, BID_FROM, (x) => all.filter((b) => fits(b, x, kit.placed)).length);
@@ -609,16 +612,17 @@ function paintBids(force) {
   const tapped = tools ? "A bid stops the moment the price touches its take profit or give up price. Then the app looks for a new setup." : "Monitor picks stop the moment the price touches take profit or give up. Crash buy and Panic buy take profit the same way, but give up only when a candle closes under the price, because that is how they passed our tests.";
   if (kit.placed === "Ended") paintHistory(past, tools, loading); else if (!tools) e.scores.replaceChildren();
   const exitNote = tools && h("p", { class: "small muted" }, exitNow().note);
-  if (kit.placed !== "Ended" && tools) { const live = [...on, ...all.filter((b) => b.state === "Waiting")], good = live.filter((b) => b.passed), ready = good.filter((b) => b.state === "Waiting"), few = (n, name) => `${n} ${name}${n === 1 ? "" : "s"}`, crowd = signalFrames().includes(kit.frame) ? signalCrowd(kit.frame) : 0; e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${few(good.length, "signal")}${kit.proof === "yes" ? "" : ` and ${few(live.length - good.length, "practice bid")}`} on ${frameName(kit.frame)} now`),
+  if (kit.placed !== "Ended" && trying()) e.top.replaceChildren(tryPanel(all.filter((b) => b.state !== "Ended"), loading));
+  else if (kit.placed !== "Ended" && tools) { const live = [...on, ...all.filter((b) => b.state === "Waiting")], good = live.filter((b) => b.passed), ready = good.filter((b) => b.state === "Waiting"), few = (n, name) => `${n} ${name}${n === 1 ? "" : "s"}`, crowd = signalFrames().includes(kit.frame) ? signalCrowd(kit.frame) : 0; e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${few(good.length, "signal")}${kit.proof === "yes" ? "" : ` and ${few(live.length - good.length, "practice bid")}`} on ${frameName(kit.frame)} now`),
     h("p", {}, ready.length ? [`You can still bid on ${ready.length === 1 ? "1 signal" : `${ready.length} signals`}: `, ...ready.slice(0, 8).flatMap((b, i) => [i ? ", " : "", h("button", { type: "button", class: "chart-link", onclick: () => showBid(b.s) }, b.s)]), "."] : `${!signalFrames().includes(kit.frame) ? `No setup on ${frameName(kit.frame)} passed our test, so every bid here is practice. Do not follow them. Only ${signalFrames().map(frameName).join(" and ")} has signals.` : good.length ? "The price already came to every signal, so there is no new signal to bid on now." : "There is no signal to follow now. Waiting is better than a weak bid."}`, loading ? " Still checking more coins…" : ""),
     crowd >= CROWD && h("p", { class: "note" }, `Be careful: ${crowd} large coins gave a signal in the last 24 hours. In our tests, when it was ${CROWD} or more, the Balanced exit won only 43% and 56%, and made +0.17% and +0.57% each. With fewer it won 60% and 62%, and made +0.99% and +1.05%.`),
     exitNote, tuck("setup-help", "How to read the charts", h("p", {}, "Press a strategy to open its coins. One bid can come from more than one strategy, and then the coin is under each of them."), h("p", {}, "The thick line and the name show where the setup is. The blue line is the price to bid, green is take profit and red is give up. Press a coin for its large chart and every reason."), h("p", {}, `Waiting: the bid sits at a fixed price. Planned: the setup is still forming, so the bid is placed when the ${frameName(kit.frame)} candle closes, if it still holds. Working: the price came to the bid.`), h("p", { class: "small muted" }, `A signal needs a setup that passed our test. Every other bid is practice, so do not follow it. ${tapped} All bids are pretend.`)))); }
   else if (kit.placed !== "Ended") e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${some(on.length)} working now, ${wait} waiting`),
     h("p", {}, `${on.some((b) => made(b) === null) ? "Loading the live prices…" : `${on.filter((b) => made(b) > 0).length} of ${on.length} are in profit now, after fees.`}${loading ? " Still checking more coins…" : ""}`),
     tuck("bids-help", "What the words mean", h("p", {}, "Working: the app is already in. Waiting: the bid is placed, but the price has not come down to it yet."), h("p", { class: "small muted" }, "Press a coin to see its chart. All bids are pretend. The number in profit is not a win rate, because finished bids are under History."), h("p", { class: "small muted" }, tapped))));
-  if (tools && kit.placed !== "Ended") { paintScores(bids.filter((b) => b.state !== "Ended"), loading); }
+  if (tools && !trying() && kit.placed !== "Ended") { paintScores(bids.filter((b) => b.state !== "Ended"), loading); }
   (tools ? (make, none) => putGroups(e.list, groups, shown, make, none) : (make, none) => putList(e.list, list, make, none))((b) => {
-    const m = made(b), cells = [tools ? nameCell(b.s, b.p) : h("span", { class: "coin-name" }, h("span", { class: "sym" }, b.s), h("span", { class: "small num muted", "data-p": b.s }, price(b.p))), h("span", { class: [b.entry, b.target, b.stop].some((v) => price(v).length > 10) ? "bid-cells long" : "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, tools ? mainSetup(b) : `${b.from}, ${b.frame}`), h("span", { class: "bid-marks" }, tools && h("span", { class: b.passed ? "badge green" : "badge practice" }, b.passed ? "Signal" : "Practice"), isNew(b) && h("span", { class: "badge new-bid" }, "New"))),
+    const m = made(b), cells = [tools ? nameCell(b.s, b.p) : h("span", { class: "coin-name" }, h("span", { class: "sym" }, b.s), h("span", { class: "small num muted", "data-p": b.s }, price(b.p))), h("span", { class: [b.entry, b.target, b.stop].some((v) => price(v).length > 10) ? "bid-cells long" : "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, tools ? mainSetup(b) : `${b.from}, ${b.frame}`), h("span", { class: "bid-marks" }, tools && h("span", { class: b.passed ? "badge green" : "badge practice" }, b.passed ? "Signal" : trying() ? "Not proven" : "Practice"), isNew(b) && h("span", { class: "badge new-bid" }, "New"))),
       (b.exit ? [["Bid", b.entry], ["Closed at", b.exit], ["Take profit", b.target]] : [[b.closes ? "Planned bid" : "Bid", b.entry], b.half && !b.halved ? ["Take half", b.half, b.target] : [b.half ? "Take the rest" : "Take profit", b.target], [b.halved && b.stop !== b.bid?.stop0 && b.bid?.stop0 !== undefined ? "Give up, moved" : "Give up", b.stop]]).map(([k, v, rest]) => h("span", { class: "bid-num" }, h("span", { class: "small muted" }, k), h("span", { class: "num" }, price(v)), rest && h("span", { class: "small muted" }, `Rest at ${price(rest)}`))),
         tools && h("span", { class: "bid-why small muted" }, `Why: ${whyBid(b)}`)), tools && bidChart(b),
       h("span", { class: "coin-side small" }, b.state === "Ended" ? [m === undefined ? h("strong", { class: "muted" }, "Not bought") : h("strong", { class: `num ${m > 0 ? "up" : "down"}` }, `${m > 0 ? "Win" : "Loss"} ${share(m)}`), m !== undefined && h("span", {}, endOf(b)), h("span", { class: "muted" }, when(b.at))] : b.state === "Waiting" ? [h("strong", {}, b.closes ? "Planned" : "Waiting"), h("span", { class: "num muted" }, `${plain1(Math.abs(off(b)))} ${b.entry < b.p ? "lower" : "higher"}`), b.closes ? h("span", { class: "muted" }, `Placed ${clock(b.closes)}`) : b.ends && h("span", { class: "muted" }, `Until ${clock(b.ends)}`)] : [h("strong", { class: `num ${m > 0 ? "up" : m < 0 ? "down" : ""}` }, m === null ? "–" : share(m)), h("span", { class: "muted" }, when(b.at))])];
