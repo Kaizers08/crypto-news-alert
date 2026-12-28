@@ -513,5 +513,50 @@
    "origin": "MarketWatch"
   },
   "story": "1e735bf17f6d"
+ },
+ {
+  "id": "d7690b02cae0",
+  "title": "Russian strikes kill 8 in Ukraine as Putin confirms missile entered Finland",
+  "summary": "Russian president tells Finnish counterpart a cruise missile crossed into Finland last week in 'unintentional' incident.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/russian-strikes-kill-8-in-ukraine-as-putin-confirms-missile-entered-finland?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798481748,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "aa8eb3796951"
+ },
+ {
+  "id": "18516b92df7c",
+  "title": "Damage and destruction at Cuban site after US strikes",
+  "summary": "Soldiers inspect damage at a Havana military facility after US strikes hit a Cuban naval shipyard.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/damage-and-destruction-at-cuban-site-after-us-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798482001,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "18516b92df7c"
  }
 ]
