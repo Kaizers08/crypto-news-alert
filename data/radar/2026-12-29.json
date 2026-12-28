@@ -62,5 +62,18 @@
   "due": 1798565359,
   "entry": 0.5207,
   "result": null
+ },
+ {
+  "id": "1798480690-BEL",
+  "symbol": "BEL",
+  "class": "crypto",
+  "pair": "BELUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798480690,
+  "due": 1798567090,
+  "entry": 0.0863,
+  "result": null
  }
 ]

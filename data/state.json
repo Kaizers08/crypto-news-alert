@@ -935,6 +935,38 @@
    ],
    "engine": "local",
    "time": 1798479776
+  },
+  "20285a9e1120": {
+   "what_happened": "Trump announced airstrikes on Cuba and new AI chip export restrictions. Bitcoin fell below $48,000.",
+   "already_known": "Bitcoin dropped 2.5% in the last 24 hours. ETH dropped 3.0%. SP500 rose 1.0%. GOLD and OIL fell.",
+   "next_effects": "The news may cause more selling in risky assets today. Bitcoin and ETH are likely to drop further. SP500 could fall if investors flee equities.",
+   "case_up": "If the US market opens strong and the news is seen as old, prices may recover. If the market is already weak, prices could fall more.",
+   "case_down": "If the market is already weak, prices could fall more.",
+   "would_prove_wrong": "If Bitcoin and ETH rise despite the news, the market is ignoring it. If the market is already weak, prices could fall more.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "20285a9e1120"
+   ],
+   "engine": "local",
+   "time": 1798480658
   }
  },
  "alerts": [
@@ -1746,6 +1778,10 @@
    "FRAX": {
     "name": "Legacy Frax Dollar",
     "rank": 134
+   },
+   "BEL": {
+    "name": "Bella Protocol",
+    "rank": 1253
    }
   },
   "unknown": [],
@@ -1760,8 +1796,8 @@
    "l2": 1798478171,
    "smart": 1798439378,
    "gaming": 1798479810,
-   "nft": 1798436727,
-   "meta": 1798436727,
+   "nft": 1798480690,
+   "meta": 1798480690,
    "privacy": 1798437808,
    "usa": 1798437808,
    "defi": 1798443597,
@@ -4808,7 +4844,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798476285,
+   "at": 1798480690,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5586,7 +5622,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798476285
+   "tried": 1798480690
   },
   "okx|spot": {
    "coins": [
@@ -6099,7 +6135,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7177,7 +7213,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "0G",
@@ -8289,7 +8325,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9373,7 +9409,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "0G",
@@ -13503,7 +13539,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "0G",
@@ -18019,7 +18055,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798479810,
+   "at": 1798480690,
    "source": "own",
    "known": [
     "0G",

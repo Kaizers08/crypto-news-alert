@@ -62,7 +62,10 @@
   "due": 1798560254,
   "entry": 1540.47,
   "result": null,
-  "alerted": 1798473854
+  "alerted": 1798473854,
+  "also": [
+   "20285a9e1120"
+  ]
  },
  {
   "id": "00b8c380e0f8-COIN",
@@ -118,6 +121,69 @@
   "news_time": 1798477081,
   "due": 1798564409,
   "entry": 48637.68,
+  "result": null,
+  "also": [
+   "20285a9e1120"
+  ]
+ },
+ {
+  "id": "20285a9e1120-SP500",
+  "story": "20285a9e1120",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798480690,
+  "news_time": 1798480247,
+  "due": 1798567090,
+  "entry": 7403.3701171875,
+  "result": null
+ },
+ {
+  "id": "20285a9e1120-GOLD",
+  "story": "20285a9e1120",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|commodity|DOWN",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798480690,
+  "news_time": 1798480247,
+  "due": 1798567090,
+  "entry": 3600.89990234375,
   "result": null
  }
 ]

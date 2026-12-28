@@ -381,5 +381,29 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "d4a63178f15d"
+ },
+ {
+  "id": "20285a9e1120",
+  "title": "Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000",
+  "summary": "Bitcoin is struggling to reclaim $50,000 as US airstrikes on Cuba and fresh restrictions on AI chip exports to China give investors more reasons to dump risky assets before year-end.",
+  "link": "https://decrypt.co/385682/trump-drops-bombs-cuba-bitcoin-drops-below",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798480247,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "20285a9e1120"
  }
 ]
