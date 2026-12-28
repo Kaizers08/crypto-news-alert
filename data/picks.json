@@ -209,5 +209,28 @@
   "target": 0.04710857142857143,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798488000-4h-BTC",
+  "s": "BTC",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "level"
+  ],
+  "chance": 0.5853,
+  "facts": {
+   "above": 0.148,
+   "btc": -1,
+   "rank": 0.836,
+   "volume": 0.65
+  },
+  "at": 1798488147,
+  "due": 1798833600,
+  "entry": 48668.59,
+  "stop": 47303.544285714284,
+  "target": 50033.63571428571,
+  "proven": false,
+  "result": null
  }
 ]
