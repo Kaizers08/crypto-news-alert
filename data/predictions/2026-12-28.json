@@ -203,5 +203,32 @@
   "due": 1798495745,
   "entry": 1590.76,
   "result": null
+ },
+ {
+  "id": "9113d04d8c1e-USDJPY",
+  "story": "9113d04d8c1e",
+  "symbol": "USDJPY",
+  "class": "forex",
+  "rank": 0,
+  "event": "boj_hike",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.4,
+  "group": "boj_hike|forex|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798420381,
+  "news_time": 1798416135,
+  "due": 1798506781,
+  "entry": 162.01300048828125,
+  "result": null
  }
 ]

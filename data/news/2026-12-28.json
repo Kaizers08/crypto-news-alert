@@ -829,6 +829,30 @@
   "story": "c7b59c414242"
  },
  {
+  "id": "9113d04d8c1e",
+  "title": "BOJ opinions: weak yen bolstered case for December hike, but one view allows for rate cuts",
+  "summary": "Market impact: The Summary gives both sides of the yen trade something to use. Alarm about currency weakness suggests a further slide in the yen could bring forward the next hike, but the lack of urgency gives buyers little reason to chase it on this release alone. Short-dated Japanese government b…",
+  "link": "https://investinglive.com/central-banks/boj-opinions-weak-yen-bolstered-case-for-december-hike-but-one-view-allows-for-rate-cuts/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798416135,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": "boj_hike",
+   "strength": 0.7,
+   "effects": {
+    "USDJPY": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9113d04d8c1e"
+ },
+ {
   "id": "df08c2a3f808",
   "title": "Trump refuses to sign US Congress’s effort to restrict chip sales to China",
   "summary": "The president accused the Export Controls Modernization Act of 2026 of harming the US's relationship with China.",

@@ -597,6 +597,21 @@
    ],
    "engine": "local",
    "time": 1798416836
+  },
+  "9113d04d8c1e": {
+   "what_happened": "The Bank of Japan released a statement suggesting a December rate hike is possible due to a weak yen, though some voices argue for cuts.",
+   "already_known": "The market has seen mixed signals. Yen weakness is a known factor. The statement presents both sides of the argument.",
+   "next_effects": "Prices are unlikely to move significantly. The text notes buyers have little reason to chase this release. The market impact is described as limited.",
+   "case_up": "A further slide in the yen could theoretically bring forward a rate hike, but the text explicitly states there is no urgency.",
+   "case_down": "The presence of views allowing for rate cuts provides a counter-argument that dampens bullish sentiment.",
+   "would_prove_wrong": "If the yen crashes immediately after this release, it would prove the 'weak yen' argument is strong enough to trigger a move.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "9113d04d8c1e"
+   ],
+   "engine": "local",
+   "time": 1798420335
   }
  },
  "alerts": [
@@ -5678,7 +5693,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6756,7 +6771,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "0G",
@@ -7868,7 +7883,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8953,7 +8968,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "0G",
@@ -13083,7 +13098,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "0G",
@@ -17599,7 +17614,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798419385,
+   "at": 1798420381,
    "source": "own",
    "known": [
     "0G",
