@@ -2783,5 +2783,25 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "db04f90093aa"
+ },
+ {
+  "id": "191e96452a74",
+  "title": "Sheikh Hasina denied Bangladesh entry in first attempt since 2024 exile",
+  "summary": "Ousted leader facing a death sentence says she will 'try again next month' after she was refused entry to Bangladesh.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/sheikh-hasina-denied-entry-into-bangladesh-in-first-attempt-since-2024-exile?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798466801,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "191e96452a74"
  }
 ]
