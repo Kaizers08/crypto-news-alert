@@ -462,7 +462,7 @@ function strategyBidsNow() {
 }
 function bidsView() {
   const e = kit.el, tools = kit.view === "setupbids";
-  e.top = h("div", {}); e.signals = tools ? h("div", {}) : null; e.bids = e.list = h("ul", { class: `list coins bid-list${tools ? " with-charts" : ""}` });
+  e.top = h("div", {}); e.bids = e.list = h("ul", { class: `list coins bid-list${tools ? " with-charts" : ""}` });
   if (tools) kit.from = "all";
   e.from = tools ? null : statePicker("from", BID_FROM, "Strategy");
   e.frame = tools ? null : statePicker("bidFrame", BID_TIMES, "Timeframe");
@@ -471,7 +471,7 @@ function bidsView() {
   e.result = button(RESULTS, kit.result, (k) => { kit.result = k; kit.limit = pageSize(); paintKit(true); }, "Result"); e.result.classList.add("fit");
   if (tools) { e.proof = button([["all", "All"], ["yes", "Signals only"]], kit.proof, (k) => { kit.proof = k; kit.limit = pageSize(); paintKit(true); }, "Setups"); e.proof.classList.add("fit"); }
   e.scores = h("div", { class: "scores" });
-  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.from, e.frame, e.placed, e.result, e.proof, finder()), e.signals, e.top, e.scores, e.list];
+  return [h("div", { class: "picks bid-picks" }, tools && frameButtons(), e.from, e.frame, e.placed, e.result, e.proof, finder()), e.top, e.scores, e.list];
 }
 /* The setup that is drawn, and how many others agreed with it. */
 const mainSetup = (b) => `${setupName(proven(b.frame, b.ids, b.way, b.s)[0] || b.ids[0], b.way)}${b.ids.length > 1 ? ` and ${b.ids.length - 1} more` : ""}`;
@@ -521,7 +521,7 @@ function paintBids(force) {
   const tapped = tools ? "A bid stops the moment the price touches its take profit or give up price. Then the app looks for a new setup." : "Monitor picks stop the moment the price touches take profit or give up. Crash buy and Panic buy take profit the same way, but give up only when a candle closes under the price, because that is how they passed our tests.";
   if (kit.placed === "Ended") paintHistory(past, tools, loading); else if (!tools) e.scores.replaceChildren();
   if (kit.placed !== "Ended" && tools) { const live = [...on, ...all.filter((b) => b.state === "Waiting")], good = live.filter((b) => b.passed), ready = good.filter((b) => b.state === "Waiting"), few = (n, name) => `${n} ${name}${n === 1 ? "" : "s"}`; e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${few(good.length, "signal")}${kit.proof === "yes" ? "" : ` and ${few(live.length - good.length, "practice bid")}`} on ${frameName(kit.frame)} now`),
-    h("p", {}, ready.length ? [`You can still bid on ${ready.length === 1 ? "1 signal" : `${ready.length} signals`}: `, ...ready.slice(0, 8).flatMap((b, i) => [i ? ", " : "", h("button", { type: "button", class: "chart-link", onclick: () => showBid(b.s) }, b.s)]), "."] : `${!signalFrames().includes(kit.frame) ? `These bids are practice, to test the setups on ${frameName(kit.frame)}. Do not follow them.` : good.length ? "The price already came to every signal, so there is no new signal to bid on now." : "There is no signal to follow now. Waiting is better than a weak bid."}`, loading ? " Still checking more coins…" : ""),
+    h("p", {}, ready.length ? [`You can still bid on ${ready.length === 1 ? "1 signal" : `${ready.length} signals`}: `, ...ready.slice(0, 8).flatMap((b, i) => [i ? ", " : "", h("button", { type: "button", class: "chart-link", onclick: () => showBid(b.s) }, b.s)]), "."] : `${!signalFrames().includes(kit.frame) ? `No setup on ${frameName(kit.frame)} passed our test, so every bid here is practice. Do not follow them. Only ${signalFrames().map(frameName).join(" and ")} has signals.` : good.length ? "The price already came to every signal, so there is no new signal to bid on now." : "There is no signal to follow now. Waiting is better than a weak bid."}`, loading ? " Still checking more coins…" : ""),
     tuck("setup-help", "How to read the charts", h("p", {}, "The thick line and the name show where the setup is. The blue line is the price to bid, green is take profit and red is give up. Press a coin for its large chart and every reason."), h("p", {}, `Waiting: the bid sits at a fixed price. Planned: the setup is still forming, so the bid is placed when the ${frameName(kit.frame)} candle closes, if it still holds. Working: the price came to the bid.`), h("p", { class: "small muted" }, `A signal needs a setup that passed our test. Every other bid is practice, so do not follow it. ${tapped} All bids are pretend.`)))); }
   else if (kit.placed !== "Ended") e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${some(on.length)} working now, ${wait} waiting`),
     h("p", {}, `${on.some((b) => made(b) === null) ? "Loading the live prices…" : `${on.filter((b) => made(b) > 0).length} of ${on.length} are in profit now, after fees.`}${loading ? " Still checking more coins…" : ""}`),

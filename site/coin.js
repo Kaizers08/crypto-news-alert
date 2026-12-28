@@ -1,4 +1,4 @@
-/* The page of one coin, the TradingView chart of any exchange, and the signals that every timeframe shows. */
+/* The page of one coin, the TradingView chart of any exchange, and the signals of the open timeframe. */
 const TV_FROM = { binance: ["Binance", "BINANCE"], okx: ["OKX", "OKX"], bybit: ["Bybit", "BYBIT"], bingx: ["BingX", "BINGX"], bitget: ["Bitget", "BITGET"], gate: ["Gate", "GATE"], htx: ["HTX", "HTX"], kucoin: ["KuCoin", "KUCOIN"], mexc: ["MEXC", "MEXC"], phemex: ["Phemex", "PHEMEX"] };
 /* A stock or commodity has its own page with charts. Every coin opens the live chart. */
 const chartHref = (s) => (app.assets.some((a) => a.symbol === s && a.class !== "crypto") ? `#/asset/${encodeURIComponent(s)}` : `#/coin/${encodeURIComponent(s)}`);
@@ -32,29 +32,25 @@ function tvPanel(s) {
     h("p", { class: "small muted" }, `Live futures price of the exchange you choose. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
 }
 
-/* ---- Signals on every timeframe ---- */
+/* ---- The signals of the open timeframe, on top of Setups ---- */
 /* The timeframes where a setup passed our test. */
 const signalFrames = () => Object.keys(SETUP_TESTS).filter((f) => KIT_FRAMES[f] && Object.values(SETUP_TESTS[f].rows).some((r) => r[2]));
-/* Read together with the chosen timeframe, so a signal is never missed because another timeframe is open. */
-const signalJobs = (names, n) => signalFrames().filter((f) => f !== kit.frame).flatMap((f) => names.filter((s) => SETUP_COINS.has(s)).map((s) => [f, s, n]));
-function signalsNow() {
-  return signalFrames().flatMap((frame) => {
-    const btc = btcNow(frame);
-    return kitCoins().filter((s) => SETUP_COINS.has(s)).flatMap((s) => {
-      const b = openBid(s, frame), x = b || nextBid(s, btc, frame);
-      return x && proven(frame, x.ids, x.way, s).length ? [{ ...bidRow(s, frame, x), state: !b ? "Planned" : b.bought ? "Working" : "Waiting" }] : [];
-    });
+function signalsNow(frame) {
+  const btc = btcNow(frame);
+  return kitCoins().filter((s) => SETUP_COINS.has(s)).flatMap((s) => {
+    const b = openBid(s, frame), x = b || nextBid(s, btc, frame);
+    return x && proven(frame, x.ids, x.way, s).length ? [{ ...bidRow(s, frame, x), state: !b ? "Planned" : b.bought ? "Working" : "Waiting" }] : [];
   }).sort((a, b) => (a.state === "Working") - (b.state === "Working"));
 }
+/* Only the timeframe that was pressed. Signals of another one are never mixed in. */
 function paintSignals() {
-  const box = kit.el.signals, frames = signalFrames();
+  const box = kit.el.signals, here = frameName(kit.frame);
   if (!box) return;
-  if (kit.view === "setupbids" && (frames.includes(kit.frame) || kit.placed === "Ended") || !frames.length) { box.dataset.key = ""; return box.replaceChildren(); }
-  const list = signalsNow(), on = frames.map(frameName).join(" and "), here = frameName(kit.frame), left = kitCoins().filter((s) => SETUP_COINS.has(s) && !kit.data.has(`${frames[0]}|${s}`)).length, key = [kit.frame, left > 0, ...list.map((b) => `${b.s}${b.state}${b.entry}${b.p}`)].join();
+  const list = signalFrames().includes(kit.frame) ? signalsNow(kit.frame) : [], key = [kit.frame, ...list.map((b) => `${b.s}${b.state}${b.entry}${b.p}`)].join();
   if (box.dataset.key === key) return;
   box.dataset.key = key;
   const far = (b) => (b.state === "Working" ? "In the trade" : `${b.state}, ${plain1(Math.abs(b.entry / b.p - 1))} ${b.entry < b.p ? "lower" : "higher"}`);
-  box.replaceChildren(h("section", { class: "panel" }, h("h2", {}, list.length ? `${list.length} signal${list.length === 1 ? "" : "s"} now, from ${on}` : left ? `Looking for signals on ${on}…` : `No signal now on ${on}`),
-    !frames.includes(kit.frame) && h("p", { class: "small muted" }, `No setup on ${here} passed our test, so ${here} has only practice bids. These signals come from ${on}, where one setup passed. You can still use ${here} to time your entry.`),
-    list.length > 0 && h("ul", { class: "lines brief" }, list.map((b) => h("li", {}, h("button", { type: "button", "data-signal": b.s, onclick: () => showBid(b.s, b.frame) }, h("span", {}, h("strong", {}, b.s), " ", wayWord(b.way), h("span", { class: "small muted" }, ` ${mainSetup(b)}`)), h("span", { class: "num" }, `Bid ${price(b.entry)}`, h("span", { class: "small muted" }, ` ${far(b)}`))))))));
+  if (!list.length) return box.replaceChildren();
+  box.replaceChildren(h("section", { class: "panel" }, h("h2", {}, `${list.length} signal${list.length === 1 ? "" : "s"} on ${here} now`),
+    h("ul", { class: "lines brief" }, list.map((b) => h("li", {}, h("button", { type: "button", "data-signal": b.s, onclick: () => showBid(b.s, b.frame) }, h("span", {}, h("strong", {}, b.s), " ", wayWord(b.way), h("span", { class: "small muted" }, ` ${mainSetup(b)}`)), h("span", { class: "num" }, `Bid ${price(b.entry)}`, h("span", { class: "small muted" }, ` ${far(b)}`))))))));
 }
