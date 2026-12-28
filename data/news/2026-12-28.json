@@ -1841,5 +1841,27 @@
    "origin": "investingLive"
   },
   "story": "91e210d02468"
+ },
+ {
+  "id": "01aa850fa43c",
+  "title": "Why has the US struck Cuba and what do we know so far?",
+  "summary": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+  "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798448206,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "01aa850fa43c"
  }
 ]
