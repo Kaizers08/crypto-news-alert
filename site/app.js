@@ -456,7 +456,7 @@ async function get(url, rush) {
 }
 /* The menu: four things to do, and under each its own pages. */
 const GROUPS = [["Today", [["", "Overview"], ["calendar", "Calendar"], ["record", "Record"]]],
-  ["Scanner", [["tools/setupbids", "Setup bids"], ["tools/setups", "Setups"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
+  ["Scanner", [["tools/setupbids", "Setup bids"], ["tools/setups", "Setups"], ["tools/watch", "Watchlist"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
   ["Strategies", [["tools/bids", "Strategy bids"], ["tools/crash", "Crash buy"], ["tools/panic", "Panic buy"], ["tools/picks", "Monitor picks"]]],
   ["Market", [["tools/pulse", "Pulse"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
 $("menu").append(...GROUPS.map(([name, pages]) => h("a", { href: `#/${pages[0][0]}` }, name)));

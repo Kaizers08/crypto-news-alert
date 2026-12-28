@@ -1,8 +1,8 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
+const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["watch", "Watchlist"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
 /* What each page is for, in one line. */
-const KIT_ABOUT = { setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
+const KIT_ABOUT = { setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", watch: "The coins you starred, with your notes. They stay here until you remove the star.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
   bids: "Every bid of the strategies, and how the finished ones ended.", crash: "Buy the bounce after a sudden crash in a strong coin.", panic: "Buy far below the price when the market panics.", picks: "The setups that the app chose by itself. They are still being tested." };
 const KIT_TIMES = { crash: [["crashAll", "All"], ["dips1", "1h, intraday"], ["dips", "4h, day trade"]], panic: [["panicAll", "All"], ["panic15", "15m, scalp"], ["panic2h", "2h, intraday"], ["panic4h", "4h, day trade"]] }; // One tab, with a page for each timeframe.
 const KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES].flatMap(([k]) => KIT_TIMES[k]?.map(([v]) => v) || k), tabOf = (v) => Object.keys(KIT_TIMES).find((k) => KIT_TIMES[k].some(([x]) => x === v)) || v;
@@ -222,7 +222,7 @@ const writingNote = () => Boolean(document.activeElement?.classList.contains("fa
 function noteRow(s) {
   if (!favs.has(s)) return null;
   const text = favNotes.get(s) || "";
-  if (kit.view !== "setups" || !kit.onlyFavs) return text ? h("p", { class: "note-line small" }, h("span", { class: "muted" }, "Note: "), text) : null;
+  if (!kit.onlyFavs) return text ? h("p", { class: "note-line small" }, h("span", { class: "muted" }, "Note: "), text) : null;
   const said = h("span", { class: "small muted", role: "status" }), box = h("textarea", { class: "fav-note", rows: 1, maxlength: 500, placeholder: "Write a note", "aria-label": `Note for ${s}`, oninput: () => { said.textContent = setNote(s, box.value) ? "Saved" : "Could not save in this browser"; }, onblur: () => setTimeout(() => paintKit(true)) });
   box.value = text;
   return h("div", { class: "note-edit" }, box, said);
@@ -351,7 +351,7 @@ const missingTime = (r, frame) => r.open && !kit.played.has(turnKey(r.s, frame, 
 let timingRun = 0;
 async function findAllTimes(rows, frame) {
   if (kit.timing || !SMALLER[frame]) return;
-  const queue = rows.filter((r) => missingTime(r, frame)), run = feed.run, mine = ++timingRun, go = () => run === feed.run && mine === timingRun && kit.sort !== "best" && kit.frame === frame && kit.view === "setups" && kit.root?.isConnected;
+  const queue = rows.filter((r) => missingTime(r, frame)), run = feed.run, mine = ++timingRun, go = () => run === feed.run && mine === timingRun && kit.sort !== "best" && kit.frame === frame && PAINTERS[kit.view] === paintSetups && kit.root?.isConnected;
   if (!queue.length) return;
   kit.timing = queue.length;
   let shown = Date.now();
@@ -372,7 +372,7 @@ async function findAllTimes(rows, frame) {
       if (go() && Date.now() - shown > 2000) { shown = Date.now(); paintKit(); }
     }
   }));
-  if (mine === timingRun) { kit.timing = 0; if (kit.view === "setups") paintKit(true); }
+  if (mine === timingRun) { kit.timing = 0; if (PAINTERS[kit.view] === paintSetups) paintKit(true); }
 }
 const clock = (t) => when(t, new Date(t * 1000).toDateString() === new Date().toDateString() ? { hour: "numeric", minute: "2-digit" } : { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 const turnedAt = (r, frame, f) => kit.turned.get(turnKey(r.s, frame, r.candle, f.key));
@@ -656,7 +656,7 @@ function pastItem(b, ...cells) {
   if (open && (kit.detailKey !== key || !kit.detail)) { kit.detail = coinDetail(b.s, b.frame); kit.detailKey = key; }
   return h("li", { class: open ? "coin-open" : null }, h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": id, onclick: () => openCoin(b.s, b.t) }, cells), open && kit.detail);
 }
-const framed = () => kit.view === "setups" || kit.view === "setupbids" || kit.view === "guides"; // The views with their own timeframe buttons.
+const framed = () => kit.view === "setups" || kit.view === "watch" || kit.view === "setupbids" || kit.view === "guides"; // The views with their own timeframe buttons.
 /* back: an earlier bid to show, from the history. One coin can have many there, so bidOpen remembers which row is open. */
 function openCoin(s, back = 0) {
   const row = back ? `${s}|${back}` : "", same = kit.open === s && kit.bidOpen === row;
@@ -729,7 +729,7 @@ function setupsView() {
   e.top = h("div", {}); e.signals = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
   const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), sorter = dropdown([["best", "Best match"], ["new", "Latest first"], ["old", "Oldest first"]], kit.sort, (k) => { kit.sort = k; kit.limit = pageSize(); paintKit(true); }, "Sort by time", "wide-name"), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
-  return [h("div", { class: "picks bid-picks" }, frameButtons(), h("div", { class: "chips watch-pick" }, e.watch = h("button", { type: "button", "aria-pressed": String(kit.onlyFavs), onclick: () => { kit.onlyFavs = !kit.onlyFavs; kit.limit = pageSize(); paintKit(true); } })), strategy, e.states, sorter, h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  return [h("div", { class: "picks bid-picks" }, frameButtons(),  strategy, e.states, sorter, h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = pageSize(); keepKit(); paintKit(true); }
@@ -746,7 +746,7 @@ function paintMix(n, name) {
 }
 function paintSetups(force) {
   const e = kit.el, frame = kit.frame, mineOnly = kit.onlyFavs, coins = kitCoins().filter((s) => !mineOnly || favs.has(s)), inState = (r, state) => ({ ...r, every: r.found, found: state === "all" ? r.found : r.found.filter((f) => stateOf(f) === state) }), whole = coins.map((s) => coinKit(s, frame)).filter(Boolean), rows = whole.map((r) => inState(r, kit.state));
-  e.watch.textContent = `★ Watchlist (${favs.size})`; e.watch.setAttribute("aria-pressed", String(mineOnly)); e.signals.hidden = mineOnly;
+  e.signals.hidden = mineOnly;
   if (!mineOnly && rows.length < Math.min(10, coins.length) && (kit.waiting || !rows.length)) { kit.key = ""; e.top.replaceChildren(); e.mix.replaceChildren(); return e.list.replaceChildren(h("li", { class: "empty" }, loadingText())); }
   const agrees = (r, f) => { if (!kit.on.length) return ""; const g = guidesOf(r, frame); return `${f.way > 0 ? g.up : g.down} of ${g.n} indicators agree`; };
   const inKind = (f) => added(f) && (kit.kind === "all" || SETUPS[f.id][3] === kit.kind), ids = Object.keys(SETUPS).filter((id) => inKind({ id }));
@@ -798,7 +798,7 @@ function paintSetups(force) {
   if (kit.sort !== "best" && !kit.waiting) setTimeout(() => findAllTimes(whole, frame));
   putList(e.list, list, (r) => coinItem(r.s, frame, r.every.filter(added).map((f) => f.id + f.way), nameCell(r.s, r.p),
     h("span", { class: "setup-tags" }, top3(r).map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, stateText(r, frame, f)))), !r.mine.length && h("span", { class: "small muted" }, r.note || (mineOnly ? `No setup${kit.state !== "all" || kit.kind !== "all" || kit.way || picks.length ? " like this" : ""} on ${name} now` : `No setup like this on ${name} any more`)), r.mine.length > 3 && h("span", { class: "small muted" }, `${r.mine.length - 3} more`)),
-    h("span", { class: "coin-side small" }, openBid(r.s, frame) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"), h("span", { class: "muted" }, r.mine.length ? agrees(r, top3(r)[0]) : ""))), mineOnly && !favs.size ? "Your watchlist is empty. Turn Watchlist off, then press ☆ beside a coin to keep it here." : kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
+    h("span", { class: "coin-side small" }, openBid(r.s, frame) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"), h("span", { class: "muted" }, r.mine.length ? agrees(r, top3(r)[0]) : ""))), mineOnly && !favs.size ? ["Your watchlist is empty. Go to ", h("a", { href: "#/tools/setups" }, "Setups"), " and press ☆ beside a coin to keep it here."] : kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
   if (!e.tested.firstChild) e.tested.replaceChildren(...setupTests());
 }
 function setupTests() {
@@ -1095,7 +1095,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, watch: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = pageSize(); kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -1180,11 +1180,11 @@ setInterval(async () => {
 function showView(v) { history.replaceState(null, "", `#/tools/${v}`); openView(v); paintKit(true); loadKit(); }
 function openView(v) {
   if (KIT_TIMES[tabOf(v)] && kit.lastTime[tabOf(v)] !== v) { kit.lastTime[tabOf(v)] = v; keepKit(); }
-  kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
+  kit.view = v; kit.onlyFavs = v === "watch"; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote, title, about } = kit.el, tab = tabOf(v);
   title.textContent = v === "coin" ? kit.coinAt : [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
   kit.el = { problem, status, body, feedNote, title, about }; kit.limit = pageSize();
-  body.replaceChildren(...{ coin: coinView, setups: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want, coin = "") {
   if (coin) kit.coinAt = coin;
