@@ -34,16 +34,40 @@ function paintCoin(force) {
   e.top.replaceChildren(h("section", { class: "panel coin-page" }, h("p", { class: "leader num", "data-kp": s }, price(kitPrice(s) || feed.prices.get(s))), kit.detail));
 }
 /* TradingView's own chart shows every exchange, also those this app cannot read. The app may show it, but not read its numbers. */
-function tvPanel(s) {
-  const box = h("div", { class: "tv" }), go = h("span", {});
-  let from = TV_FROM[kit.tv] ? kit.tv : feed.ex, frame = kit.chartFrame;
+function tvFrame(name, title, frame) {
+  const set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
+  return h("iframe", { title: `${title}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" });
+}
+const tvFrom = () => (TV_FROM[kit.tv] ? kit.tv : feed.ex), tvPick = (change) => dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), tvFrom(), (id) => { kit.tv = id; keepKit(); change(); }, "Exchange");
+/* The large chart of a coin, from TradingView in place of ours. The page of a coin has one already, so it always shows ours below it. */
+const tvLook = () => kit.look === "tv" && kit.view !== "coin";
+function tvChart(s, frame) {
+  const box = h("div", { class: "tv" }), go = h("span", {}), title = h("h2", {}), full = tool("Full screen", () => fullScreen(kit.stage, full));
+  if (bigger && bigger.part === kit.stage) { full.textContent = "Exit full screen"; Object.assign(bigger, { button: full, after: () => {} }); }
   const draw = () => {
-    const name = tvName(s, from, false), set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
-    go.replaceChildren(tvGo(name, `${s} on ${TV_FROM[from][0]}`, frame));
-    box.replaceChildren(h("iframe", { title: `${s} on ${TV_FROM[from][0]}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" }));
+    const from = tvFrom(), name = tvName(s, from), on = `${s} on ${TV_FROM[from][0]}`;
+    title.textContent = `${on}, ${frameName(frame)}`; go.replaceChildren(tvGo(name, on, frame)); box.replaceChildren(tvFrame(name, on, frame));
   };
   draw();
-  return h("section", { class: "panel tv-panel" }, h("div", { class: "tv-head" }, h("h2", {}, `${s} on TradingView`), go), h("div", { class: "picks" }, dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), from, (id) => { from = kit.tv = id; keepKit(); draw(); }, "Exchange")), box,
+  /* The rest of the page asks this chart to update itself, but TradingView does that alone. */
+  const panel = h("section", { class: "panel chart-panel" }, h("div", { class: "chart-head" }, h("div", {}, title, h("p", { class: "small muted" }, "Live price of this exchange, shown by TradingView.")), h("div", { class: "chips" }, full, go)), h("div", { class: "picks one" }, tvPick(draw)), box,
+    h("p", { class: "small muted" }, `The app cannot read this price, so its setups and bids are not drawn here, and the bid prices in the list still follow ${feedName()}. Choose “Candles” to see them. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
+  panel.control = { update() {}, draw() {}, reset() {}, zoomed: null };
+  kit.chart = { s, frame, box: panel, look: "tv", lines: "" };
+  return panel;
+}
+/* A TradingView chart loads again when its place on the page changes, so the list stands still while one is open. */
+const tvHeld = () => tvLook() && Boolean(kit.open && kit.detail?.isConnected && kit.detail.querySelector(".tv iframe"));
+function tvPanel(s) {
+  const box = h("div", { class: "tv" }), go = h("span", {});
+  let from = tvFrom(), frame = kit.chartFrame;
+  const draw = () => {
+    const name = tvName(s, from, false);
+    go.replaceChildren(tvGo(name, `${s} on ${TV_FROM[from][0]}`, frame));
+    box.replaceChildren(tvFrame(name, `${s} on ${TV_FROM[from][0]}`, frame));
+  };
+  draw();
+  return h("section", { class: "panel tv-panel" }, h("div", { class: "tv-head" }, h("h2", {}, `${s} on TradingView`), go), h("div", { class: "picks" }, tvPick(() => { from = kit.tv; draw(); })), box,
     h("p", { class: "small muted" }, `Live futures price of the exchange you choose. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
 }
 
