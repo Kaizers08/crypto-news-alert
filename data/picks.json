@@ -69,5 +69,28 @@
   "target": 43.30714285714286,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798416000-3h-ETH",
+  "s": "ETH",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.5095,
+  "facts": {
+   "above": 0.295,
+   "btc": 1,
+   "rank": 0.885,
+   "volume": 1.32
+  },
+  "at": 1798416029,
+  "due": 1798934400,
+  "entry": 1578.51,
+  "stop": 1540.992857142857,
+  "target": 1653.544285714286,
+  "proven": false,
+  "result": null
  }
 ]
