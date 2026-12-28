@@ -323,3 +323,4 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 .score-row[aria-pressed="true"] { background: var(--raise); } .score-row:hover { background: var(--control); } .score-name, .score-num { display: grid; gap: 2px; align-content: start; font-size: 14px; } .score-name strong { font-size: 15px; }
 @media (max-width: 899px) { .score-row { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 10px 0; gap: 6px 8px; } .score-name { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; } .score-num { font-size: 13px; } }
 .chips[hidden] { display: none; } @media (max-width: 599px) { .chips.seg.fit button { flex: 1 1 auto; min-width: 0; padding: 0 5px; font-size: 13px; letter-spacing: -.01em; } }
+.bid-picks > .pick.state { min-width: 118px; } @media (max-width: 899px) { .picks.bid-picks > * { grid-column: 1 / -1; min-width: 0; } }
