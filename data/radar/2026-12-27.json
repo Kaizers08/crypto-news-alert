@@ -93,7 +93,11 @@
   "created": 1798339364,
   "due": 1798425764,
   "entry": 0.00611,
-  "result": null
+  "result": {
+   "move": -0.26187,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798339364-BIGTIME-big",
