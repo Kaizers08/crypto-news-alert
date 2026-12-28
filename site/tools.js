@@ -950,6 +950,7 @@ const HOW_TO = {
   emotions: ["How to use Market emotions", [["Choose your timeframe", "Pick the one you trade on. The scores follow it."],
     ["Look at the market", "Zero is full fear and 100 is full greed. Then see if the number is rising or falling."],
     ["See who is greedy and who is fearful", "Press a coin to open its chart. Many coins on one side means that the whole market feels the same."],
+    ["Find the stage of the cycle", "The curve shows where Bitcoin and every coin are, from Hope to Depression. Press a stage to see its coins. The 1D and 1W of Bitcoin show the big cycle."],
     ["Be careful at the ends", "In extreme greed many have already bought, so a late long can turn fast. In extreme fear many have already sold, so a late short can turn fast. A strong trend can still stay there for a long time."],
     ["Use it with a setup", "Find the entry in Setup bids. This page shows the mood only."]],
     "Greed is not a signal to sell, and fear is not a signal to buy. Our test is at the bottom of this page."],
@@ -1183,6 +1184,7 @@ async function loadKit() {
        jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, bidDesk() && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
+    if (view === "emotions" && feed.list.has("BTC")) readJobs(["4h", "1d", "1w"].map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
     await useSaved(jobs.length > 60 ? jobs.map(([f]) => f) : []);
     if (!here()) return;
     paintKit();

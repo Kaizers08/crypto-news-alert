@@ -146,6 +146,8 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 
 Nasa **Market** ang tab, sa dulo pagkatapos ng Spaghetti. May gauge na may karayom para sa lahat ng coins ngayon at isa para sa Fear & Greed Index. Ipinapakita kung aling coins ang greedy at alin ang fearful, mula 0 (takot) hanggang 100 (greed), sa napiling timeframe. Galing ang score sa RSI, sa puwesto ng presyo sa huling 50 candles, at sa layo nito sa EMA 36. Katabi nito ang Fear & Greed Index ng alternative.me, na binabasa ng GitHub isang beses bawat oras. Hindi ito signal: sa test sa 61 coins, halos walang pinagkaiba sa ibang coins ang sumunod na galaw ng greedy at fearful.
 
+**Market cycle:** 13 stage mula Disbelief at Hope hanggang Capitulation at Depression, para sa BTC at sa bawat coin. Galing ang stage sa EMA 36, MA 200, layo ng presyo sa MA 200, at sa score. Pindutin ang stage para makita ang mga coin. Hindi rin ito signal: walang stage na malinaw na mas maganda sa parehong panahon ng test.
+
 ## BTC.D (Bitcoin dominance)
 
 Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.
