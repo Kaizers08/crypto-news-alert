@@ -865,6 +865,21 @@
    ],
    "engine": "local",
    "time": 1798474681
+  },
+  "e445bd808567": {
+   "what_happened": "Michael Saylor raised $300 million and bought no Bitcoin.",
+   "already_known": "The event occurred last week.",
+   "next_effects": "None.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "No new buying or selling of Bitcoin by Saylor.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "e445bd808567"
+   ],
+   "engine": "local",
+   "time": 1798475181
   }
  },
  "alerts": [
