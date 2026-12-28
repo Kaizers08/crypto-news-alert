@@ -500,7 +500,7 @@ function paint() {
     if (e.detail.dataset.key !== key) {
       e.detail.dataset.key = key;
       e.detail.replaceChildren(h("h2", {}, r.s, nameOf(r.s) && h("span", { class: "muted" }, ` ${nameOf(r.s)}`)), h("p", {}), h("p", { class: "small muted" }, `Category: ${catsOf(r.s).join(", ") || "Other"}.`), h("p", { class: "small muted" }, `Available on: ${venues(r.s)}.`), h("p", {}, "Long or short? ", h("strong", {}, action(own ? d : { direction: 0 })), own ? `. ${d.why}` : ". Nothing unusual was found, or it trades too little for us to study."),
-        own ? h("p", {}, h("a", { href: `#/asset/${encodeURIComponent(r.s)}` }, `Open ${r.s}`)) : "", h("button", { type: "button", class: "more", onclick: () => pick(r.s, true) }, "Clear selection"));
+        own ? h("p", {}, h("a", { href: `#/asset/${encodeURIComponent(r.s)}` }, `Open ${r.s}`)) : h("p", {}, chartLink(r.s, `Open the ${r.s} chart`)), h("button", { type: "button", class: "more", onclick: () => pick(r.s, true) }, "Clear selection"));
     }
     e.detail.children[1].textContent = `${pct(r.v)} in ${period}${r.whole ? "" : ", counted from its first trade"}. That is ${Math.abs(gap * 100).toFixed(1)} points ${gap >= 0 ? "stronger" : "weaker"} than the average of the charted coins.`;
   } else e.detail.dataset.key = "";

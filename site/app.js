@@ -173,7 +173,7 @@ const what = (r) => `${r.name && r.name !== r.symbol ? `${r.name}. ` : ""}${TYPE
 function radarRow(r) {
   const p = r.past, n = p && p.n.toLocaleString("en-US");
   return h("li", { class: "radar" },
-    h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, r.symbol), h("span", { class: "sig-dir" }, r.direction ? dir(r.direction) : h("span", { class: "muted" }, "No clear direction"))),
+    h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, chartLink(r.symbol)), h("span", { class: "sig-dir" }, r.direction ? dir(r.direction) : h("span", { class: "muted" }, "No clear direction"))),
     h("div", { class: "sig-side num" }, livePrice(r), h("br"), liveChange(r, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what(r)}.`),
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
@@ -191,7 +191,7 @@ function radarRow(r) {
 /* Early warning: a large move is likely, but its direction is not known. */
 function bigRow(r) {
   const normal = r.range24 / r.typical;
-  return h("li", { class: "radar" }, h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, r.symbol), h("span", { class: "sig-dir mixed" }, "◆ BIG MOVE")),
+  return h("li", { class: "radar" }, h("div", { class: "sig-head" }, h("span", { class: "sig-sym" }, chartLink(r.symbol)), h("span", { class: "sig-dir mixed" }, "◆ BIG MOVE")),
     h("div", { class: "sig-side num" }, livePrice({ ...r, class: "crypto" }), h("br"), liveChange({ ...r, class: "crypto" }, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what({ ...r, class: "crypto" })}.`),
     h("p", { class: "wide" }, h("strong", {}, `${whole(r.rate)} of ${r.n} similar past warnings moved 8% or more within 24 hours.`), ` The usual share is ${whole(app.big.usual)}.`),
@@ -230,7 +230,7 @@ function correlation() {
   const syms = SETS[grid]().filter((s) => app.corr.symbols.includes(s)), at = (s) => app.corr.symbols.indexOf(s);
   const of = (a, b) => app.corr.grid[at(a)][at(b)], two = (c) => c.toFixed(2).replace("-", "−");
   const pairs = syms.flatMap((a, i) => syms.slice(i + 1).map((b) => [a, b, of(a, b)])).filter((p) => p[2] !== null).sort((x, y) => y[2] - x[2]);
-  const same = pairs.filter((p) => p[2] >= WEAK).slice(0, 5), opposite = pairs.filter((p) => p[2] <= -WEAK).reverse().slice(0, 5), name = (s) => (GAUGES.includes(s) ? h("span", { class: "sym" }, s) : h("a", { class: "sym", href: `#/asset/${s}` }, s));
+  const same = pairs.filter((p) => p[2] >= WEAK).slice(0, 5), opposite = pairs.filter((p) => p[2] <= -WEAK).reverse().slice(0, 5), name = (s) => (/\.D$/.test(s) ? h("a", { class: "sym", href: "#/dominance" }, s) : GAUGES.includes(s) ? h("span", { class: "sym" }, s) : h("a", { class: "sym", href: `#/asset/${s}` }, s));
   const fold = (s) => (/^[A-Z]{6}$/.test(s) ? [s.slice(0, 3), h("wbr"), s.slice(3)] : s); // EURUSD takes two lines on a phone.
   const list = (title, about, rows) => [h("h2", {}, title), h("p", { class: "small muted" }, about), h("ul", { class: "lines pairs" }, rows.map(([a, b, c]) => h("li", {}, h("span", {}, name(a), " and ", name(b)), h("span", { class: `num ${c < 0 ? "down" : "up"}` }, two(c)))))];
   return [h("h1", {}, "Correlation"), h("p", { class: "muted" }, `How closely daily moves matched over the last 30 finished days that both traded${app.corr.through ? `, through ${when(Date.parse(app.corr.through) / 1000, { month: "short", day: "numeric", timeZone: "UTC" })}` : ""}. Green means they moved together, red means opposite.`),
@@ -273,7 +273,7 @@ function record() {
     t.trades && t.trades.n > 0 && h("p", {}, `LONG and SHORT calls averaged ${pct(t.trades.avg_net)} per trade after estimated fees.`)),
     h("section", {}, h("h2", { class: "first" }, "Finished predictions"), app.history.length ? results(app.history.slice(0, 8)) : h("p", { class: "empty" }, "Nothing finished yet."), app.history.length > 8 && sect("rec-old", `${app.history.length - 8} older predictions`, results(app.history.slice(8))),
     running.length > 0 && sect("rec-next", "Next results", results(running.slice(0, 6))),
-    sect("rec-alerts", "Alerts sent", app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."))))];
+    sect("rec-alerts", "Alerts sent", app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, chartLink(a.symbol)), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."))))];
 }
 const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
   h("span", {}, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)), h("span", { class: "r" }, p.result ? (p.result.hit ? "✓ Right" : "✗ Wrong") : "Running"),
@@ -460,7 +460,8 @@ const GROUPS = [["Today", [["", "Overview"], ["calendar", "Calendar"], ["record"
   ["Market", [["tools/pulse", "Pulse"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
 $("menu").append(...GROUPS.map(([name, pages]) => h("a", { href: `#/${pages[0][0]}` }, name)));
 function paintMenu(page, arg) {
-  const at = page === "asset" ? "" : page === "tools" ? `tools/${tabOf(KIT_VIEWS.includes(arg) ? arg : kit.lastTime[arg] || kit.view)}` : page, group = Math.max(0, GROUPS.findIndex(([, l]) => l.some(([p]) => p === at)));
+  const at = page === "asset" ? "" : page === "coin" ? paintMenu.at || "tools/setups" : page === "tools" ? `tools/${tabOf(KIT_VIEWS.includes(arg) ? arg : kit.lastTime[arg] || kit.view)}` : page, group = Math.max(0, GROUPS.findIndex(([, l]) => l.some(([p]) => p === at)));
+  paintMenu.at = at; // The page of a coin keeps the menu where you came from.
   [...$("menu").querySelectorAll("a")].forEach((a, n) => (n === group ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   $("pages").replaceChildren(...GROUPS[group][1].map(([p, name]) => h("a", { href: `#/${p}`, "aria-current": p === at ? "page" : null }, name)));
   const on = $("pages").querySelector("[aria-current]"); if (on) $("pages").scrollLeft = on.offsetLeft - ($("pages").clientWidth - on.offsetWidth) / 2;
@@ -498,7 +499,7 @@ new ResizeObserver(() => slide(true)).observe($("menu"));
 setInterval(() => { if (!document.hidden) board(); }, 5000);
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, calendar, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) };
+  const pages = { "": today, calendar, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, coin: () => tools("coin", decodeURIComponent(arg) || "BTC"), asset: () => asset(decodeURIComponent(arg)) };
   paintMenu(page, decodeURIComponent(arg)); document.body.classList.remove("away");
   board(); slide(!top);
   let body;
@@ -523,7 +524,7 @@ async function load() {
     if (saved && Date.now() / 1000 - saved.updated < 5400) { app = saved; await render(); }
   } catch { /* No saved copy. */ }
   const old = app && app.updated;
-  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance|tools)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
+  try { app = (early && (await early)) || (await get("data/app.json")); if (old === app.updated || (old && /^#\/(spaghetti|dominance|tools|coin)/.test(location.hash))) { $("updated").textContent = `Updated ${ago(app.updated)}`; return; } } catch (e) {
     if (!app) return $("view").replaceChildren(h("p", { class: "note" }, "Could not load the data. Check your connection, then reopen the app."));
   }
   await render();
@@ -535,7 +536,7 @@ setInterval(async () => {
     const next = await get("data/app.json");
     if (next.updated === app.updated) return;
     app = next;
-    if (/^#\/(spaghetti|dominance|tools|calendar)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
+    if (/^#\/(spaghetti|dominance|tools|coin|calendar)/.test(location.hash) || document.querySelector("#view details[open], #view :focus")) $("updated").textContent = `Updated ${ago(app.updated)}`;
     else await render();
   } catch { /* Offline: the page already shows how old it is. */ }
 }, 120000);
@@ -544,7 +545,7 @@ const spots = {};
 addEventListener("scroll", () => { y = scrollY; }, { passive: true });
 addEventListener("hashchange", async (e) => {
   if (!app) return;
-  const from = new URL(e.oldURL).hash || "#/", to = location.hash || "#/", back = from.startsWith("#/asset/") && !to.startsWith("#/asset/") && spots[to] !== undefined;
+  const from = new URL(e.oldURL).hash || "#/", to = location.hash || "#/", back = /^#\/(asset|coin)\//.test(from) && !/^#\/(asset|coin)\//.test(to) && spots[to] !== undefined;
   spots[from] = y;
   await render(!back);
   if (back) { scrollTo(0, spots[to]); document.querySelector(`main a[href="${CSS.escape(from)}"]`)?.focus({ preventScroll: true }); }

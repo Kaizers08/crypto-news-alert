@@ -4,13 +4,14 @@
 const USDT_END = /^(.+?)[-_]?USDT$/;
 /* rush is read at the moment of the call. */
 async function getFrom(g, url, units = 1, rush = feed.rush) { const r = await ask(g, url, units, rush); if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); }
-const limits = { futures: newGate("futuresPause", 1100, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 140, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate") };
+const limits = { futures: newGate("futuresPause", 1100, 60000, `${FUTURES}/fapi/v1/ping`) /* Binance allows 2400 a minute for everyone on the same network, so two devices fit. */, okx: newGate("okxPause", 30, 2000, "https://www.okx.com/api/v5/public/time", "OKX"), bybit: newGate("bybitPause", 250, 5000, "https://api.bybit.com/v5/market/time", "Bybit"), bitget: newGate("bitgetPause", 14, 1000, "https://api.bitget.com/api/v2/public/time", "Bitget"), gate: newGate("gatePause", 125, 10000, "https://api.gateio.ws/api/v4/spot/time", "Gate"), htx: newGate("htxPause", 100, 3000, "https://api.hbdm.com/api/v1/timestamp", "HTX") };
 const table1 = (o) => (f) => o[f];
 const listRow = (id, s, p, q) => ({ id, s, p: +p, q: +q || 0 });
 /* BTC-USDT-270326 and BTCUSDT_270326 are contracts that end on 26 March 2027. */
 function dated(id) { const m = /^([A-Z0-9]+?)[-_]?USDT[-_](\d\d)(\d\d)(\d\d)$/.exec(id); return m && Date.UTC(2000 + +m[2], m[3] - 1, +m[4], 8) > Date.now() ? `${m[1]} ${+m[4]} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m[3] - 1]} ${2000 + +m[2]}` : null; }
 const named = (kind) => (id) => (kind === "futures" ? dated(id) : (USDT_END.exec(id) || [])[1] || null);
 const ok1 = (r) => { if (r.code !== undefined && !/^0+$/.test(String(r.code)) || r.retCode) throw new Error("refused"); return r; };
+const ok2 = (r) => { if (r.status !== "ok") throw new Error("refused"); return r; };
 const rowsOf = (rows, kind, id, p, q) => rows.map((r) => { const s = named(kind)(r[id]); return s && +r[p] > 0 ? listRow(r[id], s, r[p], typeof q === "function" ? q(r) : r[q]) : null; }).filter(Boolean);
 /* native: the candle sizes the platform has, in its own words. The rest are joined from smaller ones. max: candles in one answer. Every candle becomes [time, high, low, close, open]. */
 const PLATFORMS = {
@@ -41,13 +42,17 @@ const PLATFORMS = {
     list: async (kind) => { const rows = await getFrom(limits.gate, `https://api.gateio.ws/api/v4/${kind === "spot" ? "spot" : "futures/usdt"}/tickers`); return kind === "spot" ? rowsOf(rows.filter((r) => +r.quote_volume > 0 && !/\d[LS]_USDT$/.test(r.currency_pair)), kind, "currency_pair", "last", "quote_volume") : rowsOf(rows.filter((r) => +r.volume_24h_quote > 0), kind, "contract", "last", "volume_24h_quote"); },
     candles: async (id, kind, f, n, end) => { const step = KIT_FRAMES[f] || 86400, range = end ? `&from=${end - n * step}&to=${end - 1}` : `&limit=${n}`; return kind === "spot" ? (await getFrom(limits.gate, `https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=${encodeURIComponent(id)}&interval=${f}${range}`)).map((r) => [+r[0], +r[3], +r[4], +r[2], +r[5]])
       : (await getFrom(limits.gate, `https://api.gateio.ws/api/v4/futures/usdt/candlesticks?contract=${encodeURIComponent(id)}&interval=${f}${range}`)).map((r) => [r.t, +r.h, +r.l, +r.c, +r.o]); } },
+  htx: { name: "HTX", kinds: ["perp"], max: 1000, join: { "1d": ["4h", 6], "1w": ["4h", 42], "1M": ["4h", 186] }, // Its day starts at 16:00 UTC, so days are joined from 4h candles.
+    native: table1({ "1m": "1min", "5m": "5min", "15m": "15min", "30m": "30min", "1h": "60min", "4h": "4hour" }),
+    list: async (kind) => rowsOf(ok2(await getFrom(limits.htx, "https://api.hbdm.com/linear-swap-ex/market/detail/batch_merged?business_type=swap")).ticks, kind, "contract_code", "close", "trade_turnover"),
+    candles: async (id, kind, f, n, end) => { const step = { "60min": 3600, "4hour": 14400 }[f] || parseInt(f, 10) * 60; return ok2(await getFrom(limits.htx, `https://api.hbdm.com/linear-swap-ex/market/history/kline?contract_code=${encodeURIComponent(id)}&period=${f}${end ? `&from=${end - n * step}&to=${end - 1}` : `&size=${n}`}`)).data.map((r) => [r.id, +r.high, +r.low, +r.close, +r.open]); } },
   bingx: { name: "BingX", kinds: ["perp", "spot"], max: 0 }, // BingX does not let websites read its data, on any network.
 };
 /* Seconds between two price updates. Some platforms send a large answer each time, so they are asked less often. */
-const EVERY = { binance: 3, okx: 5, bybit: 10, bitget: 10, gate: 10 };
+const EVERY = { binance: 3, okx: 5, bybit: 10, bitget: 10, gate: 10, htx: 10 };
 /* Futures with an end date can still be read, but no platform offers them now: too few have enough candles. To bring them back, add "futures" to its kinds. */
 const FEED_KINDS = { perp: "Perpetual", futures: "Futures with end date", spot: "Spot" };
-const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "perp", list: new Map(), prices: new Map(), priced: 0, missing: [], at: 0, run: 0, note: "", opening: null, rush: false, late: null };
+const feed = { ex: "binance", kind: "perp", top: "all", src: null, srcKind: "perp", list: new Map(), prices: new Map(), priced: 0, missing: [], at: 0, run: 0, note: "", opening: null, rush: false, late: null, falls: 0 };
 try { const [ex, kind, top] = (localStorage.getItem("toolsMarket") || "").split("|"); if (PLATFORMS[ex]) Object.assign(feed, { ex, kind: PLATFORMS[ex].kinds.includes(kind) ? kind : "perp" }); if (top === "100") feed.top = top; } catch { /* Starts on Binance perpetual. */ }
 const feedName = () => `${PLATFORMS[feed.ex].name} ${{ perp: "perpetual", futures: "futures", spot: "spot" }[feed.kind]}`;
 const byVolume = (rows) => new Map([...rows].sort((a, b) => b.q - a.q).map((r) => [r.s, r]));
@@ -80,6 +85,11 @@ async function ownList(ex, kind) {
   });
   return rows;
 }
+/* Another platform with its own coins, prices and candles, for when Binance does not answer. */
+async function backup(kind) {
+  for (const ex of ["gate", "htx"]) if (PLATFORMS[ex].kinds.includes(kind)) try { const rows = await within(8000, PLATFORMS[ex].list(kind)); if (rows.length > 50) return [ex, rows, `Binance is not answering, so the coins, prices and candles here come from ${PLATFORMS[ex].name}. The app goes back to Binance by itself.`]; } catch { /* The next one. */ }
+  return null;
+}
 /* Reads the coin list of the chosen platform. A new listing appears here within 10 minutes. */
 function openFeed() {
   if (feed.opening) return feed.opening;
@@ -89,6 +99,8 @@ function openFeed() {
     let rows = null, src = ex, srcKind = kind, missing = [], note = "";
     if (own.list && ex !== "binance") rows = await ownList(ex, kind);
     else if (own.list) try { rows = await twice(() => own.list(kind)); if (!rows.length && kind !== "futures") throw new Error("no coins"); } catch { rows = null; }
+    const other = !rows && ex === "binance" && await backup(kind);
+    if (other) [src, rows, note] = other;
     if (!rows && ex === "binance" && kind === "perp") {
       const all = app.live.markets?.find((x) => x.id === ex)?.perp || [];
       rows = await PLATFORMS.binance.list("spot"); srcKind = "spot"; missing = all.filter((s) => !rows.some((r) => bare(r.s)[0] === bare(s)[0])).sort();
@@ -96,13 +108,16 @@ function openFeed() {
     }
     if (!rows && ex !== "binance") {
       let off = null;
-      [rows, missing, srcKind, off] = await throughBinance(ex, kind); src = "binance";
-      note = `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` On a network that allows ${own.name}, the app reads it directly.` : ""}`;
+      const through = await throughBinance(ex, kind).catch(() => null), spare = through ? null : await backup(kind);
+      if (!through && !spare) throw new Error("no list");
+      if (spare) [src, rows] = spare; else { [rows, missing, srcKind, off] = through; src = "binance"; }
+      note = spare ? `${own.name} and Binance are not answering, so the coins, prices and candles here come from ${PLATFORMS[src].name}.` : `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` The TradingView chart of each coin shows the price of ${own.name} itself.` : ""}`;
     }
     if (run !== feed.run) return;
     if (!rows) throw new Error("no list");
     if (feed.at && (src !== feed.src || srcKind !== feed.srcKind)) { feed.run++; feed.prices = new Map(); kit.data = new Map(); } // Candles of two sources are never mixed.
-    Object.assign(feed, { src, srcKind, missing, note, at: Date.now() - (srcKind !== kind && ex === "binance" ? 480000 : 0), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
+    if (other) feed.falls++; // Each time Binance refuses, the app stays longer on the other platform: 10 minutes, then 20, 40 and 60.
+    Object.assign(feed, { src, srcKind, missing, note, at: Date.now() + (other ? Math.min(60, 10 * 2 ** (feed.falls - 1)) * 60000 - 600000 : srcKind !== kind && ex === "binance" ? -480000 : 0), list: byVolume(rows.filter((r) => !skip.has(r.s))) });
     for (const r of feed.list.values()) feed.prices.set(r.s, r.p);
     feed.priced = Date.now();
   })().finally(() => { if (feed.opening === job) feed.opening = null; });
@@ -153,7 +168,7 @@ async function feedCandles(s, frame, n, end = 0, rush = false) {
   if (!row) return [];
   const read = (f, k) => { feed.rush = rush; try { return p.candles(row.id, feed.srcKind, p.native(f, feed.srcKind), Math.min(k, p.max), end); } finally { feed.rush = false; } };
   if (own) return read(frame, n);
-  const [from, many] = JOIN[frame], rows = await read(from, n * many), out = [];
+  const [from, many] = p.join?.[frame] || JOIN[frame], rows = await read(from, n * many), out = [];
   for (const r of rows) {
     const t = startOf(frame, r[0]), b = out.at(-1);
     if (b && b[0] === t) { b[1] = Math.max(b[1], r[1]); b[2] = Math.min(b[2], r[2]); b[3] = r[3]; } else if (b || r[0] === t) out.push([t, ...r.slice(1)]); // Starts at the first whole candle.

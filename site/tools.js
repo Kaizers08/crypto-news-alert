@@ -2,11 +2,11 @@
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
 const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
 /* What each page is for, in one line. */
-const KIT_ABOUT = { setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", volatility: "How far each coin can swing in 24 hours.",
+const KIT_ABOUT = { setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
   bids: "Every bid of the strategies, and how the finished ones ended.", crash: "Buy the bounce after a sudden crash in a strong coin.", panic: "Buy far below the price when the market panics.", picks: "The setups that the app chose by itself. They are still being tested." };
 const KIT_TIMES = { crash: [["crashAll", "All"], ["dips1", "1h, intraday"], ["dips", "4h, day trade"]], panic: [["panicAll", "All"], ["panic15", "15m, scalp"], ["panic2h", "2h, intraday"], ["panic4h", "4h, day trade"]] }; // One tab, with a page for each timeframe.
 const KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES].flatMap(([k]) => KIT_TIMES[k]?.map(([v]) => v) || k), tabOf = (v) => Object.keys(KIT_TIMES).find((k) => KIT_TIMES[k].some(([x]) => x === v)) || v;
-const ownPrices = () => !KIT_TOOLS.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
+const ownPrices = () => kit.view !== "coin" && !KIT_TOOLS.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
 /* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
@@ -50,8 +50,8 @@ const GUIDES = {
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
 const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", one: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
-try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
-const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
+try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (typeof s.tv === "string") kit.tv = s.tv; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
+const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, tv: kit.tv, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
 /* ---- The rules. The same as in the study. ---- */
 function emaLine(v, n) { const k = 2 / (n + 1), out = [v[0]]; for (let i = 1; i < v.length; i++) out.push(out[i - 1] + k * (v[i] - out[i - 1])); return out; }
@@ -213,18 +213,18 @@ function closeOf(frame, t) { if (frame !== "1M") return t + KIT_FRAMES[frame]; c
 async function readJobs(jobs, step = () => {}, rush = false, go = () => true) {
   /* The live prices keep the open candle current, so candles are read again only when a new one has opened, or after 10 minutes. */
   const run = feed.run, queue = jobs.filter(([f, s, n]) => { const old = kit.data.get(`${f}|${s}`), last = old && old.bars.at(-1), age = old && Date.now() - old.at; return !old || old.n < n || age > (kitPrice(s) ? 600000 : 120000) || ((old.rolled || (last && Date.now() / 1000 >= closeOf(f, last[0]) + 2)) && age > (KIT_FRAMES[f] < 900 && jobs.length > 200 ? 240000 : 20000)); });
-  let failed = 0;
+  let failed = 0, sent = 0; // The largest coins come first and do not wait in line, so a new timeframe shows something at once.
   await Promise.all(Array.from({ length: 16 }, async () => {
     for (let job; run === feed.run && go() && (job = queue.shift());) {
-      const [f, s, n] = job, key = `${f}|${s}`, old = kit.data.get(key);
+      const [f, s, n] = job, key = `${f}|${s}`, old = kit.data.get(key), fast = rush || (jobs.length > 150 && sent++ < 150 ? "front" : false);
       try {
         let bars = null;
         if (old && old.n >= n && old.bars.length) {
-          const fresh = await feedCandles(s, f, 3, 0, rush), at = old.bars.findIndex((b) => b[0] === fresh[0]?.[0]);
+          const fresh = await feedCandles(s, f, 3, 0, fast), at = old.bars.findIndex((b) => b[0] === fresh[0]?.[0]);
           if (at >= 0) bars = [...old.bars.slice(0, at), ...fresh].slice(-old.n);
         }
         const all = Math.max(n, old ? old.n : 0);
-        bars ||= await feedCandles(s, f, all, 0, rush);
+        bars ||= await feedCandles(s, f, all, 0, fast);
         if (run === feed.run) kit.data.set(key, { at: Date.now(), n: all, bars });
       } catch { failed++; }
       step(queue.length);
@@ -565,7 +565,8 @@ function coinDetail(s, frame) {
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),
       h("section", {}, h("h3", {}, "EMA 36 on every timeframe"), ema,
       swing && h("p", { class: "small" }, `Normal 24-hour swing: ±${plain1(swing.day)}, or ${round4(r.p * Math.exp(-swing.day))} to ${round4(r.p * Math.exp(swing.day))}. A stop loss inside this range is easy to hit.`))),
-    app.assets.some((a) => a.symbol === s) && h("p", {}, h("a", { href: `#/asset/${s}` }, `Open the ${s} page`)));
+    app.assets.some((a) => a.symbol === s) && h("p", {}, h("a", { href: `#/asset/${s}` }, `News and signals of ${s}`)),
+    kit.view !== "coin" && h("p", {}, h("a", { href: `#/coin/${encodeURIComponent(s)}` }, `See ${s} on TradingView: OKX, Bybit, BingX and others`)));
 }
 /* Above or below the EMA 36, from 1m to 1M. */
 function paintEmaRows() {
@@ -647,10 +648,10 @@ function setupDialog(opener) {
 }
 function setupsView() {
   const e = kit.el;
-  e.top = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
+  e.top = h("div", {}); e.signals = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
   const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), dropPanel("Setups", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a setup to keep it as a button."), e.choose)), e.states = statePicker("state", STATES), guidePicker());
-  return [h("div", { class: "picks" }, frameButtons(), h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  return [h("div", { class: "picks" }, frameButtons(), h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = pageSize(); keepKit(); paintKit(true); }
@@ -912,9 +913,9 @@ function paintPulse(force) {
   paintSectors(r.rows);
   const good = r.rise.at(-1), last = r.rise.at(-2), alerts = app.alerts.slice(0, 2);
   e.feel.replaceChildren(h("section", { class: "panel" }, h("h2", {}, "Sentiment"), h("p", {}, h("strong", {}, `${whole(good)} of coins are up`), ` in the current ${name} candle. In the candle before it, ${whole(last)} rose.`), h("div", { class: "split-bar", "aria-hidden": "true" }, h("span", { style: `flex:${good};background:var(--pos)` }), h("span", { style: `flex:${1 - good};background:var(--neg)` })),
-    h("p", { class: "small muted" }, `This candle closes in ${closesIn(frame)}.`), bigNews().length > 0 && [h("h2", { class: "gap" }, "Next big news"), h("ul", { class: "lines" }, bigNews().slice(0, 1).map(newsRow))], h("h2", { class: "gap" }, "Latest alerts"), alerts.length ? h("ul", { class: "lines" }, alerts.map((a) => h("li", {}, h("strong", {}, a.symbol), " ", a.action ? action(a) : dir(a.direction), " ", h("span", { class: "small muted" }, when(a.time))))) : h("p", { class: "muted" }, "No alerts yet.")));
+    h("p", { class: "small muted" }, `This candle closes in ${closesIn(frame)}.`), bigNews().length > 0 && [h("h2", { class: "gap" }, "Next big news"), h("ul", { class: "lines" }, bigNews().slice(0, 1).map(newsRow))], h("h2", { class: "gap" }, "Latest alerts"), alerts.length ? h("ul", { class: "lines" }, alerts.map((a) => h("li", {}, h("strong", {}, chartLink(a.symbol)), " ", a.action ? action(a) : dir(a.direction), " ", h("span", { class: "small muted" }, when(a.time))))) : h("p", { class: "muted" }, "No alerts yet.")));
   const order = [...r.rows].sort((a, b) => b.move - a.move), scrolls = [...e.movers.querySelectorAll("ul")].map((u) => u.scrollTop);
-  const move = (title, list) => h("section", { class: "panel" }, h("h2", {}, title), h("p", { class: "small muted" }, `Last ${LOOK} candles of ${name}`), h("ul", { class: "movers", tabindex: 0, "aria-label": title }, list.map((x) => h("li", {}, h("span", {}, h("span", { class: "sym" }, x.s), " ", h("span", { class: "small num muted", "data-kp": x.s }, price(x.p))), h("span", { class: "num" }, change(x.move))))));
+  const move = (title, list) => h("section", { class: "panel" }, h("h2", {}, title), h("p", { class: "small muted" }, `Last ${LOOK} candles of ${name}`), h("ul", { class: "movers", tabindex: 0, "aria-label": title }, list.map((x) => h("li", {}, h("a", { href: chartHref(x.s) }, h("span", {}, h("span", { class: "sym" }, x.s), " ", h("span", { class: "small num muted", "data-kp": x.s }, price(x.p))), h("span", { class: "num" }, change(x.move)))))));
   e.movers.replaceChildren(move("Top gainers", order.filter((x) => x.move > 0).slice(0, 15)), move("Top losers", order.filter((x) => x.move < 0).slice(-15).reverse()));
   e.movers.querySelectorAll("ul").forEach((u, i) => { u.scrollTop = scrolls[i] || 0; });
 }
@@ -993,7 +994,7 @@ function paintOptions(o) {
   const list = [...o.coins], cell = (t) => (t ? h("td", {}, `${(t.iv * 100).toFixed(1)}%`) : h("td", {}, "–"));
   if (!o.coins.has(kit.coin)) kit.coin = "BTC";
   const terms = (o.coins.get(kit.coin) || []).filter((t) => t.days >= 1), old = e.box;
-  const table = h("section", { class: "panel" }, h("h2", {}, "Expected volatility by coin"), h("p", { class: "small muted" }, "A yearly figure from Deribit option prices. Coins without options there are in the list below."), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Coin", "1 week", "1 month", "3 months", "Fear of drop"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, list.map(([s, t]) => { const m = nearest(t, 30); return h("tr", {}, h("td", { class: "sym" }, s), cell(nearest(t, 7)), cell(m), cell(nearest(t, 90)), h("td", {}, m && m.skew !== null ? `${m.skew >= 0 ? "+" : "−"}${Math.abs(m.skew * 100).toFixed(1)}` : "–")); })))));
+  const table = h("section", { class: "panel" }, h("h2", {}, "Expected volatility by coin"), h("p", { class: "small muted" }, "A yearly figure from Deribit option prices. Coins without options there are in the list below."), h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Coin", "1 week", "1 month", "3 months", "Fear of drop"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, list.map(([s, t]) => { const m = nearest(t, 30); return h("tr", {}, h("td", { class: "sym" }, chartLink(s)), cell(nearest(t, 7)), cell(m), cell(nearest(t, 90)), h("td", {}, m && m.skew !== null ? `${m.skew >= 0 ? "+" : "−"}${Math.abs(m.skew * 100).toFixed(1)}` : "–")); })))));
   const line = terms.map((t) => [t.end, t.iv * 100]), draw = line.length > 2 && chart([{ name: kit.coin, color: "var(--s1)", points: line }], { fmt: (v) => `${v.toFixed(1)}%`, label: `Expected volatility of ${kit.coin} until each date` });
   const first = nearest(terms, 7), last = nearest(terms, 90);
   const shape = first && last ? (first.iv > last.iv * 1.03 ? "The near dates are higher, so traders expect the bigger swings soon." : first.iv < last.iv * 0.97 ? "The near dates are lower, so traders expect a calmer time first." : "Near and far dates are about the same.") : "";
@@ -1003,13 +1004,20 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = pageSize(); kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
 /* The list grows above an open chart while coins load. The chart stays where it is on the screen, and nothing moves while a finger or the mouse holds it. */
+const press = { on: false, late: false, timer: 0 };
+function letGo() { press.on = false; if (press.late) { press.late = false; paintKit(true); } }
+/* A list that is drawn again between pressing and letting go would lose the click. So it waits until the button is released. */
+document.addEventListener("pointerdown", (e) => { if (kit.root?.contains(e.target) && e.target.closest("button, a, summary")) { clearTimeout(press.timer); press.on = true; } }, true);
+document.addEventListener("click", () => { press.on = false; }, true);
+for (const type of ["pointerup", "pointercancel", "blur"]) window.addEventListener(type, (e) => { if (type === "blur" && e.target !== window) return; clearTimeout(press.timer); press.timer = setTimeout(letGo, 120); }, true);
 function paintKit(force = false) {
   if (!kit.root || !kit.root.isConnected) return;
+  if (press.on) { press.late = true; return; }
   if (ink.held) { ink.late = true; return; }
   const open = kit.open, spot = () => { const b = !kitFull() && kit.open === open && kit.chart?.s === open && kit.chart.box.isConnected && kit.chart.box.getBoundingClientRect(); return b && b.height ? b : null; }, was = spot();
   fillKit(force);
@@ -1024,6 +1032,7 @@ function fillKit(force) {
   if (kit.noted !== feed.at) { kit.noted = feed.at; kit.el.feedNote.replaceChildren(...feedNotes()); }
   if (!n && kit.view !== "volatility" && !ownPrices()) { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
   PAINTERS[kit.view](force);
+  paintSignals();
 }
 /* What the chosen platform could not give. */
 function feedNotes() {
@@ -1045,7 +1054,7 @@ function refreshChart() {
 }
 async function loadKit() {
   if (ownPrices()) return dipKeys().length ? loadDips() : undefined;
-  const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame), view === "setupbids" && kit.placed === "Ended"].join();
+  const view = kit.view, need = framed() || view === "coin" ? barsNeeded() : KIT_BARS, sign = [view, kit.coinAt, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame), view === "setupbids" && kit.placed === "Ended"].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
   const run = ++kit.run, here = () => run === kit.run && kit.root?.isConnected;
@@ -1053,10 +1062,11 @@ async function loadKit() {
   try {
     try { await openFeed(); } catch { if (here()) { kit.problem = whyNot(`Could not load the coins of ${feedName()}. It will try again by itself.`, gateOf()); paintKit(true); setTimeout(() => { if (here() && !document.hidden) loadKit(); }, 10000); } return; }
     if (!here()) return;
-    const names = kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, view === "setupbids" && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
+    if (view === "coin") kit.open = coinHere(kit.coinAt);
+    const names = view === "coin" ? [kit.open].filter(Boolean) : kitCoins(), jobs = view === "ema" ? names.flatMap((s) => EMA_FRAMES.map((f) => [f, s, 99])) : [...(view === "setups" || view === "setupbids" ? signalJobs(names, need) : []), ...names.map((s) => [view === "volatility" ? "4h" : kit.frame, s, view === "setupbids" && kit.placed === "Ended" && SETUP_COINS.has(s) ? CHART_BARS : need]), ...(framed() ? largeJobs(kit.frame, names, need) : [])], slow = names.length > 200 ? 2500 : 700;
     paintKit();
     if (view === "pulse" && feed.list.has("BTC")) readJobs(BTC_FRAMES.map((f) => [f, "BTC", KIT_BARS]), undefined, true).then(() => { if (here()) paintKit(true); });
-    const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, false, here);
+    const failed = await readJobs(jobs, (left) => { if (here()) { kit.waiting = left; if (Date.now() - kit.painted > slow) paintKit(); } }, view === "coin", here);
     if (!here()) return;
     kit.waiting = 0; kit.problem = failed > 5 ? whyNot(`Could not load ${failed} coins from ${PLATFORMS[feed.src].name}. It will try again by itself.`, gateOf()) : "";
     paintKit();
@@ -1074,12 +1084,13 @@ function openView(v) {
   if (KIT_TIMES[tabOf(v)] && kit.lastTime[tabOf(v)] !== v) { kit.lastTime[tabOf(v)] = v; keepKit(); }
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote, title, about } = kit.el, tab = tabOf(v);
-  title.textContent = [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
+  title.textContent = v === "coin" ? kit.coinAt : [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
   kit.el = { problem, status, body, feedNote, title, about }; kit.limit = pageSize();
-  body.replaceChildren(...{ setups: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ coin: coinView, setups: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
-function tools(want) {
-  const v = KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || kit.view, e = kit.el = { title: h("h1", {}), about: h("p", { class: "about muted" }), status: h("span", {}), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
+function tools(want, coin = "") {
+  if (coin) kit.coinAt = coin;
+  const v = coin ? "coin" : KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || (kit.view === "coin" ? "setupbids" : kit.view), e = kit.el = { title: h("h1", {}), about: h("p", { class: "about muted" }), status: h("span", {}), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
   setTimeout(center);
   kit.root = h("div", { class: "dominance kit" }, e.title, e.about, h("details", { class: "source" }, h("summary", { class: "small muted" }, e.status, h("span", { class: "change" }, "Change")), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); })), e.feedNote, e.problem, e.body);
   kit.noted = -1;

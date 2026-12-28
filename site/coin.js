@@ -1,0 +1,60 @@
+/* The page of one coin, the TradingView chart of any exchange, and the signals that every timeframe shows. */
+const TV_FROM = { binance: ["Binance", "BINANCE"], okx: ["OKX", "OKX"], bybit: ["Bybit", "BYBIT"], bingx: ["BingX", "BINGX"], bitget: ["Bitget", "BITGET"], gate: ["Gate", "GATE"], htx: ["HTX", "HTX"], kucoin: ["KuCoin", "KUCOIN"], mexc: ["MEXC", "MEXC"], phemex: ["Phemex", "PHEMEX"] };
+/* A stock or commodity has its own page with charts. Every coin opens the live chart. */
+const chartHref = (s) => (app.assets.some((a) => a.symbol === s && a.class !== "crypto") ? `#/asset/${encodeURIComponent(s)}` : `#/coin/${encodeURIComponent(s)}`);
+const chartLink = (s, text = s) => h("a", { class: "chart-link", href: chartHref(s) }, text);
+/* The same coin can have another name here, such as 1000PEPE for PEPE. */
+const coinHere = (s) => (feed.list.has(s) ? s : [...feed.list.keys()].find((k) => bare(k)[0] === bare(s)[0]) || "");
+function coinView() {
+  const e = kit.el, s = kit.coinAt;
+  e.top = h("div", {}); kit.open = coinHere(s); kit.bidOpen = ""; kit.back = 0; kit.chartFrame = kit.own;
+  return [tvPanel(s), e.top];
+}
+function paintCoin(force) {
+  const e = kit.el, s = kit.open = coinHere(kit.coinAt), key = `coin|${s}|${kit.frame}`;
+  if (kitFull()) return;
+  if (!s) { kit.key = ""; return e.top.replaceChildren(h("p", { class: "note" }, `${feedName()} does not have ${kit.coinAt}. Choose another platform under “Change”, or use the TradingView chart above.`)); }
+  if (kit.key === key && kit.detail && e.top.contains(kit.detail)) return;
+  if (!kit.detail || kit.detailKey !== key) { kit.detail = coinDetail(s, kit.frame); kit.detailKey = key; }
+  kit.key = key;
+  e.top.replaceChildren(h("section", { class: "panel coin-page" }, h("p", { class: "leader num", "data-kp": s }, price(kitPrice(s) || feed.prices.get(s))), kit.detail));
+}
+/* TradingView's own chart shows every exchange, also those this app cannot read. The app may show it, but not read its numbers. */
+function tvPanel(s) {
+  const box = h("div", { class: "tv" }), [coin, size] = bare(s);
+  let from = TV_FROM[kit.tv] ? kit.tv : feed.ex, frame = kit.chartFrame;
+  const draw = () => {
+    const name = size > 1 && !["binance", "bybit", "bingx"].includes(from) ? coin : s, set = { symbol: `${TV_FROM[from][1]}:${name}USDT.P`, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: true, allow_symbol_change: false, save_image: false };
+    box.replaceChildren(h("iframe", { title: `${s} on ${TV_FROM[from][0]}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" }));
+  };
+  draw();
+  return h("section", { class: "panel tv-panel" }, h("h2", {}, `${s} on TradingView`), h("div", { class: "picks" }, dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), from, (id) => { from = kit.tv = id; keepKit(); draw(); }, "Exchange")), box,
+    h("p", { class: "small muted" }, `Live futures price of the exchange you choose. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
+}
+
+/* ---- Signals on every timeframe ---- */
+/* The timeframes where a setup passed our test. */
+const signalFrames = () => Object.keys(SETUP_TESTS).filter((f) => KIT_FRAMES[f] && Object.values(SETUP_TESTS[f].rows).some((r) => r[2]));
+/* Read together with the chosen timeframe, so a signal is never missed because another timeframe is open. */
+const signalJobs = (names, n) => signalFrames().filter((f) => f !== kit.frame).flatMap((f) => names.filter((s) => SETUP_COINS.has(s)).map((s) => [f, s, n]));
+function signalsNow() {
+  return signalFrames().flatMap((frame) => {
+    const btc = btcNow(frame);
+    return kitCoins().filter((s) => SETUP_COINS.has(s)).flatMap((s) => {
+      const b = openBid(s, frame), x = b || nextBid(s, btc, frame);
+      return x && proven(frame, x.ids, x.way, s).length ? [{ ...bidRow(s, frame, x), state: !b ? "Planned" : b.bought ? "Working" : "Waiting" }] : [];
+    });
+  }).sort((a, b) => (a.state === "Working") - (b.state === "Working"));
+}
+function paintSignals() {
+  const box = kit.el.signals, frames = signalFrames();
+  if (!box) return;
+  if (kit.view === "setupbids" && (frames.includes(kit.frame) || kit.placed === "Ended") || !frames.length) { box.dataset.key = ""; return box.replaceChildren(); }
+  const list = signalsNow(), on = frames.map(frameName).join(" and "), here = frameName(kit.frame), left = kitCoins().filter((s) => SETUP_COINS.has(s) && !kit.data.has(`${frames[0]}|${s}`)).length, key = [kit.frame, left > 0, ...list.map((b) => `${b.s}${b.state}${b.entry}${b.p}`)].join();
+  if (box.dataset.key === key) return;
+  box.dataset.key = key;
+  const far = (b) => (b.state === "Working" ? "In the trade" : `${b.state}, ${plain1(Math.abs(b.entry / b.p - 1))} ${b.entry < b.p ? "lower" : "higher"}`);
+  box.replaceChildren(h("section", { class: "panel" }, h("h2", {}, list.length ? `${list.length} signal${list.length === 1 ? "" : "s"} now, from ${on}` : left ? `Looking for signals on ${on}…` : `No signal now on ${on}`),
+    !frames.includes(kit.frame) && h("p", { class: "small muted" }, `No setup on ${here} passed our test, so ${here} has only practice bids. These signals come from ${on}, where one setup passed. You can still use ${here} to time your entry.`),
+    list.length > 0 && h("ul", { class: "lines brief" }, list.map((b) => h("li", {}, h("button", { type: "button", "data-signal": b.s, onclick: () => showBid(b.s, b.frame) }, h("span", {}, h("strong", {}, b.s), " ", wayWord(b.way), h("span", { class: "small muted" }, ` ${mainSetup(b)}`)), h("span", { class: "num" }, `Bid ${price(b.entry)}`, h("span", { class: "small muted" }, ` ${far(b)}`))))))));
+}

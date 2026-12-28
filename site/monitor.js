@@ -28,13 +28,13 @@ function pickState(p) {
 function pickRow(p) {
   const f = p.facts, k = p.way > 0 ? 0 : 1, [text, tone] = pickState(p), far = Math.abs(p.stop / p.entry - 1), aim = Math.abs(p.target / p.entry - 1);
   return h("li", { class: "pick-row" },
-    h("div", { class: "pick-head" }, h("strong", { class: "pick-coin" }, p.s), h("strong", { class: k ? "down" : "up" }, k ? "▼ Short" : "▲ Long"), h("span", { class: "muted" }, frameName(p.frame)), !p.proven && h("span", { class: "small mixed" }, "Still testing"), h("button", { type: "button", class: "to-chart", onclick: () => openPick(p.id) }, "Chart")),
+    h("div", { class: "pick-head" }, h("button", { type: "button", class: "pick-coin chart-link", onclick: () => openPick(p.id) }, p.s), h("strong", { class: k ? "down" : "up" }, k ? "▼ Short" : "▲ Long"), h("span", { class: "muted" }, frameName(p.frame)), !p.proven && h("span", { class: "small mixed" }, "Still testing"), h("button", { type: "button", class: "to-chart", onclick: () => openPick(p.id) }, "Chart")),
     h("dl", { class: "pick-plan num" }, [["Entry", price(p.entry)], ["Stop", `${price(p.stop)}`], ["Target", price(p.target)], ["Now", h("span", { "data-p": p.s }, price(live.coins.get(p.s)?.p))]].map(([a, b]) => h("div", {}, h("dt", {}, a), h("dd", {}, b)))),
     h("p", { class: `num ${tone}`, "data-pick": p.id }, text),
     tuck(`why-${p.id}`, "Why, and when it ends", h("p", {}, p.setups.map((id) => (REASONS[id] ? REASONS[id][k] : SETUPS[id][k + 1])).slice(0, 2).join(" ")),
     h("p", { class: "small muted" }, `${p.setups.map((id) => pickName(id, p.way)).join(", ")}. ${whole(f.above)} of coins are above their EMA 36, and Bitcoin is ${f.btc > 0 ? "above" : "below"} its MA 200. ${aim > far * 1.05 ? `The stop is ${plain1(far)} away and the target ${plain1(aim)}, so it can lose more often than it wins and still make money.` : `Stop and target are both ${plain1(far)} away.`} Seen ${when(p.at)}. It ends ${when(p.due)} at the latest.`)));
 }
-const doneRow = (p) => h("li", { class: "event" }, h("span", {}, h("strong", {}, p.s), ` ${p.way > 0 ? "long" : "short"}, ${frameName(p.frame)}`), h("span", { class: `num ${p.result.made > 0 ? "up" : "down"}` }, `${{ stop: "Stop", target: "Target", time: "Time over" }[p.result.how]}, ${signed(p.result.made)}`), h("span", { class: "small muted" }, when(p.result.time)));
+const doneRow = (p) => h("li", { class: "event" }, h("span", {}, h("strong", {}, chartLink(p.s)), ` ${p.way > 0 ? "long" : "short"}, ${frameName(p.frame)}`), h("span", { class: `num ${p.result.made > 0 ? "up" : "down"}` }, `${{ stop: "Stop", target: "Target", time: "Time over" }[p.result.how]}, ${signed(p.result.made)}`), h("span", { class: "small muted" }, when(p.result.time)));
 function monitorPanel() {
   const m = app.monitor;
   if (!m) return null;
