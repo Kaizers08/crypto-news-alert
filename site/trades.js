@@ -105,8 +105,9 @@ async function dipPast(s, st) {
    Tested on 61 coins with the same target and stop: on 4h, 52.4% won and +0.17% each after fees from 2020 to 2024, and 52.6% and +0.16% after that. No other timeframe made money in both tests. */
 /* Did this setup pass our test on this timeframe? The rule is in tools/study_setup_bids.mjs. */
 const setupTest = (frame, id, way) => SETUP_TESTS[frame]?.rows[`${id}${way}`] || null, proven = (frame, ids, way, s) => (SETUP_COINS.has(s) ? ids.filter((id) => setupTest(frame, id, way)?.[2]) : []);
+const TESTED_GUIDES = ["heuristic", "hull", "ema36", "ema13", "ma200"]; // The test was done with these five. RSI divergence has no vote here.
 function bidChecks(x, sides, btc, way, i, t) {
-  const w = x[way], name = wayName(way), up = Object.values(sides).filter((v) => v[i] === way).length, down = Object.values(sides).filter((v) => v[i] === -way).length, far = (w.close[i] - w.m[i]) / w.atr[i], over = (ok) => ((way > 0) === ok ? "above" : "below"), trend = w.close[i] > w.l[i], lead = btc.get(t), big = lead === (way > 0);
+  const w = x[way], name = wayName(way), five = TESTED_GUIDES.map((id) => sides[id]), up = five.filter((v) => v[i] === way).length, down = five.filter((v) => v[i] === -way).length, far = (w.close[i] - w.m[i]) / w.atr[i], over = (ok) => ((way > 0) === ok ? "above" : "below"), trend = w.close[i] > w.l[i], lead = btc.get(t), big = lead === (way > 0);
   return [[trend, `The price is ${over(trend)} its MA 200, ${trend ? "the right side for" : "the wrong side for"} a ${name}.`],
     [lead !== undefined && big, lead === undefined ? "Bitcoin is not known yet." : `Bitcoin is ${over(big)} its MA 200, ${big ? "the right side for" : "the wrong side for"} a ${name}.`],
     [up - down >= 3, `${up} of the 5 indicators agree with this ${name}, ${down} ${down === 1 ? "is" : "are"} against it.`],

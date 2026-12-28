@@ -177,9 +177,9 @@ async function feedCandles(s, frame, n, end = 0, rush = false) {
   return out;
 }
 /* A dropdown with its name above it. options: [[id, text]], the same as for button(). */
-function dropdown(options, current, pick, label) {
+function dropdown(options, current, pick, label, look = "") {
   const box = h("select", { "aria-label": label, onchange: () => pick(options[box.selectedIndex][0]) }, options.map(([id, text]) => h("option", { selected: id === current }, text)));
-  return h("label", { class: "pick" }, h("span", { class: "small muted" }, label), box);
+  return h("label", { class: `pick ${look}` }, h("span", { class: "small muted" }, label), box);
 }
 /* The same look for a choice of several things at once. */
 function dropPanel(label, chosen, ...parts) {

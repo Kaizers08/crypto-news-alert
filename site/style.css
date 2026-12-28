@@ -198,6 +198,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 @media (max-width: 599px) { .coin-row:has(> .setup-tags) { grid-template-columns: 92px minmax(0, 1fr); } .coin-row > .setup-tags ~ .coin-side { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; text-align: left; } }
 @media (min-width: 900px) { .setup-tags { display: flex; flex-wrap: wrap; gap: 4px 26px; } }
 .guides { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; } .guides button { min-height: 44px; padding: 0 14px; font-size: 14px; }
+@media (min-width: 900px) { .wide-name { min-width: 124px; } }
 .guide-marks { display: flex; flex-wrap: wrap; gap: 2px 14px; } .legend .band::before { height: 10px; border: 0; background: var(--c); opacity: 0.55; border-radius: 2px; }
 .guides button[hidden] { display: none; } .guides button[data-guide^="set-"] { text-decoration: underline; text-underline-offset: 4px; padding: 0 8px; }
 .settings { width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); } .settings::backdrop { background: rgb(0 0 0 / 0.6); } .settings form { display: flex; flex-direction: column; max-height: calc(100dvh - 26px); } .settings h2 { margin: 0; padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }

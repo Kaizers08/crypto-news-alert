@@ -283,7 +283,7 @@ const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {},
    candles gives [time, open, high, low, close] rows, drawn in place of the first line. step is the seconds in one candle and recent is how many to show at first.
    bands gives [{ points: [[t, one edge, other edge], ...], color, fill, edge }], shaded areas behind the candles. */
 let charts = 0;
-function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, trades = null, step: size = 0, recent = 0, deep = null, label }) { // deep: { older(), nodes(scale) } for a chart that can go back as far as there are candles, with drawings on it.
+function chart(series, { fmt, axis, marks = [], range = null, zero = false, strip = null, candles = null, bands = null, plot: drawing = null, trades = null, pane = null, step: size = 0, recent = 0, deep = null, label }) { // deep: { older(), nodes(scale) } for a chart that can go back as far as there are candles, with drawings on it.
   const id = `chart${++charts}`, all = series.flatMap((s) => s.points), main = series[0].points, daily = label.includes("Correlation");
   const back = h("g", {}), front = h("g", {}), svg = h("svg", { role: "img", "aria-label": label }, back, front), tip = h("div", { class: "tip", hidden: true });
   const box = h("div", { class: "chart live-chart", tabindex: 0, role: "group", "aria-label": `${label}. Use plus and minus to zoom, arrow keys to move, 0 to reset.` }, svg, tip);
@@ -296,7 +296,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
     frame = 0;
     const W = box.clientWidth;
     if (!W) return;
-    const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)), L = 2, R = Math.max(70, 18 + 8 * Math.max(...series.map((s) => (axis || fmt)(s.points.at(-1)[1]).length))), T = 14, B = 28, X1 = W - R, plot = H - T - B;
+    const large = Boolean(box.closest(".filled")), small = W < 560, H = Math.round(large ? Math.max(180, innerHeight - box.getBoundingClientRect().top - 14) : small ? 250 : Math.min(460, W * 0.42)) + (pane && !large ? (small ? 96 : 120) : 0), below = pane ? (large ? Math.round(Math.min(150, H * 0.26)) : small ? 96 : 120) : 0, L = 2, R = Math.max(70, 18 + 8 * Math.max(...series.map((s) => (axis || fmt)(s.points.at(-1)[1]).length))), T = 14, B = 28 + below, X1 = W - R, plot = H - T - B;
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     const [t0, t1] = view || [first, last], ink = [[], []];
     if (deep && t0 < first + (t1 - t0) * 0.4) deep.older();
@@ -314,7 +314,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;
     }
     const x = (t) => L + ((t - t0) / (t1 - t0 || 1)) * (X1 - L), y = (v) => T + (1 - (v - lo) / (hi - lo)) * plot;
-    scale = { W, H, L, T, B, X1, plot, t0, t1, lo, hi, x, y };
+    scale = { W, H, L, T, B, X1, below, plot, t0, t1, lo, hi, x, y };
     if (deep) ink.splice(0, 2, ...deep.nodes(scale));
     const rough = (hi - lo) / Math.max(2, plot / 60), ten = 10 ** Math.floor(Math.log10(rough)), step = [1, 2, 5, 10].map((k) => k * ten).find((s) => s >= rough), ticks = [];
     for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) ticks.push(Math.abs(v) < step / 1e6 ? 0 : v);
@@ -329,9 +329,9 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       for (let i = ends.length - 1, floor = H - B - 9; i >= 0; i--) { ends[i].y = Math.min(ends[i].y, floor); floor = ends[i].y - 21; }
     }
     back.replaceChildren(
-      h("defs", {}, h("clipPath", { id }, h("rect", { x: L, y: T, width: X1 - L, height: plot })), h("linearGradient", { id: `${id}f`, x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, "stop-color": "var(--s1)", "stop-opacity": 0.32 }), h("stop", { offset: 1, "stop-color": "var(--s1)", "stop-opacity": 0 }))),
+      h("defs", {}, h("clipPath", { id }, h("rect", { x: L, y: T, width: X1 - L, height: plot })), pane && h("clipPath", { id: `${id}r` }, h("rect", { x: L, y: H - B, width: X1 - L, height: below })), h("linearGradient", { id: `${id}f`, x1: 0, y1: 0, x2: 0, y2: 1 }, h("stop", { offset: 0, "stop-color": "var(--s1)", "stop-opacity": 0.32 }), h("stop", { offset: 1, "stop-color": "var(--s1)", "stop-opacity": 0 }))),
       ...ticks.flatMap((v) => [h("line", { x1: L, x2: X1, y1: y(v), y2: y(v), stroke: "var(--grid)" }), !ends.some((e) => Math.abs(e.y - y(v)) < 17) && h("text", { x: X1 + 8, y: y(v) + 4 }, (axis || fmt)(v))].filter(Boolean)),
-      ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - B, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, t1 - t0 > 34560000 ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" }))]),
+      ...times.flatMap((t) => [h("line", { x1: x(t), x2: x(t), y1: T, y2: H - 28, stroke: "var(--grid)" }), h("text", { x: x(t), y: H - 8, "text-anchor": "middle" }, (t - zone) % 86400 ? when(t, { hour: "numeric", minute: "2-digit" }) : when(t, t1 - t0 > 34560000 ? { month: "short", year: "numeric" } : { month: "short", day: "numeric" }))]),
       h("g", { "clip-path": `url(#${id})` }, zero && h("line", { x1: L, x2: X1, y1: y(0), y2: y(0), stroke: "var(--ink-2)", "stroke-dasharray": "3 4" }),
         fill && h("path", { d: `${path(main)}L${x(main.at(-1)[0]).toFixed(1)},${H - B}L${x(main[0][0]).toFixed(1)},${H - B}Z`, fill: `url(#${id}f)` }),
         bands && bands().flatMap((b) => bandShapes(b, x, y, t0, t1)),
@@ -341,6 +341,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
           return [h("line", { x1: x(t), x2: x(t), y1: y(top), y2: y(low), stroke: color, "stroke-width": Math.min(1.5, w) }), h("rect", { class: "candle", x: x(t) - w / 2, y: y(Math.max(o, c)), width: w, height: Math.max(1, Math.abs(y(o) - y(c))), fill: color })];
         }),
         series.filter((s) => (!candles || s !== series[0]) && near(s.points).length > 1).map((s) => h("path", { d: path(near(s.points)), fill: "none", stroke: s.color, "stroke-width": s.width || (s.dash ? 2 : large ? 3 : 2.5), "stroke-linejoin": "round", "stroke-linecap": "round", "stroke-dasharray": s.dash ? "7 7" : null })),
+        pane && pane().marks.filter((m) => m.to >= t0 && m.from <= t1).map((m) => divergenceLine(m, x, y, m.price)),
         drawing && drawing().lines.map(([a, v, b, w]) => h("line", { class: "plot-line", x1: x(a), y1: y(v), x2: x(b), y2: y(w) })),
         drawing && zoneNames(drawing().zones.filter((z) => z.low < hi && z.high > lo), y).map(([z, at]) => h("text", { class: "zone-name", x: L + 6, y: at }, z.text)),
         trades && tradeShapes(trades(), scale),
@@ -348,19 +349,19 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
         strip && strip().filter((b) => b.to >= t0 && b.from <= t1).map((b) => h("rect", { x: x(b.from), y: H - B - 10, width: Math.max(0.5, x(b.to) - x(b.from) + 0.4), height: 10, fill: b.v > 0 ? "var(--pos)" : b.v < 0 ? "var(--neg)" : "var(--axis)" })),
         marks.filter((m) => m.t >= t0 && m.t <= t1).map((m) => h("circle", { cx: x(m.t), cy: y(level(main, m.t)), r: 5, fill: "var(--surface)", stroke: "var(--ink)", "stroke-width": 2 })), ink[0]),
       ...solid.map((s) => s.points.at(-1)).map((p, i) => [p, solid[i].color]).filter(([p], i) => !(candles && !i) && p[0] <= t1 && p[1] >= lo && p[1] <= hi).map(([p, color]) => h("circle", { cx: x(p[0]), cy: y(p[1]), r: 4.5, fill: color, stroke: "var(--surface)", "stroke-width": 2 })),
-      ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]), ...ink[1]);
+      ...ends.flatMap((e) => [h("rect", { x: X1 + 4, y: e.y - 10, width: R - 5, height: 20, rx: 4, fill: "var(--surface)", stroke: e.color, "stroke-width": 2 }), h("text", { class: "value", x: X1 + 9, y: e.y + 4 }, (axis || fmt)(e.v))]), ...(pane ? paneShapes(pane(), { x, L, X1, t0, t1, top: H - B + 14, bottom: H - 32, id }) : []), ...ink[1]);
     cross();
   }
   function cross() {
     const g = scale, [hx, hy] = hover || [-1, -1];
-    if (!g || hx < g.L || hx > g.X1 || hy < g.T || hy > g.H - g.B) { tip.hidden = true; return front.replaceChildren(); }
+    if (!g || hx < g.L || hx > g.X1 || hy < g.T || hy > g.H - 28) { tip.hidden = true; return front.replaceChildren(); }
     const t = g.t0 + ((hx - g.L) / (g.X1 - g.L)) * (g.t1 - g.t0), p = near(main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1).length ? main.filter((q) => q[0] >= g.t0 && q[0] <= g.t1) : main, t), px = g.x(p[0]), solid = series.filter((s) => !s.dash);
     const day = daily ? { month: "short", day: "numeric" } : last - first > 34560000 ? { month: "short", day: "numeric", year: "numeric" } : undefined, news = marks.filter((m) => Math.abs(m.t - p[0]) < (g.t1 - g.t0) / 40).slice(0, 2);
-    front.replaceChildren(h("path", { d: `M${px},${g.T}V${g.H - g.B}M${g.L},${hy}H${g.X1}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
-      h("rect", { x: g.X1 + 4, y: hy - 10, width: g.W - g.X1 - 5, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo))),
+    front.replaceChildren(h("path", { d: `M${px},${g.T}V${g.H - 28}${hy < g.H - g.B ? `M${g.L},${hy}H${g.X1}` : ""}`, stroke: "var(--ink-2)", "stroke-dasharray": "4 4", fill: "none" }),
+      ...(hy < g.H - g.B ? [h("rect", { x: g.X1 + 4, y: hy - 10, width: g.W - g.X1 - 5, height: 20, rx: 4, fill: "var(--ink)" }), h("text", { class: "mark", x: g.X1 + 9, y: hy + 4 }, (axis || fmt)(g.hi - ((hy - g.T) / g.plot) * (g.hi - g.lo)))] : []),
       h("g", { "clip-path": `url(#${id})` }, solid.slice(candles ? 1 : 0).map((s) => { const q = near(s.points, p[0]); return h("circle", { cx: g.x(q[0]), cy: g.y(q[1]), r: 5, fill: "var(--surface)", stroke: s.color, "stroke-width": 2.5 }); })));
     const k = candles && candles().find((c) => c[0] === p[0]);
-    tip.replaceChildren(h("div", {}, when(p[0], day)), ...(k ? ["Open", "High", "Low", "Close"].map((n, i) => h("div", {}, `${n}: ${fmt(k[i + 1])}`)) : []), ...solid.slice(k ? 1 : 0).map((s) => h("div", {}, `${s.name}: ${fmt(near(s.points, p[0])[1])}`)), ...news.map((m) => h("div", {}, m.text)));
+    tip.replaceChildren(h("div", {}, when(p[0], day)), ...(k ? ["Open", "High", "Low", "Close"].map((n, i) => h("div", {}, `${n}: ${fmt(k[i + 1])}`)) : []), ...solid.slice(k ? 1 : 0).map((s) => h("div", {}, `${s.name}: ${fmt(near(s.points, p[0])[1])}`)), ...(pane ? [h("div", {}, `RSI: ${near(pane().line, p[0])[1].toFixed(0)}`)] : []), ...news.map((m) => h("div", {}, m.text)));
     tip.hidden = false;
     tip.style.left = px > g.X1 / 2 ? "auto" : `${px + 14}px`; tip.style.right = px > g.X1 / 2 ? `${g.W - px + 14}px` : "auto";
   }
