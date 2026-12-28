@@ -3954,6 +3954,7 @@
     "VANA",
     "VET",
     "VIRTUAL",
+    "VTHO",
     "W",
     "WAL",
     "WAXP",
@@ -4374,7 +4375,6 @@
     "VKTX",
     "VRT",
     "VST",
-    "VTHO",
     "VVV",
     "WDC",
     "WEN",
@@ -4402,7 +4402,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798416026,
+   "at": 1798421726,
    "source": "coingecko",
    "known": [
     "0G",
@@ -5180,7 +5180,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798417926
+   "tried": 1798421726
   },
   "okx|spot": {
    "coins": [
