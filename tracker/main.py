@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from . import alerts, analyst, calendar_events, categories, dips, dominance, exchanges, feeds, market, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
+from . import alerts, analyst, calendar_events, categories, dips, dominance, emotions, exchanges, feeds, market, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
 from .util import ROOT, config, day, load, save
 
 DATA, CACHE = ROOT / "data", ROOT / ".cache"
@@ -176,6 +176,7 @@ def finish(cfg, now):
     chosen = calendar_events.news_alerts(big_news, state.setdefault("news_alerts", []), effects, now) + chosen
 
     size = dominance.refresh(state, now)
+    emotions.refresh(state, now)
     picks = load(DATA / "picks.json", [])
     try:
         chosen = watcher.alerts(watcher.watch(picks, state, size, time.time())) + chosen

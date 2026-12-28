@@ -142,6 +142,10 @@ Hango sa mga tool ng KreiosLabs at Laevitas ang mga ideya. Sarili nating code at
 
 **Training ng mga setup** (`py -m tools.train_setups`, kailangan ng Node; ilang minuto bawat timeframe): isang model bawat timeframe mula 1m hanggang 1D, gamit ang lahat ng 26 setup at 61 coin. Itinakda ang mga patakaran bago ang unang test. Sinubukan ito sa mga candle na hindi pa nakita ng model. Mas madalas manalo ang pinakamagandang grupo kaysa sa pinakamahina sa lahat ng timeframe, pero walang timeframe na maaasahang kumita pagkatapos ng 0.2% na fees. 1m lang ang pumasa sa patakaran ng pagkakahanay, at −0.19% pa rin bawat trade ang pinakamagandang grupo nito. Kaya walang grade ang mga setup sa app; nasa ilalim ng "How each setup did on past candles" ang buong resulta. Kulang ang candle ng 1W at 1M para i-train. Hindi kasama ang mga coin na nawala na, kaya puwedeng mas mababa ang totoong resulta.
 
+### Market emotions
+
+Nasa **Market** ang tab. Ipinapakita kung aling coins ang greedy at alin ang fearful, mula 0 (takot) hanggang 100 (greed), sa napiling timeframe. Galing ang score sa RSI, sa puwesto ng presyo sa huling 50 candles, at sa layo nito sa EMA 36. Katabi nito ang Fear & Greed Index ng alternative.me, na binabasa ng GitHub isang beses bawat oras. Hindi ito signal: sa test sa 61 coins, halos walang pinagkaiba sa ibang coins ang sumunod na galaw ng greedy at fearful.
+
 ## BTC.D (Bitcoin dominance)
 
 Ipinapakita ng tab na ito ang bahagi ng Bitcoin sa kabuuang halaga ng crypto, mula 1m hanggang 1M. Pandagdag na kumpirmasyon lang ito at hindi nito binabago ang LONG, SHORT o WAIT.

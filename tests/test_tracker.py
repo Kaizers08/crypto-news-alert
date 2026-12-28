@@ -3,7 +3,7 @@ import random
 import math
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dips, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dips, dominance, emotions, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
 from tracker.util import HttpError, config
 from tools import study_dominance as study
 
@@ -874,6 +874,25 @@ class Dips(unittest.TestCase):
         dips.run(book, self.T + 14400 + 60, self.get(self.T + 14400 + 60, crash, -1))
         self.assertEqual({k: [(p["s"], p["result"]["how"]) for p in book[k]["done"]] for k in dips.STYLES},
                          {"hour": [], "day": [], "panic15": [], "panic2h": [("AAA", "target")], "panic4h": [("AAA", "target")]})
+
+
+
+class Emotions(unittest.TestCase):
+    def test_hourly_oldest_first_and_broken_answers_change_nothing(self):
+        asked, answer = [], [{"data": [{"value": str(40 - i), "value_classification": "Fear", "timestamp": str(NOW - i * 86400)} for i in range(35)]}]
+
+        def get(url):
+            asked.append(url)
+            return answer[0]
+        state = {}
+        first = emotions.refresh(state, NOW, get)
+        self.assertEqual((first["days"][-1], first["days"][0], len(first["days"])), ([NOW, 40], [NOW - 34 * 86400, 6], 35))
+        emotions.refresh(state, NOW + 1800, get)
+        self.assertEqual(len(asked), 1)
+        for bad in ({}, None, {"data": []}, {"data": [{"value": "x", "timestamp": "1"}]}, {"data": [{"value": "400", "timestamp": str(NOW)}]}):
+            answer[0] = bad
+            self.assertEqual(emotions.refresh(state, NOW + 7200, get), first)
+        self.assertIsNone(emotions.refresh({}, NOW, get))
 
 
 if __name__ == "__main__":

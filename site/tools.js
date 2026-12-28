@@ -1,8 +1,8 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["watch", "Watchlist"], ["tryout", "Try-out"], ["range", "Range play"], ["rektproof", "RektProof"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
+const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["watch", "Watchlist"], ["tryout", "Try-out"], ["range", "Range play"], ["rektproof", "RektProof"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["emotions", "Market emotions"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
 /* What each page is for, in one line. */
-const KIT_ABOUT = { range: "A range is swept, fails to break, and comes back. For practice and learning.", rektproof: "The setups of the RektProof course, tested and drawn. For practice and learning.", tryout: "Setups with a high win rate in our training that are not proven yet.", setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", watch: "The coins you starred, with your notes. They stay here until you remove the star.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
+const KIT_ABOUT = { range: "A range is swept, fails to break, and comes back. For practice and learning.", rektproof: "The setups of the RektProof course, tested and drawn. For practice and learning.", tryout: "Setups with a high win rate in our training that are not proven yet.", setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", watch: "The coins you starred, with your notes. They stay here until you remove the star.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", emotions: "Which coins are greedy and which are fearful now.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
   bids: "Every bid of the strategies, and how the finished ones ended.", crash: "Buy the bounce after a sudden crash in a strong coin.", panic: "Buy far below the price when the market panics.", picks: "The setups that the app chose by itself. They are still being tested." };
 const KIT_TIMES = { crash: [["crashAll", "All"], ["dips1", "1h, intraday"], ["dips", "4h, day trade"]], panic: [["panicAll", "All"], ["panic15", "15m, scalp"], ["panic2h", "2h, intraday"], ["panic4h", "4h, day trade"]] }; // One tab, with a page for each timeframe.
 const KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES].flatMap(([k]) => KIT_TIMES[k]?.map(([v]) => v) || k), tabOf = (v) => Object.keys(KIT_TIMES).find((k) => KIT_TIMES[k].some(([x]) => x === v)) || v;
@@ -947,6 +947,12 @@ const HOW_TO = {
     ["Choose the averages", "Fast shows a turn early but changes its mind more often. Slow shows the big trend but turns late."],
     ["Look for a coin", "Start with the top sectors and gainers for longs, or the losers for shorts. Then find an entry in Setups. A coin that already moved a lot can turn fast."]],
     "Pulse shows how the whole market is doing. We have not tested it as a reason to enter a trade."],
+  emotions: ["How to use Market emotions", [["Choose your timeframe", "Pick the one you trade on. The scores follow it."],
+    ["Look at the market", "Zero is full fear and 100 is full greed. Then see if the number is rising or falling."],
+    ["See who is greedy and who is fearful", "Press a coin to open its chart. Many coins on one side means that the whole market feels the same."],
+    ["Be careful at the ends", "In extreme greed many have already bought, so a late long can turn fast. In extreme fear many have already sold, so a late short can turn fast. A strong trend can still stay there for a long time."],
+    ["Use it with a setup", "Find the entry in Setup bids. This page shows the mood only."]],
+    "Greed is not a signal to sell, and fear is not a signal to buy. Our test is at the bottom of this page."],
   volatility: ["How to use Volatility", [["Start with BTC and ETH", "The two prices at the top are where each will probably stay for the next 24 hours. This is a range. It does not say up or down."],
     ["Compare with the past year", "High means traders expect harder swings than usual, so a smaller position is safer. Low means they expect a quieter time."],
     ["Find your coin", "Type its name in Find a coin, in the list below. The ± number is its normal swing in 24 hours, and the two prices are the ends of that swing."],
@@ -1109,7 +1115,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, watch: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), tryout: (force) => paintBids(force), range: (force) => paintPlays(force), rektproof: (force) => paintPlays(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, watch: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), tryout: (force) => paintBids(force), range: (force) => paintPlays(force), rektproof: (force) => paintPlays(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, emotions: (force) => paintEmotions(force), volatility: paintVolatility };
 function frameButtons() {
   return framePicker(playing() ? PLAY_FRAMES : Object.keys(KIT_FRAMES).filter((f) => f !== "1M" && f !== TRY_FRAME), () => kit.frame, pickFrame, playing() || bidDesk() ? "Bids on" : kit.view === "setups" || kit.view === "watch" ? "Setups on" : "Timeframe");
 }
@@ -1208,7 +1214,7 @@ function openView(v) {
   const { problem, status, body, feedNote, title, about } = kit.el, tab = tabOf(v);
   title.textContent = v === "coin" ? kit.coinAt : [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
   kit.el = { problem, status, body, feedNote, title, about }; kit.limit = pageSize();
-  body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, tryout: bidsView, range: playsView, rektproof: playsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, tryout: bidsView, range: playsView, rektproof: playsView, guides: guidesView, ema: emaView, pulse: pulseView, emotions: emotionsView, volatility: volatilityView }[v]());
 }
 function tools(want, coin = "") {
   if (coin) kit.coinAt = coin;

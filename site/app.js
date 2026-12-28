@@ -458,7 +458,7 @@ async function get(url, rush) {
 const GROUPS = [["Today", [["", "Overview"], ["calendar", "Calendar"], ["record", "Record"]]],
   ["Scanner", [["tools/setupbids", "Setup bids"], ["tools/setups", "Setups"], ["tools/watch", "Watchlist"], ["tools/tryout", "Try-out"], ["tools/range", "Range play"], ["tools/rektproof", "RektProof"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
   ["Strategies", [["tools/bids", "Strategy bids"], ["tools/crash", "Crash buy"], ["tools/panic", "Panic buy"], ["tools/picks", "Monitor picks"]]],
-  ["Market", [["tools/pulse", "Pulse"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
+  ["Market", [["tools/pulse", "Pulse"], ["tools/emotions", "Market emotions"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
 $("menu").append(...GROUPS.map(([name, pages]) => h("a", { href: `#/${pages[0][0]}` }, name)));
 function paintMenu(page, arg) {
   const at = page === "asset" ? "" : page === "coin" ? paintMenu.at || "tools/setups" : page === "tools" ? `tools/${tabOf(KIT_VIEWS.includes(arg) ? arg : kit.lastTime[arg] || kit.view)}` : page, group = Math.max(0, GROUPS.findIndex(([, l]) => l.some(([p]) => p === at)));
