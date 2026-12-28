@@ -237,7 +237,9 @@ function proofLine(frame, id, way, s) {
   return [Boolean(t[2]), `${name} on ${on} ${t[2] ? "passed our test" : "did not pass our test"}: ${[t[0] && `${told(t[0])} in the older period`, t[1] && `${told(t[1])} in the later one`].filter(Boolean).join(", and ")}, after fees.${kit.exit !== "even" ? " That test used the Balanced exit." : ""}`];
 }
 /* What to draw for the open coin in Setups, and the same in words. */
-function setupDrawing(s, frame) {
+/* seen: the timeframe of the chart. On a page with its own timeframe, the bids stay on that one. */
+function setupDrawing(s, seen) {
+  const frame = fixedBids() ? kit.frame : seen;
   const r = coinKit(s, frame), made = r && setupBids(s, frame), name = frameName(frame), size = KIT_FRAMES[frame];
   if (!made) return { list: [], words: [`${s} has too few candles on ${name} for setups.`], draw: null };
   const p = r.p, over = made.list.filter((x) => x.end !== undefined), back = over.find((x) => x.t === kit.back), last = made.list.at(-1), running = last && last.end === undefined ? last : null, next = !back && !running ? nextBid(s, btcNow(frame), frame) : null, b = back || running || next, done = over.filter((x) => !x.miss), sum = sumTrades(done);
@@ -259,10 +261,10 @@ function setupDrawing(s, frame) {
       words.push(`No bid now. ${!f.closed ? `${label} is still forming. The app decides when the candle closes at ${clock(closeOf(frame, r.candle))}. These are the checks so far:` : good ? `${label} was confirmed at ${clock(f.confirmed)}. It is not new any more, so the app waits for the next setup.` : `${label} was confirmed at ${clock(f.confirmed)}, but it did not pass every check:`}`, ...checkLines(checks));
     }
   }
-  words.push(done.length ? `Since ${when(made.since, { month: "short", day: "numeric" })} the app has ${sum.n} finished bid${sum.n === 1 ? "" : "s"} on this chart: ${sum.won} worked, ${sum.n - sum.won} did not, ${share(sum.made / sum.n)} each after fees.` : "It has no earlier finished bid on this chart.");
+  words.push(done.length ? `Since ${when(made.since, { month: "short", day: "numeric" })} the app has ${sum.n} finished bid${sum.n === 1 ? "" : "s"} on ${name}: ${sum.won} worked, ${sum.n - sum.won} did not, ${share(sum.made / sum.n)} each after fees.` : `It has no earlier finished bid on ${name}.`);
   const plan = b && { ...b, from: b.bought || b.placed && b.placed - size || r.candle, live: Boolean(b.bought) && !back, over: Boolean(back), first: 1, until, far: ["", `${exitNow().reach} ATR`, b.stop0 !== undefined ? "at the entry" : `${exitNow().risk} ATR`] };
   const shown = back ? [back] : pastShown(over), look = b && lookOf(s, frame, b);
-  return { list: over, words, from: look?.from, draw: tradeDrawing({ look, notes: b ? [{ n: 1, t: b.t || r.candle, v: b.entry }] : [], plan, past: shown.filter((x) => !x.miss).map((x) => ({ ...x, t: x.bought })), bids: shown.filter((x) => x.miss).map((x) => ({ from: x.t, to: x.endT, v: x.entry, kind: "miss" })), now: back ? { t: back.endT, p: back.exit || back.entry } : { t: r.candle, p }, step: size }) };
+  return { list: over, words, from: look?.from, draw: tradeDrawing({ look, notes: b ? [{ n: 1, t: b.t || r.candle, v: b.entry }] : [], plan, past: shown.filter((x) => !x.miss).map((x) => ({ ...x, t: x.bought })), bids: shown.filter((x) => x.miss).map((x) => ({ from: x.t, to: x.endT, v: x.entry, kind: "miss" })), now: back ? { t: back.endT, p: back.exit || back.entry } : { t: seen === frame ? r.candle : barsNow(s, seen).at(-1)?.[0] || r.candle, p }, step: KIT_FRAMES[seen] }) };
 }
 /* ---- Earlier bids: what became of them, and which ones to show ---- */
 const BID_FILTERS = { all: "All", good: "Worked", bad: "Did not work", miss: "Not bought", none: "Hide" };

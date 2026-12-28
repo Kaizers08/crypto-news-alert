@@ -1,5 +1,5 @@
 "use strict";
-/* ---- RektProof ---- The ideas of the course as rules that can be tested, on 4h candles, and what our tests said. The words are our own. */
+/* ---- RektProof ---- The ideas of the course as rules that can be tested. The words are our own. */
 /* Structure breaks and the zones they leave: order blocks, breakers, and a zone that is entered after a sweep. */
 function findBlocks(v, put) {
   const { o, h, l, c, atr, done, n } = v, tops = [], lows = [], filled = (j, entry) => l[j] <= entry - Math.abs(entry) * PLAY_FILL;
@@ -80,20 +80,22 @@ function playWeeks(v) {
 }
 /* Monday makes a range. Its low, or the Monday low of last week, is swept, and a candle closes back above it. */
 function findWeeks(v, put) {
+  const day = 86400 / v.step; // Candles in one day. Under 30 minutes a week is longer than the chart, and a weekly candle has no Monday.
+  if (day > 48 || day < 1) return;
   const { h, l, c, atr } = v, weeks = playWeeks(v), lowOf = (w) => Math.min(...w.monday.map((i) => l[i]));
   for (const [k, w] of weeks) {
-    if (w.monday.length < 6) continue;
+    if (w.monday.length < day) continue;
     const high = Math.max(...w.monday.map((i) => h[i])), low = lowOf(w), before = weeks.get(k - 1);
     const back = (id, line, more) => {
       let deep = Infinity;
       for (const j of w.rest) {
         if (l[j] < line) deep = Math.min(deep, l[j]);
         if (h[j] >= high) return;
-        if (deep < line && c[j] > line) { const stop = deep - 0.1 * atr[j], risk = c[j] - stop; if (high - c[j] >= risk && risk / Math.abs(c[j]) >= 0.002) put(id, { entry: c[j], stop, target: high, sig: j, j, close: true, hold: 42, look: { monday: w.monday[0], high, line, ...more, back: j } }); return; }
+        if (deep < line && c[j] > line) { const stop = deep - 0.1 * atr[j], risk = c[j] - stop; if (high - c[j] >= risk && risk / Math.abs(c[j]) >= 0.002) put(id, { entry: c[j], stop, target: high, sig: j, j, close: true, hold: 7 * day, look: { monday: w.monday[0], wide: day - 1, high, line, ...more, back: j } }); return; }
       }
     };
     back("monday", low, { low });
-    if (before?.monday.length >= 6) { const old = lowOf(before); if (!before.rest.some((i) => l[i] < old)) back("po3", old, { low, old: before.monday[0] }); }
+    if (day <= 24 && before?.monday.length >= day) { const old = lowOf(before); if (!before.rest.some((i) => l[i] < old)) back("po3", old, { low, old: before.monday[0] }); }
   }
 }
 const REKT_FINDERS = [findBlocks, findGaps, findSwingRanges, findWeeks];
@@ -110,7 +112,7 @@ function drawGap(k, { top, low, say, last }) {
 }
 function drawMonday(k, { v, low, say }) {
   const [lo, hi] = [v(k.low), v(k.high)].sort((a, b) => a - b), up = say.low === "low" ? 1 : -1;
-  return { boxes: [{ a: k.monday, b: k.monday + 5, lo, hi, name: "Monday" }], lines: [{ a: k.old ?? k.monday, b: k.back, v: v(k.line) }], steps: [{ i: k.monday + 2, v: v(k.high), side: -up, text: `Monday moved between ${price(lo)} and ${price(hi)}.` }, { i: k.back, v: low(k.back), side: up, tag: "Sweep and close back", text: `The price swept ${k.old === undefined ? "Monday's" : "last week's Monday"} ${say.low} at ${price(v(k.line))}, and a candle closed back ${say.above} it.` }] };
+  return { boxes: [{ a: k.monday, b: k.monday + k.wide, lo, hi, name: "Monday" }], lines: [{ a: k.old ?? k.monday, b: k.back, v: v(k.line) }], steps: [{ i: k.monday + Math.floor(k.wide / 2), v: v(k.high), side: -up, text: `Monday moved between ${price(lo)} and ${price(hi)}.` }, { i: k.back, v: low(k.back), side: up, tag: "Sweep and close back", text: `The price swept ${k.old === undefined ? "Monday's" : "last week's Monday"} ${say.low} at ${price(v(k.line))}, and a candle closed back ${say.above} it.` }] };
 }
 /* The daily profile: at which price did yesterday spend the most hours? The value area holds 69% of that time. bars: the 1h candles of one day. */
 function dayProfile(bars) {
@@ -124,20 +126,20 @@ function dayProfile(bars) {
 }
 /* Lines to look at: the last full Monday, and yesterday's profile. */
 function rektMap(s) {
-  const now = Math.floor(Date.now() / 86400000), four = kit.data.get(`${PLAY_FRAME}|${s}`)?.bars || [], hour = kit.data.get(`1h|${s}`)?.bars || [], day = (l, d) => l.filter((b) => Math.floor(b[0] / 86400) === d);
+  const now = Math.floor(Date.now() / 86400000), four = kit.data.get(`4h|${s}`)?.bars || [], hour = kit.data.get(`1h|${s}`)?.bars || [], day = (l, d) => l.filter((b) => Math.floor(b[0] / 86400) === d);
   let m = now - ((now + 3) % 7); if (m === now) m -= 7;
   const monday = day(four, m), last = day(hour, now - 1), p = last.length === 24 ? dayProfile(last) : null;
   return [...(monday.length === 6 ? [{ name: "Monday high", v: Math.max(...monday.map((b) => b[1])) }, { name: "Monday low", v: Math.min(...monday.map((b) => b[2])) }] : []), ...(p ? [{ name: "Yesterday POC", v: p.poc }, { name: "Value area high", v: p.high }, { name: "Value area low", v: p.low }] : [])];
 }
-/* tests: [bids, share that won, average after fees and funding]. First the period to September 2024, then the later one. The 61 large coins. */
+/* The test results are in play_tests.js. */
 const REKT_TAB = { finders: REKT_FINDERS, map: rektMap, load: async (s) => { await readKit("1h", [s], 99); if (playing()) refreshPlay(s); },
-  about: "4h candles, large coins only. A bid is placed by the app when the setup is there, and closes at take profit, give up, or when its time is over.",
-  verdict: "No setup of this course made a clear profit in both periods. We also trained 410 versions of the order block and the fair value gap, and none of them passed. They did about as well as entering at a random time in the same trend.",
+  about: "Large coins only. A bid is placed by the app when the setup is there, and closes at take profit, give up, or when its time is over.",
+  trained: "On 4h we also trained 410 versions of the order block and the fair value gap, and none of them passed. They did about as well as entering at a random time in the same trend.",
   setups: {
-    obest: { name: "Order block, wide stop", why: "the structure broke up in an uptrend. The bid is 70.5% of the way back into the move.", short: "the structure broke down in a downtrend. The bid is 70.5% of the way back into the move.", draw: drawBlock, tests: [[3541, 0.519, 0.003], [2816, 0.524, 0.002]] }, gbest: { name: "Fair value gap", why: "the price jumped and left a gap in an uptrend. The bid is at the top of the gap.", short: "the price dropped and left a gap in a downtrend. The bid is at the bottom of the gap.", draw: drawGap, tests: [[5475, 0.396, 0.0065], [5016, 0.348, -0.0001]] },
-    ob: { name: "Order block, edge", why: "the structure broke up. The bid is at the edge of the last red candle before the move.", short: "the structure broke down. The bid is at the edge of the last green candle before the move.", draw: drawBlock, tests: [[9607, 0.284, -0.0028], [9167, 0.28, -0.004]] }, sweepote: { name: "Sweep, then 0.705", why: "an old low was swept before the structure broke up.", short: "an old high was swept before the structure broke down.", draw: drawBlock, tests: [[3233, 0.29, -0.0052], [3151, 0.297, -0.0037]] },
-    breaker: { name: "Breaker", why: "a zone was broken by a sweep, and then the structure broke up. That zone may hold the price now.", short: "a zone was broken by a sweep, and then the structure broke down. That zone may stop the price now.", draw: drawBlock, tests: [[1328, 0.31, -0.005], [1246, 0.324, -0.0025]] }, rrange: { name: "Range and sweep", why: "the low of the range was swept, and the structure broke back up.", short: "the high of the range was swept, and the structure broke back down.", draw: drawRange, tests: [[885, 0.375, -0.0056], [902, 0.408, 0.0008]] },
-    tap: { name: "Zone after a sweep", why: "the first touch of the zone was swept, and a candle closed back above it.", short: "the first touch of the zone was swept, and a candle closed back below it.", draw: drawBlock, tests: [[3695, 0.188, -0.0051], [3543, 0.183, -0.0042]] }, monday: { name: "Monday range", why: "the low of Monday was swept, and a candle closed back above it.", short: "the high of Monday was swept, and a candle closed back below it.", draw: drawMonday, tests: [[4694, 0.255, -0.0062], [4692, 0.29, 0.0006]] }, po3: { name: "Power of 3", why: "the Monday low of last week was swept, and a candle closed back above it.", short: "the Monday high of last week was swept, and a candle closed back below it.", draw: drawMonday, tests: [[608, 0.262, -0.0025], [497, 0.27, -0.0029]] } },
+    obest: { name: "Order block, wide stop", why: "the structure broke up in an uptrend. The bid is 70.5% of the way back into the move.", short: "the structure broke down in a downtrend. The bid is 70.5% of the way back into the move.", draw: drawBlock }, gbest: { name: "Fair value gap", why: "the price jumped and left a gap in an uptrend. The bid is at the top of the gap.", short: "the price dropped and left a gap in a downtrend. The bid is at the bottom of the gap.", draw: drawGap },
+    ob: { name: "Order block, edge", why: "the structure broke up. The bid is at the edge of the last red candle before the move.", short: "the structure broke down. The bid is at the edge of the last green candle before the move.", draw: drawBlock }, sweepote: { name: "Sweep, then 0.705", why: "an old low was swept before the structure broke up.", short: "an old high was swept before the structure broke down.", draw: drawBlock },
+    breaker: { name: "Breaker", why: "a zone was broken by a sweep, and then the structure broke up. That zone may hold the price now.", short: "a zone was broken by a sweep, and then the structure broke down. That zone may stop the price now.", draw: drawBlock }, rrange: { name: "Range and sweep", why: "the low of the range was swept, and the structure broke back up.", short: "the high of the range was swept, and the structure broke back down.", draw: drawRange },
+    tap: { name: "Zone after a sweep", why: "the first touch of the zone was swept, and a candle closed back above it.", short: "the first touch of the zone was swept, and a candle closed back below it.", draw: drawBlock }, monday: { name: "Monday range", why: "the low of Monday was swept, and a candle closed back above it.", short: "the high of Monday was swept, and a candle closed back below it.", draw: drawMonday }, po3: { name: "Power of 3", why: "the Monday low of last week was swept, and a candle closed back above it.", short: "the Monday high of last week was swept, and a candle closed back below it.", draw: drawMonday } },
   lessonsName: "The ideas in short", lessons: [["Structure", "In an uptrend the highs and lows go up. When a candle closes past the last swing, the structure changed."], ["Order block", "The last opposite candle before a strong move. The idea is that large traders still have orders there, so the price may turn when it comes back."],
     ["0.705", "A price that is 70.5% of the way back into the move. Entering there gives a smaller stop than entering at the edge."], ["Sweep", "The price goes a little past an old high or low, hits the stops there, and turns."], ["Breaker", "An order block that failed. After the structure changes, the same zone can work from the other side."],
     ["Fair value gap", "A move so fast that the first and third candle do not touch. The price often comes back to this gap. Our bid waits at its near edge."], ["Range", "A sweep of one side and a close back inside often aims for the other side."], ["Zone after a sweep", "Do not enter at the first touch of a zone. Wait until that touch is swept, and a candle closes back."],

@@ -42,11 +42,12 @@ function countSent(g) {
   if (g.fresh) { list.push([now, g.fresh]); g.fresh = 0; try { localStorage.setItem(key, JSON.stringify(list)); } catch { /* Only this page is counted. */ } }
   g.spent = list; g.shared = now;
 }
-/* rush "front": the coins that make the chart appear. They may use half as much again as the usual share, which is still under the limit of Binance. */
+/* rush "front": the coins that make the chart appear. They may use half as much again as the usual share, which is still under the limit of Binance.
+   "back": work behind the page. It leaves more than half of the usual share free for what you press. */
 async function room(g, units, rush) {
   for (;;) {
     if (Date.now() - g.shared > 300) countSent(g);
-    if (rush === true || g.spent.reduce((t, [, u]) => t + u, g.fresh) + units <= g.budget * (rush ? g.front || 1.5 : 1)) { g.fresh += units; return; }
+    if (rush === true || g.spent.reduce((t, [, u]) => t + u, g.fresh) + units <= g.budget * (rush === "back" ? 0.4 : rush ? g.front || 1.5 : 1)) { g.fresh += units; return; }
     await new Promise((done) => setTimeout(done, Math.min(1000, g.span / 4)));
   }
 }

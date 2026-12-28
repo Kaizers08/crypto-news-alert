@@ -1,5 +1,5 @@
 "use strict";
-/* ---- Range play ---- The Range Deviation idea: the price leaves a range, fails, and comes back inside. Rules of our test, on 4h candles. */
+/* ---- Range play ---- The Range Deviation idea: the price leaves a range, fails, and comes back inside. The same rules on every timeframe. */
 const RANGE_PLAY = { look: 80, sweep: 0.1, back: 20, wait: 24 };
 /* rtrend: enter when the price breaks back, with the trend only. rpost: wait for the retest of the broken high, in both directions. */
 function findRanges(v, put) {
@@ -48,9 +48,8 @@ function drawRange(k, { top, low, v, say, last }) {
     { i: k.sweep, v: low(k.sweep), side: up, tag: "Sweep", text: `It went ${say.under} the range and touched ${price(v(k.deep))}. Many stops sit there.` },
     ...(k.back ? [{ i: k.back, v: top(k.back), side: -up, tag: "Break back", text: `Then a candle closed back inside, ${say.above} the last small ${say.high} at ${price(top(k.roof))}. The move out of the range failed.` }] : k.roof >= 0 ? [{ i: k.roof, v: top(k.roof), side: -up, text: `Not ready yet. A candle must first close ${say.above} ${price(top(k.roof))}, and back inside the range.` }] : [])] };
 }
-/* tests: [bids, share that won, average after fees and funding]. First the period to September 2024, then the later one. The 61 large coins. */
+/* The test results are in play_tests.js. */
 const RANGE_TAB = { finders: [findRanges], forming: true,
-  about: "4h candles, large coins only. The bid gives up a little past the sweep, and takes profit at the other side of the range. Forming: the range was swept, but the price has not broken back yet.",
-  verdict: "With the trend won more often and made money in both periods, but it has few bids, so this can still be luck. As in the post lost or made nothing.",
-  setups: { rtrend: { name: "With the trend", why: "the price swept the bottom of its range and closed back inside, in an uptrend.", short: "the price swept the top of its range and closed back inside, in a downtrend.", draw: drawRange, tests: [[150, 0.62, 0.0165], [236, 0.619, 0.0103]] }, rpost: { name: "As in the post", why: "the price swept the bottom of its range and closed back inside. The bid waits for the retest.", short: "the price swept the top of its range and closed back inside. The bid waits for the retest.", draw: drawRange, tests: [[401, 0.424, -0.0038], [478, 0.441, 0.0002]] } },
+  about: "Large coins only. The bid gives up a little past the sweep, and takes profit at the other side of the range. Forming: the range was swept, but the price has not broken back yet.",
+  setups: { rtrend: { name: "With the trend", why: "the price swept the bottom of its range and closed back inside, in an uptrend.", short: "the price swept the top of its range and closed back inside, in a downtrend.", draw: drawRange }, rpost: { name: "As in the post", why: "the price swept the bottom of its range and closed back inside. The bid waits for the retest.", short: "the price swept the top of its range and closed back inside. The bid waits for the retest.", draw: drawRange } },
   lessonsName: "How Range play works", lessons: [["1. Find the range", "The price turns at least twice near the same top and twice near the same bottom. The range is 80 candles long, and not too small or too large."], ["2. Wait for the sweep", "The price leaves the range for a moment. This hits the stops of other traders."], ["3. Wait for the break back", "A candle closes back inside, past the last small swing. If a candle closes far outside instead, the idea is wrong and there is no bid."], ["4. Two ways to enter", "With the trend: enter at that close, only on the right side of the MA 200. As in the post: wait until the price comes back to the broken swing, in both directions."]] };
