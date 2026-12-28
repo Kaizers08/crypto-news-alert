@@ -152,17 +152,16 @@ function today() {
   const more = h("ul", { class: "lines" }, rest.slice(0, 6).map(quiet));
   const button = rest.length > 6 && h("button", { type: "button", class: "more", onclick: () => { const n = more.children.length; more.append(...rest.slice(6, 40).map(quiet)); button.remove(); more.children[n].querySelector("a").focus(); } }, `Show ${Math.min(rest.length, 40) - 6} more stories`);
   const title = [named(1) && `Long ${named(1)}`, named(-1) && `Short ${named(-1)}`].filter(Boolean).join(". ");
-  return [marketStrip(), h("h1", {}, title || `Wait. No ${label} long or short now`),
-    h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees."),
+  return [h("div", { class: "answer-row" }, h("div", {}, h("h1", {}, title || `Wait. No ${label} long or short now`),
+    h("p", { class: "muted" }, title ? "For the next 24 hours, based on past cases. It can still lose, so only risk what you can afford to lose." : "LONG or SHORT appears only when similar past cases made money after fees.")), h("a", { class: "go", href: "#/tools/setupbids" }, "See where to bid")), marketStrip(),
     !newsNow() && bigNews().some((e) => e.crypto) && h("p", { class: "next-news" }, ((e) => ["Next big news: ", h("strong", {}, `${e.name}, ${dayOf(e.time)}, ${hourOf(e.time)}`)])(bigNews().find((e) => e.crypto))),
-    group === "crypto" && monitorPanel(),
     h("div", { class: "tabs", role: "group", "aria-label": "Market" }, CLASSES.map(([id, name]) => { const n = of(id).filter(([, g]) => g).length; return h("button", { type: "button", "data-group": id, "aria-pressed": String(id === group), onclick: () => { group = id; render().then(() => document.querySelector(`[data-group=${id}]`).focus()); } }, name, n > 0 && h("span", { class: "count" }, h("span", { class: "sr" }, ", signals: "), n)); })),
     h("div", { class: "split" },
       h("section", {}, on.length > 0 && h("ul", { class: "signals" }, on.map(([a, g]) => signalRow(a, g))),
         off.length > 0 && [h("h2", {}, "No signal now"), h("ul", { class: "lines" }, off.map(([a]) => priceRow(a)))], h("p", { class: "muted small" }, "Lines show the last 7 days. Changes are over 24 hours."), group === "crypto" && h("p", { class: "muted small", "data-status": true })),
-      h("section", {}, newsPanel(true), group === "forex" && soon.length > 0 && [h("h2", {}, "Coming up for forex"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
-        called.length > 0 && [h("h2", { class: app.bigNews ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 20).map(story))],
-        h("h2", { class: app.bigNews || called.length ? "" : "first" }, "News with no clear effect"), rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days."),
+      h("section", {}, newsPanel(true), group === "crypto" && monitorBrief(), group === "forex" && soon.length > 0 && [h("h2", {}, "Coming up for forex"), h("ul", { class: "lines" }, soon.map((e) => h("li", { class: "event" }, h("span", {}, `${e.country} ${e.title}`), h("span", { class: "muted small" }, `${when(e.time)}. ${e.impact} impact, so the price may swing either way.`))))],
+        called.length > 0 && [h("h2", { class: app.bigNews ? "" : "first" }, "News behind the signals"), h("ul", { class: "lines" }, called.slice(0, 3).map(story)), called.length > 3 && sect("called", `${Math.min(20, called.length) - 3} more stories behind the signals`, h("ul", { class: "lines" }, called.slice(3, 20).map(story)))],
+        sect("other-news", "News with no clear effect", rest.length ? [more, button] : h("p", { class: "muted" }, "Nothing else in the last 3 days.")),
         missed.length > 0 && h("p", { class: "muted small" }, `Could not read ${missed.join(" and ")} on the last update.`)))];
 }
 
@@ -212,12 +211,11 @@ function radar() {
     app.radar.error && h("p", { class: "note" }, app.radar.error),
     strong && bigMoves(),
     calls.length > 0 && [h("h2", {}, "Unusual moves with a lean"), h("p", {}, "UP or DOWN is where the price more often went in the next 24 hours after a similar move. It is a small lean, not a promise."), h("ul", { class: "signals wide-grid" }, calls.map(radarRow))],
-    rest.length > 0 && [h("h2", {}, "Unusual, but no clear direction"), h("ul", { class: "signals wide-grid" }, rest.map(radarRow))],
+    rest.length > 0 && sect("radar-rest", `Unusual, but no clear direction (${rest.length})`, h("ul", { class: "signals wide-grid" }, rest.map(radarRow))),
     !strong && bigMoves(),
-    h("h2", {}, "How accurate is it?"),
-    h("p", {}, t.n ? `Live results: ${t.hits} of ${t.n} calls were right (${Math.round(t.rate * 100)}%). Always guessing the same direction would have been right ${Math.round(t.baseline * 100)}% of the time.${t.n < min ? " That is still too few calls to judge." : ""}` : "Live results: none yet. Each call is checked after 24 hours."),
+    sect("radar-score", "How accurate is it?", h("p", {}, t.n ? `Live results: ${t.hits} of ${t.n} calls were right (${Math.round(t.rate * 100)}%). Always guessing the same direction would have been right ${Math.round(t.baseline * 100)}% of the time.${t.n < min ? " That is still too few calls to judge." : ""}` : "Live results: none yet. Each call is checked after 24 hours."),
     h("p", {}, `Past study: ${s.coins} coins over ${s.days} days. The calls were right a little more than half of the time, so expect many to be wrong. For comparison, on ordinary days coins rose ${Math.round(app.radar.normal.up * 100)}% and fell ${Math.round(app.radar.normal.down * 100)}% of the time.`),
-    h("p", { class: "muted small" }, "Coins that have since disappeared are not in the study, which makes UP calls look better than they really are. Trading fees are not included in the UP and DOWN percentages, but they are included when we decide LONG or SHORT. Radar UP and DOWN calls do not send alerts.")];
+    h("p", { class: "muted small" }, "Coins that have since disappeared are not in the study, which makes UP calls look better than they really are. Trading fees are not included in the UP and DOWN percentages, but they are included when we decide LONG or SHORT. Radar UP and DOWN calls do not send alerts."))];
 }
 
 /* What each view of the Correlation page compares. The gauges have no page of their own. */
@@ -266,16 +264,16 @@ function record() {
   const kinds = [["All signals", o], ["Sent as alerts", t.alerted], ["Keyword rules", t.methods.rules], ["Gemini", t.methods.gemini], ["Open-source AI", t.methods.local], ["Radar calls", t.radar], t.trades && ["LONG and SHORT calls", t.trades], t.big && ["Big move warnings", { ...t.big, baseline: app.big.usual }], ...Object.entries(t.people).map(([n, x]) => [`News about ${n}`, x])].filter(Boolean);
   const done = kinds.filter(([, x]) => x.n), none = kinds.filter(([, x]) => !x.n).map(([n]) => n), now = Date.now() / 1000;
   const running = [...new Map(app.news.flatMap((s) => s.predictions).filter((p) => !p.result && p.due > now).map((p) => [p.id, p])).values()].sort((a, b) => a.due - b.due);
-  return [h("h1", {}, "Record"), h("div", { class: "split" }, h("section", {}, h("div", { class: "panel first" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, summary),
+  return [h("h1", {}, "Record"), h("p", { class: "about muted" }, "How often the news signals were right."), h("div", { class: "split" }, h("section", {}, h("div", { class: "panel first" }, h("div", { class: "big" }, o.n ? `${o.hits} of ${o.n} right` : "0 finished"), h("p", {}, summary),
     o.n < min && [bar((o.n / min) * 100), h("p", { class: "small" }, `${o.n} of the ${min} results needed for a fair first look`)], h("p", { class: "muted small" }, `${t.open} predictions still running. Wrong ones are never removed.`)),
     h("h2", {}, "Who was right"), done.length > 0 && h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["", "Cases", "Right", "Simple guess"].map((x) => h("th", { scope: "col" }, x)))),
       h("tbody", {}, done.map(([n, x]) => line(n, x))))),
     none.length > 0 && h("p", { class: done.length ? "small muted" : "muted" }, `No results yet: ${none.join(", ")}.`),
     done.length > 0 && h("p", { class: "small muted" }, "“Simple guess” is the better of always saying UP or always saying DOWN. For big move warnings it is how often any coin moves that much."),
     t.trades && t.trades.n > 0 && h("p", {}, `LONG and SHORT calls averaged ${pct(t.trades.avg_net)} per trade after estimated fees.`)),
-    h("section", {}, running.length > 0 && [h("h2", { class: "first" }, "Next results"), results(running.slice(0, 6))],
-    h("h2", { class: running.length ? "" : "first" }, "Alerts sent"), app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."),
-    h("h2", {}, "Finished predictions"), app.history.length ? results(app.history) : h("p", { class: "empty" }, "Nothing finished yet.")))];
+    h("section", {}, h("h2", { class: "first" }, "Finished predictions"), app.history.length ? results(app.history.slice(0, 8)) : h("p", { class: "empty" }, "Nothing finished yet."), app.history.length > 8 && sect("rec-old", `${app.history.length - 8} older predictions`, results(app.history.slice(8))),
+    running.length > 0 && sect("rec-next", "Next results", results(running.slice(0, 6))),
+    sect("rec-alerts", "Alerts sent", app.alerts.length || newsAlerts().length ? h("ul", { class: "list" }, newsAlerts().map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("strong", {}, a.text)), h("span", { class: "r small muted" }, `sent ${when(a.time)}`)))), app.alerts.map((a) => h("li", {}, h("div", { class: "row" }, h("span", {}, h("span", { class: "sym" }, a.symbol), " ", a.action ? action(a) : dir(a.direction)), h("span", { class: "r small muted" }, when(a.time)), h("span", { class: "small" }, a.why))))) : h("p", { class: "empty" }, "No alerts yet."))))];
 }
 const results = (rows) => h("ul", { class: "list" }, rows.map((p) => h("li", {}, h("a", { class: "row", href: `#/asset/${p.symbol}` },
   h("span", {}, h("span", { class: "sym" }, p.symbol), " ", dir(p.direction)), h("span", { class: "r" }, p.result ? (p.result.hit ? "✓ Right" : "✗ Wrong") : "Running"),
@@ -455,30 +453,53 @@ async function get(url, rush) {
   if (!r.ok) throw new Error(`HTTP ${r.status}`);
   return r.json();
 }
-/* The menu is a small board: under each page's name is what that page says now. */
-function board() {
-  if (!app) return;
-  const plans = Object.values(app.plans || {}), up = plans.filter((p) => p.direction > 0).length, down = plans.filter((p) => p.direction < 0).length;
-  const moves = app.radar.rows.filter((r) => r.direction).length, [a, b] = ["BTC", "ETH"].map((s) => app.corr.symbols.indexOf(s)), link = app.corr.grid[a]?.[b], o = app.track.overall;
-  const n = newsNow();
-  paintNewsBar();
-  const says = { today: n ? (n.inside ? "No trade now" : `News ${hourOf(n.e.time)}`) : up || down ? [up && `${up} long`, down && `${down} short`].filter(Boolean).join(", ") : "Wait", calendar: ((e) => (e ? `${effectOf(e) ? NEWS_IS[e.kind][0] : "News"} ${/^To/.test(dayOf(e.time)) ? dayOf(e.time).toLowerCase() : when(e.time, { month: "short", day: "numeric" })}` : "No big news"))(bigNews().find((e) => e.crypto)), radar: moves ? `${moves} coin${moves > 1 ? "s" : ""}` : "Quiet", correlation: link == null ? "30 days" : `BTC ETH ${link.toFixed(2).replace("-", "−")}`,
-    spaghetti: "Strong vs weak", dominance: app.dominance ? `${(latestShare().v * 100).toFixed(1)}%` : "Dominance", tools: `${Object.keys(SETUPS).length} setups`, record: o.n ? `${Math.round(o.rate * 100)}% right` : `${app.track.open} running` };
-  for (const a of document.querySelectorAll("nav a")) { const s = a.querySelector(".read"); if (s.textContent !== says[a.dataset.tab]) s.textContent = says[a.dataset.tab]; }
+/* The menu: four things to do, and under each its own pages. */
+const GROUPS = [["Today", [["", "Overview"], ["calendar", "Calendar"], ["record", "Record"]]],
+  ["Signals", [["tools/setupbids", "Setup bids"], ["tools/bids", "Strategy bids"], ["tools/crash", "Crash buy"], ["tools/panic", "Panic buy"], ["tools/picks", "Monitor picks"]]],
+  ["Scanner", [["tools/setups", "Setups"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
+  ["Market", [["tools/pulse", "Pulse"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
+$("menu").append(...GROUPS.map(([name, pages]) => h("a", { href: `#/${pages[0][0]}` }, name)));
+function paintMenu(page, arg) {
+  const at = page === "asset" ? "" : page === "tools" ? `tools/${tabOf(KIT_VIEWS.includes(arg) ? arg : kit.lastTime[arg] || kit.view)}` : page, group = Math.max(0, GROUPS.findIndex(([, l]) => l.some(([p]) => p === at)));
+  [...$("menu").querySelectorAll("a")].forEach((a, n) => (n === group ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
+  $("pages").replaceChildren(...GROUPS[group][1].map(([p, name]) => h("a", { href: `#/${p}`, "aria-current": p === at ? "page" : null, class: p === "tools/bids" ? "apart" : null }, name)));
+  const on = $("pages").querySelector("[aria-current]"); if (on) $("pages").scrollLeft = on.offsetLeft - ($("pages").clientWidth - on.offsetWidth) / 2;
 }
-/* Moves the lit tab behind the page that is open. It only slides after a click, never while the page loads. */
+/* The line under the menu is the market: green is the share of coins that rose in 24 hours, red the share that fell. */
+async function paintBreadth() {
+  if (document.hidden || Date.now() - paintBreadth.at < 300000) return;
+  paintBreadth.at = Date.now();
+  try {
+    const rows = (await get(`${REST}/ticker/24hr?type=MINI`)).filter((r) => r.symbol.endsWith("USDT") && r.count && Date.now() - r.closeTime < 86400000), up = rows.filter((r) => +r.lastPrice > +r.openPrice).length, down = rows.filter((r) => +r.lastPrice < +r.openPrice).length;
+    if (up + down < 50) return;
+    $("breadth").style.setProperty("--up", `${(up / (up + down)) * 100}%`); $("breadth").classList.add("known");
+    $("mood").textContent = `${whole(up / (up + down))} of coins are up`; $("mood").title = `${up} coins rose and ${down} fell in the last 24 hours, on Binance spot`;
+  } catch { paintBreadth.at = Date.now() - 240000; }
+}
+paintBreadth.at = 0;
+setInterval(paintBreadth, 20000); setTimeout(paintBreadth, 1500);
+/* The menu leaves when you read down, and comes back when you scroll up or touch the top with the mouse. */
+let y = 0, turn = 0, heading = 0;
+addEventListener("scroll", () => {
+  const way = Math.sign(scrollY - y);
+  if (way && way !== heading) { heading = way; turn = y; }
+  if (scrollY < 80 || turn - scrollY > 40) document.body.classList.remove("away"); else if (scrollY - turn > 60) document.body.classList.add("away");
+}, { passive: true });
+new ResizeObserver(() => document.documentElement.style.setProperty("--head", `${document.querySelector("header").offsetHeight}px`)).observe(document.querySelector("header"));
+function board() { if (app) paintNewsBar(); }
+/* Moves the lit tab behind the chosen group. It only slides after a click, never while the page loads. */
 function slide(still) {
-  const on = document.querySelector("nav a[aria-current]"), slab = document.querySelector(".slab");
+  const on = document.querySelector("#menu a[aria-current]"), slab = document.querySelector(".slab");
   if (!on) return;
   slab.classList.toggle("still", Boolean(still));
   slab.style.setProperty("--x", `${on.offsetLeft}px`); slab.style.setProperty("--w", `${on.offsetWidth}px`);
 }
-new ResizeObserver(() => slide(true)).observe(document.querySelector("nav"));
+new ResizeObserver(() => slide(true)).observe($("menu"));
 setInterval(() => { if (!document.hidden) board(); }, 5000);
 async function render(top = false) {
   const id = ++drawn, [, page = "", arg = ""] = location.hash.split("/"), view = $("view");
-  const pages = { "": today, calendar, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) }, tab = page === "" || page === "asset" ? "today" : page;
-  document.querySelectorAll("nav a").forEach((a) => (a.dataset.tab === tab ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const pages = { "": today, calendar, radar, correlation, spaghetti, dominance, tools: () => tools(decodeURIComponent(arg)), record, asset: () => asset(decodeURIComponent(arg)) };
+  paintMenu(page, decodeURIComponent(arg)); document.body.classList.remove("away");
   board(); slide(!top);
   let body;
   try { body = await (pages[page] || today)(); } catch (e) { body = h("p", { class: "note" }, "This page could not be loaded. Check your connection and try again."); console.warn(e); }
@@ -520,7 +541,6 @@ setInterval(async () => {
 }, 120000);
 /* Going back from an asset returns to the same row; any other move starts at the top. */
 const spots = {};
-let y = 0;
 addEventListener("scroll", () => { y = scrollY; }, { passive: true });
 addEventListener("hashchange", async (e) => {
   if (!app) return;

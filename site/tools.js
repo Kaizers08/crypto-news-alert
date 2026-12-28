@@ -1069,12 +1069,6 @@ setInterval(async () => {
   kit.polling = true;
   try { if (await pollPrices()) moveKit(); } catch { /* Tried again in a moment. */ } finally { kit.polling = false; }
 }, 1000);
-/* Two groups: what helps you to look at the market, and complete strategies with an entry, a target and a stop. */
-function kitTabs(v) {
-  const box = h("div", { class: "tool-groups" }), open = (k) => { for (const b of box.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.view === k)); showView(kit.lastTime[k] || k); };
-  box.append(...[["Tools", KIT_TOOLS], ["Strategies", KIT_STRATEGIES]].map(([name, views]) => { const tabs = button(views, tabOf(v), open, name); [...tabs.children].forEach((b, i) => { b.dataset.view = views[i][0]; }); return h("div", {}, h("span", { class: "small muted", "aria-hidden": "true" }, name), tabs); }));
-  return box;
-}
 function showView(v) { history.replaceState(null, "", `#/tools/${v}`); openView(v); paintKit(true); loadKit(); }
 function openView(v) {
   if (KIT_TIMES[tabOf(v)] && kit.lastTime[tabOf(v)] !== v) { kit.lastTime[tabOf(v)] = v; keepKit(); }
@@ -1087,7 +1081,7 @@ function openView(v) {
 function tools(want) {
   const v = KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || kit.view, e = kit.el = { title: h("h1", {}), about: h("p", { class: "about muted" }), status: h("span", {}), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
   setTimeout(center);
-  kit.root = h("div", { class: "dominance kit" }, kitTabs(v), e.title, e.about, h("details", { class: "source" }, h("summary", { class: "small muted" }, e.status, h("span", { class: "change" }, "Change")), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); })), e.feedNote, e.problem, e.body);
+  kit.root = h("div", { class: "dominance kit" }, e.title, e.about, h("details", { class: "source" }, h("summary", { class: "small muted" }, e.status, h("span", { class: "change" }, "Change")), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); })), e.feedNote, e.problem, e.body);
   kit.noted = -1;
   openView(v);
   setTimeout(() => { paintKit(true); loadKit(); });

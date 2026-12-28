@@ -27,7 +27,7 @@ function lookOf(s, frame, b) {
 }
 /* The small chart in the list: the candles, the setup and the bid. Everything on it is also in words beside it. */
 function bidChart(b) {
-  const look = lookOf(b.s, b.frame, b.bid), all = barsNow(b.s, b.frame), W = 380, H = 190, R = 82, T = 16, B = 16, size = KIT_FRAMES[b.frame];
+  const look = lookOf(b.s, b.frame, b.bid), all = barsNow(b.s, b.frame), W = 380, H = 190, R = 94, T = 16, B = 16, size = KIT_FRAMES[b.frame];
   if (!look) return null;
   const over = b.bid.endT, bars = all.filter((q) => q[0] >= Math.max(look.from - 3 * size, look.t - 100 * size) && (!over || q[0] <= over + 5 * size)).slice(over ? 0 : -130), t0 = bars[0][0] - size, t1 = Math.max(bars.at(-1)[0], look.t + 8 * size) + size;
   const seen = [b.entry, b.target, b.stop, ...bars.flatMap((q) => [q[1], q[2]])], lo = Math.min(...seen), hi = Math.max(...seen), f1 = (v) => v.toFixed(1), x = (t) => ((t - t0) / (t1 - t0)) * (W - R), y = (v) => T + ((hi - v) / (hi - lo || 1)) * (H - T - B);

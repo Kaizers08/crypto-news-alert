@@ -177,6 +177,8 @@ document.addEventListener("keydown", (e) => { const d = document.querySelector("
 /* Text that is only needed now and then. It stays open or closed when the page is drawn again. */
 const folds = new Set();
 const tuck = (key, title, ...kids) => h("details", { class: "fold", open: folds.has(key), ontoggle: (e) => { folds[e.currentTarget.open ? "add" : "delete"](key); } }, h("summary", {}, title), kids);
+/* A part of a page that opens when you need it. */
+const sect = (key, title, ...kids) => h("details", { class: "sect", open: folds.has(key), ontoggle: (e) => { folds[e.currentTarget.open ? "add" : "delete"](key); } }, h("summary", {}, title), kids);
 /* The choice of platform, kind and number of coins. */
 function feedPicker(changed) {
   const keep = () => { try { localStorage.setItem("toolsMarket", `${feed.ex}|${feed.kind}|${feed.top}`); } catch { /* Lasts until the app is closed. */ } };
