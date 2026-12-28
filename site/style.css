@@ -143,7 +143,7 @@ dl { margin: 0; max-width: 68ch; } dt { font-weight: 630; margin-top: 12px; } dd
 .answer { font-size: clamp(30px, 1.5rem + 1.8vw, 42px); font-weight: 680; line-height: 1.1; margin: 2px 0 8px; }
 .leader { font-size: 20px; font-weight: 630; margin: 16px 0 0; }
 .sheet .miss { box-shadow: inset 5px 0 var(--mixed); background: color-mix(in oklab, var(--mixed) 16%, var(--surface)); } .badge.amber { border-color: var(--mixed); color: var(--mixed); }
-.chart-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 630; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; } .bid-list .coin-row { scroll-margin-top: calc(var(--head, 107px) + 12px); }
+.chart-link { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 630; cursor: pointer; text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; }
 .tv { height: 460px; border-radius: 6px; overflow: hidden; background: var(--surface); margin: 10px 0; } .tv iframe { display: block; width: 100%; height: 100%; border: 0; } .panel .leader { margin: 0; }
 @media (max-width: 899px) { .tv { height: 340px; } }
 
@@ -195,6 +195,7 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 @media (max-width: 420px) { .kit .panel .scroll table { font-size: 14px; } .kit .panel .scroll :is(th, td) { padding-inline: 5px; } .kit .panel .scroll :is(th, td):first-child { padding-left: 0; } }
 .coin-detail .chart-panel:not(.filled) { border: 0; padding: 0; margin: 10px 0 0; } .kit-bar > .chips { margin: 14px 0 0; } .coin-detail .chart-panel h2 { font-size: 16px; }
 .more-row { padding: 0 14px 14px; } .kit .note { overflow-wrap: anywhere; }
+@media (max-width: 599px) { .coin-row:has(> .setup-tags) { grid-template-columns: 92px minmax(0, 1fr); } .coin-row > .setup-tags ~ .coin-side { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; text-align: left; } }
 @media (min-width: 900px) { .setup-tags { display: flex; flex-wrap: wrap; gap: 4px 26px; } }
 .guides { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; } .guides button { min-height: 44px; padding: 0 14px; font-size: 14px; }
 .guide-marks { display: flex; flex-wrap: wrap; gap: 2px 14px; } .legend .band::before { height: 10px; border: 0; background: var(--c); opacity: 0.55; border-radius: 2px; }

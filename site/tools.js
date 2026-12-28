@@ -49,7 +49,7 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", one: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+const kit = { off: [], kind: "all", view: "setupbids", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", bidPicks: [], sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", proof: "all", one: "", result: "all", bidFrame: "all", lookAt: 0, bidOpen: "", from: "all", placed: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
 try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (typeof s.tv === "string") kit.tv = s.tv; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
 const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, tv: kit.tv, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
@@ -316,6 +316,9 @@ function stateText(r, frame, f) { const state = stateOf(f), t = state === "Confi
 /* The Status dropdown. Each choice shows how many coins it has now. */
 const STATES = ["Confirmed", "Forming", "Weakening"];
 function statePicker(key, states, label = "Status") { const box = dropdown([["all", "All"], ...states.map((x) => [x, x])], kit[key], (k) => { kit[key] = k; paintKit(true); }, label); box.classList.add("state"); return box; }
+/* The same choice as buttons that are always in sight. */
+function stateButtons() { const box = button([["all", "All"], ...STATES.map((x) => [x, x])], kit.state, (k) => { kit.state = k; kit.limit = pageSize(); paintKit(true); }, "Status"); box.classList.add("fit", "states"); return box; }
+function countButtons(box, names, count) { names.forEach((x, i) => { const b = box.children[i + 1], text = `${x} (${count(x)})`; if (b.textContent !== text) b.textContent = text; }); }
 function countStates(box, states, count) { states.forEach((x, i) => { const o = box.querySelectorAll("option")[i + 1], text = `${x} (${count(x)})`; if (o.text !== text) o.text = text; }); }
 /* The whole story of each setup of the open coin: formed, confirmed, weakening. */
 function paintTimes() {
@@ -599,14 +602,24 @@ function openCoin(s, back = 0) {
   paintKit(true);
   document.querySelector(`[data-coin="${row || s}"]`)?.focus({ preventScroll: true });
   center();
-  if (kit.open) loadOpen(s, true);
+  if (!kit.open) return;
+  kit.moved = false; seeChart(); setTimeout(() => { if (kit.open === s) seeChart(); }, 80); loadOpen(s, true);
+}
+for (const type of ["wheel", "touchmove", "keydown"]) addEventListener(type, () => { kit.moved = true; }, { passive: true, capture: true }); // From then on the page stays where the user put it.
+/* The coin moves to the top of the screen. When its chart is still cut off at the bottom, as on a phone, the page goes on until the whole chart is in sight. */
+function seeChart() {
+  if (kit.moved || kitFull()) return;
+  document.querySelector(".kit .coin-open")?.scrollIntoView({ block: "start", behavior: "instant" });
+  const b = [...document.querySelectorAll(".coin-detail svg")].map((x) => x.getBoundingClientRect()).find((x) => x.width > 200 && x.height > 150); if (!b) return; // The drawing, not its small icons.
+  const more = Math.min(b.bottom + 12 - innerHeight, b.top - document.querySelector("header").offsetHeight - 12);
+  if (more > 0) scrollBy({ top: more, behavior: "instant" });
 }
 /* The chart, the 24-hour swing and the EMA 36 rows of the open coin need more candles than the list. */
 async function loadOpen(s, fresh = false) {
   const own = kit.chartFrame, here = () => kit.open === s && kit.root?.isConnected;
   await Promise.all([readChart(own, s), readKit("4h", [s], KIT_BARS)]);
   if (here() && (fresh || !kit.chart) && kit.chartFrame === own && kitFull()) { kit.holder.replaceChildren(kitChart(s, own)); paintGuideRows(); }
-  else if (here() && (fresh || !kit.chart) && kit.chartFrame === own) { kit.detail = null; paintKit(true); center(); }
+  else if (here() && (fresh || !kit.chart) && kit.chartFrame === own) { kit.detail = null; paintKit(true); center(); if (fresh) { seeChart(); setTimeout(() => { if (here()) seeChart(); }, 80); } }
   await Promise.all(Object.keys(KIT_FRAMES).map((f) => readKit(f, [s], 99)));
   if (here()) { paintEmaRows(); paintGuideRows(); }
 }
@@ -651,8 +664,8 @@ function setupsView() {
   const e = kit.el;
   e.top = h("div", {}); e.signals = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
-  const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), dropPanel("Setups", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a setup to keep it as a button."), e.choose)), e.states = statePicker("state", STATES), guidePicker());
-  return [h("div", { class: "picks" }, frameButtons(), h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
+  return [h("div", { class: "picks bid-picks" }, frameButtons(), strategy, e.states, h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], kit.way, (k) => { kit.way = k; paintKit(true); }, "Direction")), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = pageSize(); keepKit(); paintKit(true); }
@@ -674,12 +687,14 @@ function paintSetups(force) {
   const inKind = (f) => added(f) && (kit.kind === "all" || SETUPS[f.id][3] === kit.kind), ids = Object.keys(SETUPS).filter((id) => inKind({ id }));
   e.choose.textContent = `Add or remove setups (${Object.keys(SETUPS).length - kit.off.length} of ${Object.keys(SETUPS).length})`;
   /* The chosen setups. With "all", a coin needs every one of them in the same direction. */
-  const { picks } = kit, using = (kit.kind !== "all") + (picks.length > 0) + (kit.state !== "all"); e.more.textContent = using ? `More filters (${using} on)` : "More filters"; e.chosen.textContent = !picks.length ? "All" : picks.length === 1 ? SETUPS[picks[0]][0] : `${picks.length} chosen`;
+  const { picks } = kit, using = Number(kit.kind !== "all"); e.more.textContent = using ? `More filters (${using} on)` : "More filters"; e.chosen.textContent = !picks.length ? "All strategies" : picks.length === 1 ? SETUPS[picks[0]][0] : `${picks.length} chosen`;
   const whole2 = picks.length > 1 && kit.match === "all";
   const wanted = (f, r) => (picks.length ? picks.includes(f.id) : inKind(f)) && (!kit.way || f.way === kit.way) && (!whole2 || picks.every((id) => r.found.some((x) => x.id === id && x.way === f.way))), good = (f) => Boolean(inKind(f) && passed(f.test) && f.tested && f.closed && f.still);
   const inStates = Object.fromEntries(STATES.map((x) => [x, whole.map((r) => inState(r, x)).filter((r) => sought(r.s) && r.found.some((f) => wanted(f, r))).length]));
-  countStates(e.states, STATES, (x) => inStates[x]);
-  const list = rows.map((r) => ({ ...r, mine: r.found.filter((f) => wanted(f, r)) })).filter((r) => r.mine.length && sought(r.s));
+  countButtons(e.states, STATES, (x) => inStates[x]);
+  /* The open coin stays when its setup ends by itself, but not when another filter is chosen. */
+  const filter = [kit.state, kit.kind, kit.way, kit.match, picks].join(); if (filter !== kit.filter) { if (kit.filter !== undefined && kit.open && !rows.some((r) => r.s === kit.open && r.found.some((f) => wanted(f, r)))) kit.open = ""; kit.filter = filter; }
+  const list = rows.map((r) => ({ ...r, mine: r.found.filter((f) => wanted(f, r)) })).filter((r) => (r.mine.length || r.s === kit.open) && sought(r.s));
   const rank = (r) => (r.mine.some(good) ? 100 : 0) + (r.mine.some((f) => f.id === "bounce") ? 20 : 0) + (r.mine.some((f) => f.closed) ? 10 : 0) + r.mine.length;
   list.sort((a, b) => rank(b) - rank(a) || Math.abs(b.move) - Math.abs(a.move));
   /* How many coins have a setup now or, once some are chosen, how many would have it together with those. */
@@ -692,7 +707,7 @@ function paintSetups(force) {
   const count = (id, w) => all.filter((f) => f.id === id && f.way === w).length, name = frameName(frame), best = rows.filter((r) => r.found.some(good));
   const proven = Object.entries(testsOf(frame) || {}).filter(([id]) => ids.includes(id)).flatMap(([id, w]) => Object.entries(w).filter(([, t]) => passed(t)).map(([k]) => `${setupName(id, +k)} ${+k > 0 ? "long" : "short"}`));
   const tile = document.activeElement?.dataset?.tile;
-  paintMix(list.length, name);
+  paintMix(list.filter((r) => r.mine.length).length, name);
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, best.length ? `${best.slice(0, 5).map((r) => r.s).join(", ")}${best.length > 5 ? ` and ${best.length - 5} more` : ""}: ${proven.join(", ")} on ${name}` : proven.length ? (signalFrames().includes(frame) && signalsNow(frame).length ? `All setups on ${name}` : `No setup that passed our test on ${name} right now`) : `${all.length}${kit.state === "all" ? "" : ` ${kit.state.toLowerCase()}`} setup${all.length === 1 ? "" : "s"} on ${name}, ${app.setups?.frames[frame] ? "none that passed our test" : "not tested"}`),
     e.sum = h("p", {}), tuck("setups-test", "Did these setups work before?", h("p", { class: "small muted" }, `${proven.length ? `Only ${proven.join(" and ")} did clearly better than the average coin on ${name} in our past test${proven.length === 1 && proven[0] === "Momentum long" ? `, by ${pct(testOf(frame, "momentum", 1).gap, 2)} per ${app.setups.look} candles` : ""}.` : `${app.setups?.frames[frame] ? `None of these setups did clearly better than the average coin on ${name} and made money after fees in our past test.` : `We have not tested ${name}.`}`} Use the rest to find coins to look at, not as a reason to enter.${proven.length || !ids.includes("momentum") || !passed(testOf("4h", "momentum", 1)) ? "" : " On 4h, Momentum long did."}`))));
   const held = whole.filter((r) => openBid(r.s, frame));
@@ -711,8 +726,8 @@ function paintSetups(force) {
   const worth = { Confirmed: 2, Forming: 1, Weakening: 0 }, top3 = (r) => [...r.mine].sort((a, b) => good(b) - good(a) || worth[stateOf(b)] - worth[stateOf(a)]).slice(0, 3); // The rest is shown when the coin is opened.
   findTimes(list.slice(0, kit.limit).map((r) => ({ ...r, found: r.every })), frame);
   putList(e.list, list, (r) => coinItem(r.s, frame, r.every.filter(added).map((f) => f.id + f.way), nameCell(r.s, r.p),
-    h("span", { class: "setup-tags" }, top3(r).map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, stateText(r, frame, f)))), r.mine.length > 3 && h("span", { class: "small muted" }, `${r.mine.length - 3} more`)),
-    h("span", { class: "coin-side small" }, openBid(r.s, frame) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"), h("span", { class: "muted" }, agrees(r, top3(r)[0])))), kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
+    h("span", { class: "setup-tags" }, top3(r).map((f) => h("span", {}, h("span", { class: `tag-way ${f.way > 0 ? "up" : "down"}` }, `${wayMark(f.way)} ${setupName(f.id, f.way)}`), h("span", { class: "small muted" }, stateText(r, frame, f)))), !r.mine.length && h("span", { class: "small muted" }, `No setup like this on ${name} any more`), r.mine.length > 3 && h("span", { class: "small muted" }, `${r.mine.length - 3} more`)),
+    h("span", { class: "coin-side small" }, openBid(r.s, frame) && h("span", { class: "badge" }, "Has a bid"), r.mine.some(good) && h("span", { class: "badge green" }, "Passed our test"), h("span", { class: "muted" }, r.mine.length ? agrees(r, top3(r)[0]) : ""))), kit.query ? "No coin with that name fits this now." : kit.state !== "all" && whole2 ? `No coin has all ${picks.length} of these ${kit.state.toLowerCase()} on ${name} now. Try Status “All”.` : whole2 ? `No coin has all ${picks.length} of these on ${name} in the same direction now. Try “Any of them”, fewer setups or another timeframe.` : kit.state !== "all" ? `No coin has a${side} setup like this on ${name} now. Try another status or timeframe.` : "No coin has this setup now.");
   if (!e.tested.firstChild) e.tested.replaceChildren(...setupTests());
 }
 function setupTests() {
