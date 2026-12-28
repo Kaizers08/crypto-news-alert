@@ -310,7 +310,7 @@ function chart(series, { fmt, axis, marks = [], range = null, zero = false, stri
       const seen = series.flatMap((s) => [...s.points.filter((p) => p[0] >= t0 && p[0] <= t1).map((p) => p[1]), level(s.points, t0), level(s.points, t1)]);
       if (candles) for (const c of candles()) if (c[0] >= t0 && c[0] <= t1) seen.push(c[2], c[3]);
       if (bands) for (const b of bands()) for (const [t, a, z] of b.points) if (t >= t0 && t <= t1) seen.push(a, z);
-      if (trades) seen.push(...tradeValues(trades()));
+      if (trades) seen.push(...tradeValues(trades(), t0, t1));
       lo = Math.min(...seen); hi = Math.max(...seen);
       if (drawing) { const far = (hi - lo) / 3; for (const z of drawing().zones) { if (z.high > hi && z.high < hi + far) hi = z.high; if (z.low < lo && z.low > lo - far) lo = z.low; } } // Levels just outside are shown too.
       const pad = (hi - lo || Math.abs(hi) || 1) * 0.08; lo -= pad; hi += pad;

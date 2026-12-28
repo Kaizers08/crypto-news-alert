@@ -1,6 +1,8 @@
 """Crash buy: a buy limit order far under the price of a strong, much traded coin, which only a sudden crash fills. On 1h (intraday) and on 4h (day trade).
 Panic buy: the same idea, but the order waits far under the lowest price of the last candles. On 15m (scalp) in a rising market, on 2h (intraday) and 4h (day trade) in a falling one.
 
+An order (a bid) keeps its price until it is bought, until the trend ends, or until the price that the rule gives now is more than 1 ATR away from it.
+
 The score uses only closed candles and fixed rules, so a late run changes nothing. The test is in tools/study_crash.mjs."""
 import math
 import re
@@ -29,13 +31,23 @@ def candles(s, now, get, frame, start=None):
     return [(k[0] // 1000, float(k[2]), float(k[3]), float(k[4]), float(k[7])) for k in get(url) if k[0] // 1000 + SIZE[frame] <= now]
 
 
-def level(rows):
-    """(is the last close above its MA 200, the ATR). The ATR moves by a 14th of each new candle."""
-    a = 0.0
-    for i in range(1, len(rows)):
-        before = rows[i - 1][3]
-        a += (max(rows[i][1], before) - min(rows[i][2], before) - a) / min(i, 14)
-    return rows[-1][3] > sum(r[3] for r in rows[-200:]) / 200, a
+def levels(rows):
+    """For each candle: (did it close above its MA 200, the ATR). The ATR moves by a 14th of each new candle."""
+    a, total, out = 0.0, 0.0, []
+    for i, r in enumerate(rows):
+        if i:
+            before = rows[i - 1][3]
+            a += (max(r[1], before) - min(r[2], before) - a) / min(i, 14)
+        total += r[3] - (rows[i - 200][3] if i >= 200 else 0)
+        out.append((r[3] > total / 200, a))
+    return out
+
+
+def fresh(rows, i, a, rule):
+    """The order that the rule gives for candle i, with only the candles before it."""
+    base = min(r[2] for r in rows[i - rule["low"]:i]) if rule["low"] else rows[i - 1][3]
+    entry = base - rule["deep"] * a
+    return {"at": rows[i][0], "base": base, "atr": a, "entry": entry, "target": entry + rule["gain"] * a, "stop": entry - rule["room"] * a}
 
 
 def follow(p, style, rows):
@@ -111,26 +123,41 @@ def one(log, style, rule, coins, now, get, rows_of):
     last = int(now) // step * step - step  # The start of the newest closed candle.
     log.setdefault("start", last + step)
     looked, held, done = log.setdefault("looked", last), log.setdefault("open", []), log.setdefault("done", [])
-    if looked < last:
+    if looked < last or "bids" not in log:
         data, big = rows_of(rule["frame"]), rows_of("4h") if rule["trend"] != "own" else {}
         if big and (not big.get("BTC") or big["BTC"][-1][0] != int(now) // 14400 * 14400 - 14400):
             return
         if not data.get("BTC") or data["BTC"][-1][0] != last or len(data) < 0.8 * len({"BTC", *coins}):
             return
-        for t in range(max(looked + step, last - 100 * step), last + 1, step):
+        bids, seen = log.get("bids"), {s: levels(r) for s, r in data.items()}
+        begin = max(looked + step, last - 100 * step)
+        if bids is None or begin > looked + step:  # Without known orders, they are found again from the older candles.
+            bids, begin = {}, last - 280 * step
+        for s in [s for s in bids if s not in coins]:
+            del bids[s]
+        for t in range(begin, last + 1, step):
             for s in coins:
                 rows = data.get(s, [])
                 i, k = place(rows, t), place(data["BTC"], t)
                 busy = any(p["s"] == s for p in held) or any(p["s"] == s and p["result"]["time"] > t for p in done[:60])
                 if busy or i < NEED or k < NEED:
+                    bids.pop(s, None)
                     continue
-                up, a = level(rows[:i])
-                entry = (min(r[2] for r in rows[i - rule["low"]:i]) if rule["low"] else rows[i - 1][3]) - rule["deep"] * a
-                if entry <= 0 or rule["gain"] * a <= FEE * entry or rows[i][2] > entry * (1 - THROUGH):
+                up, a = seen[s][i - 1]
+                if not ((up and seen["BTC"][k - 1][0]) if rule["trend"] == "own" else above(big.get(s, []), t) is above(big["BTC"], t) is (rule["trend"] == "up")):
+                    bids.pop(s, None)
                     continue
-                if (up and level(data["BTC"][:k])[0]) if rule["trend"] == "own" else above(big.get(s, []), t) is above(big["BTC"], t) is (rule["trend"] == "up"):
-                    held.append({"s": s, "at": t, "entry": entry, "target": entry + rule["gain"] * a, "stop": entry - rule["room"] * a})
-            log["looked"] = t
+                bid, new = bids.get(s), fresh(rows, i, a, rule)
+                if bid is None or abs(new["entry"] - bid["entry"]) > bid["atr"]:
+                    bids.pop(s, None)
+                    if new["entry"] <= 0 or rule["gain"] * a <= FEE * new["entry"]:
+                        continue
+                    bid = bids[s] = new
+                if rows[i][2] <= bid["entry"] * (1 - THROUGH):
+                    del bids[s]
+                    if t > looked:
+                        held.append({"s": s, **bid, "at": t, "placed": bid["at"]})
+        log["bids"], log["looked"] = bids, last
     for p in list(held):
         try:
             how = follow(p, style, candles(p["s"], now, get, "5m", p["at"]))
@@ -152,6 +179,6 @@ def place(rows, t):
 def view(book):
     def part(log):
         done = log.get("done", [])
-        return {"start": log.get("start"), "looked": log.get("looked"), "open": log.get("open", []), "done": done[:30],
+        return {"start": log.get("start"), "looked": log.get("looked"), "open": log.get("open", []), "bids": log.get("bids", {}), "done": done[:30],
                 "score": {"n": len(done), "won": sum(p["result"]["made"] > 0 for p in done), "made": round(sum(p["result"]["made"] for p in done), 5)}}
     return {"coins": book.get("coins", []), **{style: part(book.get(style, {})) for style in STYLES}}

@@ -46,7 +46,7 @@ const GUIDES = {
   ema13: ["EMA 13", "price above it", "price below it", ""],
   ma200: ["MA 200", "price above it", "price below it", ""],
 };
-const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, shown: "", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
+const kit = { off: [], kind: "all", view: "setups", frame: "4h", own: "4h", chartFrame: "4h", picks: [], match: "all", way: 0, state: "all", sideState: "all", ema: "all", vol: "wild", coin: "BTC", query: "", open: "", data: new Map(), made: new Map(), root: null, el: null, run: 0, key: "", painted: 0, waiting: 0, problem: "", detail: null, detailKey: "", chart: null, watched: new Map(), turned: new Map(), played: new Set(), formed: new Map(), times: null, limit: 60, look: "candles", options: null, stars: ["15m", "1h", "4h", "1d"], plots: ["setups"], liked: ["ma200", "momentum", "breakout", "sweep"], on: Object.keys(GUIDES), agree: "all", setAt: 0, pulse: "fast", lastTime: { crash: "crashAll", panic: "panicAll" }, back: 0, past: "all", pick: "", dip: "", deskDraw: ["steps", "trend", "levels"] };
 try { const s = JSON.parse(localStorage.getItem("tools") || "{}"); if (KIT_FRAMES[s.frame] && s.frame !== "1M") kit.frame = s.frame; if (KIT_FRAMES[s.own]) kit.own = s.own; if (s.look === "line") kit.look = "line"; if (Array.isArray(s.plots)) kit.plots = ["trend", "levels", "setups"].filter((k) => s.plots.includes(k) || (k === "setups" && !(s.v >= 46))); /* Setups are drawn from version 46 on. */ const chose = (list) => Array.isArray(list) && (s.v >= 45 || list.length); /* Before version 45, an empty list was only the start. */ if (chose(s.liked)) kit.liked = Object.keys(SETUPS).filter((k) => s.liked.includes(k)); if (chose(s.stars)) kit.stars = Object.keys(KIT_FRAMES).filter((f) => s.stars.includes(f)); if (Array.isArray(s.off)) kit.off = Object.keys(SETUPS).filter((k) => s.off.includes(k)); if (Array.isArray(s.picks)) kit.picks = Object.keys(SETUPS).filter((k) => s.picks.includes(k) && !kit.off.includes(k)); if (s.match === "any") kit.match = "any"; for (const k of Object.keys(KIT_TIMES)) if (s.v >= 46 && KIT_TIMES[k].some(([v]) => v === s.lastTime?.[k])) kit.lastTime[k] = s.lastTime[k]; if (Array.isArray(s.deskDraw)) kit.deskDraw = ["steps", "trend", "levels"].filter((k) => s.deskDraw.includes(k)); if (s.pulse === "slow") kit.pulse = "slow"; if (Array.isArray(s.added)) kit.on = Object.keys(GUIDES).filter((g) => s.added.includes(g)); setTimeout(() => { for (const k of ["hue", "hull"]) takeSettings(k, s.set?.[k]); }); } catch { /* Starts with the usual choices. */ }
 const keepKit = () => { try { localStorage.setItem("tools", JSON.stringify({ v: 46, frame: kit.frame, own: kit.own, look: kit.look, stars: kit.stars, plots: kit.plots, liked: kit.liked, added: kit.on, set: guideSet, off: kit.off, picks: kit.picks, match: kit.match, pulse: kit.pulse, lastTime: kit.lastTime, deskDraw: kit.deskDraw })); } catch { /* Lasts until the app is closed. */ } };
 
@@ -395,11 +395,18 @@ function kitChart(s, frame) {
   const plot = () => { const p = plotOf(s, frame), said = p.words.join("|"); if (reads.dataset.said !== said) { reads.dataset.said = said; reads.replaceChildren(...p.words.map((w) => h("p", {}, w))); } return p; };
   const reach = ready ? Math.min(KIT_SHOWN, barsNow(s, frame).length - plot().from + 4) : 0;
   /* The setup as a pretend trade. The words and the buttons follow the price. */
-  const said = h("div", { class: "reads", role: "status" }), which = h("div", { class: "chips setup-chips", role: "group", "aria-label": "Setup on the chart" });
+  const said = h("div", { class: "reads", role: "status" }), which = h("div", { class: "picks one setup-past" });
   const trades = () => {
-    const d = setupDrawing(s, frame), all = d.found.map((f) => f.key + (f.key === d.active) + stateOf(f)).join();
+    const d = setupDrawing(s, frame), all = [kit.past, kit.back, ...d.list.map((x) => x.t)].join();
     sayLines(said, d.words);
-    if (which.dataset.all !== all) { which.dataset.all = all; which.replaceChildren(...(d.found.length > 1 ? d.found.map((f) => h("button", { type: "button", "aria-pressed": String(f.key === d.active), onclick: () => { kit.shown = f.key; refreshChart(); } }, `${wayMark(f.way)} ${setupName(f.id, f.way)}, ${stateOf(f).toLowerCase()}`)) : [])); }
+    if (which.dataset.all !== all) {
+      which.dataset.all = all;
+      which.replaceChildren(...pastPicker(d.list, (x) => x.t, kit.back, "Now", (t) => { // An earlier bid is put in the middle of the chart.
+        kit.back = t; refreshChart();
+        const x = d.list.find((y) => y.t === t), c = kit.chart?.box.control, wide = usual * KIT_FRAMES[frame];
+        if (c && x) { const mid = (x.t + x.endT) / 2; c.zoomed = [[mid - wide * 0.6, mid + wide * 0.4], null]; } else c?.reset();
+      }, refreshChart));
+    }
     return d.draw || tradeDrawing({ plan: null });
   };
   const box = chart(series, { trades: trading ? trades : null, plot: ready ? plot : null, fmt: price, axis: (v) => price(v >= 1000 ? Math.round(v) : v), candles: candle ? rows : null, bands: kit.on.some((g) => g === "heuristic" || g === "hull") ? bands : null, step: KIT_FRAMES[frame], recent: Math.min(barsNow(s, frame).length, Math.max(usual, reach)), deep: { older: () => loadOlder(s, frame, () => { if (kit.chart?.box === box && box.isConnected) refreshChart(); }), nodes: (g) => (ink.box === box ? inkNodes(g) : [[], []]) }, label: `${s} price with its indicators on ${name} candles` });
@@ -453,7 +460,7 @@ function plotWords(p, i, open, frame) {
 }
 /* The buttons that let the app draw. They stay on for the next coin. */
 function plotPicker(redraw) {
-  const names = [["trend", "Trendlines"], ["levels", "Support and resistance"], ["setups", "Setup trades"]];
+  const names = [["trend", "Trendlines"], ["levels", "Support and resistance"], ["setups", "Setup bids"]];
   return h("div", { class: "pick plots" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Draw for me"), h("div", { class: "chips", role: "group", "aria-label": "Draw for me" }, names.map(([id, name]) => h("button", { type: "button", "data-plot": id, "aria-pressed": String(kit.plots.includes(id)), onclick: (e) => {
     const on = !kit.plots.includes(id);
     kit.plots = names.map(([k]) => k).filter((k) => (k === id ? on : kit.plots.includes(k)));
@@ -573,7 +580,7 @@ function coinItem(s, frame, stamp, ...cells) {
 }
 const framed = () => kit.view === "setups" || kit.view === "guides"; // The views with their own timeframe buttons.
 function openCoin(s) {
-  kit.open = kit.open === s ? "" : s; kit.shown = ""; kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.own;
+  kit.open = kit.open === s ? "" : s; kit.back = 0; kit.detail = null; kit.chartFrame = framed() ? kit.frame : kit.own;
   paintKit(true);
   document.querySelector(`[data-coin="${s}"]`)?.focus({ preventScroll: true });
   center();
@@ -787,29 +794,29 @@ function paintEma(force) {
 const HOW_TO = {
   dips1: ["How to use Crash buy 1h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
     ["Let the sell order place itself", "The bounce often comes within minutes. Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. If your exchange does not have it, this strategy is hard to do by hand."],
-    ["Change it every hour", "The prices are new after each 1h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Check it every hour", "A bid keeps its price while the market stays near. After each 1h candle the app checks it. Move your order only when the price here has changed, and cancel it when the coin is no longer listed."],
     ["Know when to give up", "Sell when a 1h candle closes under the stop, or after 12 hours. Do not use a normal stop order: in a crash it often sells at the lowest price."],
     ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
     "Losses are rare but large. One loss can cancel several wins."],
   dips: ["How to use Crash buy 4h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
     ["Let the sell order place itself", "The bounce often comes within minutes. Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. If your exchange does not have it, this strategy is hard to do by hand."],
-    ["Change it every 4 hours", "The prices are new after each 4h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Check it every 4 hours", "A bid keeps its price while the market stays near. After each 4h candle the app checks it. Move your order only when the price here has changed, and cancel it when the coin is no longer listed."],
     ["Know when to give up", "Sell when a 4h candle closes under the stop, or after 2 days. Do not use a normal stop order: in a crash it often sells at the lowest price."],
     ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
     "Losses are rare but large. One loss can cancel several wins."],
   panic15: ["How to use Panic buy 15m", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 6 hours, so only a panic can fill it. Most orders are never filled."],
     ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. Half of the trades in the test ended within 20 minutes, so closing by hand is often too late."],
-    ["Change it every 15 minutes", "The prices are new after each 15m candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Check it every 15 minutes", "A bid keeps its price while the market stays near. After each 15m candle the app checks it. Move your order only when the price here has changed, and cancel it when the coin is no longer listed."],
     ["Know when to close", "Close when the page says so: a 15m candle closed under the stop, or 3 hours passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
     "Losses are rare but large. One loss can cancel many wins."],
   panic2h: ["How to use Panic buy 2h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 8 days, so only a panic can fill it. Most orders are never filled."],
     ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. The bounce often comes within a few hours."],
-    ["Change it every 2 hours", "The prices are new after each 2h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Check it every 2 hours", "A bid keeps its price while the market stays near. After each 2h candle the app checks it. Move your order only when the price here has changed, and cancel it when the coin is no longer listed."],
     ["Know when to close", "Close when the page says so: a 2h candle closed under the stop, or 1 day passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
     "Losses are rare but large. One loss can cancel many wins."],
   panic4h: ["How to use Panic buy 4h", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far under the lowest price of the last 4 days, so only a panic can fill it. Most orders are never filled."],
     ["Let the sell order place itself", "Use an order that sells at the target by itself after it has bought, such as limit with take profit (TP) or OTO. The bounce often comes within a few hours."],
-    ["Change it every 4 hours", "The prices are new after each 4h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Check it every 4 hours", "A bid keeps its price while the market stays near. After each 4h candle the app checks it. Move your order only when the price here has changed, and cancel it when the coin is no longer listed."],
     ["Know when to close", "Close when the page says so: a 4h candle closed under the stop, or 2 days passed. Do not use a normal stop order: in a panic it often sells at the lowest price."]],
     "Losses are rare but large. One loss can cancel many wins."],
   pulse: ["How to use Pulse", [["Choose your timeframe", "Pick the one you trade on. The market pulse, sectors, gainers, losers and sentiment all follow it. Bitcoin trend always shows five timeframes."],

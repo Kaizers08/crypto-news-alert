@@ -851,6 +851,23 @@ class Dips(unittest.TestCase):
         self.assertEqual([(len(again[k]["done"]) > 0) for k in ("panic15", "panic2h", "panic4h")], [True, False, False])
         self.assertEqual({k: dips.view(again)["hour"]["score"][k] for k in ("n", "won")}, {"n": 1, "won": 1})
 
+    def test_a_bid_keeps_its_price_until_the_market_has_moved(self):
+        rule, book = dips.STYLES["hour"], {}
+        dips.run(book, self.T + 60, self.get(self.T + 60, 0))
+        first = dict(book["hour"]["bids"]["AAA"])
+        again, late = json.loads(json.dumps(book)), self.T + 5 * 3600 + 60
+        dips.run(again, late, self.get(late, 0))
+        self.assertEqual(again["hour"]["bids"]["AAA"], first)
+        self.assertLess(first["at"], self.T + 3600)
+        moved = json.loads(json.dumps(book))
+        moved["hour"]["bids"]["AAA"]["entry"] -= first["atr"] * 1.5
+        dips.run(moved, late, self.get(late, 0))
+        self.assertEqual(moved["hour"]["bids"]["AAA"]["at"], self.T)
+        self.assertAlmostEqual(first["target"] - first["entry"], rule["gain"] * first["atr"])
+        falling = json.loads(json.dumps(book))
+        dips.run(falling, late, self.get(late, 0, -1))
+        self.assertEqual(falling["hour"]["bids"], {})
+
     def test_panic_buy_in_a_falling_market(self):
         book, crash = {}, self.T + 3600 * 2
         dips.run(book, self.T + 60, self.get(self.T + 60, crash, -1))
