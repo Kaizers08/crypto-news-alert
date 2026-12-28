@@ -126,5 +126,18 @@
   "due": 1798512300,
   "entry": 0.00458,
   "result": null
+ },
+ {
+  "id": "1798434083-SOXLB",
+  "symbol": "SOXLB",
+  "class": "crypto",
+  "pair": "SOXLBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798434083,
+  "due": 1798520483,
+  "entry": 36.72,
+  "result": null
  }
 ]
