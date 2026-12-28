@@ -932,5 +932,25 @@
    "origin": "MarketWatch"
   },
   "story": "22dc55a2dc5e"
+ },
+ {
+  "id": "7c5d74d948eb",
+  "title": "Bitget Wallet denies breach after discovery of fake AI agent tools",
+  "summary": "Malicious clones of Bitget Wallet’s AI agent tools were uploaded on Christmas Day, targeting users’ private keys and attempting to redirect crypto transfers.",
+  "link": "https://cointelegraph.com/news/bitget-wallet-denies-breach-discovery-fake-ai-agent-tools?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798492485,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "7c5d74d948eb"
  }
 ]
