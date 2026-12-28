@@ -1017,6 +1017,49 @@
    ],
    "engine": "local",
    "time": 1798485627
+  },
+  "ac5b63f24657": {
+   "what_happened": "MarketWatch published an article about dividend stocks.",
+   "already_known": "The S&P 500 is already up 1.0% today.",
+   "next_effects": "No price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "No specific event is listed to disprove this.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "ac5b63f24657"
+   ],
+   "engine": "local",
+   "time": 1798486465
+  },
+  "b9b7ff08ffc9": {
+   "what_happened": "Gold and Bitcoin are losing value. Gold is down 1.5% in 24 hours. Bitcoin is down 3.5% in 24 hours. Ethereum is down 4.1% in 24 hours.",
+   "already_known": "The news states that US spot Bitcoin ETFs are experiencing net outflows for the first time this year. This is a confirmed fact in the headline and summary.",
+   "next_effects": "Bitcoin and Ethereum may drop further if outflows continue. Gold might hold steady due to central bank buying mentioned in the text.",
+   "case_up": "If ETF outflows stop or reverse, Bitcoin could recover quickly.",
+   "case_down": "If outflows increase, Bitcoin and Ethereum could fall more than 5% today.",
+   "would_prove_wrong": "If Bitcoin ETF inflows start immediately, the price drop could reverse.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "b9b7ff08ffc9"
+   ],
+   "engine": "local",
+   "time": 1798486465
   }
  },
  "alerts": [
@@ -1858,8 +1901,8 @@
    "restake": 1798485657,
    "rwa": 1798445159,
    "token": 1798445159,
-   "stock": 1798442721,
-   "exchange": 1798442721,
+   "stock": 1798486524,
+   "exchange": 1798486524,
    "infra": 1798443597,
    "depin": 1798448906,
    "storage": 1798448906,
@@ -6185,7 +6228,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7263,7 +7306,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "0G",
@@ -8375,7 +8418,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9459,7 +9502,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "0G",
@@ -10118,6 +10161,7 @@
     "HYPER",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10380,7 +10424,6 @@
     "IDOL",
     "ILY",
     "IN",
-    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13589,7 +13632,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "0G",
@@ -18105,7 +18148,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798485657,
+   "at": 1798486524,
    "source": "own",
    "known": [
     "0G",
@@ -22303,7 +22346,7 @@
   }
  },
  "emotion": {
-  "at": 1798482425,
+  "at": 1798486524,
   "days": [
    [
     1795478400,
