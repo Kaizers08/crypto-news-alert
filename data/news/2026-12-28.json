@@ -2927,5 +2927,107 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "d61ad526841d"
+ },
+ {
+  "id": "13a5e40740a3",
+  "title": "How months of oil blockades, rhetoric preceded the US strikes on Cuba",
+  "summary": "Trump warned Cuba repeatedly in 2026, calling it a 'failed state' and hinting at military action throughout the year.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/how-months-of-oil-blockades-rhetoric-preceded-the-us-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798468405,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "13a5e40740a3"
+ },
+ {
+  "id": "5069b296f5c6",
+  "title": "Can Sudan’s war finally end in 2027?",
+  "summary": "Military calculations, foreign involvement and the struggle over post-war power will shape Sudan’s search for peace.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/can-sudans-war-finally-end-in-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798468658,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5069b296f5c6"
+ },
+ {
+  "id": "cf638525b54f",
+  "title": "Yemeni government forces advance in Taiz, Lahij: What’s the latest?",
+  "summary": "Yemen's government says it has bombed Houthi positions in Taiz, Lahij and Marib amid intense fighting.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798468810,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cf638525b54f"
+ },
+ {
+  "id": "0c5eb2cde665",
+  "title": "Cubans in Miami celebrate US strikes on Cuba",
+  "summary": "Cubans in Miami celebrate US strikes on Cuba",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/cubans-in-miami-celebrate-us-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798469139,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0c5eb2cde665"
+ },
+ {
+  "id": "b1ddd3256a36",
+  "title": "Cuban drone pictures shared by US 'underwhelming' - analyst",
+  "summary": "The Economist's Washington Bureau chief says there's a gap between the threat portrayed by the US and the photos shared.",
+  "link": "https://www.bbc.co.uk/news/videos/cm3vvp4225w6o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798469235,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "b1ddd3256a36"
  }
 ]
