@@ -160,7 +160,11 @@
   "created": 1798362386,
   "due": 1798448786,
   "entry": 4.712,
-  "result": null
+  "result": {
+   "move": -0.06388,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798373140-PROM",
