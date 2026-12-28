@@ -279,7 +279,7 @@ function trainedName(id) {
   const [frame, what, exit] = id.split("|"), way = what.endsWith("-1") ? -1 : 1, key = what.replace(/-?1$/, "");
   if (!key.startsWith("play:")) return `${setupName(key, way)} ${wayName(way)}, ${frameName(frame)}, ${SETUP_EXITS[exit]?.name || exit}`;
   const [, tab, setup] = key.split(":");
-  return `${tab === "range" ? "Range play" : "RektProof"}, ${PLAY_TABS[tab]().setups[setup]?.name || setup} ${wayName(way)}, ${frameName(frame)}`;
+  return `${tab === "range" ? "Range play" : "RektProof"}, ${setup === "best" ? "Best pair" : PLAY_TABS[tab]().setups[setup]?.name || setup} ${wayName(way)}, ${frameName(frame)}`;
 }
 /* Only Binance can say which new listings are coins and which are stocks. That answer is kept, so it is asked once for each new name. */
 async function coinsOnly(names) {

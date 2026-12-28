@@ -17,7 +17,7 @@ const ROOT = new URL("../", import.meta.url), SITE = new URL("site/", ROOT), OUT
 const NOW = process.env.TRAIN_NOW ? Date.parse(process.env.TRAIN_NOW) / 1000 : Date.now() / 1000, DAY = 86400, utc = (s) => Date.parse(`${s}T00:00:00Z`) / 1000, iso = (t) => new Date(t * 1000).toISOString();
 const START = utc(process.env.TRAIN_START || "2026-12-29"), NEW_START = utc("2026-12-01"), AGAIN = 30 * DAY; // Days older than AGAIN are finished and stay as they are.
 const FRAMES = { "1h": 3600, "4h": 14400, "8h": 28800 }, WARM = 420, MONTHS = 7, LEAST = 100, GROUPS = 15, SURE = 3.9;
-const NAMED = [["4h|tbreak-1|rr", "Trendline break short, 4h, Small stop"], ["4h|tbreak-1|even", "Trendline break short, 4h, Balanced"], ["4h|tbreak-1|half", "Trendline break short, 4h, Take half early"], ["4h|tbreak-1|sure", "Trendline break short, 4h, High win rate"], ["8h|tbreak-1|half", "Trendline break short, 8h, Take half early"], ["8h|coil-1|half", "Symmetrical triangle short, 8h, Take half early"], ["4h|play:range:rtrend1", "Range play, with the trend, long, 4h"], ["4h|play:range:rtrend-1", "Range play, with the trend, short, 4h"]];
+const NAMED = [["4h|tbreak-1|rr", "Trendline break short, 4h, Small stop"], ["4h|tbreak-1|even", "Trendline break short, 4h, Balanced"], ["4h|tbreak-1|half", "Trendline break short, 4h, Take half early"], ["4h|tbreak-1|sure", "Trendline break short, 4h, High win rate"], ["8h|tbreak-1|half", "Trendline break short, 8h, Take half early"], ["8h|coil-1|half", "Symmetrical triangle short, 8h, Take half early"], ["4h|play:range:rtrend1", "Range play, with the trend, long, 4h"], ["4h|play:range:rtrend-1", "Range play, with the trend, short, 4h"], ["4h|play:rektproof:best1", "RektProof, Best pair, long, 4h"], ["4h|play:rektproof:best-1", "RektProof, Best pair, short, 4h"]];
 const FILES = "https://data.binance.vision/data/futures/um/", LIST = "https://s3-ap-northeast-1.amazonaws.com/data.binance.vision";
 
 const KEPT = new URL(".cache/nightly/", ROOT), SPOT = "https://data-api.binance.vision/api/v3/klines", HOUR = 3600;
@@ -125,6 +125,7 @@ app(`function train(s, frame, bars, lead, from) {
     }
   }
   if (frame === "4h") for (const view of ["range", "rektproof"]) for (const b of playBids(bars, bars.length - 1, PLAY_TABS[view]().finders)) if (b.made !== undefined && b.t + 14400 >= from) out.push([frame + "|play:" + view + ":" + b.id + b.way, b.t + 14400, b.made]);
+  if (frame === "4h") for (const b of mixBids(playBids(bars, bars.length - 1, REKT_TAB.finders).map((b) => ({ ...b, endAt: b.end, entry: b.way * b.entry })), MIX_BEST, 2)) if (b.made !== undefined && b.t + 14400 >= from) out.push([frame + "|play:rektproof:best" + b.way, b.t + 14400, b.made]);
   return JSON.stringify(out);
 }`);
 const run = app("train"), fresh = {};

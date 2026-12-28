@@ -39,6 +39,25 @@ function playBids(bars, done, finders) {
   }
   return out;
 }
+/* The combined analysis. list: the bids of one coin with real prices. When a strategy buys while enough of the others already hold the same coin in the same direction, that is one combined bid. It keeps the prices of the strategy that joined last. */
+function mixBids(list, ids, need) {
+  const out = [], agree = (b, on) => [...new Set(on.filter((x) => x.id !== b.id).map((x) => x.id))];
+  for (const way of [1, -1]) {
+    const mine = list.filter((b) => b.way === way && ids.includes(b.id));
+    let on = [], last = null; // Inside one candle, the bid nearest to the price is filled first, and a bid at the close comes last.
+    for (const b of mine.filter((x) => x.state === "Working" || x.state === "Ended").sort((x, y) => x.j - y.j || Number(x.close || 0) - Number(y.close || 0) || way * (y.entry - x.entry))) {
+      on = on.filter((x) => x.endAt === undefined || x.endAt > b.j);
+      const others = agree(b, on); on.push(b);
+      if (others.length + 1 < need || (last && (last.endAt === undefined || last.endAt > b.j))) continue;
+      out.push(last = { ...b, others });
+    }
+    if (last && last.endAt === undefined) continue;
+    const now = mine.filter((x) => x.state === "Working"), wait = mine.filter((x) => x.state === "Waiting").sort((x, y) => way * (y.entry - x.entry)).find((x) => agree(x, now).length + 1 >= need);
+    if (wait) out.push({ ...wait, others: agree(wait, now) });
+  }
+  /* The strategies that were in the other direction at that time. */
+  return out.map((b) => ({ ...b, against: agree({ id: "" }, list.filter((x) => x.way === -b.way && ids.includes(x.id) && x.j >= 0 && (b.j < 0 ? x.state === "Working" : x.j < b.j && (x.endAt === undefined || x.endAt > b.j)))) }));
+}
 
 /* ---- The two tabs ---- */
 /* pick: the chosen setup of each tab. open: the row whose large chart is open. */
@@ -47,7 +66,48 @@ const PLAY_TABS = { range: () => RANGE_TAB, rektproof: () => REKT_TAB }, playing
 const playPrice = (b, v) => b.way * v, playKey = (b) => [b.s, b.id, b.way, b.t, b.at].join("|");
 const playTests = (id, frame = kit.frame) => PLAY_TESTS[frame]?.[id], playFew = (t) => !t || t.some(([n]) => n < 30), playGood = (t) => !playFew(t) && t.every(([, , avg]) => avg > 0);
 const playBadge = (id) => { const t = playTests(id); return h("span", { class: "badge practice" }, playFew(t) ? "Too few tests" : t.every(([, , avg]) => avg < 0) ? "Lost in tests" : "Not proven"); };
-const playIds = () => { const id = plays.pick[kit.view]; return id === "all" ? Object.keys(playTab().setups) : [id]; };
+const playIds = () => { const all = Object.keys(playTab().setups), id = plays.pick[kit.view]; return kit.view === "rektproof" ? all.filter((k) => !mixPick.ids.length || mixPick.ids.includes(k)) : id === "all" ? all : [id]; };
+/* RektProof can combine its strategies. ids: the chosen ones, or none for all. need: how many must agree. */
+const mixPick = { on: true, ids: [], need: 2 };
+try { const s = JSON.parse(localStorage.getItem("rektMix") || "{}"); if (s.on === false) mixPick.on = false; if (Array.isArray(s.ids)) mixPick.ids = s.ids; if ([3, 4].includes(s.need)) mixPick.need = s.need; } catch { /* Starts with all of them. */ }
+const mixing = () => kit.view === "rektproof" && mixPick.on && playIds().length > 1, mixNeed = () => Math.min(mixPick.need, playIds().length);
+const isBest = (ids = playIds()) => ids.length === 2 && MIX_BEST.every((k) => ids.includes(k)), nameList = (ids) => ids.map((k) => playTab().setups[k].name).join(" + ");
+/* The bids of the page: those of each chosen strategy, or the combined ones. */
+const mixed = new WeakMap();
+function listOf(list) {
+  const ids = playIds();
+  if (!mixing()) return list.filter((b) => ids.includes(b.id));
+  const sign = `${ids}|${mixNeed()}`, old = mixed.get(list);
+  if (old?.sign === sign) return old.out;
+  const out = mixBids(list, ids, mixNeed());
+  mixed.set(list, { sign, out });
+  return out;
+}
+/* The test of what is chosen: one strategy, all of them together, or a pair. Other mixes were not tested. */
+function chosenTest(frame = kit.frame) {
+  const ids = playIds(), n = Object.keys(playTab().setups).length;
+  if (ids.length === 1) return playTests(ids[0], frame);
+  return mixing() ? PLAY_MIX[frame][ids.length === n ? `all${mixNeed()}` : ids.join("+")] : undefined;
+}
+const mixTested = () => playIds().length === 2 || playIds().length === Object.keys(playTab().setups).length;
+/* The buttons above the list. */
+function mixButtons(again) {
+  mixPick.ids = mixPick.ids.filter((k) => REKT_TAB.setups[k]); // Only strategies that still exist.
+  const all = Object.entries(REKT_TAB.setups), saved = () => { sync(); try { localStorage.setItem("rektMix", JSON.stringify(mixPick)); } catch { /* Lasts until the app is closed. */ } kit.group = ""; again(); };
+  const how = button([["mix", "Combined"], ["each", "One by one"]], mixPick.on ? "mix" : "each", (k) => { mixPick.on = k === "mix"; saved(); }, "Show the strategies");
+  const chip = (text, act) => h("button", { type: "button", onclick: () => { act(); saved(); } }, text), whole9 = chip("All strategies", () => { mixPick.ids = []; }), best = chip("Best pair", () => { mixPick.ids = [...MIX_BEST]; mixPick.on = true; });
+  const each = all.map(([id, x]) => [id, chip(x.name, () => { const l = mixPick.ids.includes(id) ? mixPick.ids.filter((k) => k !== id) : [...mixPick.ids, id]; mixPick.ids = l.length === all.length ? [] : l; })]);
+  const need = button([["2", "2 or more"], ["3", "3 or more"], ["4", "4 or more"]], String(mixPick.need), (k) => { mixPick.need = Number(k); saved(); }, "How many must agree"), needs = h("div", { class: "mix-need" }, h("span", { class: "small muted" }, "How many must agree"), need), hint = h("p", { class: "small muted" });
+  function sync() {
+    const n = mixPick.ids.length || all.length, press = (b, on) => b.setAttribute("aria-pressed", String(on));
+    press(whole9, !mixPick.ids.length); press(best, mixPick.on && isBest(mixPick.ids)); for (const [id, b] of each) press(b, mixPick.ids.includes(id));
+    [...how.children].forEach((b, i) => press(b, mixPick.on === (i === 0))); [...need.children].forEach((b, i) => { b.hidden = i + 2 > n; press(b, i + 2 === Math.min(mixPick.need, n)); });
+    needs.hidden = !mixPick.on || n < 3;
+    hint.textContent = !mixPick.on ? "Each strategy has its own list. Choose one or more." : n === 1 ? "Choose one more strategy to combine them." : n === 2 ? "A bid shows only when both strategies agree on the same coin and direction." : "Choose the strategies. A bid shows only when enough of them agree on the same coin and direction.";
+  }
+  sync();
+  return h("section", { class: "mix-bar", "aria-label": "Combine strategies" }, how, h("div", { class: "chips", role: "group", "aria-label": "Strategies" }, whole9, best, each.map(([, b]) => b)), needs, hint);
+}
 /* The bids of one coin. They change only when a candle makes a new high or low, or a new one opens. */
 function playsOf(s, frame = kit.frame, view = kit.view) {
   const bars = barsNow(s, frame), last = bars.at(-1);
@@ -63,46 +123,56 @@ function playsView() {
   const e = kit.el, tab = playTab(), again = () => { kit.limit = pageSize(); plays.open = kit.open = ""; kit.detail = null; paintKit(true); };
   e.top = h("div", {}); e.scores = h("div", { class: "scores" }); e.list = h("ul", { class: "list group-list" }); e.inner = h("ul", { class: "list coins bid-list with-charts" }); e.own = h("ul", { class: "list coins bid-list with-charts" }); e.times = h("div", {}); e.groupRows = new Map();
   if (plays.placed === "Forming" && !tab.forming) plays.placed = "all";
-  e.pick = dropdown([["all", "All strategies"], ...Object.entries(tab.setups).map(([id, x]) => [id, x.name])], plays.pick[kit.view], (k) => { plays.pick[kit.view] = k; kit.group = ""; again(); }, "Strategy");
+  const rekt = kit.view === "rektproof";
+  e.pick = !rekt && dropdown([["all", "All strategies"], ...Object.entries(tab.setups).map(([id, x]) => [id, x.name])], plays.pick[kit.view], (k) => { plays.pick[kit.view] = k; kit.group = ""; again(); }, "Strategy");
   e.placed = button([["all", "Current"], ["Working", "Working"], ["Waiting", "Waiting"], ...(tab.forming ? [["Forming", "Forming"]] : []), ["Ended", "History"]], plays.placed, (k) => { plays.placed = k; again(); }, "Status"); e.placed.classList.add("fit");
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
   e.which = button([["all", "All coins"], ["mine", "★ Watchlist"]], kit.onlyFavs ? "mine" : "all", (k) => { plays.mine[kit.view] = kit.onlyFavs = k === "mine"; again(); }, "Coins"); e.which.classList.add("fit");
-  const [more, row] = moreFilters(() => Number(plays.pick[kit.view] !== "all") + Number(kit.onlyFavs), e.pick, e.which);
-  return [h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.placed, bidSorter(), bidWayButtons(), e.result, more, finder()), row, e.top, sect("play-more", "Other timeframes, tests and the ideas", e.times, e.scores), e.list, e.own];
+  const [more, row] = moreFilters(() => Number(!rekt && plays.pick[kit.view] !== "all") + Number(kit.onlyFavs), ...(rekt ? [] : [e.pick]), e.which);
+  return [...(rekt ? [mixButtons(again)] : []), h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.placed, bidSorter(), bidWayButtons(), e.result, more, finder()), row, e.top, sect("play-more", "Other timeframes, tests and the ideas", e.times, e.scores), e.list, e.own];
 }
 function paintPlays(force) {
-  const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => playsOf(s)).filter((b) => ids.includes(b.id) && rightWay(b)), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
+  const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => listOf(playsOf(s))).filter(rightWay), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
   const isIn = (b, k) => (k === "all" ? b.state === "Working" || b.state === "Waiting" : b.state === k), far = (b) => Math.abs(b.entry / now(b) - 1), rank = { Waiting: 0, Working: 1, Forming: 2 }, old = plays.placed === "Ended";
   paintTimesOf(every);
   const past = every.filter((b) => b.state === "Ended"), list = every.filter((b) => isIn(b, plays.placed) && (!old || plays.result === "all" || (b.made > 0 ? "good" : "bad") === plays.result)).sort((a, b) => (b.endT || 0) - (a.endT || 0) || rank[a.state] - rank[b.state] || (a.state === "Working" ? b.at - a.at : far(a) - far(b)));
   /* The watchlist shows its coins right away, also without a bid. A coin that you search for shows too, so you can add it there. */
   const own = mine ? [...favs, ...(kit.query.trim() ? coins : [])].filter((s, i, l) => sought(s) && l.indexOf(s) === i && !list.some((b) => b.s === s)).map((s) => ({ s, none: true, id: "none", way: 0, t: 0, at: 0 })) : [];
-  const flat = oneList(), placed = (b) => (old ? b.endT : b.t);
+  const mix = mixing(), flat = oneList() || mix, placed = (b) => (old ? b.endT : b.t);
   if (byTime()) sortByTime(list, placed); else if (mine && !old) list.sort((a, b) => coins.indexOf(a.s) - coins.indexOf(b.s)); // The bids of one coin stay together. The order inside a coin does not change.
+  else if (mix && !old) list.sort((a, b) => b.others.length - a.others.length); // The most agreement first.
   const groups = new Map(), order = Object.keys(tab.setups);
   for (const b of list) { const k = `${b.id}${b.way}`; (groups.get(k) || groups.set(k, { k, id: b.id, way: b.way, l: [], all: [] }).get(k)).l.push(b); }
   for (const b of every) groups.get(`${b.id}${b.way}`)?.all.push(b);
   const rows = [...groups.values()].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id) || b.way - a.way), shown = groups.get(kit.group)?.l || [];
   if (byTime()) sortByTime(rows, (g) => placed(g.l[0]));
-  const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, bidWay(), mine, [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
+  const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, bidWay(), mine, mix && mixNeed(), [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
   if (!force && key === kit.key) return;
   kit.key = key;
   [...e.placed.children].forEach((b) => { const name = b.textContent.split(" (")[0], k = { Current: "all", History: "Ended" }[name] || name, text = `${name} (${every.filter((x) => isIn(x, k)).length})`; if (b.textContent !== text) b.textContent = text; });
   e.result.hidden = !old; const count = `★ Watchlist (${favs.size})`; if (e.which.lastChild.textContent !== count) e.which.lastChild.textContent = count;
-  const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past);
+  const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past), test = mix && chosenTest(), clear = mix && isBest() && MIX_CLEAR.includes(kit.frame);
   e.top.replaceChildren(h("section", { class: "panel" },
-    h("p", { class: "leader" }, !old ? `${n("Working")} working and ${n("Waiting")} waiting on ${frame} now${bidWay() ? `, ${waySaid()}only` : ""}${mine ? ", on your watchlist" : ""}` : sum.n ? `${sum.won} win${sum.won === 1 ? "" : "s"}, ${sum.n - sum.won} loss${sum.n - sum.won === 1 ? "" : "es"}` : loading ? "Looking for the earlier bids…" : "No finished bid yet"),
-    h("p", { class: "note" }, "Practice only. These did not make a steady profit in our tests."),
+    h("p", { class: "leader" }, !old ? `${mix ? `${ids.length === 2 ? "Both agree" : `${mixNeed()} or more agree`}: ` : ""}${n("Working")} working and ${n("Waiting")} waiting on ${frame} now${bidWay() ? `, ${waySaid()}only` : ""}${mine ? ", on your watchlist" : ""}` : sum.n ? `${sum.won} win${sum.won === 1 ? "" : "s"}, ${sum.n - sum.won} loss${sum.n - sum.won === 1 ? "" : "es"}` : loading ? "Looking for the earlier bids…" : "No finished bid yet"),
+    h("p", { class: "note" }, clear ? "Practice only. This pair made a profit in both of our tests, but it was the best of many mixes, so it can still be luck." : "Practice only. These did not make a steady profit in our tests."),
+    mix && h("p", {}, playFew(test) ? (mixTested() ? `This mix has too few tests on ${frame}.` : "We did not test this mix. Its own finished bids are under History.") : [`In our tests on ${frame}, this mix won ${whole(test[0][1])} and made `, signedShare(test[0][2]), ` each in the older period, then ${whole(test[1][1])} and `, signedShare(test[1][2]), " each later, after fees and funding."], !isBest() && ` The Best pair button has the only mix with a clear profit in both periods, on ${MIX_CLEAR.map(frameName).join(", ")}.`),
     old && sum.n > 0 && h("p", {}, `${whole(sum.won / sum.n)} won, and each bid made `, h("span", { class: sum.made > 0 ? "up" : "down" }, share(sum.made / sum.n)), ` on average after fees, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric" })}.`),
     loading && !old && h("p", { class: "small muted" }, "Still checking more coins…"),
     old && tuck("play-history", "Where these results come from", h("p", { class: "small muted" }, "Worked out from past candles with the rules of today, so it also has bids from before you opened the page. These are only the last weeks. Many coins move together, so a good result here can come from one strong move. The long tests count more. All bids are pretend.")),
-    tuck("play-help", "About these bids and charts", h("p", {}, tab.about), h("p", {}, "Do not follow these bids with real money."), h("p", {}, "Press a strategy to open its coins, or choose “One list, latest first” to see all bids together. Then press a coin for its live chart, with the setup drawn on it and numbered steps."), h("p", {}, "The box is the zone of the setup. The blue line is the price to bid, green is take profit and red is give up."), h("p", {}, "The chart starts without indicators, so the candles are easy to see. Add them above the chart. They are not saved for your other pages."))));
+    tuck("play-help", "About these bids and charts", h("p", {}, tab.about), kit.view === "rektproof" && h("p", {}, "Combined works like an analyst: it looks at all the strategies you chose on each coin. When a strategy buys or sells while enough of the others already have a bid working in the same direction, that is one combined bid. It uses the prices of the strategy that joined last. Some strategies use the same move of the price, so they often agree. More agreement did not win more often in our tests."), h("p", {}, "Do not follow these bids with real money."), h("p", {}, "Press a strategy to open its coins, or choose “One list, latest first” to see all bids together. Then press a coin for its live chart, with the setup drawn on it and numbered steps."), h("p", {}, "The box is the zone of the setup. The blue line is the price to bid, green is take profit and red is give up."), h("p", {}, "The chart starts without indicators, so the candles are easy to see. Add them above the chart. They are not saved for your other pages."))));
   paintPlayTests(tab);
   e.list.hidden = mine || flat; e.own.hidden = !mine && !flat;
   if (mine) return putList(e.own, [...list, ...own], (b) => (b.none ? playNone(b, now(b), old, loading) : playRow(b, now(b), list.find((x) => x.s === b.s) === b)), favs.size ? "No coin on this watchlist has that name." : `Your ${favName()} is empty. Press ☆ beside a coin, or find a coin above and add it. This list is only for ${playTitle()}.`, (b) => playKey(b) === plays.open);
+  if (flat && mix && !list.length && !loading) return putList(e.own, [], playRow, old ? "No finished bid of this mix yet." : `No coin has ${ids.length === 2 ? "both strategies" : `${mixNeed()} or more strategies`} in the same direction on ${frame} now. ${ids.length > 2 && mixNeed() > 2 ? "Choose a lower number, or try" : "Try"} another timeframe.`);
   const alone = ids.length === 1 && !playTests(ids[0]);
   const none = alone ? `${tab.setups[ids[0]].name} needs a full Monday on the chart, so it does not work on ${frame}. Choose ${ids[0] === "po3" ? "1h" : "30m"} to 1D.` : loading ? loadingText() : bidWay() ? `No ${waySaid()}bid like this on ${frame} here. Choose “Both” to see the other direction too.` : old ? "No finished bid like this yet." : "No coin has a bid like this now.";
   if (flat) putList(e.own, list, (b) => playRow(b, now(b), list.find((x) => x.s === b.s) === b), none, (b) => playKey(b) === plays.open); else putGroups(e.list, rows, shown, (b) => playRow(b, now(b)), none);
+}
+const signedShare = (v) => h("span", { class: v > 0 ? "up" : "down" }, share(v));
+/* What the analyst says about one combined bid. */
+function mixWords(b) {
+  const dir = b.way > 0 ? "long" : "short", n = b.others.length + 1, name = playTab().setups[b.id].name;
+  return `${n} of ${playIds().length} strategies say ${dir}${b.state === "Waiting" ? " if this bid is filled" : ""}: ${nameList([...b.others, b.id])}. ${b.against.length ? `Against it: ${nameList(b.against)}.` : "None of them is against it."} The prices are from ${name}.`;
 }
 /* One strategy in the list. */
 function playCells(g) {
@@ -125,8 +195,8 @@ function playRow(b, p, noted = true) {
   const x = playTab().setups[b.id], open = plays.open === playKey(b), size = Math.abs(b.stop / b.entry - 1), made = b.state === "Ended" ? b.made : b.state === "Working" && p ? b.way * (p / b.entry - 1) - TRADE_FEE : null, off = p ? b.entry / p - 1 : 0, step = KIT_FRAMES[kit.frame];
   const cell = (k, v, more) => h("span", { class: "bid-num" }, h("span", { class: "small muted" }, k), h("span", { class: "num" }, price(v)), more && h("span", { class: "small muted" }, more));
   const row = h("button", { type: "button", class: "coin-row", "aria-expanded": String(open), "data-coin": playKey(b), onclick: () => openPlay(b) }, nameCell(b.s, p),
-    h("span", { class: [b.entry, b.target, b.stop].some((v) => price(v).length > 10) ? "bid-cells long" : "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, x.name), h("span", { class: "bid-marks" }, playBadge(b.id))),
-      cell(b.forming ? "Possible bid" : "Bid", b.entry), b.exit === undefined ? cell("Take profit", b.target, `${plain1(Math.abs(b.target / b.entry - 1))} away`) : cell("Closed at", b.exit), cell("Give up", b.stop, `${plain1(size)} away`), h("span", { class: "bid-why small muted" }, `Why: ${b.way > 0 ? x.why : x.short}`)),
+    h("span", { class: [b.entry, b.target, b.stop].some((v) => price(v).length > 10) ? "bid-cells long" : "bid-cells" }, h("span", {}, h("strong", { class: b.way > 0 ? "up" : "down" }, b.way > 0 ? "▲ Long" : "▼ Short"), h("span", { class: "small muted" }, b.others ? `${b.others.length + 1} agree${b.against.length ? `, ${b.against.length} against` : ""}` : x.name), h("span", { class: "bid-marks" }, b.others ? h("span", { class: "badge practice" }, isBest() && MIX_CLEAR.includes(kit.frame) ? "Promising" : "Practice") : playBadge(b.id))),
+      cell(b.forming ? "Possible bid" : "Bid", b.entry), b.exit === undefined ? cell("Take profit", b.target, `${plain1(Math.abs(b.target / b.entry - 1))} away`) : cell("Closed at", b.exit), cell("Give up", b.stop, `${plain1(size)} away`), h("span", { class: "bid-why small muted" }, b.others ? mixWords(b) : `Why: ${b.way > 0 ? x.why : x.short}`)),
     playChart(b),
     h("span", { class: "coin-side small" }, b.state === "Ended" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, `${made > 0 ? "Win" : "Loss"} ${share(made)}`), h("span", {}, endName[b.how]), h("span", { class: "muted" }, when(b.endT + step))]
       : b.state === "Working" ? [h("strong", { class: `num ${made > 0 ? "up" : "down"}` }, made === null ? "–" : share(made)), h("span", { class: "muted" }, `Placed ${when(b.t + step)}`), h("span", { class: "muted" }, `In since ${when(b.close ? b.at + step : b.at)}`)]
@@ -152,9 +222,10 @@ async function scanPlays() {
       await useSaved([f]);
       const failed = await readJobs(names.map((s) => [f, s, CHART_BARS]), undefined, "back", here);
       if (!here()) { done = false; break; }
-      const found = { range: [], rektproof: [] };
+      const found = { range: [], rektproof: [], lists: [] };
       for (const s of names) {
-        for (const view of Object.keys(found)) for (const b of playsOf(s, f, view)) if (b.state === "Working" || b.state === "Waiting") found[view].push([b.id, s, b.way]);
+        for (const b of playsOf(s, f, "range")) if (b.state === "Working" || b.state === "Waiting") found.range.push([b.id, s, b.way]);
+        found.lists.push([s, playsOf(s, f, "rektproof")]);
         await new Promise((go) => setTimeout(go)); // The page stays quick between two coins.
       }
       plays.scan.set(`${run}|${f}`, { found, failed: failed > 5 });
@@ -165,17 +236,17 @@ async function scanPlays() {
 }
 /* One button for each timeframe. The chosen strategy and the watchlist count here too. now: the bids of the chosen timeframe. */
 function paintTimesOf(now) {
-  const e = kit.el, ids = playIds(), mine = kit.onlyFavs, one = ids.length === 1 && ids[0], tiles = PLAY_FRAMES.map((f) => {
-    const x = plays.scan.get(`${feed.run}|${f}`), n = f === kit.frame && !kit.query.trim() && !kit.waiting ? now.filter((b) => b.state === "Working" || b.state === "Waiting").length : x && x.found[kit.view].filter(([id, s, way]) => ids.includes(id) && rightWay({ way }) && (!mine || favs.has(s))).length;
-    const t = one && playTests(one, f), good = ids.filter((id) => playGood(playTests(id, f))).length;
-    return { f, bids: n === undefined ? "Checking…" : x?.failed ? "Could not load" : `${n} bid${n === 1 ? "" : "s"}`, test: one ? (playFew(t) ? "Too few tests" : `${whole(t[1][1])} won, ${share(t[1][2])}`) : `${good} of ${ids.length} in profit`, up: one ? !playFew(t) && t[1][2] > 0 : good > 0, known: n !== undefined };
+  const e = kit.el, ids = playIds(), mine = kit.onlyFavs, one = ids.length === 1 || mixing(), tiles = PLAY_FRAMES.map((f) => {
+    const x = plays.scan.get(`${feed.run}|${f}`), n = f === kit.frame && !kit.query.trim() && !kit.waiting ? now.filter((b) => b.state === "Working" || b.state === "Waiting").length : x && (kit.view === "rektproof" ? x.found.lists.flatMap(([s, l]) => listOf(l).filter((b) => b.state === "Working" || b.state === "Waiting").map((b) => [b.id, s, b.way])) : x.found.range).filter(([id, s, way]) => ids.includes(id) && rightWay({ way }) && (!mine || favs.has(s))).length;
+    const t = one && chosenTest(f), good = ids.filter((id) => playGood(playTests(id, f))).length;
+    return { f, bids: n === undefined ? "Checking…" : x?.failed ? "Could not load" : `${n} bid${n === 1 ? "" : "s"}`, test: one ? (playFew(t) ? (mixing() && !mixTested() ? "Not tested" : "Too few tests") : `${whole(t[1][1])} won, ${share(t[1][2])}`) : `${good} of ${ids.length} in profit`, up: one ? !playFew(t) && t[1][2] > 0 : good > 0, known: n !== undefined };
   }), sign = JSON.stringify([kit.frame, tiles]);
   if (e.timesFor === sign) return;
   e.timesFor = sign;
   const known = tiles.filter((x) => x.known).length, title = known < tiles.length ? `Bids on every timeframe: ${known} of ${tiles.length} checked` : "Bids on every timeframe";
   if (!e.tiles) e.times.replaceChildren(sect("play-times", h("span", {}), e.tiles = h("div", { class: "time-tiles", role: "group", "aria-label": "Timeframes with bids" }), e.tilesNote = h("p", { class: "small muted" })));
   e.times.querySelector("summary span").textContent = title;
-  e.tilesNote.textContent = `Bids: working or waiting now. ${one ? "Under it: how often this setup won in the later test, and what each bid made after fees." : "Under it: how many setups made a profit in both of our tests. Press a timeframe to see its bids. None of them is proven yet."}`;
+  e.tilesNote.textContent = `Bids: working or waiting now. ${one ? "Under it: how often this won in the later test, and what each bid made after fees." : "Under it: how many setups made a profit in both of our tests. Press a timeframe to see its bids. None of them is proven yet."}`;
   const at = e.tiles.contains(document.activeElement) && document.activeElement.dataset.time;
   e.tiles.replaceChildren(...tiles.map((x) => h("button", { type: "button", "data-time": x.f, "aria-pressed": String(x.f === kit.frame), onclick: () => { if (x.f !== kit.frame) { pickFrame(x.f); paintFrames(); } } }, h("strong", {}, frameName(x.f)), h("span", { class: "num" }, x.bids), h("span", { class: `small num ${x.up ? "up" : "muted"}` }, x.test))));
   if (at) e.tiles.querySelector(`[data-time="${at}"]`)?.focus({ preventScroll: true });
@@ -194,16 +265,16 @@ function playDetail(b) {
   if (!kit.detail || kit.detailKey !== playKey(b)) { kit.detail = coinDetail(b.s, kit.frame); kit.detailKey = playKey(b); }
   return kit.detail;
 }
-const shownPlay = (s) => playsOf(s).find((b) => playKey(b) === plays.open);
+const shownPlay = (s) => listOf(playsOf(s)).find((b) => playKey(b) === plays.open);
 function refreshPlay(s) { if (kit.open === s && kit.chart?.box.isConnected) refreshChart(); }
 /* What the live chart draws for the open bid. Everything is a time and a price, so it stays in place on every timeframe. */
 function playDrawing(s, frame) {
-  const ended = playsOf(s).filter((x) => x.state === "Ended"), opened = shownPlay(s), list = ended.filter((x) => x !== opened && playIds().includes(x.id)).sort((x, y) => x.t - y.t), back = list.find((x) => playKey(x) === plays.back), b = back || opened, bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
-  const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} has ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
+  const ended = listOf(playsOf(s)).filter((x) => x.state === "Ended"), opened = shownPlay(s), list = ended.filter((x) => x !== opened).sort((x, y) => x.t - y.t), back = list.find((x) => playKey(x) === plays.back), b = back || opened, bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
+  const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${mixing() ? "This mix" : playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} has ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
   if (!b) return { list, words: [plays.open.includes("|none|") ? `${s} has no bid of ${playTitle()} on ${frameName(kit.frame)} now.` : "This bid is not on the list any more. Choose another one.", ...tally], draw: list.length ? tradeDrawing({ plan: null, past: drawnPast(pastShown(list)), now: { t: barsNow(s, frame).at(-1)?.[0], p: kitPrice(s) || bars.at(-1)[3] }, step }) : null, from: 0 };
   const look = playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
   const seen = [b.entry, b.stop, b.target, ...look.boxes.flatMap((q) => [q.lo, q.hi])], lo = Math.min(...seen), hi = Math.max(...seen), room = (hi - lo) * 0.25, map = playTab().map?.(s) || [];
-  const words = look.steps.map((x, i) => [i + 1, x.text]);
+  const words = [...(b.others ? [mixWords(b)] : []), ...look.steps.map((x, i) => [i + 1, x.text])];
   if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`);
   else if (b.state === "Working") words.push(`${share(b.way * (p / b.entry - 1) - TRADE_FEE)} if closed now, after fees.`);
   words.push(...tally, "Practice only. This setup is not proven, so do not follow it with real money.");
