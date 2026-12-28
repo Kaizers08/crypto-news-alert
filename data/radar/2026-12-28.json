@@ -113,5 +113,18 @@
   "due": 1798510048,
   "entry": 0.00464,
   "result": null
+ },
+ {
+  "id": "1798425900-BIGTIME",
+  "symbol": "BIGTIME",
+  "class": "crypto",
+  "pair": "BIGTIMEUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798425900,
+  "due": 1798512300,
+  "entry": 0.00458,
+  "result": null
  }
 ]
