@@ -1,6 +1,6 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_VIEWS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]];
+const KIT_VIEWS = [["setups", "Setups"], ["dips", "Crash buy"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]];
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
 /* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
@@ -761,6 +761,12 @@ function paintEma(force) {
 
 /* ---- How to use a page ---- */
 const HOW_TO = {
+  dips: ["How to use Crash buy", [["Place the buy order early", "Use a limit order on spot at the “Buy at” price. It waits far below the price, so only a sudden crash can fill it. Most orders are never filled."],
+    ["Change it every 4 hours", "The prices are new after each 4h candle. Move your order, or cancel it when the coin is no longer listed here."],
+    ["Once bought, sell at the target", "Put a sell limit order at the target right away. The bounce often comes within a few hours."],
+    ["Know when to give up", "Sell when a 4h candle closes under the stop, or after 2 days. Do not use a normal stop order: in a crash it often sells at the lowest price."],
+    ["Keep each trade small", "Use at most one fifth of your money for one coin, and no leverage. In a crash many orders fill at once."]],
+    "Losses are rare but large. One loss can cancel several wins."],
   pulse: ["How to use Pulse", [["Choose your timeframe", "Pick the one you trade on. The market pulse, sectors, gainers, losers and sentiment all follow it. Bitcoin trend always shows five timeframes."],
     ["Check Bitcoin first", "Many coins move with it. When 1h, 4h and 1D show the same trend, the direction is clearer. When they differ, be more careful."],
     ["Read the market pulse", "▲ Most coins in an uptrend fits longs better. ▼ Most coins in a downtrend fits shorts better. With ◆ No clear side, you can also wait."],
@@ -930,7 +936,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { setups: paintSetups, dips: paintDips, guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -949,7 +955,7 @@ function fillKit(force) {
   const n = kitCoins().length, every = EVERY[feed.src] || 3;
   kit.el.status.textContent = !n ? "" : `${Date.now() - feed.priced < 20000 + every * 1000 ? "● Live prices" : "Prices are late"} from ${feed.src === feed.ex && feed.srcKind === feed.kind ? feedName() : sourceOf(feed.src, feed.srcKind)}. ${n.toLocaleString("en-US")} coin${n === 1 ? "" : "s"}, updated every ${every} seconds.${kit.waiting > 1 ? ` ${kit.waiting.toLocaleString("en-US")} downloads left.` : ""}`;
   if (kit.noted !== feed.at) { kit.noted = feed.at; kit.el.feedNote.replaceChildren(...feedNotes()); }
-  if (!n && kit.view !== "volatility") { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
+  if (!n && kit.view !== "volatility" && kit.view !== "dips") { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
   PAINTERS[kit.view](force);
 }
 /* What the chosen platform could not give. */
@@ -971,6 +977,7 @@ function refreshChart() {
   if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v)); else if (p) c.box.control.draw();
 }
 async function loadKit() {
+  if (kit.view === "dips") return loadDips();
   const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
@@ -999,7 +1006,7 @@ function openView(v) {
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote } = kit.el;
   kit.el = { problem, status, body, feedNote }; kit.limit = 60;
-  body.replaceChildren(...{ setups: setupsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ setups: setupsView, dips: dipsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want) {
   const v = KIT_VIEWS.some(([k]) => k === want) ? want : kit.view, e = kit.el = { status: h("p", { class: "small muted" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };

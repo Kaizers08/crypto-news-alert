@@ -3,7 +3,7 @@ import random
 import math
 import unittest
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dips, dominance, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
 from tracker.util import HttpError, config
 from tools import study_dominance as study
 
@@ -795,6 +795,42 @@ class Monitor(unittest.TestCase):
         self.assertTrue(watcher.mark(p, [(1800, (104, 97, 101))], 94000))
         self.assertEqual((p["result"]["how"], p["result"]["made"]), ("time", 0.008))
         self.assertEqual(watcher.record([{**p, "frame": "4h"}]), {"4h": {"n": 1, "won": 1, "made": 0.008}})
+
+
+
+class Dips(unittest.TestCase):
+    """The crash buy orders."""
+    T = NOW - NOW % 14400
+
+    def get(self, crash):
+        def get(url):
+            if "24hr" in url:
+                return [{"symbol": s + "USDT", "quoteVolume": v} for s, v in (("BTC", "9"), ("AAA", "5"), ("USDC", "8"))]
+            out = [[(self.T - k * 14400) * 1000, "0", str(500 - k + 1), str(500 - k - 1), str(500 - k), "1", 0, "1000"] for k in range(400, 0, -1)]
+            return [*out, *([[self.T * 1000, *x] for x in crash])]
+        return get
+
+    def test_orders_wait_far_below_and_stable_coins_are_left_out(self):
+        book = dips.run({}, self.T + 60, self.get([]))
+        self.assertEqual([p["s"] for p in book["open"]], ["BTC", "AAA"])
+        self.assertAlmostEqual(book["open"][0]["entry"], 499 - 4 * 2, places=3)
+        self.assertEqual(dips.view(book)["open"], [])
+
+    def test_no_orders_when_late(self):
+        self.assertEqual(dips.run({}, self.T + 7200, self.get([]))["open"], [])
+
+    def test_follow_counts_the_target_only_after_the_candle_that_bought(self):
+        order = lambda: {"s": "A", "at": 0, "entry": 100.0, "target": 105.0, "stop": 85.0}
+        S = 14400
+        p = order()
+        self.assertEqual(dips.follow(p, [(0, 120, 101, 110, 1)]), "gone")
+        self.assertEqual(dips.follow(p := order(), [(0, 120, 99, 102, 1)]), "open")
+        self.assertEqual(dips.follow(p, [(0, 120, 99, 102, 1), (S, 106, 80, 84, 1)]), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["made"]), ("target", 0.048))
+        self.assertEqual(dips.follow(p := order(), [(0, 120, 70, 84, 1)]), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["made"]), ("stop", -0.162))
+        self.assertEqual(dips.follow(p := order(), [(k * S, 104, 99, 101, 1) for k in range(12)]), "done")
+        self.assertEqual((p["result"]["how"], p["result"]["time"]), ("time", 12 * S))
 
 
 if __name__ == "__main__":

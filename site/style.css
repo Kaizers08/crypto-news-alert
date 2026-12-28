@@ -298,3 +298,5 @@ summary { border-radius: 8px; } .first { margin-top: 0; }
 @media (max-width: 899px) { .ink-wrap { grid-template-columns: minmax(0, 1fr); gap: 6px; } .ink-bar { flex-direction: row; overflow-x: auto; scrollbar-width: none; } .ink-bar i { width: 1px; height: auto; margin: 6px 3px; flex: none; } .ink-bar button { flex: none; width: 42px; height: 42px; } .ink-edit { position: static; max-width: none; grid-row: 2; } .ink-edit button { min-height: 40px; } .ink-edit .swatch { min-width: 32px; } }
 .kit:has(.coin-open) { overflow-anchor: none; }
 @media (max-width: 899px) { .chart.drawing .tip { display: none; } }
+.pick-list:empty { display: none; }
+.kit:has(.dips) > .picks { display: none; }

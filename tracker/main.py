@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from . import alerts, analyst, calendar_events, categories, dominance, exchanges, feeds, market, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
+from . import alerts, analyst, calendar_events, categories, dips, dominance, exchanges, feeds, market, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
 from .util import ROOT, config, day, load, save
 
 DATA, CACHE = ROOT / "data", ROOT / ".cache"
@@ -181,6 +181,11 @@ def finish(cfg, now):
         chosen = watcher.alerts(watcher.watch(picks, state, size, time.time())) + chosen
     except Exception as e:  # The monitor must never stop the news and prices.
         print(f"Monitor problem: {type(e).__name__}: {e}")
+    book = load(DATA / "dips.json", {})
+    try:
+        dips.run(book, time.time())
+    except Exception as e:
+        print(f"Crash buy problem: {type(e).__name__}: {e}")
     gauges = market.refresh(state, now)
     cats = categories.refresh(state, now)
     markets = exchanges.refresh(state, now)
@@ -190,9 +195,10 @@ def finish(cfg, now):
     write_days("predictions", preds, "created")
     write_days("radar", radar_log, "created")
     save(DATA / "picks.json", picks)
+    save(DATA / "dips.json", book)
     save(DATA / "state.json", state)
     save(CACHE / "outbox.json", chosen)
-    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, size, gauges, now, big_news, watcher.view(picks, state))
+    publish.write(cfg, items, stories, preds, rows, radar_error, big, plans, radar_log, price_data, run["errors"], run["feeds"], events, stats, state, cats, markets, size, gauges, now, big_news, watcher.view(picks, state), dips.view(book))
     print(f"Local analyses: {done}. New predictions: {len(new)}. Marked: {resolved}. Radar: {len(rows)}. Alerts chosen: {len(chosen)}.")
 
 
