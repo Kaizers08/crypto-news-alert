@@ -644,6 +644,21 @@
    ],
    "engine": "local",
    "time": 1798422292
+  },
+  "aa8eb3796951": {
+   "what_happened": "Ukraine claims success with new missiles against Russia.",
+   "already_known": "The market has seen no reaction to this specific claim.",
+   "next_effects": "No clear reason to move prices.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A major escalation in the war.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "aa8eb3796951"
+   ],
+   "engine": "local",
+   "time": 1798425084
   }
  },
  "alerts": [
@@ -5737,7 +5752,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "1000CAT",
@@ -6815,7 +6830,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "0G",
@@ -7927,7 +7942,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9012,7 +9027,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "0G",
@@ -13142,7 +13157,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "0G",
@@ -17658,7 +17673,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798424428,
+   "at": 1798425111,
    "source": "own",
    "known": [
     "0G",

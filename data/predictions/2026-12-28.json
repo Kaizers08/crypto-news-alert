@@ -291,5 +291,119 @@
   "due": 1798508745,
   "entry": 100.78520202636719,
   "result": null
+ },
+ {
+  "id": "aa8eb3796951-BTC",
+  "story": "aa8eb3796951",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798425111,
+  "news_time": 1798412752,
+  "due": 1798511511,
+  "entry": 48689.83,
+  "result": null
+ },
+ {
+  "id": "aa8eb3796951-SP500",
+  "story": "aa8eb3796951",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798425111,
+  "news_time": 1798412752,
+  "due": 1798511511,
+  "entry": 7430.93017578125,
+  "result": null
+ },
+ {
+  "id": "aa8eb3796951-OIL",
+  "story": "aa8eb3796951",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798425111,
+  "news_time": 1798412752,
+  "due": 1798511511,
+  "entry": 80.52999877929688,
+  "result": null
+ },
+ {
+  "id": "aa8eb3796951-GOLD",
+  "story": "aa8eb3796951",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.28,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798425111,
+  "news_time": 1798412752,
+  "due": 1798511511,
+  "entry": 3620.5,
+  "result": null
  }
 ]

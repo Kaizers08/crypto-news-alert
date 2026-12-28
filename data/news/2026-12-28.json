@@ -727,6 +727,31 @@
   "story": "09521cb40cdc"
  },
  {
+  "id": "aa8eb3796951",
+  "title": "Zelensky hails strike on Russia using only Ukrainian ballistic and cruise missiles",
+  "summary": "Ukraine's leader says the country has achieved its goal of putting its home-made ballistic missiles into operational use before the end of the year.",
+  "link": "https://www.bbc.co.uk/news/articles/cx2447z85m8do?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798412752,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "aa8eb3796951"
+ },
+ {
   "id": "fa351f70afad",
   "title": "Boat accident in Ecuador kills at least six during El Nino-fuelled storms",
   "summary": "Three more people, including a teenager, remain missing after a capsizing was reported in the Esmeraldas province.",
@@ -997,6 +1022,26 @@
   "story": "46a8fbc48896"
  },
  {
+  "id": "f1daf8e01b5a",
+  "title": "Organisers detained after 21 die at Tiakola concert crush in Cameroon",
+  "summary": "Far more concertgoers arrived at the Ngoa-Ekelle military stadium than the venue had capacity for, a government minister says.",
+  "link": "https://www.bbc.co.uk/news/articles/c3n0019vj08do?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798420422,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "55a931c92f0a"
+ },
+ {
   "id": "bb15bc872921",
   "title": "Third Christmas stampede in Nigeria kills 12",
   "summary": "Dozens have been crushed to death in three stampedes in Nigeria during the Christmas holiday period.",
@@ -1121,5 +1166,25 @@
    "origin": "The Block"
   },
   "story": "94ad3edd31e5"
+ },
+ {
+  "id": "818f4e43bdf7",
+  "title": "Three explosions in Beirut’s southern suburbs",
+  "summary": "Three reported explosions have been reported in Beirut’s southern suburbs, a Hezbollah stronghold.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/28/three-explosions-in-beiruts-southern-suburbs?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798424197,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "818f4e43bdf7"
  }
 ]
