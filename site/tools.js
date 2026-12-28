@@ -1,6 +1,7 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_VIEWS = [["setups", "Setups"], ["dips", "Crash buy"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]];
+const KIT_TOOLS = [["setups", "Setups"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["dips", "Crash buy"], ["picks", "Monitor picks"]], KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES];
+const ownPrices = () => KIT_STRATEGIES.some(([k]) => k === kit.view); // These do not use the coins of the chosen platform.
 /* Seconds in each candle. Binance has no 45m and 3h, so those are joined from smaller ones. */
 const KIT_FRAMES = { "1m": 60, "3m": 180, "5m": 300, "15m": 900, "30m": 1800, "45m": 2700, "1h": 3600, "2h": 7200, "3h": 10800, "4h": 14400, "1d": 86400, "1w": 604800, "1M": 2592000 }, EMA_FRAMES = ["1h", "4h", "1d"], KIT_BARS = 300, MA_LONG = 200;
 /* id: name, what it means for a long, the same for a short, category, and the name of the short when it has its own. */
@@ -937,7 +938,7 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { setups: paintSetups, dips: paintDips, guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
+const PAINTERS = { setups: paintSetups, dips: paintDips, picks: (force) => paintPicks(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, volatility: paintVolatility };
 function frameButtons() {
   return framePicker(Object.keys(KIT_FRAMES).filter((f) => f !== "1M"), () => kit.frame, (f) => { kit.frame = kit.chartFrame = f; kit.waiting = 1; kit.limit = 60; kit.detail = null; center(); if (kit.el.tested) kit.el.tested.replaceChildren(); keepKit(); paintKit(true); loadKit(); if (kit.open) loadOpen(kit.open, true); });
 }
@@ -952,11 +953,11 @@ function paintKit(force = false) {
 }
 function fillKit(force) {
   kit.painted = Date.now();
-  kit.el.problem.hidden = !kit.problem; kit.el.problem.textContent = kit.problem;
+  kit.el.problem.hidden = !kit.problem || ownPrices(); kit.el.problem.textContent = kit.problem;
   const n = kitCoins().length, every = EVERY[feed.src] || 3;
   kit.el.status.textContent = !n ? "" : `${Date.now() - feed.priced < 20000 + every * 1000 ? "● Live prices" : "Prices are late"} from ${feed.src === feed.ex && feed.srcKind === feed.kind ? feedName() : sourceOf(feed.src, feed.srcKind)}. ${n.toLocaleString("en-US")} coin${n === 1 ? "" : "s"}, updated every ${every} seconds.${kit.waiting > 1 ? ` ${kit.waiting.toLocaleString("en-US")} downloads left.` : ""}`;
   if (kit.noted !== feed.at) { kit.noted = feed.at; kit.el.feedNote.replaceChildren(...feedNotes()); }
-  if (!n && kit.view !== "volatility" && kit.view !== "dips") { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
+  if (!n && kit.view !== "volatility" && !ownPrices()) { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
   PAINTERS[kit.view](force);
 }
 /* What the chosen platform could not give. */
@@ -978,7 +979,7 @@ function refreshChart() {
   if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v)); else if (p) c.box.control.draw();
 }
 async function loadKit() {
-  if (kit.view === "dips") return loadDips();
+  if (ownPrices()) return kit.view === "dips" ? loadDips() : undefined;
   const view = kit.view, need = framed() ? barsNeeded() : KIT_BARS, sign = [view, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame)].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
   kit.busy = sign;
@@ -1003,18 +1004,23 @@ setInterval(async () => {
   kit.polling = true;
   try { if (await pollPrices()) moveKit(); } catch { /* Tried again in a moment. */ } finally { kit.polling = false; }
 }, 1000);
+/* Two groups: what helps you to look at the market, and complete strategies with an entry, a target and a stop. */
+function kitTabs(v) {
+  const box = h("div", { class: "tool-groups" }), open = (k) => { for (const b of box.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.view === k)); history.replaceState(null, "", `#/tools/${k}`); openView(k); paintKit(true); loadKit(); };
+  box.append(...[["Tools", KIT_TOOLS], ["Strategies", KIT_STRATEGIES]].map(([name, views]) => { const tabs = button(views, v, open, name); [...tabs.children].forEach((b, i) => { b.dataset.view = views[i][0]; }); return h("div", {}, h("span", { class: "small muted", "aria-hidden": "true" }, name), tabs); }));
+  return box;
+}
 function openView(v) {
   kit.view = v; kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote } = kit.el;
   kit.el = { problem, status, body, feedNote }; kit.limit = 60;
-  body.replaceChildren(...{ setups: setupsView, dips: dipsView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ setups: setupsView, dips: dipsView, picks: picksView, guides: guidesView, ema: emaView, pulse: pulseView, volatility: volatilityView }[v]());
 }
 function tools(want) {
   const v = KIT_VIEWS.some(([k]) => k === want) ? want : kit.view, e = kit.el = { status: h("p", { class: "small muted" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
   setTimeout(center);
-  kit.root = h("div", { class: "dominance kit" }, h("h1", {}, "Trading tools"), button(KIT_VIEWS, v, (k) => { history.replaceState(null, "", `#/tools/${k}`); openView(k); paintKit(true); loadKit(); }, "Tool"), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); }), e.status, e.problem, e.feedNote, e.body);
+  kit.root = h("div", { class: "dominance kit" }, h("h1", {}, "Trading tools"), kitTabs(v), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); }), e.status, e.problem, e.feedNote, e.body);
   kit.noted = -1;
-  kit.root.children[1].classList.add("views");
   openView(v);
   setTimeout(() => { paintKit(true); loadKit(); });
   return kit.root;

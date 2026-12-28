@@ -41,4 +41,12 @@ function monitorPanel() {
         h("tbody", {}, frames.flatMap(([f, r]) => ["later", "older"].filter((k) => r.test[k]).map((k) => h("tr", {}, h("td", {}, `${frameName(f)}, ${k} candles`), h("td", {}, r.test[k].n.toLocaleString("en-US")), h("td", {}, plain1(r.test[k].won)), h("td", {}, signed(r.test[k].avg)))))))),
       h("p", { class: "small muted" }, "The model never saw the candles of these tests. A timeframe loses the “Still testing” mark only if it clearly made money in both. Coins that have disappeared are not in the tests, so real results may be worse.")));
 }
-setInterval(() => { if (document.hidden || !app?.monitor) return; for (const el of document.querySelectorAll("[data-pick]")) { const p = app.monitor.open.find((x) => x.id === el.dataset.pick), [text, tone] = p ? pickState(p) : []; if (p && el.textContent !== text) { el.textContent = text; el.className = `num ${tone}`; } } }, 2000);
+/* The same panel as on Today, under Strategies in Tools. */
+function picksView() { return [kit.el.picks = h("div", { class: "dips" })]; }
+function paintPicks(force) {
+  const e = kit.el, key = JSON.stringify(app.monitor);
+  e.status.textContent = "";
+  if (!force && e.picksKey === key) return;
+  e.picksKey = key; e.picks.replaceChildren(monitorPanel() || h("p", { class: "empty" }, "The monitor has no data yet."));
+}
+setInterval(() => { if (document.hidden || !app?.monitor) return; for (const el of document.querySelectorAll(".monitor [data-p]")) { const p = live.coins.get(el.dataset.p)?.p; if (p) el.textContent = price(p); } for (const el of document.querySelectorAll("[data-pick]")) { const p = app.monitor.open.find((x) => x.id === el.dataset.pick), [text, tone] = p ? pickState(p) : []; if (p && el.textContent !== text) { el.textContent = text; el.className = `num ${tone}`; } } }, 2000);
