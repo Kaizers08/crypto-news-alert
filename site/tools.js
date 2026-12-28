@@ -493,10 +493,10 @@ function kitChart(s, frame) {
   if (past) box.control.zoomed = past;
   if (was && was.s === s && was.frame === frame && was.look === kit.look) box.control.zoomed = was.box.control.zoomed; // Adding an indicator keeps the zoom.
   kit.chart = { s, frame, box, look: kit.look, lines: lists.map(([id]) => id).join() };
-  const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : "Green candles closed higher than they opened, red ones lower."} The last one is still moving. Drag right to go back in time.` : "Drag right to go back in time.", legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
+  const panel = chartPanel(`${s}, ${name}`, candle ? `${kit.on.includes("hull") && guideSet.hull.candles && guideSet.hull.trend ? "Candles are light blue while Hull rises and light red while it falls." : ""} Drag right to go back in time.`.trim() : "Drag right to go back in time.", legend([...series.map((x, i) => [candle && !i ? "Price now" : x.name, x.color, x.dash ? "dash" : ""]), kit.on.includes("heuristic") && [`${guideName("heuristic")} band`, "var(--hue)", "band"], hull && [`${guideName("hull")}${guideSet.hull.trend ? ", light blue when rising and light red when falling" : ""}`, hullColor(hull[1], hull[2]), guideSet.hull.band ? "band" : ""]].filter(Boolean)), box,
     asTable(["Time", "Open", "High", "Low", "Close"], rows().slice(-30).reverse().map((c) => [when(c[0]), ...c.slice(1, 5).map(price)])), () => kit.stage);
   if (ready) panel.querySelector(".chart").before(reads);
-  if (trading && fixedBids()) panel.querySelector(".chart").before(h("p", { class: "fixed-bid small" }, away ? [h("span", {}, `Bids stay on ${frameName(kit.frame)}. You are only viewing ${name}.`), h("button", { type: "button", onclick: () => viewFrame(kit.frame) }, `Back to ${frameName(kit.frame)}`)] : h("span", { class: "muted" }, `Bids are on ${name}. You can view this chart on any timeframe, and the bid stays the same.`)));
+  if (trading && fixedBids() && away) panel.querySelector(".chart").before(h("p", { class: "fixed-bid small" }, away ? [h("span", {}, `Bids stay on ${frameName(kit.frame)}. You are only viewing ${name}.`), h("button", { type: "button", onclick: () => viewFrame(kit.frame) }, `Back to ${frameName(kit.frame)}`)] : ""));
   if (trading) { panel.querySelector(".chart").before(which); panel.querySelector(".chart").after(said); }
   inkWrap(box, s, frame);
   return panel;
@@ -646,11 +646,11 @@ function coinDetail(s, frame) {
   const ema = kit.emaRows = h("ul", { class: "lines checks" });
   ema.coin = s; paintEmaRows();
   return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: "kit-stage" }, h("div", { class: "kit-bar picks" }, frames, dropdown([["candles", "Candles"], ["line", "Line"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker(), plotPicker(redraw)), holder),
-    h("div", { class: "coin-parts" }, guides, h("section", {},
+    sect("coin-more", "Indicators, setups and EMA 36", h("div", { class: "coin-parts" }, guides, h("section", {},
       r ? [h("h3", {}, `${s} on ${name}`), r.found.some(added) ? h("ul", { class: "lines checks" }, r.found.filter(added).map((f) => h("li", {}, h("span", {}, h("strong", {}, setupName(f.id, f.way)), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),
       h("section", {}, h("h3", {}, "EMA 36 on every timeframe"), ema,
-      swing && h("p", { class: "small" }, `Normal 24-hour swing: ±${plain1(swing.day)}, or ${round4(r.p * Math.exp(-swing.day))} to ${round4(r.p * Math.exp(swing.day))}. A stop loss inside this range is easy to hit.`))),
+      swing && h("p", { class: "small" }, `Normal 24-hour swing: ±${plain1(swing.day)}, or ${round4(r.p * Math.exp(-swing.day))} to ${round4(r.p * Math.exp(swing.day))}. A stop loss inside this range is easy to hit.`)))),
     app.assets.some((a) => a.symbol === s) && h("p", {}, h("a", { href: `#/asset/${s}` }, `News and signals of ${s}`)),
     kit.view !== "coin" && h("p", {}, h("a", { href: `#/coin/${encodeURIComponent(s)}` }, `See ${s} on TradingView: OKX, Bybit, BingX and others`)));
 }
@@ -742,13 +742,20 @@ function setupDialog(opener) {
       button([["all", "All setups"], ...Object.entries(SETUP_KINDS)], kind, (k) => { kind = k; draw(); list.scrollTop = 0; }, "Category")), list, h("div", { class: "set-end" }, all, h("button", { type: "button", class: "main", autofocus: true, onclick: () => box.close() }, "Done"))));
   draw(); document.body.append(box); box.showModal();
 }
+/* One button for the choices that are not needed every day. It says how many of them are not on their usual setting, also when they are closed. */
+function moreFilters(count, ...kids) {
+  const open = folds.has("filters"), row = h("div", { class: "picks more-picks", hidden: !open }, kids);
+  const press = h("button", { type: "button", class: "more-button", "aria-expanded": String(open), onclick: () => { row.hidden = !row.hidden; press.setAttribute("aria-expanded", String(!row.hidden)); folds[row.hidden ? "delete" : "add"]("filters"); } }, "Filters");
+  kit.el.filters = { paint() { const n = count(), text = n ? `Filters (${n} on)` : "Filters"; if (press.textContent !== text) press.textContent = text; press.classList.toggle("on", n > 0); } };
+  return [press, row];
+}
 const wayButtons = (way, pick) => h("div", { class: "pick wide" }, h("span", { class: "small muted", "aria-hidden": "true" }, "Direction"), button([[0, "Both"], [1, "Long"], [-1, "Short"]], way, pick, "Direction"));
 function setupsView() {
   const e = kit.el;
   e.top = h("div", {}); e.signals = h("div", {}); e.mix = h("div", {}); e.list = h("ul", { class: "list coins" });
   e.choose = h("button", { type: "button", onclick: (ev) => setupDialog(ev.currentTarget) }); e.liked = h("div", { class: "chips seg stars liked", role: "group", "aria-label": "Starred setups" }); e.tally = h("p", { class: "drop-top small muted" }); e.tiles = h("div", { class: "drop-list" }); e.chosen = h("span", {});
-  const more = h("div", { class: "picks" }, dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), sorter = dropdown([["best", "Best match"], ["new", "Latest first"], ["old", "Oldest first"]], kit.sort, (k) => { kit.sort = k; kit.limit = pageSize(); paintKit(true); }, "Sort by time", "wide-name"), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
-  return [h("div", { class: "picks bid-picks" }, frameButtons(),  strategy, e.states, sorter, wayButtons(kit.way, (k) => { kit.way = k; paintKit(true); }), finder()), h("details", { class: "fold filters" }, e.more = h("summary", {}, "More filters"), more), e.liked, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
+  const [more, row] = moreFilters(() => Number(kit.kind !== "all") + Number(kit.on.length < Object.keys(GUIDES).length), dropdown([["all", "All"], ...Object.entries(SETUP_KINDS)], kit.kind, (k) => { kit.kind = k; paintKit(true); }, "Category"), guidePicker()), sorter = dropdown([["best", "Best match"], ["new", "Latest first"], ["old", "Oldest first"]], kit.sort, (k) => { kit.sort = k; kit.limit = pageSize(); paintKit(true); }, "Sort by time", "wide-name"), strategy = dropPanel("Strategy", e.chosen, e.tally, e.tiles, h("div", { class: "drop-end" }, h("p", { class: "small muted" }, "Star a strategy to keep it as a button."), e.choose)); strategy.classList.add("strategy"); e.states = stateButtons();
+  return [h("div", { class: "picks bid-picks" }, frameButtons(),  strategy, e.states, sorter, wayButtons(kit.way, (k) => { kit.way = k; paintKit(true); }), finder()), h("div", { class: "picks like-picks" }, e.liked, more), row, e.signals, e.top, e.mix, e.list, h("details", {}, h("summary", {}, "How each setup did on past candles"), e.tested = h("div", {}))];
 }
 const starSetup = (id) => { kit.liked = Object.keys(SETUPS).filter((x) => kit.liked.includes(x) !== (x === id)); keepKit(); paintKit(true); };
 function pickSetup(id) { kit.picks = kit.picks.includes(id) ? kit.picks.filter((x) => x !== id) : Object.keys(SETUPS).filter((x) => x === id || kit.picks.includes(x)); kit.limit = pageSize(); keepKit(); paintKit(true); }
@@ -771,7 +778,7 @@ function paintSetups(force) {
   const inKind = (f) => added(f) && (kit.kind === "all" || SETUPS[f.id][3] === kit.kind), ids = Object.keys(SETUPS).filter((id) => inKind({ id }));
   e.choose.textContent = `Add or remove setups (${Object.keys(SETUPS).length - kit.off.length} of ${Object.keys(SETUPS).length})`;
   /* The chosen setups. With "all", a coin needs every one of them in the same direction. */
-  const { picks } = kit, using = Number(kit.kind !== "all"); e.more.textContent = using ? `More filters (${using} on)` : "More filters"; e.chosen.textContent = !picks.length ? "All strategies" : picks.length === 1 ? SETUPS[picks[0]][0] : `${picks.length} chosen`;
+  const { picks } = kit; e.chosen.textContent = !picks.length ? "All strategies" : picks.length === 1 ? SETUPS[picks[0]][0] : `${picks.length} chosen`;
   const whole2 = picks.length > 1 && kit.match === "all";
   const wanted = (f, r) => (picks.length ? picks.includes(f.id) : inKind(f)) && (!kit.way || f.way === kit.way) && (!whole2 || picks.every((id) => r.found.some((x) => x.id === id && x.way === f.way))), good = (f) => Boolean(inKind(f) && passed(f.test) && f.tested && f.closed && f.still);
   const inStates = Object.fromEntries(STATES.map((x) => [x, whole.map((r) => inState(r, x)).filter((r) => sought(r.s) && r.found.some((f) => wanted(f, r))).length]));
@@ -855,7 +862,8 @@ function trainedTable() {
 function guidesView() {
   const e = kit.el;
   e.top = h("div", {}); e.list = h("ul", { class: "list coins" });
-  return [h("div", { class: "picks" }, frameButtons(), guidePicker(), dropdown([["all", "All"], ["up", "All up"], ["down", "All down"], ["new", "New"]], kit.agree, (k) => { kit.agree = k; paintKit(true); }, "Show coins"), dropdown([["", "Any"], ["1", "Bullish"], ["-1", "Bearish"]], kit.div, (k) => { kit.div = k; kit.limit = pageSize(); paintKit(true); }, "RSI divergence", "wide-name"), e.states = statePicker("sideState", STATES.slice(0, 2)), finder()), e.top, e.list,
+  const [more, row] = moreFilters(() => Number(kit.on.length < Object.keys(GUIDES).length) + Number(kit.div !== "") + Number(kit.sideState !== "all"), guidePicker(), dropdown([["", "Any"], ["1", "Bullish"], ["-1", "Bearish"]], kit.div, (k) => { kit.div = k; kit.limit = pageSize(); paintKit(true); }, "RSI divergence", "wide-name"), e.states = statePicker("sideState", STATES.slice(0, 2)));
+  return [h("div", { class: "picks" }, frameButtons(), dropdown([["all", "All"], ["up", "All up"], ["down", "All down"], ["new", "New"]], kit.agree, (k) => { kit.agree = k; paintKit(true); }, "Show coins"), more, finder()), row, e.top, e.list,
     h("details", {}, h("summary", {}, "What each indicator means"), h("dl", {}, [["Hue", "A band from an average of the highs to an average of the lows, with an average of the close in the middle. The usual lengths are 34, 39 and 36. Up means the price is above the band, down means below it. Inside the band there is no side."],
       ["Hull", "A fast average that follows the price closely. The usual length is 55. Up means it is higher than 2 candles ago, down means lower."], ["EMA 13, EMA 36 and MA 200", "Up means the price is above the average. EMA 13 is short, MA 200 is long."],
       ["RSI divergence", "Bullish: the price made a lower low, but the RSI made a higher low, so the selling is getting weaker. Bearish: the price made a higher high, but the RSI made a lower high, so the buying is getting weaker. It is confirmed 5 candles after the turn, as a turn cannot be known earlier. It ends after 14 more candles, or when the price goes past the turn. Most coins have none, so it counts in the agreement only while there is one."],
@@ -884,7 +892,7 @@ function paintGuides(force) {
   if (!force && key === kit.key) return;
   kit.key = key;
   const names = kit.on.map(guideName), said = names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names[0];
-  e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${said} on ${name}`), h("p", {}, h("strong", { class: "up" }, `▲ ${up} up`), "  ", h("strong", { class: "down" }, `▼ ${down} down`), `  ${rows.length - up - down} ${names.length > 1 ? "do not agree" : "no side"}`), (kit.div || kit.on.includes("divergence")) && kit.on.join() !== "divergence" && h("p", {}, "RSI divergence: ", h("strong", { class: "up" }, `▲ ${bull} bullish`), "  ", h("strong", { class: "down" }, `▼ ${bear} bearish`)), kit.on.join() !== "divergence" && h("p", { class: "small muted" }, guideTest(frame)), (kit.div || kit.on.includes("divergence")) && h("p", { class: "small muted" }, rsiTest(frame))));
+  e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "leader" }, `${names.length > 2 ? `${names.length} indicators` : said} on ${name}`), h("p", {}, h("strong", { class: "up" }, `▲ ${up} up`), "  ", h("strong", { class: "down" }, `▼ ${down} down`), `  ${rows.length - up - down} ${names.length > 1 ? "do not agree" : "no side"}`), (kit.div || kit.on.includes("divergence")) && kit.on.join() !== "divergence" && h("p", {}, "RSI divergence: ", h("strong", { class: "up" }, `▲ ${bull} bullish`), "  ", h("strong", { class: "down" }, `▼ ${bear} bearish`)), tuck("guide-tests", "Did these work before?", h("p", { class: "small muted" }, `Used here: ${said}.`), kit.on.join() !== "divergence" && h("p", { class: "small muted" }, guideTest(frame)), (kit.div || kit.on.includes("divergence")) && h("p", { class: "small muted" }, rsiTest(frame)))));
   putList(e.list, list, (x) => coinItem(x.s, frame, "guides", nameCell(x.s, x.r.p),
     h("span", { class: "guide-marks" }, [...x.g.each, ...(kit.div && !kit.on.includes("divergence") ? [["divergence", x.g.div]] : [])].filter(([id, y]) => id !== "divergence" || y.now || kit.on.length === 1).map(([id, y]) => h("span", { class: "small" }, h("span", { class: y.now > 0 ? "up" : y.now < 0 ? "down" : "mixed" }, y.now > 0 ? "▲" : y.now < 0 ? "▼" : "◆"), ` ${id === "divergence" ? (y.now > 0 ? "Bullish divergence" : y.now < 0 ? "Bearish divergence" : "No divergence") : GUIDES[id][0]}`))),
     h("span", { class: "coin-side small" }, h("strong", { class: x.g.all.now > 0 ? "up" : x.g.all.now < 0 ? "down" : "mixed" }, agreeWords(x.g)), h("span", { class: "muted" }, text(x)))), kit.query ? "No coin with that name fits this now." : "No coin fits this now.");
@@ -911,7 +919,7 @@ function paintEma(force) {
   e.top.replaceChildren(h("section", { class: "panel" }, h("p", { class: "small muted" }, "Bitcoin and the EMA 36"), h("p", { class: `answer ${side > 0 ? "up" : side < 0 ? "down" : "mixed"}` }, side > 0 ? "▲ ABOVE ON ALL" : side < 0 ? "▼ BELOW ON ALL" : "◆ MIXED"),
     btc && h("div", { class: "metrics three" }, EMA_FRAMES.map((f, i) => metric(frameName(f), `${wayMark(btc.sides[i])} ${plain1(Math.abs(btc.sides[i]))}`, btc.sides[i] > 0 ? "above" : "below", btc.sides[i] > 0 ? "up" : "down"))),
     h("p", {}, `Of ${rows.length} coins, ${up} ${up === 1 ? "is" : "are"} above the EMA 36 on 1h, 4h and 1D, and ${down} ${down === 1 ? "is" : "are"} below on all three.${kit.waiting ? " More coins are still loading." : ""}`),
-    t && h("p", { class: "small muted" }, `Past test: coins above on all three averaged ${pct(t[1].avg, 2)} after fees over the next ${app.setups.look} candles of 4h, and shorts on coins below on all three averaged ${pct(t[-1].avg, 2)}. ${t[1].better || t[-1].better ? "" : "Neither is clearly better than chance, so use this to confirm a trade, not to start one."}`)));
+    t && tuck("ema-test", "Did this work before?", h("p", { class: "small muted" }, `Past test: coins above on all three averaged ${pct(t[1].avg, 2)} after fees over the next ${app.setups.look} candles of 4h, and shorts on coins below on all three averaged ${pct(t[-1].avg, 2)}. ${t[1].better || t[-1].better ? "" : "Neither is clearly better than chance, so use this to confirm a trade, not to start one."}`))));
   putList(e.list, list, (r) => coinItem(r.s, "4h", r.all, nameCell(r.s, r.p), h("span", { class: "ema-marks" }, r.sides.map((x, i) => h("span", {}, h("span", { class: "small muted" }, frameName(EMA_FRAMES[i])), h("span", { class: `num small ${x > 0 ? "up" : "down"}` }, `${wayMark(x)} ${plain1(Math.abs(x))}`)))),
     h("span", { class: "coin-side small" }, h("strong", { class: r.all > 0 ? "up" : r.all < 0 ? "down" : "mixed" }, r.all > 0 ? "Above on all" : r.all < 0 ? "Below on all" : `${r.up} of 3 above`), r.near && h("span", { class: "badge" }, "Touching"))), "No coin fits this now.");
 }
@@ -1154,6 +1162,7 @@ function fillKit(force) {
   if (kit.noted !== feed.at) { kit.noted = feed.at; kit.el.feedNote.replaceChildren(...feedNotes()); }
   if (!n && kit.view !== "volatility" && !ownPrices()) { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
   PAINTERS[kit.view](force);
+  kit.el.filters?.paint();
   paintSignals();
 }
 /* What the chosen platform could not give. */
@@ -1218,16 +1227,18 @@ function openView(v) {
   if (KIT_TIMES[tabOf(v)] && kit.lastTime[tabOf(v)] !== v) { kit.lastTime[tabOf(v)] = v; keepKit(); }
   tryChoices(v);
   kit.view = v; kit.favTab = playing() ? `-${v}` : ""; favs = readFavs(); favNotes = readNotes(); kit.onlyFavs = v === "watch" || (playing() && plays.mine[v]); kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
-  const { problem, status, body, feedNote, title, about } = kit.el, tab = tabOf(v);
+  const { problem, status, body, feedNote, title, about, find } = kit.el, tab = tabOf(v);
   title.textContent = v === "coin" ? kit.coinAt : [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
-  kit.el = { problem, status, body, feedNote, title, about }; kit.limit = pageSize();
+  kit.el = { problem, status, body, feedNote, title, about, find }; kit.limit = pageSize();
   body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, tryout: bidsView, range: playsView, rektproof: playsView, guides: guidesView, ema: emaView, pulse: pulseView, emotions: emotionsView, volatility: volatilityView }[v]());
+  const search = !["volatility", "emotions"].includes(v) && body.querySelector(".picks > .search"); // Those two have it beside their own list.
+  find.replaceChildren(...(search ? [search] : []));
 }
 function tools(want, coin = "") {
   if (coin) kit.coinAt = coin;
-  const v = coin ? "coin" : KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || (kit.view === "coin" ? "setupbids" : kit.view), e = kit.el = { title: h("h1", {}), about: h("p", { class: "about muted" }), status: h("span", {}), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
+  const v = coin ? "coin" : KIT_VIEWS.includes(want) ? want : kit.lastTime[want] || (kit.view === "coin" ? "setupbids" : kit.view), e = kit.el = { title: h("h1", {}), about: h("p", { class: "about muted" }), status: h("span", {}), find: h("div", { class: "kit-find" }), problem: h("p", { class: "note", hidden: true }), body: h("div", {}), feedNote: h("div", {}) };
   setTimeout(center);
-  kit.root = h("div", { class: "dominance kit" }, e.title, e.about, h("details", { class: "source" }, h("summary", { class: "small muted" }, e.status, h("span", { class: "change" }, "Change")), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); })), e.feedNote, e.problem, e.body);
+  kit.root = h("div", { class: "dominance kit" }, h("div", { class: "kit-head" }, h("div", {}, e.title, e.about), e.find), h("details", { class: "source" }, h("summary", { class: "small muted" }, e.status, h("span", { class: "change" }, "Change")), feedPicker((list) => { if (list) { kit.data = new Map(); for (const k of ["watched", "turned", "played", "formed"]) kit[k].clear(); kit.noted = -1; openView(kit.view); } else kit.waiting = 1; paintKit(true); loadKit(); })), e.feedNote, e.problem, e.body);
   kit.noted = -1;
   openView(v);
   setTimeout(() => { paintKit(true); loadKit(); });

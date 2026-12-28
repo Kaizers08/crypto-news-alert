@@ -67,7 +67,7 @@ function dipsView() {
   const e = kit.el, tab = tabOf(kit.view), one = DIP_STYLES[kit.view];
   e.top = h("div", { class: "dips" }); e.list = h("ul", { class: "pick-list" }); e.dipKey = ""; e.score = h("div", {});
   e.desk = tradeDesk(() => [dropdown(app.dips?.coins?.flatMap((s) => dipKeys().map((k) => [`${k}|${s}`, one ? s : `${s}, ${DIP_STYLES[k].frame}`])) || [], kit.dip, (id) => openDip(id, false), "Coin")]);
-  return [h("div", { class: "picks one" }, dropdown(KIT_TIMES[tab], kit.view, (v) => { showView(v); kit.el.body.querySelector("select")?.focus(); }, "Timeframe")), one ? howTo(kit.view) : h("p", { class: "small muted" }, "Choose one timeframe to read how to use it."), tab === "crash" && h("p", {}, h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.desk.root, e.list, e.score].filter(Boolean);
+  return [h("div", { class: "picks one" }, dropdown(KIT_TIMES[tab], kit.view, (v) => { showView(v); kit.el.body.querySelector("select")?.focus(); }, "Timeframe")), one && howTo(kit.view), (!one || tab === "crash") && h("p", { class: "small muted" }, !one && "Choose one timeframe to read how to use it. ", tab === "crash" && h("a", { href: "crash-buy-guide.pdf", target: "_blank", rel: "noopener" }, "Open the guide with pictures (PDF)")), e.top, e.desk.root, e.list, e.score].filter(Boolean);
 }
 function openDip(id, go = true) { kit.dip = id; kit.dipChosen = true; paintDips(true); kit.el.desk.bars(); if (go) kit.el.desk.root.scrollIntoView({ behavior: "smooth", block: "start" }); }
 /* Every coin with an order or an open trade now, for one timeframe. */

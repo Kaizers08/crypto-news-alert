@@ -18,7 +18,7 @@ function tryChoices(v) {
 function tryPanel(live, loading) {
   const on = live.filter((b) => b.state === "Working").length, wait = live.length - on;
   return h("section", { class: "panel" }, h("p", { class: "leader" }, `${on} working and ${wait} waiting on ${TRY_FRAME} now`),
-    h("p", { class: "note" }, "Not proven. Watch these bids, but do not follow them with real money yet."),
-    h("p", {}, `They won 72% to 82% in our training, but the profit of the later period can still be luck.${loading ? " Still checking more coins…" : ""}`),
-    h("p", { class: "small muted" }, `How each bid ends: take profit on half at 1 ATR. When that ${TRY_FRAME} candle closes, the give up price moves to the entry, and the rest goes for 3 ATR. Only the ${SETUP_COINS.size} large coins are checked. Finished bids are under History.`));
+    h("p", { class: "note" }, "Not proven yet. Do not follow these with real money."),
+    h("p", {}, `In training they won 72% to 82%, and made +0.66% to +2.21% each after fees. That can still be luck.${loading ? " Still checking more coins…" : ""}`),
+    tuck("try-help", "How each bid ends", h("p", { class: "small muted" }, `How each bid ends: take profit on half at 1 ATR. When that ${TRY_FRAME} candle closes, the give up price moves to the entry, and the rest goes for 3 ATR. Only the ${SETUP_COINS.size} large coins are checked. Finished bids are under History.`)));
 }

@@ -179,9 +179,8 @@ function radarRow(r) {
     r.direction ? h("p", { class: "wide" }, h("strong", {}, `${odds(r)} of ${n} similar past cases.`)) : null,
     r.direction ? [h("p", { class: "wide" }, "Long or short? ", h("strong", {}, action(plan(r.symbol))), plan(r.symbol).direction ? "" : `. ${plan(r.symbol).why}`), proof(plan(r.symbol)), helper(r, plan(r.symbol))] : null,
     r.suspicious && h("p", { class: "wide small mixed" }, "⚠ Small coin, sharp move and no news found. This can be a pump-and-dump."),
-    h("p", { class: "wide" }, r.happened),
     h("details", { class: "wide" }, h("summary", {}, "Full explanation"),
-      h("dl", {}, r.why && [h("dt", {}, "What it may mean"), h("dd", {}, r.why)], r.class === "crypto" && catsOf(r.symbol).length > 0 && [h("dt", {}, "Categories"), h("dd", {}, catsOf(r.symbol).slice(0, 6).join(", "))], h("dt", {}, "What we measured"), h("dd", {}, `${r.facts.join("; ")}.`.replace(/^./, (c) => c.toUpperCase())),
+      h("dl", {}, h("dt", {}, "What happened"), h("dd", {}, r.happened), r.why && [h("dt", {}, "What it may mean"), h("dd", {}, r.why)], r.class === "crypto" && catsOf(r.symbol).length > 0 && [h("dt", {}, "Categories"), h("dd", {}, catsOf(r.symbol).slice(0, 6).join(", "))], h("dt", {}, "What we measured"), h("dd", {}, `${r.facts.join("; ")}.`.replace(/^./, (c) => c.toUpperCase())),
         p && [h("dt", {}, "What happened after similar moves"), h("dd", {}, `Within 24 hours, ${Math.round(p.up * 100)}% rose and ${Math.round(p.down * 100)}% fell. ${Math.round(p.big_up * 100)}% rose 5% or more, and ${Math.round(p.big_down * 100)}% fell 5% or more.`)],
         !r.direction && [h("dt", {}, "Why there is no call"), h("dd", {}, p ? (p.n < 150 ? `Only ${p.n} similar past cases, which is too few to trust.` : "Past cases did not lean clearly or steadily enough to one side.") : "The past study covers crypto coins only.")],
         r.wrong && [h("dt", {}, "What could prove this wrong"), h("dd", {}, r.wrong)],
@@ -195,7 +194,7 @@ function bigRow(r) {
     h("div", { class: "sig-side num" }, livePrice({ ...r, class: "crypto" }), h("br"), liveChange({ ...r, class: "crypto" }, r.ret24), h("span", { class: "muted" }, " 24 hr")),
     h("p", { class: "muted small wide" }, `${what({ ...r, class: "crypto" })}.`),
     h("p", { class: "wide" }, h("strong", {}, `${whole(r.rate)} of ${r.n} similar past warnings moved 8% or more within 24 hours.`), ` The usual share is ${whole(app.big.usual)}.`),
-    h("p", { class: "wide" }, `It could go up or down. ${r.calm ? "The price has not moved much yet, so this is an early warning. " : ""}In the last day it swung ${whole(r.range24)} between its high and low${normal >= 1.2 ? `, ${normal.toFixed(1)} times its usual day` : ""}, and trading was ${r.volume.toFixed(1)} times its weekly average.`));
+    h("details", { class: "wide" }, h("summary", {}, "Full explanation"), h("p", {}, `It could go up or down. ${r.calm ? "The price has not moved much yet, so this is an early warning. " : ""}In the last day it swung ${whole(r.range24)} between its high and low${normal >= 1.2 ? `, ${normal.toFixed(1)} times its usual day` : ""}, and trading was ${r.volume.toFixed(1)} times its weekly average.`)));
 }
 function bigMoves() {
   const b = app.big, rows = (b && b.rows) || [], strong = rows.filter((r) => r.strong), rest = rows.filter((r) => !r.strong).slice(0, 8), t = app.track.big;
