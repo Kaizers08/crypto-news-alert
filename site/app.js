@@ -455,14 +455,14 @@ async function get(url, rush) {
 }
 /* The menu: four things to do, and under each its own pages. */
 const GROUPS = [["Today", [["", "Overview"], ["calendar", "Calendar"], ["record", "Record"]]],
-  ["Signals", [["tools/setupbids", "Setup bids"], ["tools/bids", "Strategy bids"], ["tools/crash", "Crash buy"], ["tools/panic", "Panic buy"], ["tools/picks", "Monitor picks"]]],
-  ["Scanner", [["tools/setups", "Setups"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
+  ["Scanner", [["tools/setupbids", "Setup bids"], ["tools/setups", "Setups"], ["tools/guides", "Indicators"], ["tools/ema", "EMA 36"], ["radar", "Radar"]]],
+  ["Strategies", [["tools/bids", "Strategy bids"], ["tools/crash", "Crash buy"], ["tools/panic", "Panic buy"], ["tools/picks", "Monitor picks"]]],
   ["Market", [["tools/pulse", "Pulse"], ["dominance", "BTC.D"], ["tools/volatility", "Volatility"], ["correlation", "Correlation"], ["spaghetti", "Spaghetti"]]]];
 $("menu").append(...GROUPS.map(([name, pages]) => h("a", { href: `#/${pages[0][0]}` }, name)));
 function paintMenu(page, arg) {
   const at = page === "asset" ? "" : page === "tools" ? `tools/${tabOf(KIT_VIEWS.includes(arg) ? arg : kit.lastTime[arg] || kit.view)}` : page, group = Math.max(0, GROUPS.findIndex(([, l]) => l.some(([p]) => p === at)));
   [...$("menu").querySelectorAll("a")].forEach((a, n) => (n === group ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
-  $("pages").replaceChildren(...GROUPS[group][1].map(([p, name]) => h("a", { href: `#/${p}`, "aria-current": p === at ? "page" : null, class: p === "tools/bids" ? "apart" : null }, name)));
+  $("pages").replaceChildren(...GROUPS[group][1].map(([p, name]) => h("a", { href: `#/${p}`, "aria-current": p === at ? "page" : null }, name)));
   const on = $("pages").querySelector("[aria-current]"); if (on) $("pages").scrollLeft = on.offsetLeft - ($("pages").clientWidth - on.offsetWidth) / 2;
 }
 /* The line under the menu is the market: green is the share of coins that rose in 24 hours, red the share that fell. */

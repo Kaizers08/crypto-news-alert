@@ -59,7 +59,7 @@ function monitorBrief() {
   return [h("h2", {}, "Monitor picks"), m.open.length ? h("ul", { class: "lines brief" }, m.open.map((p) => { const [text, tone] = pickState(p); return h("li", {}, h("button", { type: "button", onclick: () => openPick(p.id) }, h("span", {}, h("strong", {}, p.s), " ", wayWord(p.way), h("span", { class: "small muted" }, ` ${frameName(p.frame)}`)), h("span", { class: `num ${tone}`, "data-pick": p.id }, text))); })) : h("p", { class: "muted" }, "No setup is good enough now."),
     !Object.values(m.frames).some((f) => f.proven) && h("p", { class: "small mixed" }, "Still being tested. Do not trade these with real money yet.")];
 }
-/* All picks, under Signals. */
+/* All picks, under Strategies. */
 function openPick(id) {
   kit.pick = id;
   if (kit.view !== "picks" || !kit.root?.isConnected) return void (location.hash = "#/tools/picks");
