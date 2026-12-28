@@ -134,7 +134,12 @@
   "stop": 0.16336,
   "target": 0.17024,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.17024,
+   "made": 0.01862,
+   "time": 1798464600
+  }
  },
  {
   "id": "1798459200-3h-TRUMP",

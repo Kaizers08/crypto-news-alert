@@ -1648,6 +1648,10 @@
    "BANK": {
     "name": "Lorenzo Protocol",
     "rank": 862
+   },
+   "SOXSB": {
+    "name": "Direxion Semiconductor Bear 3X ETF (bSto",
+    "rank": 1628
    }
   },
   "unknown": [],
@@ -6000,7 +6004,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7078,7 +7082,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "0G",
@@ -8190,7 +8194,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9274,7 +9278,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "0G",
@@ -13404,7 +13408,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "0G",
@@ -17920,7 +17924,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798465015,
+   "at": 1798465888,
    "source": "own",
    "known": [
     "0G",
@@ -19701,7 +19705,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798461911,
+   "at": 1798465888,
    "source": "coingecko",
    "known": [
     "0G",
@@ -20553,7 +20557,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798461911
+   "tried": 1798465888
   },
   "bybit|spot": {
    "coins": [
