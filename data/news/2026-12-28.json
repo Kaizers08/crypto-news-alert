@@ -1464,6 +1464,26 @@
   "story": "a913bddf7127"
  },
  {
+  "id": "88c7ca2292ec",
+  "title": "Market playbook: Three things traders should do before the first trading week of 2027",
+  "summary": "As tempting as it might be to try and hit the ground running in January, the quieter trading conditions this week perhaps offer an opportunity for us traders to do some homework and reflection. In that lieu, here are three things I would point out as being worth preparing before markets return to f…",
+  "link": "https://investinglive.com/education/market-playbook-three-things-traders-should-do-before-the-first-trading-week-of-2027/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798441275,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "88c7ca2292ec"
+ },
+ {
   "id": "e0b52a72e429",
   "title": "Mt. Gox moves $1.66 billion worth of bitcoin to fresh wallets after six-month pause",
   "summary": "The receiving wallets have since forwarded the bitcoin to other fresh addresses with no prior transaction history.",
@@ -1633,5 +1653,91 @@
    "origin": "Al Jazeera"
   },
   "story": "be9b94405810"
+ },
+ {
+  "id": "9e92012914a1",
+  "title": "Connecting the dots: Why the bond market could be the first place to spot further trouble in the AI boom",
+  "summary": "The AI trade has been under heavy scrutiny in the last two months and I reckon that won't go away any time soon even as we get into the new year. But if you're keeping a close eye on things still, I would argue that the bond market deserves just as much attention as Wall Street. We have previously…",
+  "link": "https://investinglive.com/education/connecting-the-dots-why-the-bond-market-could-be-the-first-place-to-spot-further-trouble-in-the-ai-boom/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798443214,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9e92012914a1"
+ },
+ {
+  "id": "b096e14819c2",
+  "title": "Trump turns up the pressure on Cuba. What could it mean for oil, gold, Bitcoin and stocks?",
+  "summary": "Trump turns up the pressure on Cuba. What would it take to move oil prices? Brent and WTI fell in early trading Monday. For one Canadian metals producer, the cost of Cuba’s fuel crisis has already shown up thousands of miles from Havana. A tanker turned away from Cuba can leave the island short of…",
+  "link": "https://investinglive.com/news/the-potential-war-between-us-and-cuba-and-the-possible-risks/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798443274,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "b096e14819c2"
+ },
+ {
+  "id": "2c58c7bc67d3",
+  "title": "US attack on Cuba more of a headline risk than a macro risk, for now",
+  "summary": "There's never a dull moment when Trump is in charge, is there? Not even during the holidays. The US president took to Truth Social today to announce that the US military had launched a strike against Cuba, with media reports stating that the attack took place minutes before Trump's official post. H…",
+  "link": "https://investinglive.com/news/us-attack-on-cuba-more-of-a-headline-risk-than-a-macro-risk-for-now/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798444242,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "2c58c7bc67d3"
+ },
+ {
+  "id": "1e48d296dc5a",
+  "title": "Political earthquake: Serbia elects student-backed professor as president",
+  "summary": "Anticorruption candidate Radomir Saicic elected Serbia's president, ending Aleksandar Vucic’s long grip on power.",
+  "link": "https://www.aljazeera.com/news/2026/12/28/political-earthquake-serbia-elects-student-backed-professor-as-president?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798444307,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1e48d296dc5a"
  }
 ]

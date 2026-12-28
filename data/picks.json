@@ -45,7 +45,12 @@
   "stop": 0.16660142857142857,
   "target": 0.1720185714285714,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "stop",
+   "exit": 0.16660142857142857,
+   "made": -0.018,
+   "time": 1798443900
+  }
  },
  {
   "id": "1798405200-3h-LTC",
@@ -102,5 +107,28 @@
    "made": -0.02577,
    "time": 1798441200
   }
+ },
+ {
+  "id": "1798444800-4h-JST",
+  "s": "JST",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "sweep"
+  ],
+  "chance": 0.5997,
+  "facts": {
+   "above": 0.115,
+   "btc": -1,
+   "rank": 0.754,
+   "volume": 1.5
+  },
+  "at": 1798445164,
+  "due": 1798790400,
+  "entry": 0.1668,
+  "stop": 0.16336,
+  "target": 0.17024,
+  "proven": false,
+  "result": null
  }
 ]
