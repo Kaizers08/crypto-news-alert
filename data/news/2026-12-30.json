@@ -337,5 +337,49 @@
    "origin": "Decrypt"
   },
   "story": "ef6984b14d51"
+ },
+ {
+  "id": "328819a19c6a",
+  "title": "Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack",
+  "summary": "The incident comes less than three weeks after the Brazilian exchange published its first proof-of-reserves report following a court order.",
+  "link": "https://cointelegraph.com/news/crypto-exchange-brasil-bitcoin-halts-operations-after-suspected-67m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798566109,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "BTC": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "328819a19c6a"
+ },
+ {
+  "id": "9740e8c09f31",
+  "title": "Hawaii volcano breaks record with 59th eruption since 2024",
+  "summary": "Kilauea volcano on Hawaii’s Big Island erupted for the 59th time since 2024 on 28 December. The lava fountains lasted around two hours.",
+  "link": "https://www.bbc.co.uk/news/videos/cjy55nglq72vo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798566513,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9740e8c09f31"
  }
 ]

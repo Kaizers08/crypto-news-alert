@@ -52,5 +52,32 @@
   "due": 1798650705,
   "entry": 1540.75,
   "result": null
+ },
+ {
+  "id": "328819a19c6a-BTC",
+  "story": "328819a19c6a",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.88,
+  "group": "hack|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798566788,
+  "news_time": 1798566109,
+  "due": 1798653188,
+  "entry": 48116.1,
+  "result": null
  }
 ]
