@@ -3617,6 +3617,26 @@
   "story": "b803ee3bd11e"
  },
  {
+  "id": "c6b88a446a54",
+  "title": "South Africa beat England by 191 runs in second Test to level the series",
+  "summary": "South Africa's fast-bowling duo of Anrich Nortje and Kagiso Rabada led South Africa to victory in Centurion.",
+  "link": "https://www.aljazeera.com/sports/2026/12/29/south-africa-beat-england-by-191-runs-in-second-test-to-level-the-series?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798555167,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c6b88a446a54"
+ },
+ {
   "id": "b729c0915bab",
   "title": "Gold could bottom well before the Fed stops raising rates — if it hasn’t already",
   "summary": "The November low of $3,426 an ounce for gold is “the most important technical reference point” in determining whether gold has already bottomed.",
@@ -3635,5 +3655,25 @@
    "origin": "MarketWatch"
   },
   "story": "b729c0915bab"
+ },
+ {
+  "id": "074c39b03582",
+  "title": "What’s driving Marco Rubio, mastermind behind US strike on Cuba?",
+  "summary": "US Secretary of State's anti-communist stance, shaped by his Cuban roots, fuels his hardline strategy towards Havana.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/whats-driving-marco-rubio-mastermind-behind-us-strike-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798555311,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "074c39b03582"
  }
 ]

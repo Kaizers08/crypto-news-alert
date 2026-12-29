@@ -319,5 +319,57 @@
   "due": 1798639857,
   "entry": 0.02856,
   "result": null
+ },
+ {
+  "id": "1798556655-HOME",
+  "symbol": "HOME",
+  "class": "crypto",
+  "pair": "HOMEUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798556655,
+  "due": 1798643055,
+  "entry": 0.01412,
+  "result": null
+ },
+ {
+  "id": "1798556655-SOXLB",
+  "symbol": "SOXLB",
+  "class": "crypto",
+  "pair": "SOXLBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798556655,
+  "due": 1798643055,
+  "entry": 38.42,
+  "result": null
+ },
+ {
+  "id": "1798556655-STRK",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798556655,
+  "due": 1798643055,
+  "entry": 0.05756,
+  "result": null
+ },
+ {
+  "id": "1798556655-ZEC",
+  "symbol": "ZEC",
+  "class": "crypto",
+  "pair": "ZECUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798556655,
+  "due": 1798643055,
+  "entry": 837.6,
+  "result": null
  }
 ]
