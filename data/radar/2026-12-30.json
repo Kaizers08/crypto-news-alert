@@ -1,0 +1,15 @@
+[
+ {
+  "id": "1798560016-ANTB",
+  "symbol": "ANTB",
+  "class": "crypto",
+  "pair": "ANTBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798560016,
+  "due": 1798646416,
+  "entry": 157.7,
+  "result": null
+ }
+]

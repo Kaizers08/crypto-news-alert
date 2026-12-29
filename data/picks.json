@@ -313,5 +313,28 @@
   "target": 0.18269428571428573,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798560000-4h-HYPE",
+  "s": "HYPE",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "level"
+  ],
+  "chance": 0.5726,
+  "facts": {
+   "above": 0.262,
+   "btc": -1,
+   "rank": 0.738,
+   "volume": 1.29
+  },
+  "at": 1798560021,
+  "due": 1798905600,
+  "entry": 67.97,
+  "stop": 65.59285714285714,
+  "target": 70.34714285714286,
+  "proven": false,
+  "result": null
  }
 ]

@@ -1,150 +1,5 @@
 {
  "analyses": {
-  "0fc2241268da": {
-   "what_happened": "Finland claims a Russian missile was shot down.",
-   "already_known": "This event is new but lacks confirmation.",
-   "next_effects": "No clear market impact expected.",
-   "case_up": "No reason for prices to rise.",
-   "case_down": "No reason for prices to fall.",
-   "would_prove_wrong": "If Russia denies the event or Finland retracts the claim.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "0fc2241268da"
-   ],
-   "engine": "local",
-   "time": 1798212735
-  },
-  "1f10d089f23d": {
-   "what_happened": "The Block published a list of the top crypto stories for 2026.",
-   "already_known": "The headline mentions a $6.3 billion Binance hack. This event is already priced in.",
-   "next_effects": "No specific events are scheduled for the next 24 hours.",
-   "case_up": "No reason to expect a price increase.",
-   "case_down": "No reason to expect a price decrease.",
-   "would_prove_wrong": "A new, unannounced hack or regulatory action could move prices.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "1f10d089f23d"
-   ],
-   "engine": "local",
-   "time": 1798230619
-  },
-  "90a9125620ae": {
-   "what_happened": "An air strike hit a fuel port in Yemen. Iran's navy claims mines set tankers ablaze near Hormuz.",
-   "already_known": "Oil prices fell 1.7% in the last 24 hours. This suggests the market has already reacted to similar events.",
-   "next_effects": "Oil prices may rise slightly if the strike confirms supply disruption. Other assets are unlikely to move.",
-   "case_up": "Confirmed attack on a fuel hub near a major chokepoint.",
-   "case_down": "Market already priced in the risk. No new oil supply data is released today.",
-   "would_prove_wrong": "A report stating the port was damaged but no major supply disruption occurred.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": 1
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "90a9125620ae"
-   ],
-   "engine": "local",
-   "time": 1798245081
-  },
-  "93c2a75d138d": {
-   "what_happened": "Russia attacked Kyiv after a ceasefire expired.",
-   "already_known": "The attack is confirmed by the Kyiv Mayor.",
-   "next_effects": "No specific market events are scheduled for the next 24 hours.",
-   "case_up": "No clear reason to expect a price move.",
-   "case_down": "No clear reason to expect a price move.",
-   "would_prove_wrong": "A major global conflict escalation or a sudden market crash.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "93c2a75d138d"
-   ],
-   "engine": "local",
-   "time": 1798245081
-  },
-  "3e0d8a6fa54e": {
-   "what_happened": "Lido is exiting validators after a security breach. Onchain data shows validators stopped working two days before the announcement.",
-   "already_known": "The market has already priced in this news. ETH rose 1.3% in the last 24 hours despite the disclosure.",
-   "next_effects": "No immediate price movement is expected. The breach is contained to Lido's specific validators.",
-   "case_up": "A new, larger exploit or a regulatory crackdown on Lido would be required to move prices.",
-   "case_down": "If Lido's exit triggers a cascade of other validator failures, prices could drop.",
-   "would_prove_wrong": "If ETH drops significantly within 24 hours, the market is not yet priced in.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "3e0d8a6fa54e"
-   ],
-   "engine": "local",
-   "time": 1798251154
-  },
-  "b038c47954c0": {
-   "what_happened": "A Dutch court banned Meta smart glasses sales due to privacy concerns.",
-   "already_known": "The ban is confirmed by a court ruling.",
-   "next_effects": "Retail shelves in the Netherlands are already empty.",
-   "case_up": "The news is specific to one country and one product line.",
-   "case_down": "Meta's broader business is unaffected by this local ban.",
-   "would_prove_wrong": "If Meta releases a new product or expands elsewhere, the ban remains isolated.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "META",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "b038c47954c0"
-   ],
-   "engine": "local",
-   "time": 1798275411
-  },
-  "58577426e266": {
-   "what_happened": "MarketWatch reports Nvidia and Micron will drive S&P 500 earnings growth for one more year before facing tough questions.",
-   "already_known": "The headline suggests this is a recurring theme, not a surprise event.",
-   "next_effects": "The market has already priced in the current earnings beat. The 'tough questions' mentioned are a warning, not a new catalyst.",
-   "case_up": "No new data or unexpected results are presented to justify a price move.",
-   "case_down": "No new negative data is presented to justify a price move.",
-   "would_prove_wrong": "A sudden earnings miss from Nvidia or Micron tomorrow would change the narrative.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "NVDA",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "58577426e266"
-   ],
-   "engine": "local",
-   "time": 1798290123
-  },
   "ec88e0eda74a": {
    "what_happened": "A Decrypt article claims Ripple won a federal bank charter and a Moody's rating.",
    "already_known": "The headline states this happened in 'The Year in XRP 2026'. This implies the event is past or future fiction.",
@@ -1628,12 +1483,10 @@
   }
  ],
  "gemini": {
-  "day": "2026-12-29",
+  "day": "2026-12-30",
   "count": 0
  },
- "tried": {
-  "3e0d8a6fa54e": 1
- },
+ "tried": {},
  "calendar": {
   "fetched": 1798540499,
   "events": [
@@ -22836,7 +22689,7 @@
  "monitor": {
   "seen": {
    "3h": 1798556400,
-   "4h": 1798545600
+   "4h": 1798560000
   },
   "looks": {
    "3h": {
@@ -22846,10 +22699,10 @@
     "pick": null
    },
    "4h": {
-    "at": 1798545600,
+    "at": 1798560000,
     "coins": 61,
-    "setups": 30,
-    "pick": null
+    "setups": 31,
+    "pick": "HYPE"
    }
   }
  },
