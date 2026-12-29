@@ -3795,5 +3795,92 @@
    "origin": "Al Jazeera"
   },
   "story": "a59f6a6c68a9"
+ },
+ {
+  "id": "eec1c5a4472c",
+  "title": "EURUSD consolidates between the 200-hour MA and the floor at 1.0662. Which way will it break?",
+  "summary": "The EURUSD is consolidating near the lows of its recent trading range as the year winds down. The trend since the November high has been decidedly to the downside, but over the last few weeks, the sellers have run into willing buyers near the 1.0662 level. At the same time, the buyers have not been…",
+  "link": "https://investinglive.com/education/eurusd-consolidates-between-the-200-hour-ma-and-the-floor-at-1-0662-which-way-will-it-break/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798558467,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "eec1c5a4472c"
+ },
+ {
+  "id": "a8b7edc48741",
+  "title": "Gaza photographer: Wedding photos become reminders of life cut short",
+  "summary": "Gaza photographer Lina al-Agha’s wedding photos have become memorials to lives cut short.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/gaza-photographer-wedding-photos-become-reminders-of-life-cut-short?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798559454,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a8b7edc48741"
+ },
+ {
+  "id": "d2264af76488",
+  "title": "Chile orders Anglo American to clear spill residue at Los Bronces mine",
+  "summary": "Chile's environment regulator has also reaffirmed a work stoppage of operations at the site until January 15.",
+  "link": "https://www.aljazeera.com/economy/2026/12/29/chile-orders-anglo-american-to-clear-spill-residue-at-los-bronces-mine?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798559570,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d2264af76488"
+ },
+ {
+  "id": "745ec939072a",
+  "title": "Finland boosts air defences after shooting down Russian missile",
+  "summary": "NATO member Finland buys $85m advanced drone detection radar after intercepting Russian missile.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/finland-boosts-air-defences-after-shooting-down-russian-missile?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798559612,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "745ec939072a"
  }
 ]

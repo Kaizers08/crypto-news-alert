@@ -1359,6 +1359,21 @@
    ],
    "engine": "local",
    "time": 1798554255
+  },
+  "745ec939072a": {
+   "what_happened": "Finland intercepted a Russian missile and upgraded its radar systems.",
+   "already_known": "The event is confirmed by Al Jazeera. It is not a rumor.",
+   "next_effects": "This is a geopolitical escalation but lacks direct market impact.",
+   "case_up": "NATO members are not directly affected by this specific news.",
+   "case_down": "Historical data shows war news rarely moves crypto or stocks significantly.",
+   "would_prove_wrong": "A major conflict starting in Europe would prove this news moves prices.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "745ec939072a"
+   ],
+   "engine": "local",
+   "time": 1798560832
   }
  },
  "alerts": [
@@ -2277,8 +2292,8 @@
    "base": 1798519246,
    "arb": 1798530340,
    "op": 1798526810,
-   "matic": 1798517637,
-   "avax": 1798517637,
+   "matic": 1798560866,
+   "avax": 1798560866,
    "dot": 1798526037,
    "cosmos": 1798518407,
    "btc": 1798520037,
@@ -5296,7 +5311,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798556655,
+   "at": 1798560866,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6074,7 +6089,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798556655
+   "tried": 1798560866
   },
   "okx|spot": {
    "coins": [
@@ -6586,7 +6601,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7415,7 +7430,6 @@
     "EWZ",
     "EWZS",
     "FARTCOIN",
-    "FLEX",
     "FLNC",
     "FLOCK",
     "FLY",
@@ -7664,7 +7678,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "0G",
@@ -8776,7 +8790,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9860,7 +9874,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "0G",
@@ -10519,7 +10533,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10782,6 +10795,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -13989,7 +14003,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "0G",
@@ -18508,7 +18522,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798559772,
+   "at": 1798560866,
    "source": "own",
    "known": [
     "0G",
