@@ -1916,7 +1916,7 @@
  },
  "tried": {},
  "calendar": {
-  "fetched": 1798562553,
+  "fetched": 1798584847,
   "events": [
    {
     "time": 1798401600,
@@ -2152,7 +2152,7 @@
     "title": "Crude Oil Inventories",
     "country": "USD",
     "impact": "Low",
-    "forecast": "-0.5M",
+    "forecast": "0.5M",
     "previous": "0.8M",
     "sources": [
      "Forex Factory"
@@ -2241,7 +2241,7 @@
     "title": "Natural Gas Storage",
     "country": "USD",
     "impact": "Low",
-    "forecast": "",
+    "forecast": "-92B",
     "previous": "-101B",
     "sources": [
      "Forex Factory"
@@ -7028,7 +7028,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8105,7 +8105,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "0G",
@@ -9217,7 +9217,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10301,7 +10301,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "0G",
@@ -14430,7 +14430,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "0G",
@@ -18949,7 +18949,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798584064,
+   "at": 1798584850,
    "source": "own",
    "known": [
     "0G",
@@ -20730,7 +20730,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798579903,
+   "at": 1798584850,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21582,7 +21582,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798579903
+   "tried": 1798584850
   },
   "bybit|spot": {
    "coins": [
