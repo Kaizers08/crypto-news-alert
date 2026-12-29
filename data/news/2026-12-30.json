@@ -521,5 +521,65 @@
    "origin": "Decrypt"
   },
   "story": "285114fb0a9f"
+ },
+ {
+  "id": "a1a31726de8c",
+  "title": "Net-zero economy? GDP could show no growth at the end of 2026 — but don’t be fooled.",
+  "summary": "After ripping off the fastest pace of growth in three years, the U.S. economy appears due for a big letdown in the waning months of 2026: potentially no growth at all.",
+  "link": "https://www.marketwatch.com/story/net-zero-economy-gdp-could-show-no-growth-at-the-end-of-2026-but-dont-be-fooled-19fd449b?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798569780,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "a1a31726de8c"
+ },
+ {
+  "id": "2db3362548b2",
+  "title": "At least 69 die in Sudan’s RSF-run prison in a week, doctors group says",
+  "summary": "Sudan Doctors Network warns of further deaths as disease spreads at an overcrowded jail in Sudan’s Darfur region.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/at-least-69-die-in-sudans-rsf-run-prison-in-a-week-doctors-group-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798569810,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2db3362548b2"
+ },
+ {
+  "id": "68c79c3497e1",
+  "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
+  "summary": "Following the CFTC's green light for single-stock perpetuals, the Capital Markets Alliance, including Citadel Securities, sued the agency.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-29-judge-halts-cftc-approval-single-stock-perpetual-futures-says-agency-acted-unlawfully-458004",
+  "source": "The Block",
+  "official": false,
+  "time": 1798570466,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "68c79c3497e1"
  }
 ]
