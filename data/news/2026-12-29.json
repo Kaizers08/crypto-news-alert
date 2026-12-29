@@ -1665,5 +1665,25 @@
    "origin": "MarketWatch"
   },
   "story": "e63e671bf327"
+ },
+ {
+  "id": "f0593a24d5c4",
+  "title": "At least two dead, several missing in western Germany building collapse",
+  "summary": "Leverkusen fire department believes 16 people were in the building when it collapsed early on Monday.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/at-least-two-dead-several-missing-in-western-germany-building-collapse?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798514450,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f0593a24d5c4"
  }
 ]
