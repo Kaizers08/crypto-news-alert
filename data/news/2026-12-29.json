@@ -2350,6 +2350,26 @@
   "story": "740734cf7dbb"
  },
  {
+  "id": "60a098db2d2c",
+  "title": "Ukrainian pilot among four killed in plane crash near Nigerian airport",
+  "summary": "One survivor was recovered after the plane came down on Monday, authorities say.",
+  "link": "https://www.bbc.co.uk/news/articles/cw200dg3jmzyo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798531139,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "60a098db2d2c"
+ },
+ {
   "id": "89c8555b09c8",
   "title": "South Korea to ease restrictions to promote blockchain adoption among financial institutions",
   "summary": "South Korea's Fair Trade Commission also announced plans to allow liquidity providers to reduce concentration in large crypto exchanges.",
@@ -2368,5 +2388,29 @@
    "origin": "The Block"
   },
   "story": "89c8555b09c8"
+ },
+ {
+  "id": "d48efa4123bd",
+  "title": "Bitcoin ETFs extend Christmas recovery with $449M in 3-day inflows",
+  "summary": "CoinShares’ James Butterfill said the year’s withdrawals amount to just 13% of the net inflows US spot Bitcoin ETFs attracted in their first two years.",
+  "link": "https://cointelegraph.com/markets/bitcoin-etf-inflow-streak-449-million-three-day?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798532949,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "etf_in",
+   "strength": 0.65,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "d48efa4123bd"
  }
 ]

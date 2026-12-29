@@ -230,5 +230,43 @@
   "due": 1798619149,
   "entry": 0.05438,
   "result": null
+ },
+ {
+  "id": "1798534866-BANANA",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798534866,
+  "due": 1798621266,
+  "entry": 2.889,
+  "result": null
+ },
+ {
+  "id": "1798534866-BANANA-big",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "big",
+  "p": 0.798,
+  "created": 1798534866,
+  "due": 1798621266,
+  "entry": 2.889,
+  "result": null
+ },
+ {
+  "id": "1798534866-FRAX-trade",
+  "symbol": "FRAX",
+  "class": "crypto",
+  "pair": "FRAXUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798534866,
+  "due": 1798621266,
+  "entry": 0.2945,
+  "result": null
  }
 ]

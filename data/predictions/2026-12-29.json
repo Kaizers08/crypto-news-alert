@@ -444,5 +444,32 @@
   "due": 1798607335,
   "entry": 98.08000183105469,
   "result": null
+ },
+ {
+  "id": "d48efa4123bd-BTC",
+  "story": "d48efa4123bd",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "etf_in",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.73,
+  "group": "etf_in|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798534866,
+  "news_time": 1798532949,
+  "due": 1798621266,
+  "entry": 48702.26,
+  "result": null
  }
 ]
