@@ -1603,6 +1603,30 @@
   "story": "e6d759e87ccb"
  },
  {
+  "id": "a51be6f77249",
+  "title": "A mystery buyer put $4.2 million into gold tokens in three days",
+  "summary": "Market impact:A purchase of this size is too small to move gold, and it says little about the direction of BTC or ETH. Rates are the bigger driver: traders put the chance of a January Fed increase at roughly 85%, a headwind for gold and for risk assets. Among listed names, Coinbase and Strategy hav…",
+  "link": "https://investinglive.com/commodities/a-mystery-buyer-put-4-2-million-into-gold-tokens-in-three-days/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798510924,
+  "tags": {
+   "assets": [
+    "BTC",
+    "ETH",
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "a51be6f77249"
+ },
+ {
   "id": "e5eab7d00f15",
   "title": "Asia’s stock markets climb, shrugging off US strikes on Cuba",
   "summary": "Stocks rise in Japan, South Korea, Taiwan and Hong Kong as investors brush off fallout from the attacks.",
