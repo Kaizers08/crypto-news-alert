@@ -294,7 +294,13 @@
   "news_time": 1798422083,
   "due": 1798508745,
   "entry": 48920.01,
-  "result": null
+  "result": {
+   "time": 1798509600,
+   "price": 48968.74,
+   "move": 0.001,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "2a4c30a9a617-COIN",
@@ -406,7 +412,7 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.35,
+  "score": 0.41,
   "group": "war|commodity|UP",
   "notes": [],
   "people": [],

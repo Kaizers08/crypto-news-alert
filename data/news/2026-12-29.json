@@ -1475,5 +1475,131 @@
    "origin": "Al Jazeera"
   },
   "story": "c93561bdce3c"
+ },
+ {
+  "id": "8341cd03d2a9",
+  "title": "PBOC sets USD/ CNY reference rate for today at 6.7002 (vs. estimate at 6.6821)",
+  "summary": "The PBOC allows the yuan to fluctuate within a +/- 2% range, around this reference rate. More here. PBOC injects 103 billion yuan of overnight reverse repurchase operations, rate 1.25% This article was written by Eamonn Sheridan at investinglive.com.",
+  "link": "https://investinglive.com/central-banks/pboc-sets-usd-cny-reference-rate-for-today-at-6-7002-vs-estimate-at-6-6821/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798506966,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "75a7ebc3245c"
+ },
+ {
+  "id": "bf4a3c9eabb2",
+  "title": "Ethereum's 2027 security upgrade: safer signatures first, faster transactions later",
+  "summary": "Market impact:There is no clear price reaction to tie to this story: ETH was trading around $1,550 late on Monday, down on the day. The backdrop is already soft, with US spot Bitcoin ETFs losing about $7.45 billion in 2026 through 24 December, on course for their first annual net outflow. Bitcoin f…",
+  "link": "https://investinglive.com/cryptocurrency/ethereum-s-2027-security-upgrade-safer-signatures-first-faster-transactions-later/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798507012,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "bf4a3c9eabb2"
+ },
+ {
+  "id": "7bab4b4fa4e5",
+  "title": "What does the US stand to gain from attacking Cuba?",
+  "summary": "Experts question Trump’s security rationale, pointing instead to US political and economic interests in Cuba.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/what-does-the-us-stand-to-gain-from-attacking-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798509296,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7bab4b4fa4e5"
+ },
+ {
+  "id": "153f2f26d44a",
+  "title": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+  "summary": "Eastern Libya’s new military commander Saddam Haftar takes oath",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/eastern-libyas-new-military-commander-saddam-haftar-takes-oath?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798509426,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "153f2f26d44a"
+ },
+ {
+  "id": "b98c6b42e3c7",
+  "title": "Oil edges up on Hormuz attacks as US emergency crude falls to lowest on record",
+  "summary": "Crude's modest rise points to a risk premium that is holding rather than growing. That leaves it open to a sharp move either way, particularly in thin year-end trade. Japan and South Korea import almost all their oil, so a lasting climb would lift costs for their companies and could add to pressure…",
+  "link": "https://investinglive.com/commodities/oil-edges-up-on-hormuz-attacks-as-us-emergency-crude-falls-to-lowest-on-record/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798509471,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "b98c6b42e3c7"
+ },
+ {
+  "id": "e6d759e87ccb",
+  "title": "Thousands flee Sudan border fighting as Ethiopia tensions rise",
+  "summary": "UN chief warns of 'devastating consequences' if Sudan, Ethiopia and regional powers fail to end hostilities.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/thousands-flee-sudan-border-fighting-as-ethiopia-tensions-rise?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798510299,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e6d759e87ccb"
  }
 ]
