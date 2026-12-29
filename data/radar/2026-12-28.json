@@ -94,7 +94,11 @@
   "created": 1798419385,
   "due": 1798505785,
   "entry": 0.0234,
-  "result": null
+  "result": {
+   "move": -0.12393,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798419385-ZRO",
@@ -107,7 +111,11 @@
   "created": 1798419385,
   "due": 1798505785,
   "entry": 0.573,
-  "result": null
+  "result": {
+   "move": -0.03316,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798419726-SAHARA-big",
@@ -119,7 +127,11 @@
   "created": 1798419726,
   "due": 1798506126,
   "entry": 0.00472,
-  "result": null
+  "result": {
+   "move": -0.12712,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798423648-BIGTIME-trade",
