@@ -295,5 +295,65 @@
   "due": 1798668723,
   "entry": 59.42,
   "result": null
+ },
+ {
+  "id": "35760848bcd6-BTC",
+  "story": "35760848bcd6",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "big_buy",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.18,
+  "group": "big_buy|crypto|UP",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798582512,
+  "news_time": 1798582363,
+  "due": 1798668912,
+  "entry": 48213.91,
+  "result": null
+ },
+ {
+  "id": "35760848bcd6-MSTR",
+  "story": "35760848bcd6",
+  "symbol": "MSTR",
+  "class": "stock",
+  "rank": 1,
+  "event": "big_buy",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.18,
+  "group": "big_buy|stock|UP",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798582512,
+  "news_time": 1798582363,
+  "due": 1798668912,
+  "entry": 62.61000061035156,
+  "result": null
  }
 ]

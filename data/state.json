@@ -1755,6 +1755,38 @@
    ],
    "engine": "local",
    "time": 1798582234
+  },
+  "35760848bcd6": {
+   "what_happened": "MicroStrategy spent $1.17 billion to buy back its own stock.",
+   "already_known": "The market has already reacted to this news.",
+   "next_effects": "Prices are likely to remain flat or drift slightly lower.",
+   "case_up": "MSTR shares rose 4.7% today, but this move is already priced in.",
+   "case_down": "Bitcoin and Ethereum fell 1.0% in the last 24 hours.",
+   "would_prove_wrong": "A sudden surge in MicroStrategy's Bitcoin holdings could push MSTR higher.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "MSTR",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "35760848bcd6"
+   ],
+   "engine": "local",
+   "time": 1798582471
   }
  },
  "alerts": [

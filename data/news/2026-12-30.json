@@ -1332,5 +1332,51 @@
    "origin": "Cointelegraph"
   },
   "story": "302de55cf3d5"
+ },
+ {
+  "id": "2c9ee002f5ff",
+  "title": "Polygon’s $1T stablecoin year follows shift toward payments",
+  "summary": "Polygon processed a record 2.4 billion transactions in 2026 as it expanded its payments business in emerging markets and sought new sources of revenue.",
+  "link": "https://cointelegraph.com/news/polygons-1-trillion-stablecoin-year-follows-shift-toward-payments?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798582194,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "2c9ee002f5ff"
+ },
+ {
+  "id": "35760848bcd6",
+  "title": "Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%",
+  "summary": "Strategy spent $1.17 billion repurchasing preferred stock in four weeks, more than 10 times its investment in Bitcoin.",
+  "link": "https://cointelegraph.com/news/strategy-bought-2500-bitcoin-but-btc-per-share-fell-5?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798582363,
+  "tags": {
+   "assets": [
+    "BTC",
+    "MSTR"
+   ],
+   "event": "big_buy",
+   "strength": 0.6,
+   "effects": {
+    "BTC": 1,
+    "MSTR": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "35760848bcd6"
  }
 ]
