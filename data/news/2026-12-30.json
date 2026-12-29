@@ -687,5 +687,89 @@
    "origin": "Federal Reserve"
   },
   "story": "986600df8ce4"
+ },
+ {
+  "id": "604d1a38e7cb",
+  "title": "Argentina rules out crypto payments for citizenship amid economic recession",
+  "summary": "The decision comes as Bitcoin heads for a second consecutive annual loss and Argentina seeks foreign capital to meet its debt obligations.",
+  "link": "https://cointelegraph.com/news/argentina-rules-out-crypto-payments-citizenship-economic-recession?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798571230,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "604d1a38e7cb"
+ },
+ {
+  "id": "a6b1d3b5f566",
+  "title": "Israel joining UNICEF board despite killing over 20,000 children",
+  "summary": "The Israeli military remains on the UN blacklist for grave violations against children.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/israel-joining-unicef-board-despite-killing-over-20000-children?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798571608,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a6b1d3b5f566"
+ },
+ {
+  "id": "412eca7fd6d9",
+  "title": "UN Security Council members spar over US strike on Cuba, international law",
+  "summary": "China and Russia were among the members warning that the US was destabilising the international order with Cuba attack.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/un-security-council-members-spar-over-us-strike-on-cuba-international-law?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798571705,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "412eca7fd6d9"
+ },
+ {
+  "id": "7c22a90f0289",
+  "title": "One of the World's Top Bitcoin Mining Nations Is Now Mining for the State",
+  "summary": "Under Kazakhstan's new \"strategic mining\" program, investors who build unsubsidized data centers hand 10% of the Bitcoin they mine to the state—deepening the country's year-long push to build a national crypto reserve.",
+  "link": "https://decrypt.co/385760/kazakhstan-bitcoin-mining-state-crypto-reserve",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798571763,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "7c22a90f0289"
  }
 ]

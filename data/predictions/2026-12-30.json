@@ -24,7 +24,10 @@
   "news_time": 1798563151,
   "due": 1798650705,
   "entry": 48122.73,
-  "result": null
+  "result": null,
+  "also": [
+   "7c22a90f0289"
+  ]
  },
  {
   "id": "4f8e5770d2de-ETH",

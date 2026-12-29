@@ -75,5 +75,18 @@
   "due": 1798657093,
   "entry": 156.41,
   "result": null
+ },
+ {
+  "id": "1798572395-PENGU",
+  "symbol": "PENGU",
+  "class": "crypto",
+  "pair": "PENGUUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798572395,
+  "due": 1798658795,
+  "entry": 0.0032,
+  "result": null
  }
 ]

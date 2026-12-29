@@ -1503,6 +1503,41 @@
    ],
    "engine": "local",
    "time": 1798571502
+  },
+  "7c22a90f0289": {
+   "what_happened": "Kazakhstan mandates miners give 10% of mined Bitcoin to the state.",
+   "already_known": "This is a new policy, but similar state reserve programs are already priced in.",
+   "next_effects": "Prices could drop slightly due to reduced supply availability.",
+   "case_up": "No clear reason for a major price move.",
+   "case_down": "Market may ignore this as a minor regulatory detail.",
+   "would_prove_wrong": "If miners find a way to avoid the 10% rule.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "7c22a90f0289"
+   ],
+   "engine": "local",
+   "time": 1798572332
+  },
+  "604d1a38e7cb": {
+   "what_happened": "Argentina says it will not use crypto for citizenship.",
+   "already_known": "Bitcoin is already down 1.0% in the last 24 hours.",
+   "next_effects": "This news is unlikely to change prices.",
+   "case_up": "No reason for Bitcoin to rise.",
+   "case_down": "No reason for Bitcoin to fall.",
+   "would_prove_wrong": "If Bitcoin drops more than 1.0% tomorrow.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "604d1a38e7cb"
+   ],
+   "engine": "local",
+   "time": 1798572332
   }
  },
  "alerts": [
@@ -2380,6 +2415,10 @@
    "CETUS": {
     "name": "Cetus Protocol",
     "rank": 794
+   },
+   "PENGU": {
+    "name": "Pudgy Penguins",
+    "rank": 149
    }
   },
   "unknown": [],
@@ -2419,7 +2458,7 @@
    "pow": 1798558215,
    "social": 1798558215,
    "fan": 1798558989,
-   "eth": 1798527962,
+   "eth": 1798532795,
    "sol": 1798532749,
    "bsc": 1798546893,
    "base": 1798562623,
@@ -6734,7 +6773,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7811,7 +7850,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "0G",
@@ -8923,7 +8962,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10007,7 +10046,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "0G",
@@ -14136,7 +14175,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "0G",
@@ -18655,7 +18694,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798571536,
+   "at": 1798572395,
    "source": "own",
    "known": [
     "0G",
