@@ -2886,5 +2886,45 @@
    "origin": "BBC"
   },
   "story": "ec5da94b7f2e"
+ },
+ {
+  "id": "6a48c1b01ae3",
+  "title": "Britain cannot support US strike on Cuba, Foreign Secretary says",
+  "summary": "Britain cannot support US strike on Cuba, Foreign Secretary says",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/britain-cannot-support-us-strike-on-cuba-foreign-secretary-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798543383,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6a48c1b01ae3"
+ },
+ {
+  "id": "00c15d29118e",
+  "title": "Discounter retailer Poundstretcher on brink of administration",
+  "summary": "The firm now has 10 business days of breathing room from its creditors as efforts continue to find a new owner.",
+  "link": "https://www.bbc.co.uk/news/articles/cq999y8ezkxxo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798544075,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "00c15d29118e"
  }
 ]
