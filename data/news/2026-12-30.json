@@ -122,5 +122,30 @@
    "origin": "MarketWatch"
   },
   "story": "59dac991980e"
+ },
+ {
+  "id": "9196becaca2d",
+  "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
+  "summary": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology.",
+  "link": "https://www.bbc.co.uk/news/videos/c64gg0w0x2j3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798562673,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "aa8eb3796951"
  }
 ]
