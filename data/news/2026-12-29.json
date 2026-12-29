@@ -3775,5 +3775,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f254d05659b2"
+ },
+ {
+  "id": "a59f6a6c68a9",
+  "title": "Iran sees ‘misunderstandings’ with Baghdad on militia control",
+  "summary": "Tensions have risen as Iraq attempts to disarm powerful Iran-backed armed groups, including Kataib Hezbollah.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/iran-sees-misunderstandings-with-baghdad-on-militia-control?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798558333,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a59f6a6c68a9"
  }
 ]
