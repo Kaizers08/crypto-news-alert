@@ -640,6 +640,26 @@
   "story": "dbd3e4bc8f8f"
  },
  {
+  "id": "8130a72cc38a",
+  "title": "How a tragic crash bonded an outback cop and an Italian dog named Grinch McFly",
+  "summary": "David Worcester was determined to save the injured dog after witnessing the Malamute's devotion to its dead owner.",
+  "link": "https://www.bbc.co.uk/news/articles/c81dvdnxgwelo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798484414,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "8130a72cc38a"
+ },
+ {
   "id": "3f49e20b62d7",
   "title": "This map shows why the strike on Cuba is rattling the natural-gas market",
   "summary": "Oil and liquefied natural gas that are shipped from the Gulf of Mexico, also known as the Gulf of America, have to run past Cuba to reach the world.",
@@ -786,6 +806,31 @@
    "origin": "Al Jazeera"
   },
   "story": "f99e79b1dd5e"
+ },
+ {
+  "id": "adacef2341f1",
+  "title": "Putin admits Russian cruise missile entered Finnish airspace",
+  "summary": "The Russian president claimed a technical error was responsible for the incursion after a phone call with Finnish President Alexander Stubb.",
+  "link": "https://www.bbc.co.uk/news/articles/c9m223jg817po?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798488197,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "aa8eb3796951"
  },
  {
   "id": "12229aeaf697",
@@ -1477,6 +1522,26 @@
   "story": "c93561bdce3c"
  },
  {
+  "id": "1fc4c08a6177",
+  "title": "Bombs and severed ties: What's next after US strikes on Cuba?",
+  "summary": "The BBC's Tom Bateman explains what happens next after the US hit a Cuban military base in the early hours of Monday morning.",
+  "link": "https://www.bbc.co.uk/news/videos/c6n88rgk1e30o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798506107,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "1fc4c08a6177"
+ },
+ {
   "id": "8341cd03d2a9",
   "title": "PBOC sets USD/ CNY reference rate for today at 6.7002 (vs. estimate at 6.6821)",
   "summary": "The PBOC allows the yuan to fluctuate within a +/- 2% range, around this reference rate. More here. PBOC injects 103 billion yuan of overnight reverse repurchase operations, rate 1.25% This article was written by Eamonn Sheridan at investinglive.com.",
@@ -1517,6 +1582,28 @@
    "origin": "investingLive"
   },
   "story": "bf4a3c9eabb2"
+ },
+ {
+  "id": "1239bcd9c75c",
+  "title": "Democrats push war powers measure after Trump's strikes on Cuba",
+  "summary": "Top Democrats say they are unsatisfied with the Trump administration's justification for the strikes and threatened to curb military funding.",
+  "link": "https://www.bbc.co.uk/news/articles/cwe99ne5gngdo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798508470,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "1239bcd9c75c"
  },
  {
   "id": "7bab4b4fa4e5",
@@ -1665,6 +1752,28 @@
    "origin": "MarketWatch"
   },
   "story": "e63e671bf327"
+ },
+ {
+  "id": "e635e2e1c665",
+  "title": "Trump said Cuba's drones and weapons were a threat - what do analysts believe?",
+  "summary": "Some experts have questioned whether Cuba's military has the technical capability to threaten the US mainland.",
+  "link": "https://www.bbc.co.uk/news/articles/c6d99q3lgje4o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798512568,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "e635e2e1c665"
  },
  {
   "id": "4bc7b9778d52",
@@ -1859,5 +1968,125 @@
    "origin": "Cointelegraph"
   },
   "story": "1d5d7fafe9a6"
+ },
+ {
+  "id": "afe077f11259",
+  "title": "Gold chart of the day: Going nowhere at $3,600 but sellers still have the upper hand",
+  "summary": "There's not much life to gold trading at the moment as the precious metal continues to meander in and around the $3,600 mark amid holiday-thin trading. But even in quieter markets, gold is still on course for a fourth straight week of losses. And if you're wondering who has the upper hand in all of…",
+  "link": "https://investinglive.com/commodities/gold-chart-of-the-day-going-nowhere-at-3-600-but-sellers-still-have-the-upper-hand/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798521010,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "afe077f11259"
+ },
+ {
+  "id": "da944008f377",
+  "title": "UN warns of 'alarming' reports from Sudan as fears rise over cross-border conflict",
+  "summary": "UN Humanitarian Chief raises concerns over casualties and thousands of people fleeing fighting near Ethiopia border.",
+  "link": "https://www.bbc.co.uk/news/articles/cqkggny12j9ro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798521102,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "da944008f377"
+ },
+ {
+  "id": "6cf964111c82",
+  "title": "Thousands march in Havana to condemn US military strikes",
+  "summary": "Thousands of Cubans have marched with President Miguel Díaz-Canel in Havana to condemn US strikes on the country.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/thousands-march-in-havana-to-condemn-us-military-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798521738,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6cf964111c82"
+ },
+ {
+  "id": "d21da6e122f1",
+  "title": "Some Nasdaq traders may see a sleepy market and short but this analysis and opinion says Long",
+  "summary": "Nasdaq futures look sleepy. I’d rather buy a dip than go short My Nasdaq futures analysis for prop traders and day traders also points to a level worth watching for a bigger rally. A hold above 28,283 could put 28,355 in play. Some traders may look at a sleepy Nasdaq futures market and be tempted t…",
+  "link": "https://investinglive.com/technical-analysis/some-nasdaq-traders-may-see-a-sleepy-market-and-short-but-this-analysis-and-opinion-says-long/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798522433,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d21da6e122f1"
+ },
+ {
+  "id": "b46069bbf37a",
+  "title": "Connecting the dots: Why weak Treasury auctions could become a problem for Wall Street",
+  "summary": "Amid all the geopolitical headlines to start the week, one thing that might have slipped under the radar is that the US Treasury's 2-year and 5-year note auctions yesterday both drew weaker-than-average demand. For some context, the 2-year note auction drew a high yield of 4.864% and a bid-to-cover…",
+  "link": "https://investinglive.com/education/connecting-the-dots-why-weak-treasury-auctions-could-become-a-problem-for-wall-street/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798522510,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "b46069bbf37a"
+ },
+ {
+  "id": "e080c2a634df",
+  "title": "Iran war live: Araghchi calls US a threat to global peace; Hormuz ships hit",
+  "summary": "Iran's Foreign Minister Abbas Araghchi calls the US a 'significant and urgent threat' to global peace.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/29/iran-war-live-araghchi-calls-us-a-threat-to-peace-ships-hit-in-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798523100,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e080c2a634df"
  }
 ]
