@@ -346,5 +346,29 @@
    "made": -0.03697,
    "time": 1798566300
   }
+ },
+ {
+  "id": "1798574400-4h-RAY",
+  "s": "RAY",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "sweep",
+   "fvg"
+  ],
+  "chance": 0.5826,
+  "facts": {
+   "above": 0.213,
+   "btc": -1,
+   "rank": 0.377,
+   "volume": 0.6
+  },
+  "at": 1798574996,
+  "due": 1798920000,
+  "entry": 1.2592,
+  "stop": 1.2031,
+  "target": 1.3153000000000001,
+  "proven": false,
+  "result": null
  }
 ]
