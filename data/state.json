@@ -1538,6 +1538,73 @@
    ],
    "engine": "local",
    "time": 1798572332
+  },
+  "dddf54c84c69": {
+   "what_happened": "India's Finance Committee says the country is not ready for comprehensive crypto regulation and urges a review of the 30% tax on virtual digital assets.",
+   "already_known": "The report was presented to Parliament on Tuesday. The summary confirms the committee's stance.",
+   "next_effects": "This news is likely to have a neutral or slightly negative impact on BTC and ETH prices over the next 24 hours. It suggests regulatory uncertainty in a major market, which can dampen sentiment. However, the specific request to review the tax does not confirm a tax cut or increase.",
+   "case_up": "Prices could rise if the review leads to a lower tax rate or if the market interprets the lack of comprehensive regulation as a sign of stability.",
+   "case_down": "Prices could fall if the review implies stricter future regulations or if investors fear the tax will remain high.",
+   "would_prove_wrong": "If the market reacts positively to the news, it would prove that investors view the lack of regulation as a benefit rather than a risk. Conversely, if prices remain flat, it suggests the news is already priced in.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "dddf54c84c69"
+   ],
+   "engine": "local",
+   "time": 1798574038
+  },
+  "65cc6b942c55": {
+   "what_happened": "A judge paused approvals for single-stock perpetuals at Coinbase, Kalshi, and Bitnomial.",
+   "already_known": "The news is confirmed by a court order. It is not a rumor.",
+   "next_effects": "COIN may drop further as the pause delays revenue. BTC and ETH could dip slightly due to reduced crypto derivatives liquidity.",
+   "case_up": "The FOMC minutes release tomorrow at 23:00 hours could override this news with a major rate decision.",
+   "case_down": "If the CFTC approves the contracts quickly, the market will view this as a temporary regulatory hurdle.",
+   "would_prove_wrong": "If Coinbase announces a workaround or if the CFTC grants approval within 24 hours, prices will rebound.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "65cc6b942c55"
+   ],
+   "engine": "local",
+   "time": 1798574038
+  },
+  "0a10c4529ad8": {
+   "what_happened": "Analysts say the Dow and S&P 500 are approaching a 'death cross' pattern.",
+   "already_known": "The pattern has not happened since April 2025.",
+   "next_effects": "The 'death cross' is a lagging indicator, meaning it confirms a trend rather than starting it.",
+   "case_up": "The S&P 500 is currently rising (+1.0% in 24h), which contradicts the immediate expectation of a crash.",
+   "case_down": "A confirmed death cross might eventually lower sentiment, but it is not an immediate event.",
+   "would_prove_wrong": "If the S&P 500 continues to rise or stabilizes, the fear of a crash is unfounded.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "0a10c4529ad8"
+   ],
+   "engine": "local",
+   "time": 1798574038
   }
  },
  "alerts": [
@@ -2439,8 +2506,8 @@
    "usa": 1798573224,
    "defi": 1798532749,
    "dex": 1798534866,
-   "perp": 1798529971,
-   "lend": 1798529971,
+   "perp": 1798574149,
+   "lend": 1798574149,
    "stake": 1798530340,
    "restake": 1798531130,
    "rwa": 1798535758,
@@ -5483,7 +5550,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798569910,
+   "at": 1798574149,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6261,7 +6328,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798569910
+   "tried": 1798574149
   },
   "okx|spot": {
    "coins": [
@@ -6773,7 +6840,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7850,7 +7917,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "0G",
@@ -8962,7 +9029,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10046,7 +10113,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "0G",
@@ -14175,7 +14242,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "0G",
@@ -18694,7 +18761,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798573224,
+   "at": 1798574149,
    "source": "own",
    "known": [
     "0G",

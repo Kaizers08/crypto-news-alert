@@ -26,7 +26,8 @@
   "entry": 48122.73,
   "result": null,
   "also": [
-   "7c22a90f0289"
+   "7c22a90f0289",
+   "65cc6b942c55"
   ]
  },
  {
@@ -54,7 +55,10 @@
   "news_time": 1798563151,
   "due": 1798650705,
   "entry": 1540.75,
-  "result": null
+  "result": null,
+  "also": [
+   "65cc6b942c55"
+  ]
  },
  {
   "id": "328819a19c6a-BTC",
@@ -110,6 +114,35 @@
   "news_time": 1798570107,
   "due": 1798657936,
   "entry": 383.9700012207031,
+  "result": null
+ },
+ {
+  "id": "65cc6b942c55-COIN",
+  "story": "65cc6b942c55",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798574149,
+  "news_time": 1798573435,
+  "due": 1798660549,
+  "entry": 95.76000213623047,
   "result": null
  }
 ]
