@@ -3130,5 +3130,49 @@
    "origin": "MarketWatch"
   },
   "story": "c6a24c3082eb"
+ },
+ {
+  "id": "6064c7f991ea",
+  "title": "How weak U.S. Treasury auctions are leading global bond markets lower",
+  "summary": "It’s been a difficult year for bond markets with surging demand from hyperscalers colliding with record government deficits and mounting inflationary pressures",
+  "link": "https://www.marketwatch.com/story/how-weak-u-s-treasury-auctions-are-leading-global-bond-markets-lower-7288639a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798547760,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "6064c7f991ea"
+ },
+ {
+  "id": "83c6f172ef49",
+  "title": "Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership",
+  "summary": "Bitcoin Magazine Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership Nomura agreed on Monday to sell its entire stake in Laser Digital, a platform serving more than 100 clients, to Marex, with the sale expected to close in 2027. This post Nomura (NMR) Agrees to…",
+  "link": "https://bitcoinmagazine.com/news/nomura-nmr-agrees-to-sell-laser-digital",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798547965,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "partnership",
+   "strength": 0.4,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "83c6f172ef49"
  }
 ]

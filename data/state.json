@@ -1412,6 +1412,21 @@
    ],
    "engine": "local",
    "time": 1798546858
+  },
+  "83c6f172ef49": {
+   "what_happened": "Nomura is selling its stake in Laser Digital to Marex.",
+   "already_known": "The deal is confirmed and expected to close in 2027.",
+   "next_effects": "No immediate price impact expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden market crash unrelated to this news.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "83c6f172ef49"
+   ],
+   "engine": "local",
+   "time": 1798548515
   }
  },
  "alerts": [
@@ -5351,7 +5366,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798544503,
+   "at": 1798548544,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6129,7 +6144,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798544503
+   "tried": 1798548544
   },
   "okx|spot": {
    "coins": [
@@ -6642,7 +6657,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7720,7 +7735,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "0G",
@@ -8832,7 +8847,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9916,7 +9931,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "0G",
@@ -14045,7 +14060,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "0G",
@@ -18564,7 +18579,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798547685,
+   "at": 1798548544,
    "source": "own",
    "known": [
     "0G",

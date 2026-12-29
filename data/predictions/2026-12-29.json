@@ -473,5 +473,34 @@
   "due": 1798621266,
   "entry": 48702.26,
   "result": null
+ },
+ {
+  "id": "83c6f172ef49-BTC",
+  "story": "83c6f172ef49",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "partnership",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.03,
+  "group": "partnership|crypto|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798548544,
+  "news_time": 1798547965,
+  "due": 1798634944,
+  "entry": 48386.02,
+  "result": null
  }
 ]
