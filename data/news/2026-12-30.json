@@ -1488,5 +1488,30 @@
    "origin": "Al Jazeera"
   },
   "story": "c6bd54ddf811"
+ },
+ {
+  "id": "3c994069b4ab",
+  "title": "Zelenskyy warns Russia planning significant New Year’s Eve missile attack",
+  "summary": "Ukraine says Moscow has about 70 missiles ready before a New Year truce as Kyiv urges residents to stock up on water.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/zelenskyy-warns-russia-planning-massive-new-years-eve-missile-strike?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798586689,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "3c994069b4ab"
  }
 ]
