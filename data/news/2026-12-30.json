@@ -40,6 +40,26 @@
   "story": "b94b1dba9cd4"
  },
  {
+  "id": "999d3191d35e",
+  "title": "Rival leaders manoeuvre for power as Libya unity talks falter",
+  "summary": "Analysts say PM Dbeibah and eastern military chief Saddam Haftar are acting to strengthen their own power.",
+  "link": "https://www.aljazeera.com/news-analysis/2026/12/29/rival-leaders-manoeuvre-for-power-as-libya-unity-talks-falter?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798560934,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "999d3191d35e"
+ },
+ {
   "id": "ad903be913f7",
   "title": "Initia sunsets blockchain after losing $6.8 million in string of exploits, migrates token to Ethereum",
   "summary": "Initia is shutting down its blockchain after three exploits cost the network roughly $6.8 million.",
@@ -60,5 +80,47 @@
    "origin": "The Block"
   },
   "story": "ad903be913f7"
+ },
+ {
+  "id": "1f71c37dee4d",
+  "title": "Bitmine Leans on Buybacks, Yield as Ethereum Buying Streak Ends After 76 Weeks",
+  "summary": "Having hit its self-imposed 5% cap on Ethereum's supply, the Tom Lee-led treasury company ended a 76-week buying streak—pivoting to share buybacks and staking yield.",
+  "link": "https://decrypt.co/385752/bitmine-buybacks-yield-ethereum-buying-streak-ends",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798562077,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "1f71c37dee4d"
+ },
+ {
+  "id": "59dac991980e",
+  "title": "Should I start tax-loss harvesting and sell my mutual funds by Dec. 31? My financial adviser says yes.",
+  "summary": "“I have a $700,000 investment account.”",
+  "link": "https://www.marketwatch.com/story/i-have-a-700-000-investment-account-my-adviser-wants-me-to-sell-my-mutual-funds-and-start-tax-loss-harvesting-is-that-wise-16ee8191?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798562100,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "59dac991980e"
  }
 ]
