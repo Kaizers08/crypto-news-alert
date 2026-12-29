@@ -4945,6 +4945,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -5150,6 +5151,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -5182,6 +5184,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -5338,8 +5341,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798539730,
-   "source": "coingecko",
+   "at": 1798543732,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -6629,7 +6632,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7231,7 +7234,6 @@
     "HYPE",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7488,6 +7490,7 @@
     "IBM",
     "ILMN",
     "INFQ",
+    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7707,7 +7710,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "0G",
@@ -8819,7 +8822,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9903,7 +9906,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "0G",
@@ -14032,7 +14035,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "0G",
@@ -18551,7 +18554,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798542942,
+   "at": 1798543732,
    "source": "own",
    "known": [
     "0G",
@@ -19595,6 +19598,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -19973,6 +19977,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -20332,8 +20337,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798540503,
-   "source": "coingecko",
+   "at": 1798543732,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -21427,6 +21432,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -21458,6 +21464,7 @@
     "CLEAR",
     "CLOUD",
     "COINX",
+    "COOK",
     "CORE",
     "CORN",
     "CRCLX",
@@ -21565,8 +21572,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798538145,
-   "source": "coingecko",
+   "at": 1798543732,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
