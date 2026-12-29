@@ -501,5 +501,25 @@
    "origin": "MarketWatch"
   },
   "story": "a9388b564771"
+ },
+ {
+  "id": "285114fb0a9f",
+  "title": "Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes",
+  "summary": "A Financial Conduct Authority survey shows some Britons are ready to hand AI agents investing decisions, while many expect no protection or don't know what would apply to losses.",
+  "link": "https://decrypt.co/385758/fca-uk-adults-ai-agents-invest-without-approving-trade",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798569062,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "285114fb0a9f"
  }
 ]
