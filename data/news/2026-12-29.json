@@ -1667,6 +1667,29 @@
   "story": "e63e671bf327"
  },
  {
+  "id": "4bc7b9778d52",
+  "title": "One ETH whale may be cutting losses as another swaps Bitcoin for more",
+  "summary": "Market impact: Neither trade is large enough to set the direction of ETH, which was trading around $1,570 on Tuesday. The Bitcoin swaps are more relevant to the ETH/BTC ratio, because they add demand for one coin while supplying the other. Fund flows give a broader reading: US spot ETH ETFs took in…",
+  "link": "https://investinglive.com/cryptocurrency/one-eth-whale-may-be-cutting-losses-as-another-swaps-bitcoin-for-more/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798514051,
+  "tags": {
+   "assets": [
+    "BTC",
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "4bc7b9778d52"
+ },
+ {
   "id": "f0593a24d5c4",
   "title": "At least two dead, several missing in western Germany building collapse",
   "summary": "Leverkusen fire department believes 16 people were in the building when it collapsed early on Monday.",
@@ -1685,5 +1708,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f0593a24d5c4"
+ },
+ {
+  "id": "87ee35fd670c",
+  "title": "Standard Chartered sees gold averaging $4,500 in early 2027, but headwinds remain",
+  "summary": "Market impact: Gold may stay sensitive to US inflation data, Treasury yields and the dollar, with a January Fed hike the first major hurdle. Much of that move is already expected, so guidance on what follows could matter more than the hike itself. A softer tone would favour gold, while hints of ext…",
+  "link": "https://investinglive.com/commodities/standard-chartered-sees-gold-averaging-4-500-in-early-2027-but-headwinds-remain/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798514745,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "87ee35fd670c"
  }
 ]
