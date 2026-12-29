@@ -204,5 +204,18 @@
   "due": 1798607335,
   "entry": 7.729,
   "result": null
+ },
+ {
+  "id": "1798527643-MEME",
+  "symbol": "MEME",
+  "class": "crypto",
+  "pair": "MEMEUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798527643,
+  "due": 1798614043,
+  "entry": 0.000405,
+  "result": null
  }
 ]

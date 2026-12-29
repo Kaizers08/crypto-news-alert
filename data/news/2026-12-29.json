@@ -2128,5 +2128,45 @@
    "origin": "BBC"
   },
   "story": "99e43f4e4ded"
+ },
+ {
+  "id": "6094084783c4",
+  "title": "China’s Wang slams US attack on Cuba but hails ‘historic’ year in US ties",
+  "summary": "Foreign minister's yearend speech on US-China relations includes criticism of 'arbitrary' US attack on Cuba.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/chinas-wang-slams-us-attack-on-cuba-but-hails-historic-year-in-us-ties?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798525885,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6094084783c4"
+ },
+ {
+  "id": "5348cc40640e",
+  "title": "Qatari gas carrier struck by unidentified objects in Strait of Hormuz",
+  "summary": "Nakilat reports no crew injuries after the Bu Samra gas carrier is hit in the Strait of Hormuz.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/qatari-gas-carrier-struck-by-unidentified-objects-in-strait-of-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798526278,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5348cc40640e"
  }
 ]
