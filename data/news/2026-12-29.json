@@ -3755,5 +3755,25 @@
    "origin": "Cointelegraph"
   },
   "story": "5166aff33c10"
+ },
+ {
+  "id": "bda9952c2477",
+  "title": "Protests erupt across US against attack on Cuba",
+  "summary": "Protests erupt across US against attack on Cuba",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/protests-erupt-across-us-against-attack-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798556840,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f254d05659b2"
  }
 ]
