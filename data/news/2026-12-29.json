@@ -2926,5 +2926,45 @@
    "origin": "BBC"
   },
   "story": "00c15d29118e"
+ },
+ {
+  "id": "15aa4bc7a7d8",
+  "title": "Cristiano Ronaldo urges world leaders to ‘stop the wars’",
+  "summary": "Cristiano Ronaldo made an appeal for world peace at the Global Soccer Awards in Dubai.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cristiano-ronaldo-urges-world-leaders-to-stop-the-wars?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798544086,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ef5edb0f724c"
+ },
+ {
+  "id": "06f04c4a1c53",
+  "title": "In Miami, US strikes on Cuba draw mixed emotions",
+  "summary": "Air attacks on Havana port site stir different reactions among Florida’s Cuban American community.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/in-miami-us-strikes-on-cuba-draw-mixed-emotions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798544198,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "06f04c4a1c53"
  }
 ]
