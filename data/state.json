@@ -1374,6 +1374,21 @@
    ],
    "engine": "local",
    "time": 1798560832
+  },
+  "ad903be913f7": {
+   "what_happened": "Initia blockchain is shutting down after losing $6.8 million to exploits.",
+   "already_known": "The shutdown and losses are confirmed facts in the report.",
+   "next_effects": "No other events are scheduled for the next 24 hours.",
+   "case_up": "No clear reason to believe prices will rise.",
+   "case_down": "No clear reason to believe prices will fall.",
+   "would_prove_wrong": "A major exchange panic or a new security breach would move prices.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "ad903be913f7"
+   ],
+   "engine": "local",
+   "time": 1798561671
   }
  },
  "alerts": [
@@ -2295,7 +2310,7 @@
    "matic": 1798560866,
    "avax": 1798560866,
    "dot": 1798526037,
-   "cosmos": 1798518407,
+   "cosmos": 1798561705,
    "btc": 1798520037,
    "sui": 1798520935,
    "ton": 1798521715,
@@ -6601,7 +6616,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7678,7 +7693,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "0G",
@@ -8790,7 +8805,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9874,7 +9889,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "0G",
@@ -10533,6 +10548,7 @@
     "HYPER",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -10795,7 +10811,6 @@
     "IDOL",
     "ILY",
     "IN",
-    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -14003,7 +14018,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "0G",
@@ -18522,7 +18537,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798560866,
+   "at": 1798561705,
    "source": "own",
    "known": [
     "0G",
@@ -21398,7 +21413,6 @@
    "rest": [
     "AAPLX",
     "ACS",
-    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -21538,8 +21552,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798543732,
-   "source": "own",
+   "at": 1798561705,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000CAT",
@@ -21919,7 +21933,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798539972
+   "tried": 1798561705
   }
  },
  "dominance": {

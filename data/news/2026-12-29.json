@@ -3405,6 +3405,26 @@
   "story": "f190411d907a"
  },
  {
+  "id": "341a89ffa402",
+  "title": "US strike on Havana in maps and images",
+  "summary": "Satellite images showed at least one building had been almost entirely destroyed.",
+  "link": "https://www.bbc.co.uk/news/articles/ckg55yr1yv29o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798551292,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "341a89ffa402"
+ },
+ {
   "id": "a225f38a3817",
   "title": "Here’s how to get your spark back at work in the new year",
   "summary": "U.S. worker engagement fell to 29% this year — the lowest it’s been since 2011.",
@@ -3755,6 +3775,26 @@
    "origin": "Cointelegraph"
   },
   "story": "5166aff33c10"
+ },
+ {
+  "id": "5148e14fa68d",
+  "title": "How the rivalry between the US and Cuba began",
+  "summary": "The US \"precision strike\" on Havana marks a new escalation in a rivalry that has lasted more than six decades.",
+  "link": "https://www.bbc.co.uk/news/articles/cmzxx7wv07e7o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798556568,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "5148e14fa68d"
  },
  {
   "id": "bda9952c2477",
