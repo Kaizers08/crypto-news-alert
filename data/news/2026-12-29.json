@@ -1455,5 +1455,25 @@
    "origin": "MarketWatch"
   },
   "story": "38ffeca5560f"
+ },
+ {
+  "id": "c93561bdce3c",
+  "title": "Southern Australia warned of ‘catastrophic’ bushfire risk",
+  "summary": "Total fire bans are in force across parts of Victoria and South Australia as heat and strong winds raise fire risk.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/southern-australia-warned-of-catastrophic-bushfire-risk?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798505773,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c93561bdce3c"
  }
 ]

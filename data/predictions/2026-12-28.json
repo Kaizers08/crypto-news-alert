@@ -259,7 +259,13 @@
   "news_time": 1798416135,
   "due": 1798506781,
   "entry": 162.01300048828125,
-  "result": null
+  "result": {
+   "time": 1798507557,
+   "price": 162.67599487304688,
+   "move": 0.00409,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "2a4c30a9a617-BTC",
