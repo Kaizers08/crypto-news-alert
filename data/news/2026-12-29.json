@@ -2966,5 +2966,45 @@
    "origin": "Al Jazeera"
   },
   "story": "06f04c4a1c53"
+ },
+ {
+  "id": "0886c0a3bda9",
+  "title": "The race to build self-improving AI has an unconventional contender",
+  "summary": "Ben Goertzel, who helped popularize the concept of artificial general intelligence, believes the next major AI breakthrough could come from outside Big Tech.",
+  "link": "https://www.marketwatch.com/story/the-race-to-build-self-improving-ai-has-an-unconventional-contender-85829861?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798545600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "0886c0a3bda9"
+ },
+ {
+  "id": "24aaef3d21f3",
+  "title": "Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups",
+  "summary": "Lazarus Group and TraderTraitor are names for the North Korean hackers behind crypto's biggest thefts. Here's who they are and how they work.",
+  "link": "https://decrypt.co/resources/who-are-lazarus-group-and-tradertraitor-inside-north-koreas-hacking-groups",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798545664,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "24aaef3d21f3"
  }
 ]
