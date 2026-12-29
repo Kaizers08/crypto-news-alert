@@ -3196,6 +3196,46 @@
   "story": "0fb46009cc7f"
  },
  {
+  "id": "efd73faf20d7",
+  "title": "South Korea’s FTC backs plan to let crypto exchanges hire market makers",
+  "summary": "The FTC said the plan could narrow the liquidity gap between small and large crypto exchanges and curb price swings when tokens begin trading.",
+  "link": "https://cointelegraph.com/news/south-koreas-ftc-plan-crypto-exchanges-hire-market-makers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798548706,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "efd73faf20d7"
+ },
+ {
+  "id": "c9e864b774ce",
+  "title": "Lebanon’s second airport brings optimism over potential economic boost",
+  "summary": "Locals have high hopes that opening of Rene Moawad International Airport will help underserved region.",
+  "link": "https://www.aljazeera.com/features/2026/12/29/lebanons-second-airport-brings-optimism-over-potential-economic-boost?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798549227,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c9e864b774ce"
+ },
+ {
   "id": "1e6697697fb2",
   "title": "North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns",
   "summary": "Bitcoin Magazine North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns South Korea’s intelligence agency said North Korea took 9.3 trillion won from overseas crypto firms, including Binance, to evade international sanctions. This post North Korea Steals Record $…",
@@ -3216,5 +3256,47 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "1e6697697fb2"
+ },
+ {
+  "id": "120f852afa68",
+  "title": "I’m 32 and want to invest in prediction markets. Is this a bad way to diversify my portfolio?",
+  "summary": "“Would allocating 1% to 5% of my portfolio to prediction markets be prudent, and could it provide a meaningful hedge against broader market risk?”",
+  "link": "https://www.marketwatch.com/story/im-32-and-want-to-invest-in-prediction-markets-is-this-a-bad-way-to-diversify-my-portfolio-a2a20088?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798549860,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "120f852afa68"
+ },
+ {
+  "id": "7d5736fdcb38",
+  "title": "Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve",
+  "summary": "Bitcoin Magazine Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve Kazakhstan's Deputy Prime Minister Zhaslan Madiyev announced the project on Tuesday, five months after the government approved rules trading capped electricity prices for mined coin…",
+  "link": "https://bitcoinmagazine.com/news/kazakhstan-launches-first-bitcoin",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798550100,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "7d5736fdcb38"
  }
 ]

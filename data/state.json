@@ -1442,6 +1442,21 @@
    ],
    "engine": "local",
    "time": 1798549354
+  },
+  "7d5736fdcb38": {
+   "what_happened": "Kazakhstan announced a new Bitcoin mining project to fund a state crypto reserve.",
+   "already_known": "The government approved electricity rules five months ago. The project launch is a formal announcement.",
+   "next_effects": "This story is unlikely to move prices significantly. It is a government infrastructure project with no immediate market impact.",
+   "case_up": "No reason to expect a price spike. The news is not a sudden discovery or a regulatory change.",
+   "case_down": "No reason to expect a price drop. The project does not threaten existing miners or supply.",
+   "would_prove_wrong": "A price move would require a massive, unexpected market reaction to this announcement.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "7d5736fdcb38"
+   ],
+   "engine": "local",
+   "time": 1798550197
   }
  },
  "alerts": [
@@ -2348,8 +2363,8 @@
    "infra": 1798534866,
    "depin": 1798536578,
    "storage": 1798537363,
-   "oracle": 1798506783,
-   "zk": 1798506783,
+   "oracle": 1798550236,
+   "zk": 1798550236,
    "interop": 1798519246,
    "modular": 1798513743,
    "pay": 1798513743,
@@ -6671,7 +6686,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7273,7 +7288,6 @@
     "HYPE",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7530,6 +7544,7 @@
     "IBM",
     "ILMN",
     "INFQ",
+    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7749,7 +7764,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "0G",
@@ -8861,7 +8876,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9945,7 +9960,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "0G",
@@ -14074,7 +14089,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "0G",
@@ -18593,7 +18608,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798549393,
+   "at": 1798550236,
    "source": "own",
    "known": [
     "0G",
