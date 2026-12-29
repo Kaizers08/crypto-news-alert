@@ -139,5 +139,44 @@
   "due": 1798597713,
   "entry": 4.638,
   "result": null
+ },
+ {
+  "id": "1798516844-ALGO",
+  "symbol": "ALGO",
+  "class": "crypto",
+  "pair": "ALGOUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798516844,
+  "due": 1798603244,
+  "entry": 0.1112,
+  "result": null
+ },
+ {
+  "id": "1798516844-KORUB",
+  "symbol": "KORUB",
+  "class": "crypto",
+  "pair": "KORUBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798516844,
+  "due": 1798603244,
+  "entry": 6.24,
+  "result": null
+ },
+ {
+  "id": "1798516844-BEL-trade",
+  "symbol": "BEL",
+  "class": "crypto",
+  "pair": "BELUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798516844,
+  "due": 1798603244,
+  "entry": 0.0791,
+  "result": null
  }
 ]

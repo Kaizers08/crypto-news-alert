@@ -1346,6 +1346,18 @@
    "why": "“Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Mil…”; 3 sources",
    "class": "crypto",
    "time": 1798473854
+  },
+  {
+   "symbol": "BEL",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798516844
   }
  ],
  "gemini": {
@@ -6440,7 +6452,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7518,7 +7530,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "0G",
@@ -8630,7 +8642,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9714,7 +9726,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "0G",
@@ -13844,7 +13856,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "0G",
@@ -18363,7 +18375,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798516077,
+   "at": 1798516844,
    "source": "own",
    "known": [
     "0G",
@@ -22543,7 +22555,7 @@
  "monitor": {
   "seen": {
    "3h": 1798513200,
-   "4h": 1798502400
+   "4h": 1798516800
   },
   "looks": {
    "3h": {
@@ -22553,10 +22565,10 @@
     "pick": null
    },
    "4h": {
-    "at": 1798502400,
+    "at": 1798516800,
     "coins": 61,
-    "setups": 37,
-    "pick": "TRX"
+    "setups": 40,
+    "pick": null
    }
   }
  },
