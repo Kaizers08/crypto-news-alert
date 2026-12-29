@@ -2556,5 +2556,65 @@
    "origin": "The Block"
   },
   "story": "a2c0e4011c5e"
+ },
+ {
+  "id": "3d46d29823a1",
+  "title": "Black Sun, Crusader cross: How far-right symbols spread across borders",
+  "summary": "The far right has a shared set of symbols, drawn from Italian fascist slogans, Nazi imagery and Norse mythology.",
+  "link": "https://www.aljazeera.com/features/longform/2026/12/29/black-sun-crusader-cross-how-far-right-symbols-spread-across-borders?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798537092,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3d46d29823a1"
+ },
+ {
+  "id": "ede785b47701",
+  "title": "Lido plans January governance vote for post-quantum staking transition",
+  "summary": "Lido’s proposed migration would require node operators to register quantum-resistant keys or risk losing about 73 days of staking rewards.",
+  "link": "https://cointelegraph.com/news/lido-january-vote-post-quantum-staking-transition?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798537338,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "ede785b47701"
+ },
+ {
+  "id": "6c24b5aad4cc",
+  "title": "Iran officials denounce US attack on Cuba, warn of ‘urgent threat’ to peace",
+  "summary": "Top officials accuse Washington of flouting international law and declare solidarity with Cuba after Havana strikes.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/iran-officials-denounce-us-attack-on-cuba-warn-of-urgent-threat-to-peace?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798537405,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6c24b5aad4cc"
  }
 ]

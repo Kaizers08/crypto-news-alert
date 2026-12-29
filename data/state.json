@@ -6593,7 +6593,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7671,7 +7671,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "0G",
@@ -8783,7 +8783,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9867,7 +9867,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "0G",
@@ -13996,7 +13996,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "0G",
@@ -18515,7 +18515,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798537363,
+   "at": 1798538145,
    "source": "own",
    "known": [
     "0G",
@@ -21393,7 +21393,6 @@
    "rest": [
     "AAPLX",
     "ACS",
-    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -21425,7 +21424,6 @@
     "CLEAR",
     "CLOUD",
     "COINX",
-    "COOK",
     "CORE",
     "CORN",
     "CRCLX",
@@ -21533,8 +21531,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798537363,
-   "source": "own",
+   "at": 1798538145,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000CAT",
@@ -21914,7 +21912,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798515066
+   "tried": 1798538145
   }
  },
  "dominance": {
