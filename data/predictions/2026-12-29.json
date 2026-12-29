@@ -363,5 +363,59 @@
   "due": 1798589781,
   "entry": 80.12000274658203,
   "result": null
+ },
+ {
+  "id": "b32f52f85747-BTC",
+  "story": "b32f52f85747",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "reg_good",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "reg_good|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798519246,
+  "news_time": 1798519012,
+  "due": 1798605646,
+  "entry": 49187.75,
+  "result": null
+ },
+ {
+  "id": "b32f52f85747-ETH",
+  "story": "b32f52f85747",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 1,
+  "event": "reg_good",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "reg_good|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798519246,
+  "news_time": 1798519012,
+  "due": 1798605646,
+  "entry": 1581.84,
+  "result": null
  }
 ]

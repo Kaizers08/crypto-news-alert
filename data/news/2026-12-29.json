@@ -1748,5 +1748,28 @@
    "origin": "Al Jazeera"
   },
   "story": "c03b0ee608f1"
+ },
+ {
+  "id": "b32f52f85747",
+  "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
+  "summary": "The law criminalizes illegal mining and unregistered mining infrastructure operations, with prison terms for aggravated offenses.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-28-putin-signs-law-illegal-crypto-mining-457944",
+  "source": "The Block",
+  "official": false,
+  "time": 1798519012,
+  "tags": {
+   "assets": [],
+   "event": "reg_good",
+   "strength": 0.65,
+   "effects": {
+    "BTC": 1,
+    "ETH": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "b32f52f85747"
  }
 ]
