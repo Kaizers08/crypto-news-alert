@@ -1378,5 +1378,51 @@
    "origin": "Cointelegraph"
   },
   "story": "35760848bcd6"
+ },
+ {
+  "id": "09590c0b842e",
+  "title": "What happens to bitcoin if Satoshi's $53 billion stash finally moves?",
+  "summary": "Market impact:Bitcoin would probably take the first hit from a credible Satoshi alert, with bitcoin-heavy companies such as Strategy (MSTR) and listed miners exposed to the same swing. Coinbase (COIN) could see heavier trading, but also weaker sentiment. Spot ETF flows would help show whether inves…",
+  "link": "https://investinglive.com/education/what-happens-to-bitcoin-if-satoshi-s-53-billion-stash-finally-moves/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798582642,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Strategy"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "09590c0b842e"
+ },
+ {
+  "id": "3e8c56a1dbcd",
+  "title": "Stock perps halted at Coinbase and Kalshi: what US traders need to know",
+  "summary": "Market impact: Coinbase and Kalshi lose momentum in a new product line, though the hit to Coinbase's earnings is hard to judge, as it had offered the contracts for only two weeks. Established exchanges and options venues could win back some of that activity. Offshore platforms may also try to attra…",
+  "link": "https://investinglive.com/education/stock-perps-halted-at-coinbase-and-kalshi-what-us-traders-need-to-know/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798584152,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "3e8c56a1dbcd"
  }
 ]

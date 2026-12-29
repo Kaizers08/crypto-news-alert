@@ -144,7 +144,10 @@
   "news_time": 1798573435,
   "due": 1798660549,
   "entry": 95.76000213623047,
-  "result": null
+  "result": null,
+  "also": [
+   "3e8c56a1dbcd"
+  ]
  },
  {
   "id": "18ae1f7dfbb1-GOOGL",

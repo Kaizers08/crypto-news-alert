@@ -113,5 +113,18 @@
   "due": 1798664641,
   "entry": 0.4275,
   "result": null
+ },
+ {
+  "id": "1798585707-FF-trade",
+  "symbol": "FF",
+  "class": "crypto",
+  "pair": "FFUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798585707,
+  "due": 1798672107,
+  "entry": 0.02643,
+  "result": null
  }
 ]

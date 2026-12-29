@@ -288,7 +288,13 @@
   "news_time": 1798494718,
   "due": 1798582554,
   "entry": 48643.69,
-  "result": null
+  "result": {
+   "time": 1798585200,
+   "price": 48156.03,
+   "move": -0.01003,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "348926563d68-SP500",

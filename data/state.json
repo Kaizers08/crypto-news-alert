@@ -1787,6 +1787,38 @@
    ],
    "engine": "local",
    "time": 1798582471
+  },
+  "3e8c56a1dbcd": {
+   "what_happened": "Coinbase halted stock perps.",
+   "already_known": "The halt is confirmed.",
+   "next_effects": "Coinbase earnings may be lower.",
+   "case_up": "Competitors might gain volume.",
+   "case_down": "Coinbase revenue could drop.",
+   "would_prove_wrong": "Competitors take all the volume.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "3e8c56a1dbcd"
+   ],
+   "engine": "local",
+   "time": 1798585665
   }
  },
  "alerts": [
@@ -1908,6 +1940,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798534866
+  },
+  {
+   "symbol": "FF",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798585707
   }
  ],
  "gemini": {
@@ -5738,7 +5782,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798580687,
+   "at": 1798585707,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6516,7 +6560,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798580687
+   "tried": 1798585707
   },
   "okx|spot": {
    "coins": [
@@ -7028,7 +7072,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8105,7 +8149,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "0G",
@@ -9217,7 +9261,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10301,7 +10345,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "0G",
@@ -14430,7 +14474,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "0G",
@@ -18949,7 +18993,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798584850,
+   "at": 1798585707,
    "source": "own",
    "known": [
     "0G",
