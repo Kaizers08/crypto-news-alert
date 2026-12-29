@@ -23,5 +23,44 @@
   "due": 1798650705,
   "entry": 0.0205,
   "result": null
+ },
+ {
+  "id": "1798567562-CETUS",
+  "symbol": "CETUS",
+  "class": "crypto",
+  "pair": "CETUSUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798567562,
+  "due": 1798653962,
+  "entry": 0.01684,
+  "result": null
+ },
+ {
+  "id": "1798567562-HYPE",
+  "symbol": "HYPE",
+  "class": "crypto",
+  "pair": "HYPEUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798567562,
+  "due": 1798653962,
+  "entry": 64.2,
+  "result": null
+ },
+ {
+  "id": "1798567562-NEAR",
+  "symbol": "NEAR",
+  "class": "crypto",
+  "pair": "NEARUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798567562,
+  "due": 1798653962,
+  "entry": 2.259,
+  "result": null
  }
 ]

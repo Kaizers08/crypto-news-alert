@@ -61,7 +61,11 @@
   "created": 1798478959,
   "due": 1798565359,
   "entry": 0.5207,
-  "result": null
+  "result": {
+   "move": -0.38544,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798478959-FRAX-big",
@@ -90,7 +94,11 @@
   "created": 1798480690,
   "due": 1798567090,
   "entry": 0.0863,
-  "result": null
+  "result": {
+   "move": -0.12167,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798485657-HOME-big",

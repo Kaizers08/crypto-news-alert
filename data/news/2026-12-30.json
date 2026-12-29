@@ -277,6 +277,26 @@
   "story": "84bd22f1752b"
  },
  {
+  "id": "f0e656bf8ad5",
+  "title": "European stocks close mostly higher as US equities drift lower and yields rise",
+  "summary": "As London/European traders head for the exits, the major European stock indices are closing mostly higher, although the gains are relatively modest. Italy's FTSE MIB is leading the way, while France's CAC is bucking the trend with a small decline. The final numbers are showing: German DAX +0.22% Fr…",
+  "link": "https://investinglive.com/stocks/european-stocks-close-mostly-higher-as-us-equities-drift-lower-and-yields-rise/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798564133,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "f0e656bf8ad5"
+ },
+ {
   "id": "d8c8d33c1c83",
   "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
   "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
@@ -363,6 +383,26 @@
   "story": "328819a19c6a"
  },
  {
+  "id": "a00f216d13a7",
+  "title": "UK PM ‘can’t support’ but avoids condemning US attack on Cuba",
+  "summary": "Burnham questions evidence to justify US strike as Russia and China stand firmly with their ally in Havana.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/uk-pm-cant-support-but-avoids-condemning-us-attack-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798566182,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a00f216d13a7"
+ },
+ {
   "id": "9740e8c09f31",
   "title": "Hawaii volcano breaks record with 59th eruption since 2024",
   "summary": "Kilauea volcano on Hawaii’s Big Island erupted for the 59th time since 2024 on 28 December. The lava fountains lasted around two hours.",
@@ -381,5 +421,45 @@
    "origin": "BBC"
   },
   "story": "9740e8c09f31"
+ },
+ {
+  "id": "a2624d06ab35",
+  "title": "Want to work less but not ready to retire? Here’s how to make the shift.",
+  "summary": "Author of “The Shift Playbook” and others who have made the switch share their advice on this big move.",
+  "link": "https://www.marketwatch.com/story/want-to-work-less-but-not-ready-to-retire-heres-how-to-make-the-shift-0001cdf7?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798566720,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "a2624d06ab35"
+ },
+ {
+  "id": "c5ddafc35206",
+  "title": "Eleven-year-old becomes Mongolia's top Buddhist leader",
+  "summary": "The Dalai Lama publicly recognised the child as the latest in the Bogd lineage in 2023.",
+  "link": "https://www.bbc.co.uk/news/articles/cm0rrz0pxwe2o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798566840,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "c5ddafc35206"
  }
 ]
