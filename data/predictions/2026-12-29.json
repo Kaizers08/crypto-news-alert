@@ -352,7 +352,13 @@
   "news_time": 1798494718,
   "due": 1798582554,
   "entry": 80.12000274658203,
-  "result": null
+  "result": {
+   "time": 1798585200,
+   "price": 78.7699966430664,
+   "move": -0.01685,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "348926563d68-GOLD",
@@ -381,7 +387,13 @@
   "news_time": 1798494718,
   "due": 1798582554,
   "entry": 3607.0,
-  "result": null
+  "result": {
+   "time": 1798585200,
+   "price": 3558.699951171875,
+   "move": -0.01339,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "d80211df0a44-OIL",

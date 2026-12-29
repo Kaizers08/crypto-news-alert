@@ -1819,6 +1819,34 @@
    ],
    "engine": "local",
    "time": 1798585665
+  },
+  "272e648018a4": {
+   "what_happened": "21Shares is closing nine US crypto ETFs including Ethereum, Solana, and Dogecoin products.",
+   "already_known": "The news is confirmed. The summary states the closures are happening in January following a routine review.",
+   "next_effects": "This news is likely already priced in. The market has already reacted negatively to this event.",
+   "case_up": "Prices are already down. The 24h change for ETH is -1.3% and DOGE is -1.8%. This suggests the market anticipated the closures.",
+   "case_down": "A sudden announcement of a larger scale closure or a regulatory crackdown could cause further selling.",
+   "would_prove_wrong": "If the market reacts positively, it would mean investors believe these closures are a temporary setback or a sign of industry consolidation.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SOL",
+     "direction": 0
+    },
+    {
+     "symbol": "DOGE",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "272e648018a4"
+   ],
+   "engine": "local",
+   "time": 1798586501
   }
  },
  "alerts": [
@@ -2755,7 +2783,7 @@
    "pow": 1798558215,
    "social": 1798558215,
    "fan": 1798558989,
-   "eth": 1798542723,
+   "eth": 1798586547,
    "sol": 1798577454,
    "bsc": 1798546893,
    "base": 1798562623,
@@ -7072,7 +7100,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7674,7 +7702,6 @@
     "HYPE",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7930,6 +7957,7 @@
     "IBM",
     "ILMN",
     "INFQ",
+    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -8149,7 +8177,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "0G",
@@ -9261,7 +9289,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10345,7 +10373,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "0G",
@@ -14474,7 +14502,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "0G",
@@ -18993,7 +19021,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798585707,
+   "at": 1798586547,
    "source": "own",
    "known": [
     "0G",
