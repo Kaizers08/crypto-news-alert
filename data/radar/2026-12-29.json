@@ -306,5 +306,18 @@
   "due": 1798636636,
   "entry": 0.515,
   "result": null
+ },
+ {
+  "id": "1798553457-FF",
+  "symbol": "FF",
+  "class": "crypto",
+  "pair": "FFUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798553457,
+  "due": 1798639857,
+  "entry": 0.02856,
+  "result": null
  }
 ]
