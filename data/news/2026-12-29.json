@@ -3385,6 +3385,26 @@
   "story": "7d5736fdcb38"
  },
  {
+  "id": "f190411d907a",
+  "title": "Kickstarting the NA session: Yields move higher as the markets face a growing wall of worry",
+  "summary": "As North American traders enter the final three trading days of 2026 (the holiday markets will continue to influence trading) , the markets continue to climb a wall of worry. US stocks are mixed in premarket trading, the US dollar is modestly higher against most of the major currencies, and Treasur…",
+  "link": "https://investinglive.com/news/kickstarting-the-na-session-yields-move-higher-as-the-markets-face-a-growing-wall-of-worry/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798551132,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "f190411d907a"
+ },
+ {
   "id": "a225f38a3817",
   "title": "Here’s how to get your spark back at work in the new year",
   "summary": "U.S. worker engagement fell to 29% this year — the lowest it’s been since 2011.",
@@ -3449,5 +3469,69 @@
    "origin": "Cointelegraph"
   },
   "story": "3192622c52f3"
+ },
+ {
+  "id": "acdea76e984f",
+  "title": "Aston Villa vs Liverpool: Premier League – Predictions, teams and form",
+  "summary": "Villa host stuttering Liverpool in the Premier League's final gameweek of 2026. Only two points separate the teams.",
+  "link": "https://www.aljazeera.com/sports/2026/12/29/aston-villa-liverpool-premier-league-predictions-teams-form?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798552153,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "acdea76e984f"
+ },
+ {
+  "id": "48aa41c0ee84",
+  "title": "Trump snubs AI chip curbs, calls Taiwan part of China: What’s behind it?",
+  "summary": "China has warned of retaliation and Taiwan has hit back, as new US chip rules are set to take effect on January 1 .",
+  "link": "https://www.aljazeera.com/news/2026/12/29/trump-snubs-ai-chip-curbs-calls-taiwan-part-of-china-whats-behind-it?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798552157,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "48aa41c0ee84"
+ },
+ {
+  "id": "e7749b40bf0a",
+  "title": "Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline",
+  "summary": "Bitcoin Magazine Vietnam Grants SCEX Its First Crypto Exchange License as Domestic Investors Face Six-Month Deadline Vietnam licensed SCEX, which holds $384.8 million in charter capital, and the exchange set Jan. 5, 2027, as the start of services for investors. This post Vietnam Grants SCEX Its Fir…",
+  "link": "https://bitcoinmagazine.com/news/vietnam-grants-scex-its-first-crypto-exchange-license-as-domestic-investors-face-six-month-deadline",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798553700,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "dab8ed40d93d"
  }
 ]

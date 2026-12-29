@@ -1487,6 +1487,23 @@
    ],
    "engine": "local",
    "time": 1798552654
+  },
+  "dab8ed40d93d": {
+   "what_happened": "Vietnam granted its first crypto exchange license to SCEX.",
+   "already_known": "The license was issued and the exchange is now operational.",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden surge in unlicensed trading volumes or a regulatory crackdown.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "4756caa907d1",
+    "dab8ed40d93d",
+    "e7749b40bf0a"
+   ],
+   "engine": "local",
+   "time": 1798554255
   }
  },
  "alerts": [
@@ -6716,7 +6733,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7794,7 +7811,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "0G",
@@ -8906,7 +8923,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9990,7 +10007,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "0G",
@@ -14119,7 +14136,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "0G",
@@ -18638,7 +18655,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798553457,
+   "at": 1798554294,
    "source": "own",
    "known": [
     "0G",
