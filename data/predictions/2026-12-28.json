@@ -90,7 +90,13 @@
   "news_time": 1798405693,
   "due": 1798495745,
   "entry": 7430.93017578125,
-  "result": null
+  "result": {
+   "time": 1798554600,
+   "price": 7406.85009765625,
+   "move": -0.00324,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "6ac3000b5733-NVDA",
@@ -121,7 +127,13 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 140.85000610351562,
-  "result": null,
+  "result": {
+   "time": 1798554600,
+   "price": 141.85499572753906,
+   "move": 0.00714,
+   "vs_market": 0.00553,
+   "hit": false
+  },
   "also": [
    "0862546fecb9"
   ]
@@ -155,7 +167,13 @@
   "news_time": 1798406445,
   "due": 1798495745,
   "entry": 7430.93017578125,
-  "result": null
+  "result": {
+   "time": 1798554600,
+   "price": 7406.85009765625,
+   "move": -0.00324,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "6ac3000b5733-BTC",
@@ -329,7 +347,13 @@
   "news_time": 1798422083,
   "due": 1798508745,
   "entry": 100.78520202636719,
-  "result": null
+  "result": {
+   "time": 1798554600,
+   "price": 97.25,
+   "move": -0.03508,
+   "vs_market": -0.03668,
+   "hit": true
+  }
  },
  {
   "id": "aa8eb3796951-BTC",
@@ -399,7 +423,13 @@
   "news_time": 1798412752,
   "due": 1798511511,
   "entry": 7430.93017578125,
-  "result": null,
+  "result": {
+   "time": 1798554600,
+   "price": 7406.85009765625,
+   "move": -0.00324,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "765ffa7565cc",
    "902fb92d59cc"
@@ -510,7 +540,13 @@
   "news_time": 1798428990,
   "due": 1798517104,
   "entry": 140.85000610351562,
-  "result": null
+  "result": {
+   "time": 1798554600,
+   "price": 141.85499572753906,
+   "move": 0.00714,
+   "vs_market": 0.00553,
+   "hit": false
+  }
  },
  {
   "id": "fd221a5927af-BTC",

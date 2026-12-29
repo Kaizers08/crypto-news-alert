@@ -3533,5 +3533,87 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "dab8ed40d93d"
+ },
+ {
+  "id": "3a6845a84e48",
+  "title": "Sudan’s army should choose dialogue over confrontation with Ethiopia",
+  "summary": "Ethiopia remains committed to de-escalation and a peaceful resolution of the Sudanese conflict.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/29/sudans-army-should-choose-dialogue-over-confrontation-with-ethiopia?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798554270,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3a6845a84e48"
+ },
+ {
+  "id": "56a84bd9ecc1",
+  "title": "One dead and five injured after California Sikh temple shooting",
+  "summary": "Police say Sunday's incident appears to have been isolated and there is currently nothing to indicate the Sikh community was intentionally targeted.",
+  "link": "https://www.bbc.co.uk/news/articles/c63ee4ne5k4wo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798554461,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "56a84bd9ecc1"
+ },
+ {
+  "id": "99108d26c379",
+  "title": "How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk",
+  "summary": "Bitcoin Magazine How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk SALT Lending compares bitcoin-backed loans with SBA loans on funding speed, credit checks, rates, terms and risk, noting that each option carries trade-offs. This post How Bi…",
+  "link": "https://bitcoinmagazine.com/business/how-bitcoin-backed-loans-and-sba-loans",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798554600,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "99108d26c379"
+ },
+ {
+  "id": "b803ee3bd11e",
+  "title": "Moneymaxxing in the new year",
+  "summary": "Join the MarketWatch Money Challenge to set yourself up for financial success in 2027.",
+  "link": "https://www.marketwatch.com/story/moneymaxxing-in-the-new-year-a148260e?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798554600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "b803ee3bd11e"
  }
 ]
