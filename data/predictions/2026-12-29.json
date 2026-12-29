@@ -471,13 +471,14 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.5,
+  "score": 0.51,
   "group": "hack|stock|DOWN",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
-   "Cointelegraph"
+   "Cointelegraph",
+   "Decrypt"
   ],
   "created": 1798520935,
   "news_time": 1798520250,

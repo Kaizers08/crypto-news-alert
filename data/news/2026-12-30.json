@@ -1080,6 +1080,26 @@
   "story": "1ca9759560d1"
  },
  {
+  "id": "accc4b0be5cc",
+  "title": "Over 5,700 people died trying to reach Spain this year, aid group says",
+  "summary": "The Atlantic crossing has long stood as one of the world’s most lethal migration corridors.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/over-5700-people-died-trying-to-reach-spain-this-year-aid-group-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798578391,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "accc4b0be5cc"
+ },
+ {
   "id": "d11c50bea5d7",
   "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
   "summary": "With customer withdrawals suspended since August, uncertainty over BitMart’s remaining assets is growing ahead of a January court hearing.",
@@ -1098,5 +1118,47 @@
    "origin": "Cointelegraph"
   },
   "story": "d11c50bea5d7"
+ },
+ {
+  "id": "241787249ca0",
+  "title": "Cubans tell of anxiety and fears over what could follow US strikes",
+  "summary": "The US strike on a Havana shipyard has left Cubans feeling uncertain about what will happen next.",
+  "link": "https://www.bbc.co.uk/news/articles/crx22gw8891wo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798580072,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "241787249ca0"
+ },
+ {
+  "id": "c97633dce354",
+  "title": "Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say",
+  "summary": "Analytics firm BitOK traced 340 test operations and at least 57 Coinbase accounts behind the Christmas Day exploit. The exchange has not said how much it lost.",
+  "link": "https://decrypt.co/385765/coinbase-hacker-19-months-preparations-estimates-loss",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798580163,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "1d5d7fafe9a6"
  }
 ]
