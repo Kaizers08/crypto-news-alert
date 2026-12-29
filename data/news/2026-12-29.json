@@ -1171,6 +1171,48 @@
   "story": "c3124d72fb3b"
  },
  {
+  "id": "d80211df0a44",
+  "title": "Two tankers struck near Oman in Strait of Hormuz, testing oil market's calm",
+  "summary": "Market impact: The first effect may show up in shipping rather than crude, through higher war-risk insurance, dearer freight and more cautious shipowners. That would raise the cost of moving Gulf oil even if no supply is lost. Asian refiners are especially exposed because of their reliance on Gulf…",
+  "link": "https://investinglive.com/commodities/two-tankers-struck-near-oman-in-strait-of-hormuz-testing-oil-market-s-calm/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798499581,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d80211df0a44"
+ },
+ {
+  "id": "0dec9cee0f69",
+  "title": "Goldman sees no US recession if AI spending slumps, but stocks are the weak link",
+  "summary": "Market impact: A disorderly AI selloff would probably lift expectations for Fed cuts, supporting short-dated Treasuries and weighing on the dollar, although demand for safety could blur the currency move. Technology shares and chip suppliers would be most exposed, with Asian markets such as South K…",
+  "link": "https://investinglive.com/stocks/goldman-sees-no-us-recession-if-ai-spending-slumps-but-stocks-are-the-weak-link/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798500813,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "0dec9cee0f69"
+ },
+ {
   "id": "528d539086be",
   "title": "British couple imprisoned in Iran plead for international help",
   "summary": "Craig and Lindsay Foreman, on hunger strike in Evin Prison, urge governments and global bodies to help free them.",
@@ -1209,5 +1251,45 @@
    "origin": "Bank of Japan"
   },
   "story": "59cf29ef5c41"
+ },
+ {
+  "id": "f89ad3ca0db3",
+  "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
+  "summary": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
+  "link": "https://www.bbc.co.uk/news/articles/c68jj8vmkvpko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798502550,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "f89ad3ca0db3"
+ },
+ {
+  "id": "d246afab8a1c",
+  "title": "How Canada is turning its cultural hits into a soft power play",
+  "summary": "From Heated Rivalry to You Can See Everything, Canadian storytellers ruled 2026, with the country using culture to assert its sovereignty.",
+  "link": "https://www.bbc.co.uk/news/articles/ckwy99w40rrjo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798502920,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d246afab8a1c"
  }
 ]
