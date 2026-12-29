@@ -1100,6 +1100,28 @@
   "story": "accc4b0be5cc"
  },
  {
+  "id": "85db88d89e60",
+  "title": "investingLive Americas FX news wrap 29 Dec: It’s a Wrap: US stocks slip as the 10-year yield extends above 5%. Gold and Bitcoin tumble",
+  "summary": "Oil falls for the fourth day as a confounding year winds down Gold breaks below another key floor as the dollar and yields move higher European stocks close mostly higher as US equities drift lower and yields rise Case Schiller home price index +0.2% vs 0.1% estimate. YoY 2.4% vs 2.6% last month. G…",
+  "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-29-dec-it-s-a-wrap-us-stocks-slip-as-the-10-year-yield-extends-above-5-gold-and-bitcoin-tumble/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798578666,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "85db88d89e60"
+ },
+ {
   "id": "a2880a3175c2",
   "title": "Driver rescued alive after four days buried under snow in Kashmir",
   "summary": "A driver in Indian-administered Drass has been rescued alive after spending four days trapped beneath avalanche debris.",
@@ -1138,6 +1160,26 @@
    "origin": "Cointelegraph"
   },
   "story": "d11c50bea5d7"
+ },
+ {
+  "id": "88e0a999857e",
+  "title": "Fed minutes preview: three things to watch as markets bet on a January rate hike",
+  "summary": "Market impact: Bonds go into the release on the back foot, with the US 10-year yield above 5% after weak demand at this week's Treasury auctions. A more hawkish tone could push yields and the dollar higher and weigh on gold, which has slipped below $3,600. Signs of doubt about further hikes could b…",
+  "link": "https://investinglive.com/central-banks/fed-minutes-preview-three-things-to-watch-as-markets-bet-on-a-january-rate-hike/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798579675,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "88e0a999857e"
  },
  {
   "id": "241787249ca0",
@@ -1180,5 +1222,115 @@
    "origin": "Decrypt"
   },
   "story": "1d5d7fafe9a6"
+ },
+ {
+  "id": "6ff7187a2219",
+  "title": "Hezbollah supporters block Beirut roads over push to disarm group",
+  "summary": "Hezbollah supporters blocked Beirut roads with burning tyres as soldiers carrying riot shields deployed nearby.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hezbollah-supporters-block-beirut-roads-over-push-to-disarm-group?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798580398,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6ff7187a2219"
+ },
+ {
+  "id": "c2bd35fc9cc3",
+  "title": "Could Havana invoke Cuba’s ‘War of the Whole People’ doctrine?",
+  "summary": "After US strikes on Havana, a doctrine that treats every citizen as a defender is back at the centre of Cuban policy.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/could-havana-invoke-cubas-war-of-the-whole-people-doctrine?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798580697,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c2bd35fc9cc3"
+ },
+ {
+  "id": "776f09cb50f6",
+  "title": "Trump weighs return to major Iran combat, but oil slips below $90",
+  "summary": "Market impact: With so little fear in the price, oil looks more exposed to bad news than good. A confirmed return to combat could send Brent sharply higher, particularly in thin holiday trade, and lift shipping and insurance costs. Dearer crude would also complicate the inflation outlook just as ma…",
+  "link": "https://investinglive.com/commodities/trump-weighs-return-to-major-iran-combat-but-oil-slips-below-90/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798580729,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "776f09cb50f6"
+ },
+ {
+  "id": "0cfb0e4315ec",
+  "title": "Private oil inventory survey shows huge headline build vs. draw expected",
+  "summary": "Numbers via oilprice.com: Expectations I had seen centred on: headline crude -2.1mn barrels distillate +3.7mn barrels gasoline +4.2mn barrels This article was written by Eamonn Sheridan at investinglive.com.",
+  "link": "https://investinglive.com/commodities/private-oil-inventory-survey-shows-huge-headline-build-vs-draw-expected-0/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798581346,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "0cfb0e4315ec"
+ },
+ {
+  "id": "302de55cf3d5",
+  "title": "Solana lender Save to shut down after exploit, citing AI security risks",
+  "summary": "Save is winding down after more than five years of operations, following a $10,000 exploit affecting three of its lending pools.",
+  "link": "https://cointelegraph.com/news/solana-lender-save-shut-down-exploit-ai-security-risks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798581585,
+  "tags": {
+   "assets": [
+    "SOL"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "SOL": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "302de55cf3d5"
  }
 ]

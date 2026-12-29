@@ -27,7 +27,8 @@
   "result": null,
   "also": [
    "7c22a90f0289",
-   "65cc6b942c55"
+   "65cc6b942c55",
+   "85db88d89e60"
   ]
  },
  {
@@ -173,6 +174,126 @@
   "news_time": 1798576497,
   "due": 1798663078,
   "entry": 286.04998779296875,
+  "result": null
+ },
+ {
+  "id": "85db88d89e60-GOLD",
+  "story": "85db88d89e60",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|commodity|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798582323,
+  "news_time": 1798578666,
+  "due": 1798668723,
+  "entry": 3556.199951171875,
+  "result": null
+ },
+ {
+  "id": "85db88d89e60-SP500",
+  "story": "85db88d89e60",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.43,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798582323,
+  "news_time": 1798578666,
+  "due": 1798668723,
+  "entry": 7393.39990234375,
+  "result": null
+ },
+ {
+  "id": "85db88d89e60-OIL",
+  "story": "85db88d89e60",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|commodity|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798582323,
+  "news_time": 1798578666,
+  "due": 1798668723,
+  "entry": 78.75,
+  "result": null,
+  "also": [
+   "0cfb0e4315ec"
+  ]
+ },
+ {
+  "id": "302de55cf3d5-SOL",
+  "story": "302de55cf3d5",
+  "symbol": "SOL",
+  "class": "crypto",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.83,
+  "group": "hack|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798582323,
+  "news_time": 1798581585,
+  "due": 1798668723,
+  "entry": 59.42,
   "result": null
  }
 ]

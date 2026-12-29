@@ -1683,6 +1683,78 @@
    ],
    "engine": "local",
    "time": 1798579079
+  },
+  "302de55cf3d5": {
+   "what_happened": "A Solana lending protocol called Save is shutting down after a $10,000 exploit.",
+   "already_known": "The news is confirmed. Save is winding down operations.",
+   "next_effects": "SOL may drop slightly due to the exploit and the lender's failure.",
+   "case_up": "The average move for similar crypto hacks is -0.40%. The average move for stock hacks is -2.23%.",
+   "case_down": "The average move for similar crypto hacks is -0.40%. The average move for stock hacks is -2.23%.",
+   "would_prove_wrong": "If SOL recovers quickly, the market may ignore the small exploit.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "SOL",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "302de55cf3d5"
+   ],
+   "engine": "local",
+   "time": 1798582234
+  },
+  "0cfb0e4315ec": {
+   "what_happened": "Oil inventories rose more than expected.",
+   "already_known": "The market has seen this data.",
+   "next_effects": "OIL might drop further.",
+   "case_up": "No clear reason for other assets.",
+   "case_down": "No clear reason for other assets.",
+   "would_prove_wrong": "Prices rise if traders ignore the data.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "0cfb0e4315ec"
+   ],
+   "engine": "local",
+   "time": 1798582234
+  },
+  "85db88d89e60": {
+   "what_happened": "US stocks fell and gold dropped as yields rose.",
+   "already_known": "The market has already reacted to this news.",
+   "next_effects": "Prices may continue to fall if yields stay high.",
+   "case_up": "FOMC minutes could show a dovish tone.",
+   "case_down": "Yields might rise further if data is strong.",
+   "would_prove_wrong": "If the FOMC minutes signal a rate cut.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "OIL",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "85db88d89e60"
+   ],
+   "engine": "local",
+   "time": 1798582234
   }
  },
  "alerts": [
@@ -2607,7 +2679,7 @@
    "pow": 1798558215,
    "social": 1798558215,
    "fan": 1798558989,
-   "eth": 1798538641,
+   "eth": 1798542723,
    "sol": 1798577454,
    "bsc": 1798546893,
    "base": 1798562623,
@@ -6924,7 +6996,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8001,7 +8073,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "0G",
@@ -9113,7 +9185,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10197,7 +10269,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "0G",
@@ -14326,7 +14398,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "0G",
@@ -18845,7 +18917,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798581466,
+   "at": 1798582323,
    "source": "own",
    "known": [
     "0G",
