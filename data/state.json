@@ -1472,6 +1472,21 @@
    ],
    "engine": "local",
    "time": 1798551045
+  },
+  "3192622c52f3": {
+   "what_happened": "Metaplanet is investing in a fintech company and planning a Bitcoin rewards card.",
+   "already_known": "The news is confirmed by the source.",
+   "next_effects": "This story is unlikely to move prices significantly.",
+   "case_up": "A Bitcoin rewards card is a common product and does not imply new mining or large capital inflows.",
+   "case_down": "The card is yen-pegged and uses a stablecoin, which limits direct exposure to Bitcoin price volatility.",
+   "would_prove_wrong": "If the card launches with massive marketing or unexpected regulatory hurdles, it could create a small move.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "3192622c52f3"
+   ],
+   "engine": "local",
+   "time": 1798552654
   }
  },
  "alerts": [
@@ -5411,7 +5426,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798548544,
+   "at": 1798552686,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6189,7 +6204,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798548544
+   "tried": 1798552686
   },
   "okx|spot": {
    "coins": [
@@ -6701,7 +6716,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7779,7 +7794,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "0G",
@@ -8891,7 +8906,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9975,7 +9990,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "0G",
@@ -14104,7 +14119,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "0G",
@@ -18623,7 +18638,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798551841,
+   "at": 1798552686,
    "source": "own",
    "known": [
     "0G",

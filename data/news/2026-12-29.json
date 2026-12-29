@@ -768,6 +768,26 @@
   "story": "b3f7e996197a"
  },
  {
+  "id": "be4d84e75c36",
+  "title": "How we got here: 7 moments that explain US-Cuba relations",
+  "summary": "After a US strike on Cuba, we look back at seven key moments that turned the two neighbours into enemies.",
+  "link": "https://www.bbc.co.uk/news/videos/cmkggngw9n96o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798487522,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "be4d84e75c36"
+ },
+ {
   "id": "cd051d48d098",
   "title": "Why is Sudan accusing Ethiopia of supporting the RSF?",
   "summary": "Sudan has declared Ethiopia an aggressor state, accusing it of facilitating cross-border RSF attacks.",
@@ -3383,5 +3403,51 @@
    "origin": "MarketWatch"
   },
   "story": "a225f38a3817"
+ },
+ {
+  "id": "d2b85d25bf8c",
+  "title": "Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Terms of Up to Five Years",
+  "summary": "Bitcoin Magazine Putin Signs Law Making Illegal Crypto Mining in Russia a Crime, With Prison Terms of Up to Five Years Putin signed a law on Dec. 28 setting criminal penalties for unregistered crypto miners and mining infrastructure operators, with an effective date of Jan. 7, 2027. This post Putin…",
+  "link": "https://bitcoinmagazine.com/news/putin-signs-law-making-illegal-crypto-min",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798551900,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "reg_good",
+   "strength": 0.65,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "b32f52f85747"
+ },
+ {
+  "id": "3192622c52f3",
+  "title": "Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card",
+  "summary": "The planned credit card will reward everyday spending with Bitcoin and allow customers to repay their balances using the yen-pegged JPYC stablecoin.",
+  "link": "https://cointelegraph.com/news/metaplanet-invests-fintech-nudge-bitcoin-rewards-card?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798552005,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "3192622c52f3"
  }
 ]
