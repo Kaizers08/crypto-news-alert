@@ -2088,5 +2088,45 @@
    "origin": "Al Jazeera"
   },
   "story": "e080c2a634df"
+ },
+ {
+  "id": "dadf827e22bf",
+  "title": "Climate change linked to 19 of 24 extreme weather events in 2026: Report",
+  "summary": "Heatwaves, fires and floods hit six continents, with El Nino only part of the story, according to a new climate report.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/climate-change-linked-to-19-of-24-extreme-weather-events-in-2026-report?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798525522,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "dadf827e22bf"
+ },
+ {
+  "id": "99e43f4e4ded",
+  "title": "Cost of living increases raise debt concerns",
+  "summary": "One charity says it is expecting \"record numbers of clients coming to register for help\".",
+  "link": "https://www.bbc.co.uk/news/articles/cwkgg05kpddmo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798525724,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "99e43f4e4ded"
  }
 ]
