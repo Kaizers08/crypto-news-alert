@@ -1034,5 +1034,27 @@
    "origin": "Al Jazeera"
   },
   "story": "84bd22f1752b"
+ },
+ {
+  "id": "1ca9759560d1",
+  "title": "Why a white man is fighting to keep a Caribbean island Black",
+  "summary": "A Bitcoin billionaire wants to build a private city covering almost 12% of the Caribbean island of Nevis.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-a-white-man-is-fighting-to-keep-a-caribbean-island-black?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798577122,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "1ca9759560d1"
  }
 ]

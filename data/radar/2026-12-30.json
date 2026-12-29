@@ -100,5 +100,18 @@
   "due": 1798661389,
   "entry": 0.01485,
   "result": null
+ },
+ {
+  "id": "1798578241-FIL",
+  "symbol": "FIL",
+  "class": "crypto",
+  "pair": "FILUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798578241,
+  "due": 1798664641,
+  "entry": 0.4275,
+  "result": null
  }
 ]
