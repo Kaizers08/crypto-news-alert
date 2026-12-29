@@ -1078,5 +1078,25 @@
    "origin": "Al Jazeera"
   },
   "story": "1ca9759560d1"
+ },
+ {
+  "id": "d11c50bea5d7",
+  "title": "BitMart liquidators, founder clash over unauthorized crypto transfers",
+  "summary": "With customer withdrawals suspended since August, uncertainty over BitMart’s remaining assets is growing ahead of a January court hearing.",
+  "link": "https://cointelegraph.com/news/bitmart-linked-assets-moved-after-liquidators-flag-unauthorized-transfers?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798579513,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "d11c50bea5d7"
  }
 ]
