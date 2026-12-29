@@ -2759,5 +2759,52 @@
    "origin": "Al Jazeera"
   },
   "story": "e420217e759e"
+ },
+ {
+  "id": "4576a3e7dc5c",
+  "title": "Crypto’s biggest market winners and losers of 2026",
+  "summary": "Buybacks and privacy propelled projects like Hyperliquid, Pump.fun, Zcash and Monero, while Bitcoin, XRP and the Trump-linked WLFI struggled throughout 2026.",
+  "link": "https://cointelegraph.com/magazine/cryptos-biggest-market-winners-losers-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798542000,
+  "tags": {
+   "assets": [
+    "BTC",
+    "XRP"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "4576a3e7dc5c"
+ },
+ {
+  "id": "ad8a6b8bbedc",
+  "title": "Bitcoin capital outflows hit ‘record’ pace as realized cap falls 6.6%",
+  "summary": "Bitcoin rebounded 25% from its December low of $40,800, but investors continued to realize losses as previously purchased coins changed hands at lower prices.",
+  "link": "https://cointelegraph.com/markets/bitcoin-record-capital-outflows-continue-realized-cap-contracts?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798542020,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "ad8a6b8bbedc"
  }
 ]

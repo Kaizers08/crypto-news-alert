@@ -1362,6 +1362,41 @@
    ],
    "engine": "local",
    "time": 1798535689
+  },
+  "ad8a6b8bbedc": {
+   "what_happened": "Bitcoin investors sold coins at lower prices, causing capital outflows.",
+   "already_known": "The headline states capital outflows hit a record pace. This is a confirmed event.",
+   "next_effects": "The summary notes Bitcoin rebounded 25% from its December low. This suggests the selling pressure is being absorbed by a recovering market.",
+   "case_up": "The 25% rebound from the low contradicts the idea that selling will crash prices further.",
+   "case_down": "Record outflows indicate strong selling pressure, but the price data shows resilience.",
+   "would_prove_wrong": "If capital outflows were truly record-breaking, the price would likely drop significantly, not rebound 25%.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "ad8a6b8bbedc"
+   ],
+   "engine": "local",
+   "time": 1798542872
+  },
+  "4576a3e7dc5c": {
+   "what_happened": "A report lists 2026 market winners and losers.",
+   "already_known": "The data covers the full year of 2026.",
+   "next_effects": "No price movement expected in the next 24 hours.",
+   "case_up": "The news is a historical summary.",
+   "case_down": "It does not contain new events or rumors.",
+   "would_prove_wrong": "Prices would only move if a new event occurred today.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "4576a3e7dc5c"
+   ],
+   "engine": "local",
+   "time": 1798542872
   }
  },
  "alerts": [
@@ -2278,7 +2313,7 @@
    "fan": 1798515303,
    "eth": 1798512099,
    "sol": 1798532749,
-   "bsc": 1798499337,
+   "bsc": 1798503342,
    "base": 1798519246,
    "arb": 1798530340,
    "op": 1798526810,
@@ -6594,7 +6629,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7672,7 +7707,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "0G",
@@ -8784,7 +8819,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9868,7 +9903,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "0G",
@@ -13997,7 +14032,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "0G",
@@ -18516,7 +18551,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798542049,
+   "at": 1798542942,
    "source": "own",
    "known": [
     "0G",
@@ -21915,253 +21950,253 @@
   }
  },
  "dominance": {
-  "at": 1798538937,
-  "share": 0.55233,
-  "btc": 20110547,
+  "at": 1798542942,
+  "share": 0.55138,
+  "btc": 20096348,
   "coins": [
    [
     "ETH",
-    122280500.0
+    122225900.0
    ],
    [
     "BNB",
-    131377900.0
+    131407000.0
    ],
    [
     "XRP",
-    63725350000.0
+    63698660000.0
    ],
    [
     "SOL",
-    596709900.0
+    596202900.0
    ],
    [
     "TRX",
-    95060560000.0
+    95050230000.0
    ],
    [
     "HYPE",
-    234948400.0
+    234847700.0
    ],
    [
     "ZEC",
-    17084260.0
+    17071990.0
    ],
    [
     "DOGE",
-    157115400000.0
+    157029000000.0
    ],
    [
     "LINK",
-    777780500.0
+    777625900.0
    ],
    [
     "ADA",
-    37609040000.0
+    37629860000.0
    ],
    [
     "XLM",
-    35753250000.0
+    35732860000.0
    ],
    [
     "BCH",
-    20126120.0
+    20119930.0
    ],
    [
     "LTC",
-    77916160.0
+    77839970.0
    ],
    [
     "NEAR",
-    1315747000.0
+    1314863000.0
    ],
    [
     "UNI",
-    605706000.0
+    604540300.0
    ],
    [
     "AVAX",
-    446788600.0
+    446535500.0
    ],
    [
     "SUI",
-    4156144000.0
+    4157054000.0
    ],
    [
     "TAO",
-    11723930.0
+    11723370.0
    ],
    [
     "GRAM",
-    2945695000.0
+    2951664000.0
    ],
    [
     "HBAR",
-    44359090000.0
+    44326520000.0
    ],
    [
     "SHIB",
-    587941600000000.0
+    589844300000000.0
    ],
    [
     "QNT",
-    14568950.0
+    14554490.0
    ],
    [
     "ENA",
-    13580100000.0
+    13567950000.0
    ],
    [
     "PEPE",
-    419647600000000.0
+    420522200000000.0
    ],
    [
     "AAVE",
-    15442060.0
+    15411520.0
    ],
    [
     "PUMP",
-    346647600000.0
+    346790700000.0
    ],
    [
     "JST",
-    6658515000.0
+    6680168000.0
    ],
    [
     "MORPHO",
-    709946600.0
+    709290100.0
    ],
    [
     "SKY",
-    23073610000.0
+    23070880000.0
    ],
    [
     "ASTER",
-    2526770000.0
+    2528494000.0
    ],
    [
     "ALGO",
-    9092930000.0
+    9079032000.0
    ],
    [
     "WLD",
-    3858963000.0
+    3862135000.0
    ],
    [
     "DOT",
-    1716661000.0
+    1718353000.0
    ],
    [
     "ICP",
-    559408200.0
+    560117700.0
    ],
    [
     "ETC",
-    159393500.0
+    159501500.0
    ],
    [
     "ONDO",
-    4864553000.0
+    4871821000.0
    ],
    [
     "ARB",
-    7200716000.0
+    7198675000.0
    ],
    [
     "NIGHT",
-    16617060000.0
+    16625560000.0
    ],
    [
     "JUP",
-    3397572000.0
+    3396367000.0
    ],
    [
     "POL",
-    10574400000.0
-   ],
-   [
-    "RENDER",
-    556776600.0
+    10574000000.0
    ],
    [
     "币安人生",
-    996163600.0
+    999208400.0
+   ],
+   [
+    "RENDER",
+    555472900.0
    ],
    [
     "NEXO",
-    996079200.0
+    997026400.0
    ],
    [
     "ATOM",
-    549417000.0
+    549638700.0
    ],
    [
     "INJ",
-    99966390.0
+    99972710.0
    ],
    [
     "CAKE",
-    316333600.0
+    316254500.0
    ],
    [
     "STRK",
-    8063122000.0
+    8073676000.0
    ],
    [
     "FIL",
-    862235000.0
+    862449800.0
    ],
    [
     "DASH",
-    12875480.0
+    12866770.0
    ],
    [
     "VET",
-    85949770000.0
-   ],
-   [
-    "ZRO",
-    656097200.0
+    86032710000.0
    ],
    [
     "RAY",
-    269905400.0
+    269805900.0
+   ],
+   [
+    "ZRO",
+    654827300.0
    ],
    [
     "STX",
-    1890270000.0
+    1892360000.0
    ],
    [
     "ETHFI",
-    998198300.0
+    998435400.0
    ],
    [
     "AERO",
-    795765800.0
+    796143300.0
    ],
    [
     "PYTH",
-    7878281000.0
+    7876754000.0
    ],
    [
     "APT",
-    895764100.0
+    895287700.0
    ],
    [
     "TRUMP",
-    368245000.0
+    368197700.0
    ],
    [
     "SUN",
-    19207090000.0
+    19199130000.0
    ],
    [
     "MON",
-    27048330000.0
+    27109010000.0
    ]
   ],
-  "stable": 300211042057,
-  "rest": 86590119036
+  "stable": 300242975147,
+  "rest": 86366096691
  },
  "market": {
   "at": 1798536578,
@@ -22713,7 +22748,7 @@
   }
  },
  "emotion": {
-  "at": 1798538937,
+  "at": 1798542942,
   "days": [
    [
     1795564800,
