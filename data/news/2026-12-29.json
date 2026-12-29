@@ -1750,6 +1750,50 @@
   "story": "c03b0ee608f1"
  },
  {
+  "id": "5fa1e7fcd644",
+  "title": "FX option expiries for 29 December 10am New York cut",
+  "summary": "There aren't any major expiries to take note of on the day, with the full list seen below. We're still very much in the holiday trading lull between Christmas and the New Year's, so to see the expiries board being like this is not really that much of a surprise. As the year winds down, traders and…",
+  "link": "https://investinglive.com/orders/fx-option-expiries-for-29-december-10am-new-york-cut/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798518610,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "1de42843071f"
+ },
+ {
+  "id": "c617ab5d1d56",
+  "title": "investingLive Asia-Pacific market news: Asia stocks shrug off Cuba strikes",
+  "summary": "Summary: March Brent rose about 1.2% to around $89 and WTI 1.3% to near $81 as tanker attacks kept Hormuz in focus Trump claimed the US has \"total control\" of the strait, while Iran again ruled out talks unless its conditions are met The Nikkei 225 gained about 0.8% and the KOSPI 1.1%, with SK Hyni…",
+  "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-asia-stocks-shrug-off-cuba-strikes/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798518790,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "e5eab7d00f15"
+ },
+ {
   "id": "b32f52f85747",
   "title": "Putin signs law imposing up to five years in prison for illegal crypto mining",
   "summary": "The law criminalizes illegal mining and unregistered mining infrastructure operations, with prison terms for aggravated offenses.",
@@ -1771,5 +1815,49 @@
    "origin": "The Block"
   },
   "story": "b32f52f85747"
+ },
+ {
+  "id": "17c7d3b8c2cb",
+  "title": "Storm kills at least three on US East Coast, strands drivers in heavy snow",
+  "summary": "A storm knocked down trees and power lines, with falling trees killing two people in Virginia and one in New York.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/storm-kills-at-least-three-on-us-east-coast-strands-drivers-in-heavy-snow?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798519097,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "17c7d3b8c2cb"
+ },
+ {
+  "id": "1d5d7fafe9a6",
+  "title": "Coinbase hacker probed crypto exchanges for 19 months before attack",
+  "summary": "Blockchain analytics firm BitOK estimates the attacker stole $87.6 million from Coinbase using just $409,000 in stablecoins.",
+  "link": "https://cointelegraph.com/news/coinbase-hacker-probed-crypto-exchanges-for-19-months-before-attack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798520250,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "1d5d7fafe9a6"
  }
 ]

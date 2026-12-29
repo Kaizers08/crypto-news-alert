@@ -417,5 +417,32 @@
   "due": 1798605646,
   "entry": 1581.84,
   "result": null
+ },
+ {
+  "id": "1d5d7fafe9a6-COIN",
+  "story": "1d5d7fafe9a6",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.5,
+  "group": "hack|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798520935,
+  "news_time": 1798520250,
+  "due": 1798607335,
+  "entry": 98.08000183105469,
+  "result": null
  }
 ]

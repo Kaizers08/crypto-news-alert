@@ -1264,6 +1264,54 @@
    ],
    "engine": "local",
    "time": 1798519208
+  },
+  "1d5d7fafe9a6": {
+   "what_happened": "A hacker stole $87.6 million from Coinbase over 19 months.",
+   "already_known": "The attack is confirmed by BitOK analytics.",
+   "next_effects": "Market sentiment may dip slightly due to the large loss.",
+   "case_up": "Past crypto hacks have moved prices down by an average of 0.13%.",
+   "case_down": "The current 24-hour gain in COIN is 4.2%, which is high.",
+   "would_prove_wrong": "If the market ignores the hack because it is already priced in.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "1d5d7fafe9a6"
+   ],
+   "engine": "local",
+   "time": 1798520852
+  },
+  "e5eab7d00f15": {
+   "what_happened": "Asian stocks rose while oil prices fell slightly. This happened after US strikes on Cuba.",
+   "already_known": "The market reaction is already visible in the 24-hour price changes.",
+   "next_effects": "No major events are scheduled for the next 24 hours.",
+   "case_up": "Asian markets are rising, but this is a broad trend not specific to any single asset.",
+   "case_down": "Oil prices dropped slightly, but the drop is small and already reflected in current prices.",
+   "would_prove_wrong": "If US strikes escalate to a wider conflict, prices could move significantly later.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "c617ab5d1d56",
+    "e5eab7d00f15"
+   ],
+   "engine": "local",
+   "time": 1798520852
   }
  },
  "alerts": [
@@ -2118,7 +2166,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798477159,
+   "ai": 1798520935,
    "agents": 1798478009,
    "meme": 1798485657,
    "l1": 1798478171,
@@ -2161,7 +2209,7 @@
    "dot": 1798478959,
    "cosmos": 1798518407,
    "btc": 1798520037,
-   "sui": 1798476285,
+   "sui": 1798520935,
    "ton": 1798477159,
    "near": 1798478009
   },
@@ -6471,7 +6519,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7549,7 +7597,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "0G",
@@ -8661,7 +8709,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9745,7 +9793,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "0G",
@@ -13875,7 +13923,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "0G",
@@ -18394,7 +18442,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798520037,
+   "at": 1798520935,
    "source": "own",
    "known": [
     "0G",
