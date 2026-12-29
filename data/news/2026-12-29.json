@@ -3174,5 +3174,47 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "83c6f172ef49"
+ },
+ {
+  "id": "0fb46009cc7f",
+  "title": "What ties does Cuba have to Russia and China, and could they act?",
+  "summary": "Moscow and Beijing have requested emergency UN Security Council session to discuss US attacks on their longtime ally.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/what-ties-does-cuba-have-to-russia-and-china-and-could-they-act?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798548405,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0fb46009cc7f"
+ },
+ {
+  "id": "1e6697697fb2",
+  "title": "North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns",
+  "summary": "Bitcoin Magazine North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns South Korea’s intelligence agency said North Korea took 9.3 trillion won from overseas crypto firms, including Binance, to evade international sanctions. This post North Korea Steals Record $…",
+  "link": "https://bitcoinmagazine.com/news/south-koreas-nis-puts-north-koreas-2026",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798549254,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "1e6697697fb2"
  }
 ]

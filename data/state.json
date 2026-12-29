@@ -1427,6 +1427,21 @@
    ],
    "engine": "local",
    "time": 1798548515
+  },
+  "1e6697697fb2": {
+   "what_happened": "South Korean intelligence claims North Korea stole $6.96 billion in crypto.",
+   "already_known": "The headline states the event happened in 2026. This implies the theft is already in the past.",
+   "next_effects": "No immediate market reaction is expected because the event is historical.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A new report confirming the theft is still ongoing or a fresh wave of theft.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "1e6697697fb2"
+   ],
+   "engine": "local",
+   "time": 1798549354
   }
  },
  "alerts": [
@@ -6502,7 +6517,6 @@
     "XEWT",
     "XEWY",
     "XEWZ",
-    "XFLEX",
     "XFLNC",
     "XFLY",
     "XFWDI",
@@ -6657,7 +6671,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7735,7 +7749,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "0G",
@@ -8847,7 +8861,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9931,7 +9945,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "0G",
@@ -14060,7 +14074,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "0G",
@@ -18579,7 +18593,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798548544,
+   "at": 1798549393,
    "source": "own",
    "known": [
     "0G",
@@ -20360,7 +20374,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798545267,
+   "at": 1798549393,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21212,7 +21226,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798545267
+   "tried": 1798549393
   },
   "bybit|spot": {
    "coins": [
