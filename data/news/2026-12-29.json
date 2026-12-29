@@ -2288,5 +2288,45 @@
    "origin": "BBC"
   },
   "story": "6db2f7639004"
+ },
+ {
+  "id": "69728d47ac0d",
+  "title": "Palestine Weekly: Illegal Israeli outposts razed, rebuilt under new gov’t",
+  "summary": "On the ground in the West Bank and Gaza, reality is already diverging from the new Israeli government’s rhetoric.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/palestine-weekly-illegal-israeli-outposts-razed-rebuilt-under-new-govt?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798529960,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "69728d47ac0d"
+ },
+ {
+  "id": "1428b1237a83",
+  "title": "Children in Yemen’s Sanaa live in fear of going to school",
+  "summary": "Parents in Sanaa prioritise safety over education as escalating air strikes heighten fears for their children's lives.",
+  "link": "https://www.aljazeera.com/features/2026/12/29/children-in-yemens-sanaa-live-in-fear-of-going-to-school?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798530170,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1428b1237a83"
  }
 ]
