@@ -2412,5 +2412,69 @@
    "origin": "Cointelegraph"
   },
   "story": "d48efa4123bd"
+ },
+ {
+  "id": "9f4a4bd7acda",
+  "title": "Prop trading fees: Why 10 micro Nasdaq futures contracts can cost 3.7 times as much as one E-mini",
+  "summary": "Prop trading: Should you open two small positions or one larger trade? The fees may surprise you Two 0.01-lot positions can offer more flexibility than a single 0.02-lot position without increasing forex commissions. But with Nasdaq futures, the price of that flexibility can be considerably higher.…",
+  "link": "https://investinglive.com/education/prop-trading-fees-why-10-micro-nasdaq-futures-contracts-can-cost-3-7-times-as-much-as-one-e-mini/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798533170,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9f4a4bd7acda"
+ },
+ {
+  "id": "377660e85643",
+  "title": "European stock market open: Mild gains as year-end trading winds down",
+  "summary": "Eurostoxx +0.3% Germany DAX +0.3% France CAC 40 +0.2% UK FTSE +0.3% Spain IBEX +0.2% Italy FTSE MIB +0.5% It's a modestly positive start for European stocks, with US futures also nudging higher. S&P 500 futures are up by 0.1% while Nasdaq futures are up by 0.2% on the day. With just a couple of tra…",
+  "link": "https://investinglive.com/stocks/european-stock-market-open-mild-gains-as-year-end-trading-winds-down/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798533959,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "377660e85643"
+ },
+ {
+  "id": "60fd86a9764b",
+  "title": "FX chart of the day: USD/JPY remains the one to watch as intervention risks linger",
+  "summary": "With markets winding down for the year, there isn't much appetite to chase moves in major currencies given the lack of liquidity. But if there's one currency pair worth keeping an eye on, I would still argue that it is USD/JPY. As highlighted yesterday, the currency pair is continuing to test Tokyo…",
+  "link": "https://investinglive.com/forex/fx-chart-of-the-day-usd-jpy-remains-the-one-to-watch-as-intervention-risks-linger/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798534451,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "60fd86a9764b"
  }
 ]

@@ -1332,6 +1332,36 @@
    ],
    "engine": "local",
    "time": 1798534834
+  },
+  "60fd86a9764b": {
+   "what_happened": "Analysts note USD/JPY is being watched due to lingering intervention risks.",
+   "already_known": "The market is already pricing in the lack of appetite for major currency moves.",
+   "next_effects": "No specific price moves are expected in the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden, unannounced intervention by Japanese authorities.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "60fd86a9764b"
+   ],
+   "engine": "local",
+   "time": 1798535689
+  },
+  "377660e85643": {
+   "what_happened": "European stocks opened with mild gains and US futures are slightly higher.",
+   "already_known": "This is a daily market open report, not new information.",
+   "next_effects": "Prices are likely to remain flat or drift slightly.",
+   "case_up": "If US futures continue to rise significantly.",
+   "case_down": "If European markets fail to sustain gains.",
+   "would_prove_wrong": "A major economic report or geopolitical event breaking within 24 hours.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "377660e85643"
+   ],
+   "engine": "local",
+   "time": 1798535689
   }
  },
  "alerts": [
@@ -2219,7 +2249,7 @@
    "gaming": 1798526810,
    "nft": 1798527643,
    "meta": 1798527643,
-   "privacy": 1798488826,
+   "privacy": 1798535758,
    "usa": 1798529195,
    "defi": 1798532749,
    "dex": 1798534866,
@@ -2227,7 +2257,7 @@
    "lend": 1798529971,
    "stake": 1798530340,
    "restake": 1798531130,
-   "rwa": 1798488935,
+   "rwa": 1798535758,
    "token": 1798488935,
    "stock": 1798531972,
    "exchange": 1798531972,
@@ -3125,7 +3155,6 @@
     "TQQQB",
     "TSLAB",
     "TSMB",
-    "TTWOB",
     "USARB",
     "USDEB",
     "USUAL",
@@ -5271,7 +5300,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798529971,
+   "at": 1798535758,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6049,7 +6078,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798529971
+   "tried": 1798535758
   },
   "okx|spot": {
    "coins": [
@@ -6562,7 +6591,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7640,7 +7669,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "0G",
@@ -8752,7 +8781,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9836,7 +9865,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "0G",
@@ -13965,7 +13994,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "0G",
@@ -18484,7 +18513,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798534866,
+   "at": 1798535758,
    "source": "own",
    "known": [
     "0G",
