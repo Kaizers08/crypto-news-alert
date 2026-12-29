@@ -217,5 +217,18 @@
   "due": 1798614043,
   "entry": 0.000405,
   "result": null
+ },
+ {
+  "id": "1798532749-EDEN",
+  "symbol": "EDEN",
+  "class": "crypto",
+  "pair": "EDENUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798532749,
+  "due": 1798619149,
+  "entry": 0.05438,
+  "result": null
  }
 ]
