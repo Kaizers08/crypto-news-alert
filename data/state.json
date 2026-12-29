@@ -2263,7 +2263,7 @@
    "exchange": 1798531972,
    "infra": 1798534866,
    "depin": 1798536578,
-   "storage": 1798492144,
+   "storage": 1798537363,
    "oracle": 1798506783,
    "zk": 1798506783,
    "interop": 1798519246,
@@ -4906,6 +4906,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -5111,6 +5112,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -5143,6 +5145,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -5299,8 +5302,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798535758,
-   "source": "coingecko",
+   "at": 1798537363,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -6590,7 +6593,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7668,7 +7671,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "0G",
@@ -8780,7 +8783,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9864,7 +9867,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "0G",
@@ -13993,7 +13996,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "0G",
@@ -18512,7 +18515,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798536578,
+   "at": 1798537363,
    "source": "own",
    "known": [
     "0G",
@@ -19556,6 +19559,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -19934,6 +19938,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -20293,8 +20298,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798536578,
-   "source": "coingecko",
+   "at": 1798537363,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -21388,6 +21393,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -21527,8 +21533,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798509151,
-   "source": "coingecko",
+   "at": 1798537363,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
