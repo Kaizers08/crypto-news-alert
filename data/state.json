@@ -1443,6 +1443,26 @@
    ],
    "engine": "local",
    "time": 1798564243
+  },
+  "34b33f88eeac": {
+   "what_happened": "Aptiv was removed from the S&P 500 and moved to the S&P SmallCap 600.",
+   "already_known": "The price data shows the S&P 500 rose 1.2% in the last 24 hours.",
+   "next_effects": "This news is likely already priced in.",
+   "case_up": "Aptiv is a small-cap company. Its removal from the S&P 500 reduces the index's exposure to small-cap stocks.",
+   "case_down": "The S&P 500 index has already gained 1.2% today.",
+   "would_prove_wrong": "If the S&P 500 drops significantly tomorrow, it would prove this news has not been priced in.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "34b33f88eeac"
+   ],
+   "engine": "local",
+   "time": 1798565892
   }
  },
  "alerts": [
@@ -5380,7 +5400,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798560866,
+   "at": 1798565927,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6158,7 +6178,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798560866
+   "tried": 1798565927
   },
   "okx|spot": {
    "coins": [
@@ -6670,7 +6690,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7747,7 +7767,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "0G",
@@ -8859,7 +8879,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9943,7 +9963,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "0G",
@@ -14072,7 +14092,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "0G",
@@ -18591,7 +18611,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798565096,
+   "at": 1798565927,
    "source": "own",
    "known": [
     "0G",

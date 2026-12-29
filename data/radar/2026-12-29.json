@@ -73,7 +73,11 @@
   "created": 1798478959,
   "due": 1798565359,
   "entry": 0.5207,
-  "result": null
+  "result": {
+   "move": -0.45938,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798480690-BEL",

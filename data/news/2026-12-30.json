@@ -295,5 +295,47 @@
    "origin": "BBC"
   },
   "story": "d8c8d33c1c83"
+ },
+ {
+  "id": "34b33f88eeac",
+  "title": "Aptiv investors get more bad news. Wall Street still thinks the stock can take off.",
+  "summary": "Aptiv’s stock selloff this year just got it booted from the S&P 500 — it is going all the way down to the S&P SmallCap 600.",
+  "link": "https://www.marketwatch.com/story/aptiv-investors-get-more-bad-news-wall-street-still-thinks-the-stock-can-take-off-99089c4d?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798565160,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "34b33f88eeac"
+ },
+ {
+  "id": "ef6984b14d51",
+  "title": "Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too",
+  "summary": "Anthropic detailed what Claude Desktop collected from users’ computers, down to whether they ran antivirus software. It hasn’t said how many phones it checked or what data they sent back.",
+  "link": "https://decrypt.co/385755/anthropic-spyware-claude-desktop-smartphone-too",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798565420,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "ef6984b14d51"
  }
 ]
