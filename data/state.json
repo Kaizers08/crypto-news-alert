@@ -1625,6 +1625,21 @@
    ],
    "engine": "local",
    "time": 1798574954
+  },
+  "8e35cdc2aabe": {
+   "what_happened": "Protests continue over US air strikes on Cuba.",
+   "already_known": "This is a continuation of existing events, not new information.",
+   "next_effects": "The FOMC meeting minutes are released tomorrow at 23 hours.",
+   "case_up": "No clear link exists between Cuba protests and the listed assets.",
+   "case_down": "No clear link exists between Cuba protests and the listed assets.",
+   "would_prove_wrong": "A sudden geopolitical escalation involving Cuba.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "8e35cdc2aabe"
+   ],
+   "engine": "local",
+   "time": 1798575796
   }
  },
  "alerts": [
@@ -2515,7 +2530,7 @@
   "at": {
    "ai": 1798564305,
    "agents": 1798565096,
-   "meme": 1798531130,
+   "meme": 1798575840,
    "l1": 1798569135,
    "l2": 1798569910,
    "smart": 1798573224,
@@ -2529,7 +2544,7 @@
    "perp": 1798574149,
    "lend": 1798574149,
    "stake": 1798574989,
-   "restake": 1798531130,
+   "restake": 1798575840,
    "rwa": 1798535758,
    "token": 1798536578,
    "stock": 1798531972,
@@ -6860,7 +6875,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7462,6 +7477,7 @@
     "HYPE",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7717,7 +7733,6 @@
     "IBM",
     "ILMN",
     "INFQ",
-    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7937,7 +7952,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "0G",
@@ -9049,7 +9064,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10133,7 +10148,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "0G",
@@ -14262,7 +14277,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "0G",
@@ -18781,7 +18796,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798574989,
+   "at": 1798575840,
    "source": "own",
    "known": [
     "0G",

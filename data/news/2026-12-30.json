@@ -859,5 +859,112 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "dddf54c84c69"
+ },
+ {
+  "id": "9f54b996ec0b",
+  "title": "US defends attack on Cuba after fierce criticism from China and Russia at emergency UN meeting",
+  "summary": "UN Secretary General António Guterres accused the US of breaching international law with the strike.",
+  "link": "https://www.bbc.co.uk/news/articles/cm4gg0p7ljnyo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798574013,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9f54b996ec0b"
+ },
+ {
+  "id": "90333c028104",
+  "title": "MSF suspends South Sudan clinics after staff attacks",
+  "summary": "MSF suspends operations at two clinics in South Sudan after staff faced armed threats and harassment.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/msf-suspends-south-sudan-clinics-after-staff-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798574483,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "90333c028104"
+ },
+ {
+  "id": "8e35cdc2aabe",
+  "title": "‘Hands off Cuba’: Protests continue over US air strikes",
+  "summary": "From Japan to Canada, protesters have rallied against US air strikes on Cuba.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/hands-off-cuba-protests-continue-over-us-air-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798574496,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "8e35cdc2aabe"
+ },
+ {
+  "id": "424e731216f7",
+  "title": "CFTC Overstepped in Approving Stock Perps, Judge Rules, Halting Kalshi and Coinbase Bets",
+  "summary": "Judge Lorna Schofield stayed the CFTC's approval of never-expiring single-stock futures, finding the agency likely overstepped and that the products are probably SEC-regulated security-based swaps.",
+  "link": "https://decrypt.co/385762/cftc-overstepped-approving-stock-perps-kalshi-coinbase",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798574890,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "424e731216f7"
+ },
+ {
+  "id": "fb607b94387f",
+  "title": "Argentina raises price of ‘golden passport’ offering investors citizenship",
+  "summary": "Programme increases price from $350,000 to $500,000 and adds new requirements around residency in the country.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/argentina-raises-price-of-golden-passport-offering-investors-citizenship?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798575037,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fb607b94387f"
  }
 ]
