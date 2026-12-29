@@ -2090,6 +2090,46 @@
   "story": "e080c2a634df"
  },
  {
+  "id": "bcd0d5c8a601",
+  "title": "Flexible Trading Accounts: How AFC LIVE Gives Traders More Control Over Costs and Leverage",
+  "summary": "No two traders approach financial markets in the same way. An active forex trader, an investor seeking exposure to gold and a trader using automated strategies may all access the same global markets, but their trading objectives, strategies and risk profiles can be very different. Yet choosing an o…",
+  "link": "https://investinglive.com/education/flexible-trading-accounts-how-afc-live-gives-traders-more-control-over-costs-and-leverage/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798524553,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "bcd0d5c8a601"
+ },
+ {
+  "id": "736240ee2b87",
+  "title": "How to find your niche as a prop trader",
+  "summary": "When starting a prop trading challenge, it's extremely easy to get caught up in finding the best market or trading strategy to hit your profit target. But in trying to get to the finish line, I would argue that a better starting point is finding out and understanding what you're comfortable trading…",
+  "link": "https://investinglive.com/education/how-to-find-your-niche-as-a-prop-trader/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798525211,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "736240ee2b87"
+ },
+ {
   "id": "dadf827e22bf",
   "title": "Climate change linked to 19 of 24 extreme weather events in 2026: Report",
   "summary": "Heatwaves, fires and floods hit six continents, with El Nino only part of the story, according to a new climate report.",
@@ -2168,5 +2208,65 @@
    "origin": "Al Jazeera"
   },
   "story": "5348cc40640e"
+ },
+ {
+  "id": "9069eca40002",
+  "title": "Prop trading explained. What happens when your margin level drops from 200% to 100%?",
+  "summary": "What happens when a prop trader’s margin level hits 100%? Nine profitable Nasdaq trades leave $1,202.96 in free margin. A hypothetical 50-point reversal shows how a trader could breach a challenge limit long before free margin runs out. At a 200% margin level, you have $2 of equity for every $1 of…",
+  "link": "https://investinglive.com/education/prop-trading-explained-what-happens-when-your-margin-level-drops-from-200-to-100/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798526450,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9069eca40002"
+ },
+ {
+  "id": "d64e9c6bdad6",
+  "title": "Why predicting the economy and predicting the stock market are two different things",
+  "summary": "You: The US economy is going to boom and grow strongly next year.Somebody: Surely, that means the stock market is going to go up, right? Right? I'm sure most of us have been in such a situation before when talking about the economy and markets. And in being well-versed enough, we all know that the…",
+  "link": "https://investinglive.com/education/why-predicting-the-economy-and-predicting-the-stock-market-are-two-different-things/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798527011,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d64e9c6bdad6"
+ },
+ {
+  "id": "6db2f7639004",
+  "title": "Man who sofa surfed for two years calls for housing action",
+  "summary": "Barry Gelling sought help from charity Housing Matters before securing a home in Ramsey.",
+  "link": "https://www.bbc.co.uk/news/articles/c34gnz0z52jko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798528217,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6db2f7639004"
  }
 ]
