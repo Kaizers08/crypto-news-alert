@@ -3535,6 +3535,26 @@
   "story": "dab8ed40d93d"
  },
  {
+  "id": "a9b70c914cdd",
+  "title": "Goldman Sachs: AI is adding half a point to US core inflation but it won't last",
+  "summary": "The AI boom is showing up in consumer prices but it will fade by this time next year and that's another reason to be optimistic abotu Fed rate cuts. Goldman Sachs estimates it's currently adding about 0.5 percentage points to core PCE inflation, with 0.3pp of that genuine and 0.2pp a statistical qu…",
+  "link": "https://investinglive.com/stocks/goldman-sachs-ai-is-adding-half-a-point-to-us-core-inflation-but-it-won-t-last/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798553885,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "a9b70c914cdd"
+ },
+ {
   "id": "3a6845a84e48",
   "title": "Sudan’s army should choose dialogue over confrontation with Ethiopia",
   "summary": "Ethiopia remains committed to de-escalation and a peaceful resolution of the Sudanese conflict.",
@@ -3553,6 +3573,26 @@
    "origin": "Al Jazeera"
   },
   "story": "3a6845a84e48"
+ },
+ {
+  "id": "b74f466e40c1",
+  "title": "Case Schiller home price index +0.2% vs 0.1% estimate. YoY 2.4% vs 2.6% last month.",
+  "summary": "National Home Price Index YoY: +1.9%. Prior +2.1%. 10-City Composite YoY: +3.4%. Prior +3.5%. 20-City Composite YoY: +2.4% vs 2.6% last month. National Home Price Index MoM (seasonally adjusted): +0.1%. 10-City Composite MoM (seasonally adjusted): +0.2%. 20-City Composite MoM (seasonally adjusted):…",
+  "link": "https://investinglive.com/news/case-schiller-home-price-index-0-2-vs-0-1-estimate-yoy-2-4-vs-2-6-last-month/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798554450,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "b74f466e40c1"
  },
  {
   "id": "56a84bd9ecc1",
@@ -3675,5 +3715,45 @@
    "origin": "Al Jazeera"
   },
   "story": "074c39b03582"
+ },
+ {
+  "id": "460182ec2f04",
+  "title": "US indices open little changed",
+  "summary": "The major US stock indices are opening little changed after yesterday's declines put a dent in the Santa Claus rally. There is some buying in select AI-related shares, but there is little conviction in either direction in the broader market at the start of the trading day. A snapshot of the major i…",
+  "link": "https://investinglive.com/stocks/us-indices-open-little-changed/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798555622,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "460182ec2f04"
+ },
+ {
+  "id": "5166aff33c10",
+  "title": "Stablecoins are changing Wall Street’s thinking on blockchains: Kraken co-CEO",
+  "summary": "A decade ago, Wall Street banks sought to replicate blockchain technology on private networks while stripping away one of its defining features.",
+  "link": "https://cointelegraph.com/magazine/stablecoins-wall-streets-thinking-blockchains-kraken-ceo?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798556400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "5166aff33c10"
  }
 ]
