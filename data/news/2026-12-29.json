@@ -2676,5 +2676,68 @@
    "origin": "Al Jazeera"
   },
   "story": "0639c9abc995"
+ },
+ {
+  "id": "602a88032d5e",
+  "title": "Cubans describe shrapnel falling on homes during US attack",
+  "summary": "Cubans describe shrapnel falling on homes during US attack",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/cubans-describe-shrapnel-falling-on-homes-during-us-attack?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798539514,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "602a88032d5e"
+ },
+ {
+  "id": "a87d139c39cc",
+  "title": "Putin signs law requiring crypto exchanges to withhold investor taxes",
+  "summary": "Russia’s new crypto tax law requires intermediaries to withhold taxes from 2028, following legislation introducing progressive rates of 13% to 22%.",
+  "link": "https://cointelegraph.com/news/putin-law-require-exchanges-withhold-taxes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798540556,
+  "tags": {
+   "assets": [],
+   "event": "reg_good",
+   "strength": 0.65,
+   "effects": {
+    "BTC": 1,
+    "ETH": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "b32f52f85747"
+ },
+ {
+  "id": "e420217e759e",
+  "title": "Fight, submit or rise up? What are Cuba’s options after US attack?",
+  "summary": "Havana cuts ties with Washington, but analysts say a deal is still possible if its sovereignty is respected.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/fight-submit-or-rise-up-what-are-cubas-options-after-us-attack?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798540891,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e420217e759e"
  }
 ]

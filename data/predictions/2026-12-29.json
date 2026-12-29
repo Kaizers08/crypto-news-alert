@@ -377,12 +377,13 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.35,
+  "score": 0.41,
   "group": "reg_good|crypto|UP",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Cointelegraph",
    "The Block"
   ],
   "created": 1798519246,
@@ -404,12 +405,13 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.35,
+  "score": 0.41,
   "group": "reg_good|crypto|UP",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Cointelegraph",
    "The Block"
   ],
   "created": 1798519246,
