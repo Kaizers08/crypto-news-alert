@@ -144,5 +144,35 @@
   "due": 1798660549,
   "entry": 95.76000213623047,
   "result": null
+ },
+ {
+  "id": "18ae1f7dfbb1-GOOGL",
+  "story": "18ae1f7dfbb1",
+  "symbol": "GOOGL",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.76,
+  "group": "hack|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798576678,
+  "news_time": 1798576497,
+  "due": 1798663078,
+  "entry": 286.04998779296875,
+  "result": null
  }
 ]
