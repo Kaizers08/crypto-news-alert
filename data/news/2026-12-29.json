@@ -2656,5 +2656,25 @@
    "origin": "MarketWatch"
   },
   "story": "f33e92d617b4"
+ },
+ {
+  "id": "0639c9abc995",
+  "title": "Africa’s cocoa farmers should not foot Europe’s green bill",
+  "summary": "New EU rules demand proof of where cocoa was grown but do not require farmers to be paid for providing it.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/29/africas-cocoa-farmers-should-not-foot-europes-green-bill?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798538592,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0639c9abc995"
  }
 ]

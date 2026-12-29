@@ -4910,7 +4910,6 @@
     "AKT",
     "ALAB",
     "ALCH",
-    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -5116,7 +5115,6 @@
     "MAVIA",
     "MCD",
     "MDB",
-    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -5149,7 +5147,6 @@
     "NKE",
     "NOK",
     "NOW",
-    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -5306,8 +5303,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798537363,
-   "source": "own",
+   "at": 1798539730,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000000MOG",
@@ -6084,7 +6081,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798535758
+   "tried": 1798539730
   },
   "okx|spot": {
    "coins": [
@@ -6597,7 +6594,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7675,7 +7672,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "0G",
@@ -8787,7 +8784,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9871,7 +9868,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "0G",
@@ -14000,7 +13997,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "0G",
@@ -18519,7 +18516,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798538937,
+   "at": 1798539730,
    "source": "own",
    "known": [
     "0G",
