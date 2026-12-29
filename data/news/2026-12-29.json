@@ -1189,5 +1189,25 @@
    "origin": "Al Jazeera"
   },
   "story": "528d539086be"
+ },
+ {
+  "id": "59cf29ef5c41",
+  "title": "Average Contract Interest Rates on Loans and Discounts (Nov.)",
+  "summary": "",
+  "link": "http://www.boj.or.jp/en/statistics/dl/loan/yaku/yaku2611.pdf",
+  "source": "Bank of Japan",
+  "official": true,
+  "time": 1798501800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bank of Japan"
+  },
+  "story": "59cf29ef5c41"
  }
 ]

@@ -100,5 +100,31 @@
   "due": 1798581652,
   "entry": 0.003442,
   "result": null
+ },
+ {
+  "id": "1798502509-TRUMP",
+  "symbol": "TRUMP",
+  "class": "crypto",
+  "pair": "TRUMPUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798502509,
+  "due": 1798588909,
+  "entry": 0.771,
+  "result": null
+ },
+ {
+  "id": "1798502509-AAVE",
+  "symbol": "AAVE",
+  "class": "crypto",
+  "pair": "AAVEUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798502509,
+  "due": 1798588909,
+  "entry": 97.33,
+  "result": null
  }
 ]

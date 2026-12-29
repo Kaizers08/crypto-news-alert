@@ -232,5 +232,51 @@
   "target": 50033.63571428571,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798502400-3h-ETH",
+  "s": "ETH",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "hue"
+  ],
+  "chance": 0.4744,
+  "facts": {
+   "above": 0.295,
+   "btc": 1,
+   "rank": 0.803,
+   "volume": 1.52
+  },
+  "at": 1798502515,
+  "due": 1799020800,
+  "entry": 1577.86,
+  "stop": 1528.9014285714284,
+  "target": 1675.7771428571427,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798502400-4h-TRX",
+  "s": "TRX",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "ema50"
+  ],
+  "chance": 0.5833,
+  "facts": {
+   "above": 0.311,
+   "btc": -1,
+   "rank": 0.738,
+   "volume": 1.16
+  },
+  "at": 1798502515,
+  "due": 1798848000,
+  "entry": 0.2845,
+  "stop": 0.28251428571428566,
+  "target": 0.2864857142857143,
+  "proven": false,
+  "result": null
  }
 ]
