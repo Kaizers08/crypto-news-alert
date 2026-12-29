@@ -195,7 +195,11 @@
   "created": 1798441934,
   "due": 1798528334,
   "entry": 0.05667,
-  "result": null
+  "result": {
+   "move": -0.03917,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798441934-STRK-trade",
@@ -208,7 +212,11 @@
   "created": 1798441934,
   "due": 1798528334,
   "entry": 0.05667,
-  "result": null
+  "result": {
+   "move": -0.03917,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798448599-LTC",

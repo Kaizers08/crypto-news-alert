@@ -288,5 +288,30 @@
    "made": 0.00498,
    "time": 1798524000
   }
+ },
+ {
+  "id": "1798531200-4h-JST",
+  "s": "JST",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "hull",
+   "agree",
+   "pulse"
+  ],
+  "chance": 0.5756,
+  "facts": {
+   "above": 0.246,
+   "btc": -1,
+   "rank": 0.984,
+   "volume": 3.68
+  },
+  "at": 1798531976,
+  "due": 1798876800,
+  "entry": 0.17793,
+  "stop": 0.17316571428571428,
+  "target": 0.18269428571428573,
+  "proven": false,
+  "result": null
  }
 ]
