@@ -1368,7 +1368,7 @@
   "3e0d8a6fa54e": 1
  },
  "calendar": {
-  "fetched": 1798496050,
+  "fetched": 1798518403,
   "events": [
    {
     "time": 1798401600,
@@ -1532,7 +1532,7 @@
     "title": "Nationwide HPI m/m",
     "country": "GBP",
     "impact": "Low",
-    "forecast": "",
+    "forecast": "-0.1%",
     "previous": "-0.2%",
     "sources": [
      "Forex Factory"
@@ -1592,7 +1592,7 @@
     "title": "Chicago PMI",
     "country": "USD",
     "impact": "Low",
-    "forecast": "56.1",
+    "forecast": "56.2",
     "previous": "57.4",
     "sources": [
      "Forex Factory"
@@ -1643,7 +1643,7 @@
     "title": "Manufacturing PMI",
     "country": "CNY",
     "impact": "Low",
-    "forecast": "49.3",
+    "forecast": "49.4",
     "previous": "49.4",
     "sources": [
      "Forex Factory",
@@ -1680,7 +1680,7 @@
     "title": "Unemployment Claims",
     "country": "USD",
     "impact": "Low",
-    "forecast": "189K",
+    "forecast": "188K",
     "previous": "181K",
     "sources": [
      "Forex Factory",
@@ -2140,7 +2140,7 @@
    "matic": 1798517637,
    "avax": 1798517637,
    "dot": 1798478959,
-   "cosmos": 1798474732,
+   "cosmos": 1798518407,
    "btc": 1798475983,
    "sui": 1798476285,
    "ton": 1798477159,
@@ -6452,7 +6452,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7530,7 +7530,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "0G",
@@ -8642,7 +8642,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9726,7 +9726,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "0G",
@@ -13856,7 +13856,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "0G",
@@ -18375,7 +18375,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798517637,
+   "at": 1798518407,
    "source": "own",
    "known": [
     "0G",
@@ -20156,7 +20156,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798514525,
+   "at": 1798518407,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21008,7 +21008,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798514525
+   "tried": 1798518407
   },
   "bybit|spot": {
    "coins": [

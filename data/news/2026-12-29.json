@@ -1728,5 +1728,25 @@
    "origin": "investingLive"
   },
   "story": "87ee35fd670c"
+ },
+ {
+  "id": "c03b0ee608f1",
+  "title": "UK watchdog warns consumers against sharing bank logins with AI agents",
+  "summary": "The Financial Conduct Authority also warned tech firms they could face action if AI agents provide financial services.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/uk-watchdog-warns-consumers-against-sharing-bank-logins-with-ai-agents?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798516633,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c03b0ee608f1"
  }
 ]
