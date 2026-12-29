@@ -1353,6 +1353,28 @@
   "story": "3c6758e1b2f4"
  },
  {
+  "id": "84bd22f1752b",
+  "title": "Trump blames Cuba for funding Black Lives Matter protests",
+  "summary": "US President Donald Trump has accused Cuba of funding Black Lives Matter protests and unrest in Minnesota.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/trump-blames-cuba-for-funding-black-lives-matter-protests?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798503486,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "84bd22f1752b"
+ },
+ {
   "id": "3562f3e58ca5",
   "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
   "summary": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
