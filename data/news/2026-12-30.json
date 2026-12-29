@@ -1513,5 +1513,45 @@
    "origin": "Al Jazeera"
   },
   "story": "3c994069b4ab"
+ },
+ {
+  "id": "e4368b155c9a",
+  "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
+  "summary": "South Korea's parliament voted to extend its naval unit's mandate to waters south of Oman to aid ship transits.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/iran-warns-seoul-over-expanding-naval-operations-near-strait-of-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798587723,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e4368b155c9a"
+ },
+ {
+  "id": "013fa0466ab0",
+  "title": "What roles did Marco Rubio and Pete Hegseth play in US strikes on Cuba?",
+  "summary": "Both officials play distinct but significant roles in shaping the strategy, diplomacy and consequences of an attack.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/what-roles-did-marco-rubio-and-pete-hegseth-play-in-us-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798587892,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "074c39b03582"
  }
 ]
