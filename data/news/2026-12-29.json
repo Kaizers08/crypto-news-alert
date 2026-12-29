@@ -3048,6 +3048,26 @@
   "story": "462a1f3b38f2"
  },
  {
+  "id": "fb9de40602cf",
+  "title": "What did Sheikh Hasina achieve by a failed attempt to return to Bangladesh?",
+  "summary": "Questions being raised on whether her aborted homecoming was calculated gamble, and if it has deepened Delhi-Dhaka rift.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/what-did-sheikh-hasina-achieve-by-a-failed-attempt-to-return-to-bangladesh?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798546077,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fb9de40602cf"
+ },
+ {
   "id": "f98053117907",
   "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
   "summary": "Kazakhstan is adding Bitcoin from its first strategic mining project to its national crypto reserve, whose current size remains unclear.",
@@ -3068,5 +3088,47 @@
    "origin": "Cointelegraph"
   },
   "story": "f98053117907"
+ },
+ {
+  "id": "0e4911df1f6a",
+  "title": "Wall Street took the Cuba strikes in stride. What would it take for a market shock to tip the U.S. into recession?",
+  "summary": "With the 10-year Treasury yield above 5%, economist Mark Zandi puts a number on how much more the economy can take. Plus, how Google got Gemini back in the AI race.",
+  "link": "https://www.marketwatch.com/story/wall-street-took-the-cuba-strikes-in-stride-what-would-it-take-for-a-market-shock-to-tip-the-u-s-into-recession-1e13546a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798547280,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "0e4911df1f6a"
+ },
+ {
+  "id": "c6a24c3082eb",
+  "title": "OpenAI may lead the next big wave of IPOs after a historic 2026 on Wall Street",
+  "summary": "Databricks, Lambda AI and Nscale are other potential IPO candidates for 2027.",
+  "link": "https://www.marketwatch.com/story/openai-may-lead-the-next-big-wave-of-ipos-after-a-historic-2026-on-wall-street-f078a2d0?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798547400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "c6a24c3082eb"
  }
 ]
