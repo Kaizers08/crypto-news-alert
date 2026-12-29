@@ -1174,6 +1174,26 @@
    ],
    "engine": "local",
    "time": 1798503338
+  },
+  "3562f3e58ca5": {
+   "what_happened": "A proposal aims to unwind $477 million in leveraged ETH loans.",
+   "already_known": "The proposal is a known event, not new information.",
+   "next_effects": "The unwind could increase ETH supply and lower prices.",
+   "case_up": "Market makers might absorb the sell pressure.",
+   "case_down": "The proposal could fail or be delayed.",
+   "would_prove_wrong": "A successful unwind would confirm the negative impact.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "3562f3e58ca5"
+   ],
+   "engine": "local",
+   "time": 1798504177
   }
  },
  "alerts": [
@@ -2036,7 +2056,7 @@
    "pow": 1798470602,
    "social": 1798470602,
    "fan": 1798471399,
-   "eth": 1798460548,
+   "eth": 1798464615,
    "sol": 1798476285,
    "bsc": 1798495252,
    "base": 1798471399,
@@ -6357,7 +6377,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7435,7 +7455,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "0G",
@@ -8547,7 +8567,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9631,7 +9651,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "0G",
@@ -13761,7 +13781,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "0G",
@@ -18277,7 +18297,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798503381,
+   "at": 1798504215,
    "source": "own",
    "known": [
     "0G",
@@ -21673,7 +21693,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798482425
+   "tried": 1798484415
   }
  },
  "dominance": {

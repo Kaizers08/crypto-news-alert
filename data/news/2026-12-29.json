@@ -1253,6 +1253,26 @@
   "story": "59cf29ef5c41"
  },
  {
+  "id": "6d39524a7c1e",
+  "title": "US strikes Cuba live: Havana slams ‘imperial aggression’, vows to prevail",
+  "summary": "Cuba cuts ties with US as President Miguel Diaz-Canel says his government will not make concessions despite pressure.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/29/us-strikes-cuba-live-havana-slams-imperial-aggression-vows-to-prevail?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798502400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6d39524a7c1e"
+ },
+ {
   "id": "f89ad3ca0db3",
   "title": "Hasina's foiled homecoming tests India's gamble on Bangladesh",
   "summary": "Hasina’s failed homecoming exposes India’s risky bet on the Awami League and strains ties with Dhaka.",
@@ -1291,5 +1311,67 @@
    "origin": "BBC"
   },
   "story": "d246afab8a1c"
+ },
+ {
+  "id": "32773d780fb5",
+  "title": "Why did the US attack Cuba?",
+  "summary": "Al Jazeera’s Hala Al Shami explains why the US attacked Cuba now.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/why-did-the-us-attack-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798502968,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "32773d780fb5"
+ },
+ {
+  "id": "3c6758e1b2f4",
+  "title": "Morocco’s Israel ties face public opposition over Gaza war",
+  "summary": "Zineb Bentahila’s appointment as Morocco’s first ambassador to Israel renews opposition to normalisation amid Gaza war.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/moroccos-israel-ties-face-public-opposition-over-gaza-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798503074,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3c6758e1b2f4"
+ },
+ {
+  "id": "3562f3e58ca5",
+  "title": "Aave proposal seeks to accelerate $477M leveraged ETH unwind",
+  "summary": "Nearly two-thirds of the loans are backed by Kelp DAO’s rsETH, the token at the center of April’s $292 million exploit.",
+  "link": "https://cointelegraph.com/news/aave-proposal-seeks-to-accelerate-477m-leveraged-eth-unwind?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798503645,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "3562f3e58ca5"
  }
 ]
