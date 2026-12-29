@@ -2968,6 +2968,26 @@
   "story": "06f04c4a1c53"
  },
  {
+  "id": "dcbaa3439490",
+  "title": "Why has Sudan’s army accused Ethiopia of supporting rebel RSF?",
+  "summary": "Sudan says it has evidence RSF paramilitary has amassed fighters and weapons on its border with Ethiopia.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/why-has-sudans-army-accused-ethiopia-of-supporting-rebel-rsf?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798545312,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cd051d48d098"
+ },
+ {
   "id": "0886c0a3bda9",
   "title": "The race to build self-improving AI has an unconventional contender",
   "summary": "Ben Goertzel, who helped popularize the concept of artificial general intelligence, believes the next major AI breakthrough could come from outside Big Tech.",
@@ -3006,5 +3026,47 @@
    "origin": "Decrypt"
   },
   "story": "24aaef3d21f3"
+ },
+ {
+  "id": "462a1f3b38f2",
+  "title": "The Year in Crypto Policy 2026: Clarity Act Stalls as Washington Braces for Change",
+  "summary": "Stablecoin rules took shape and regulators stepped in, but crypto's market structure bill stalled in the Senate before the midterms.",
+  "link": "https://decrypt.co/384816/the-year-in-crypto-policy-2026-clarity-act-stalls-as-washington-braces-for-change",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798545706,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "462a1f3b38f2"
+ },
+ {
+  "id": "f98053117907",
+  "title": "Kazakhstan adds mined Bitcoin to crypto reserve, minister says",
+  "summary": "Kazakhstan is adding Bitcoin from its first strategic mining project to its national crypto reserve, whose current size remains unclear.",
+  "link": "https://cointelegraph.com/news/kazakhstan-mined-bitcoin-state-crypto-reserve?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798546314,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "f98053117907"
  }
 ]
