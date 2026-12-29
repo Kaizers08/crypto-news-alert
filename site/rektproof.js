@@ -1,5 +1,8 @@
 "use strict";
 /* ---- RektProof ---- The ideas of the course as rules that can be tested. The words are our own. */
+/* The limits of the rules. The lesson (rekt_guide.js) reads the same ones, so it cannot say something else.
+   Candles: swing (on each side), breakIn, wait, zone, apart, range, sweepIn, backIn, look. ATR: room, gap, tall. Share of the price: wide, least. */
+const REKT = { swing: 3, breakIn: 80, wait: 60, zone: 6, apart: 4, room: 0.1, back: 0.705, wide: 0.04, least: 0.002, gap: 0.5, gapPays: 2, range: 40, tall: 3, sweepIn: 80, backIn: 30, days: 7 };
 /* Structure breaks and the zones they leave: order blocks, breakers, and a zone that is entered after a sweep. */
 function findBlocks(v, put) {
   const { o, h, l, c, atr, done, n } = v, tops = [], lows = [], filled = (j, entry) => l[j] <= entry - Math.abs(entry) * PLAY_FILL;
@@ -8,10 +11,10 @@ function findBlocks(v, put) {
     if (turn(h, 1)) tops.push(p0);
     if (turn(l, -1)) lows.push(p0);
     const p = tops.at(-1);
-    if (p === undefined || !(c[i] > h[p]) || i - p > 80 || mostIn(c, p + 1, i) > h[p]) continue; // Only the first close above the swing high.
+    if (p === undefined || !(c[i] > h[p]) || i - p > REKT.breakIn || mostIn(c, p + 1, i) > h[p]) continue; // Only the first close above the swing high.
     let q = p + 1; for (let k = p + 1; k <= i; k++) if (l[k] < l[q]) q = k;
-    const old = lows.findLast((x) => x < p) ?? -1, swept = old >= 0 && l[q] < l[old], a = atr[i], stop = l[q] - 0.1 * a;
-    let b = -1; for (let k = q; k > Math.max(p, q - 6); k--) if (c[k] < o[k]) { b = k; break; }
+    const old = lows.findLast((x) => x < p) ?? -1, swept = old >= 0 && l[q] < l[old], a = atr[i], stop = l[q] - REKT.room * a;
+    let b = -1; for (let k = q; k > Math.max(p, q - REKT.zone); k--) if (c[k] < o[k]) { b = k; break; }
     let br = -1; if (swept) { let s = p + 1; while (s <= q && l[s] >= l[old]) s++; for (let k = s - 1; k >= p; k--) if (c[k] > o[k]) { br = k; break; } }
     const look = { top: p, low: q, break: i, block: b }, live = new Set(), trend = v.trend(i), zone = b >= 0 && h[b] < c[i];
     if (zone) live.add("ob");
@@ -21,22 +24,22 @@ function findBlocks(v, put) {
     let peak = h[i], tap = -1, tapLow = 0, watch = zone, j = i + 1;
     const plan = (id) => {
       if (id === "ob") return { entry: h[b], stop, target: peak, look };
-      if (id === "breaker") return { entry: h[br], stop: Math.min(l[br], l[old]) - 0.1 * a, target: peak, look: { ...look, block: br, old } };
-      const entry = peak - 0.705 * (peak - l[q]);
+      if (id === "breaker") return { entry: h[br], stop: Math.min(l[br], l[old]) - REKT.room * a, target: peak, look: { ...look, block: br, old } };
+      const entry = peak - REKT.back * (peak - l[q]);
       return id === "obest" ? { entry, stop, target: entry + (entry - stop), look: { ...look, peak } } : { entry, stop, target: peak, look: { ...look, old, peak } };
-    }, fits = (id, x) => { const risk = x.entry - x.stop, far = risk / Math.abs(x.entry); return id === "obest" ? far >= 0.04 : far >= 0.002 && x.target - x.entry >= risk; };
-    for (; j <= i + 60 && j < n; j++) {
+    }, fits = (id, x) => { const risk = x.entry - x.stop, far = risk / Math.abs(x.entry); return id === "obest" ? far >= REKT.wide : far >= REKT.least && x.target - x.entry >= risk; };
+    for (; j <= i + REKT.wait && j < n; j++) {
       for (const id of live) { const x = plan(id); if (filled(j, x.entry)) { live.delete(id); if (fits(id, x)) put(id, { ...x, sig: i, j }); } }
       if (watch) {
         if (tap < 0) { if (l[j] <= h[b]) { tap = j; tapLow = l[j]; } }
-        else if (j - tap < 4) tapLow = Math.min(tapLow, l[j]);
-        else if (j <= done && l[j] < tapLow && l[j] > stop && c[j] > tapLow) { watch = false; const x = { entry: c[j], stop: l[j] - 0.1 * a, target: peak }; if (fits("tap", x)) put("tap", { ...x, sig: j, j, close: true, look: { ...look, tap, sweep: j } }); }
+        else if (j - tap < REKT.apart) tapLow = Math.min(tapLow, l[j]);
+        else if (j <= done && l[j] < tapLow && l[j] > stop && c[j] > tapLow) { watch = false; const x = { entry: c[j], stop: l[j] - REKT.room * a, target: peak }; if (fits("tap", x)) put("tap", { ...x, sig: j, j, close: true, look: { ...look, tap, sweep: j } }); }
         else if (l[j] <= stop) watch = false;
       }
       if (l[j] <= stop) { live.clear(); break; }
       peak = Math.max(peak, h[j]);
     }
-    if (j >= n && j <= i + 60) for (const id of live) { const x = plan(id); if (fits(id, x)) put(id, { ...x, sig: i, j: -1, until: i + 60 }); }
+    if (j >= n && j <= i + REKT.wait) for (const id of live) { const x = plan(id); if (fits(id, x)) put(id, { ...x, sig: i, j: -1, until: i + REKT.wait }); }
   }
 }
 /* A gap of three candles, with the trend. The bid is at the top of the gap. */
@@ -44,11 +47,11 @@ function findGaps(v, put) {
   const { h, l, atr, done, n } = v;
   for (let i = 206; i <= done; i++) {
     const size = l[i] - h[i - 2];
-    if (size < 0.5 * atr[i] || !v.trend(i)) continue;
-    const entry = l[i], stop = Math.min(l[i - 2], l[i - 3]) - 0.1 * atr[i], x = { entry, stop, target: entry + 2 * (entry - stop), sig: i, look: { gap: i } };
-    if ((entry - stop) / Math.abs(entry) < 0.002) continue;
-    let j = i + 1; while (j <= i + 60 && j < n && l[j] > entry - Math.abs(entry) * PLAY_FILL) j++;
-    if (j <= i + 60) put("gbest", { ...x, j: j < n ? j : -1, until: i + 60 });
+    if (size < REKT.gap * atr[i] || !v.trend(i)) continue;
+    const entry = l[i], stop = Math.min(l[i - 2], l[i - 3]) - REKT.room * atr[i], x = { entry, stop, target: entry + REKT.gapPays * (entry - stop), sig: i, look: { gap: i } };
+    if ((entry - stop) / Math.abs(entry) < REKT.least) continue;
+    let j = i + 1; while (j <= i + REKT.wait && j < n && l[j] > entry - Math.abs(entry) * PLAY_FILL) j++;
+    if (j <= i + REKT.wait) put("gbest", { ...x, j: j < n ? j : -1, until: i + REKT.wait });
   }
 }
 /* The first two swing points are the range. One side is swept, then the structure breaks back. */
@@ -57,16 +60,16 @@ function findSwingRanges(v, put) {
   for (let i = 6; i <= done; i++) {
     const p = i - 3, turn = (a, s) => { for (let d = 1; d < 4; d++) if (s * a[p] < s * a[p - d] || s * a[p] <= s * a[p + d]) return false; return true; };
     if (turn(l, -1)) low = p;
-    if (!turn(h, 1) || low < 0 || low >= p || p - low > 40 || h[p] - l[low] < 3 * atr[i]) continue;
+    if (!turn(h, 1) || low < 0 || low >= p || p - low > REKT.range || h[p] - l[low] < REKT.tall * atr[i]) continue;
     const size = h[p] - l[low]; let sweep = -1, deep = 0, at = -1, roof = -1;
-    for (let j = i + 1; j < i + 80 && j <= done; j++) {
+    for (let j = i + 1; j < i + REKT.sweepIn && j <= done; j++) {
       if (sweep < 0) { if (h[j] > h[p]) break; if (l[j] < l[low]) { sweep = j; deep = l[j]; } }
       if (sweep < 0) continue;
-      if (c[j] < l[low] - 0.5 * size || j - sweep > 30) break;
+      if (c[j] < l[low] - 0.5 * size || j - sweep > REKT.backIn) break;
       if (l[j] < deep || j === sweep) { deep = l[j]; at = j; roof = -1; for (let k = j - 2; k > p; k--) if (h[k] > h[k - 1] && h[k] >= h[k + 1]) { roof = k; break; } }
       else if (roof >= 0 && c[j] > h[roof] && c[j] > l[low]) {
-        const stop = deep - 0.1 * atr[i], risk = c[j] - stop;
-        if (h[p] - c[j] >= risk && risk / Math.abs(c[j]) >= 0.002) put("rrange", { entry: c[j], stop, target: h[p], sig: j, j, close: true, look: { from: low, low: l[low], high: h[p], sweep: at, deep, roof, back: j } });
+        const stop = deep - REKT.room * atr[i], risk = c[j] - stop;
+        if (h[p] - c[j] >= risk && risk / Math.abs(c[j]) >= REKT.least) put("rrange", { entry: c[j], stop, target: h[p], sig: j, j, close: true, look: { from: low, low: l[low], high: h[p], sweep: at, deep, roof, back: j } });
         break;
       }
     }
@@ -91,7 +94,7 @@ function findWeeks(v, put) {
       for (const j of w.rest) {
         if (l[j] < line) deep = Math.min(deep, l[j]);
         if (h[j] >= high) return;
-        if (deep < line && c[j] > line) { const stop = deep - 0.1 * atr[j], risk = c[j] - stop; if (high - c[j] >= risk && risk / Math.abs(c[j]) >= 0.002) put(id, { entry: c[j], stop, target: high, sig: j, j, close: true, hold: 7 * day, look: { monday: w.monday[0], wide: day - 1, high, line, ...more, back: j } }); return; }
+        if (deep < line && c[j] > line) { const stop = deep - REKT.room * atr[j], risk = c[j] - stop; if (high - c[j] >= risk && risk / Math.abs(c[j]) >= REKT.least) put(id, { entry: c[j], stop, target: high, sig: j, j, close: true, hold: REKT.days * day, look: { monday: w.monday[0], wide: day - 1, high, line, ...more, back: j } }); return; }
       }
     };
     back("monday", low, { low });
@@ -139,9 +142,4 @@ const REKT_TAB = { finders: REKT_FINDERS, map: rektMap, load: async (s) => { awa
     obest: { name: "Order block, wide stop", why: "the structure broke up in an uptrend. The bid is 70.5% of the way back into the move.", short: "the structure broke down in a downtrend. The bid is 70.5% of the way back into the move.", draw: drawBlock }, gbest: { name: "Fair value gap", why: "the price jumped and left a gap in an uptrend. The bid is at the top of the gap.", short: "the price dropped and left a gap in a downtrend. The bid is at the bottom of the gap.", draw: drawGap },
     ob: { name: "Order block, edge", why: "the structure broke up. The bid is at the edge of the last red candle before the move.", short: "the structure broke down. The bid is at the edge of the last green candle before the move.", draw: drawBlock }, sweepote: { name: "Sweep, then 0.705", why: "an old low was swept before the structure broke up.", short: "an old high was swept before the structure broke down.", draw: drawBlock },
     breaker: { name: "Breaker", why: "a zone was broken by a sweep, and then the structure broke up. That zone may hold the price now.", short: "a zone was broken by a sweep, and then the structure broke down. That zone may stop the price now.", draw: drawBlock }, rrange: { name: "Range and sweep", why: "the low of the range was swept, and the structure broke back up.", short: "the high of the range was swept, and the structure broke back down.", draw: drawRange },
-    tap: { name: "Zone after a sweep", why: "the first touch of the zone was swept, and a candle closed back above it.", short: "the first touch of the zone was swept, and a candle closed back below it.", draw: drawBlock }, monday: { name: "Monday range", why: "the low of Monday was swept, and a candle closed back above it.", short: "the high of Monday was swept, and a candle closed back below it.", draw: drawMonday }, po3: { name: "Power of 3", why: "the Monday low of last week was swept, and a candle closed back above it.", short: "the Monday high of last week was swept, and a candle closed back below it.", draw: drawMonday } },
-  lessonsName: "The ideas in short", lessons: [["Structure", "In an uptrend the highs and lows go up. When a candle closes past the last swing, the structure changed."], ["Order block", "The last opposite candle before a strong move. The idea is that large traders still have orders there, so the price may turn when it comes back."],
-    ["0.705", "A price that is 70.5% of the way back into the move. Entering there gives a smaller stop than entering at the edge."], ["Sweep", "The price goes a little past an old high or low, hits the stops there, and turns."], ["Breaker", "An order block that failed. After the structure changes, the same zone can work from the other side."],
-    ["Fair value gap", "A move so fast that the first and third candle do not touch. The price often comes back to this gap. Our bid waits at its near edge."], ["Range", "A sweep of one side and a close back inside often aims for the other side."], ["Zone after a sweep", "Do not enter at the first touch of a zone. Wait until that touch is swept, and a candle closes back."],
-    ["Monday range", "The high and low of Monday are the borders of the week. In our test, when one side was taken on Tuesday or Wednesday, the other side was taken in the same week 48% of the time. That is close to a coin flip."],
-    ["Profile, POC and value area", "The POC is the price where the day spent the most time. The value area holds 69% of that time. In our test, the next day touched the POC 68% of the time. That does not say which way to trade."], ["Power of 3", "First a quiet range, then a false move that sweeps an old low or high, then the real move."]] };
+    tap: { name: "Zone after a sweep", why: "the first touch of the zone was swept, and a candle closed back above it.", short: "the first touch of the zone was swept, and a candle closed back below it.", draw: drawBlock }, monday: { name: "Monday range", why: "the low of Monday was swept, and a candle closed back above it.", short: "the high of Monday was swept, and a candle closed back below it.", draw: drawMonday }, po3: { name: "Power of 3", why: "the Monday low of last week was swept, and a candle closed back above it.", short: "the Monday high of last week was swept, and a candle closed back below it.", draw: drawMonday } } };

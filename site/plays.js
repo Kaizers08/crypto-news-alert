@@ -47,13 +47,13 @@ function mixBids(list, ids, need) {
     let on = [], last = null; // Inside one candle, the bid nearest to the price is filled first, and a bid at the close comes last.
     for (const b of mine.filter((x) => x.state === "Working" || x.state === "Ended").sort((x, y) => x.j - y.j || Number(x.close || 0) - Number(y.close || 0) || way * (y.entry - x.entry))) {
       on = on.filter((x) => x.endAt === undefined || x.endAt > b.j);
-      const others = agree(b, on); on.push(b);
+      const others = agree(b, on), mates = on.filter((x) => x.id !== b.id); on.push(b);
       if (others.length + 1 < need || (last && (last.endAt === undefined || last.endAt > b.j))) continue;
-      out.push(last = { ...b, others });
+      out.push(last = { ...b, others, mates });
     }
     if (last && last.endAt === undefined) continue;
     const now = mine.filter((x) => x.state === "Working"), wait = mine.filter((x) => x.state === "Waiting").sort((x, y) => way * (y.entry - x.entry)).find((x) => agree(x, now).length + 1 >= need);
-    if (wait) out.push({ ...wait, others: agree(wait, now) });
+    if (wait) out.push({ ...wait, others: agree(wait, now), mates: now.filter((x) => x.id !== wait.id).sort((x, y) => x.j - y.j) });
   }
   /* The strategies that were in the other direction at that time. */
   return out.map((b) => ({ ...b, against: agree({ id: "" }, list.filter((x) => x.way === -b.way && ids.includes(x.id) && x.j >= 0 && (b.j < 0 ? x.state === "Working" : x.j < b.j && (x.endAt === undefined || x.endAt > b.j)))) }));
@@ -129,7 +129,7 @@ function playsView() {
   e.result = button([["all", "All"], ["good", "Wins"], ["bad", "Losses"]], plays.result, (k) => { plays.result = k; again(); }, "Result"); e.result.classList.add("fit");
   e.which = button([["all", "All coins"], ["mine", "★ Watchlist"]], kit.onlyFavs ? "mine" : "all", (k) => { plays.mine[kit.view] = kit.onlyFavs = k === "mine"; again(); }, "Coins"); e.which.classList.add("fit");
   const [more, row] = moreFilters(() => Number(!rekt && plays.pick[kit.view] !== "all") + Number(kit.onlyFavs), ...(rekt ? [] : [e.pick]), e.which);
-  return [...(rekt ? [mixButtons(again)] : []), h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.placed, bidSorter(), bidWayButtons(), e.result, more, finder()), row, e.top, sect("play-more", "Other timeframes, tests and the ideas", e.times, e.scores), e.list, e.own];
+  return [...(rekt ? [rektManual(), mixButtons(again)] : []), h("div", { class: "picks bid-picks play-picks" }, frameButtons(), e.placed, bidSorter(), bidWayButtons(), e.result, more, finder()), row, e.top, sect("play-more", "Other timeframes, tests and the ideas", e.times, e.scores), e.list, e.own];
 }
 function paintPlays(force) {
   const e = kit.el, tab = playTab(), ids = playIds(), mine = kit.onlyFavs, frame = frameName(kit.frame), coins = kitCoins(), every = coins.filter((s) => sought(s) && (!mine || favs.has(s))).flatMap((s) => listOf(playsOf(s))).filter(rightWay), now = (b) => kitPrice(b.s) || kit.data.get(`${kit.frame}|${b.s}`)?.bars.at(-1)?.[3];
@@ -148,7 +148,7 @@ function paintPlays(force) {
   if (byTime()) sortByTime(rows, (g) => placed(g.l[0]));
   const loading = kit.waiting > 0, key = [kit.view, kit.frame, kit.bidSort, bidWay(), mine, mix && mixNeed(), [...favs], own.map((b) => `${b.s}${now(b)}`), ids, plays.placed, plays.result, plays.open, kit.group, kit.query, kit.limit, loading, every.length, rows.map((g) => [g.k, g.l.length]), ...(mine || flat ? list : shown).slice(0, kit.limit).map((b) => `${playKey(b)}${b.entry}${b.state}${b.state === "Ended" ? "" : now(b)}`)].join();
   if (!force && key === kit.key) return;
-  kit.key = key;
+  kit.key = key; paintManual();
   [...e.placed.children].forEach((b) => { const name = b.textContent.split(" (")[0], k = { Current: "all", History: "Ended" }[name] || name, text = `${name} (${every.filter((x) => isIn(x, k)).length})`; if (b.textContent !== text) b.textContent = text; });
   e.result.hidden = !old; const count = `★ Watchlist (${favs.size})`; if (e.which.lastChild.textContent !== count) e.which.lastChild.textContent = count;
   const n = (state) => every.filter((b) => b.state === state).length, sum = sumTrades(past), test = mix && chosenTest(), clear = mix && isBest() && MIX_CLEAR.includes(kit.frame);
@@ -189,7 +189,7 @@ function paintPlayTests(tab) {
   e.scores.replaceChildren(sect("play-tests", `What our tests said about ${frameName(frame)}`,
     h("p", {}, `On ${frameName(frame)}, no setup here made a clear profit in both periods. ${plus.length ? `${plus.join(" and ")} made a profit in both, but it can still be luck.` : "None made a profit in both."}${KIT_FRAMES[frame] < 3600 ? " The moves are small here, so the fees take more than most setups make." : ""}`), tab.trained && h("p", {}, tab.trained), h("div", { class: "score-list" }, tested.map(([id, x]) => h("div", { class: "score-row" }, h("span", { class: "score-name" }, h("strong", {}, x.name), h("span", {}, playBadge(id))), playTests(id).flatMap(([n, won, avg], i) => [num(i ? "Later, won" : "Older, won", n < 30 ? "–" : whole(won)), num("Each", n < 30 ? "–" : share(avg), n < 30 ? undefined : avg > 0)])))),
     h("p", { class: "small muted" }, `Older: ${playPast(frame)}. Long and short together, on the ${SETUP_COINS.size} large coins, after fees and funding. To pass, a setup must make a clear profit in both periods.`)),
-    sect("play-lessons", tab.lessonsName, tab.lessons.map(([name, text]) => h("div", {}, h("h3", {}, name), h("p", {}, text)))));
+    tab.lessons && sect("play-lessons", tab.lessonsName, tab.lessons.map(([name, text]) => h("div", {}, h("h3", {}, name), h("p", {}, text)))));
 }
 function playRow(b, p, noted = true) {
   const x = playTab().setups[b.id], open = plays.open === playKey(b), size = Math.abs(b.stop / b.entry - 1), made = b.state === "Ended" ? b.made : b.state === "Working" && p ? b.way * (p / b.entry - 1) - TRADE_FEE : null, off = p ? b.entry / p - 1 : 0, step = KIT_FRAMES[kit.frame];
@@ -272,16 +272,26 @@ function playDrawing(s, frame) {
   const ended = listOf(playsOf(s)).filter((x) => x.state === "Ended"), opened = shownPlay(s), list = ended.filter((x) => x !== opened).sort((x, y) => x.t - y.t), back = list.find((x) => playKey(x) === plays.back), b = back || opened, bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
   const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${mixing() ? "This mix" : playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} has ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
   if (!b) return { list, words: [plays.open.includes("|none|") ? `${s} has no bid of ${playTitle()} on ${frameName(kit.frame)} now.` : "This bid is not on the list any more. Choose another one.", ...tally], draw: list.length ? tradeDrawing({ plan: null, past: drawnPast(pastShown(list)), now: { t: barsNow(s, frame).at(-1)?.[0], p: kitPrice(s) || bars.at(-1)[3] }, step }) : null, from: 0 };
-  const look = playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
+  const lesson = kit.view === "rektproof" && lessonLook(b), look = lesson || playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
   const seen = [b.entry, b.stop, b.target, ...look.boxes.flatMap((q) => [q.lo, q.hi])], lo = Math.min(...seen), hi = Math.max(...seen), room = (hi - lo) * 0.25, map = playTab().map?.(s) || [];
-  const words = [...(b.others ? [mixWords(b)] : []), ...look.steps.map((x, i) => [i + 1, x.text])];
+  const words = [...(b.others ? [mixWords(b)] : []), ...(lesson ? [] : look.steps.map((x, i) => [i + 1, x.text]))];
   if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`);
   else if (b.state === "Working") words.push(`${share(b.way * (p / b.entry - 1) - TRADE_FEE)} if closed now, after fees.`);
   words.push(...tally, "Practice only. This setup is not proven, so do not follow it with real money.");
   if (map.length) words.push(`Places to watch, not bids: ${map.map((m) => `${m.name} ${price(m.v)}`).join(", ")}.`);
-  const far = (v) => plain1(Math.abs(v / b.entry - 1)), first = Math.min(...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), b.sig), from = at(Math.max(0, first - 6));
-  return { list, first: opened?.state === "Ended" ? "This bid" : "Now", words, from, end: over ? b.endT : 0, draw: tradeDrawing({ boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: b.t, name: "", lines: look.lines.map((q) => [[at(q.a), q.v], [at(q.b), q.v]]) },
-    notes: look.steps.map((x, i) => ({ n: i + 1, t: at(x.i), v: x.v, side: x.side, tag: x.tag })), plan: { way: b.way, entry: b.entry, target: b.target, stop: b.stop, from: b.state === "Working" || over ? b.at : 0, live: b.state === "Working", over: over || b.state === "Forming", until: b.state === "Working" ? b.at + b.hold * own : over ? b.endT : 0, far: ["", far(b.target), far(b.stop)] },
+  const far = (v) => plain1(Math.abs(v / b.entry - 1)), first = Math.min(...look.boxes.map((q) => q.a), ...look.lines.map((q) => q.a), b.sig, ...(lesson ? matesOf(b).map((x) => readBid(x).p ?? x.sig) : [])), from = at(Math.max(0, first - 6));
+  const lines = look.lines.map((q) => [[at(q.a), q.v], [at(q.b), q.v]]), more = lesson && words.slice(words.findIndex((x) => tally.includes(x) || String(x).startsWith("Practice only"))).filter((x) => !String(x).startsWith("Practice only")), tell = lesson && ((el) => paintPlan(el, b, more));
+  /* A step of the lesson: only what was drawn up to that step. The dashed line stands at its candle. */
+  if (lesson && lesson.n) {
+    const has = (k) => lesson.parts.has(k), end = over ? b.endT : barsNow(s, frame).at(-1)[0] + step * 16, begin = b.j >= 0 ? b.at : now.t, zone = (v, good) => ({ from: begin, to: end, a: b.entry, b: v, good });
+    const draw = tradeDrawing({ plan: null, boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: at(lesson.spot), name: "", lines }, notes: look.steps.map((x) => ({ n: x.n, t: at(x.put ?? x.i), v: x.v, side: x.side, tag: x.tag })), past: has("end") && over ? drawnPast([b]) : [], now, step });
+    if (has("entry")) draw.levels.push({ v: b.entry, text: `${b.way > 0 ? "Buy" : "Sell"} ${price(b.entry)}`, kind: "entry", under: b.way > 0 });
+    if (has("stop")) { draw.levels.push({ v: b.stop, text: `Give up ${price(b.stop)}, ${far(b.stop)}`, kind: "bad" }); draw.zones.push(zone(b.stop, false)); }
+    if (has("target")) { draw.levels.push({ v: b.target, text: `Take profit ${price(b.target)}, ${far(b.target)}`, kind: "good", under: b.way < 0 }); draw.zones.push(zone(b.target, true)); }
+    return { list, first: opened?.state === "Ended" ? "This bid" : "Now", words, from, end: over ? b.endT : 0, tell, draw };
+  }
+  return { list, first: opened?.state === "Ended" ? "This bid" : "Now", words, from, end: over ? b.endT : 0, tell, draw: tradeDrawing({ boxes: look.boxes.map((q) => ({ ...q, from: at(q.a) - own / 2, to: at(q.b) + own / 2 })), look: { id: b.id, way: b.way, t: b.t, name: "", lines },
+    notes: look.steps.map((x, i) => ({ n: x.n || i + 1, t: at(x.put ?? x.i), v: x.v, side: x.side, tag: x.tag })), plan: { way: b.way, entry: b.entry, target: b.target, stop: b.stop, from: b.state === "Working" || over ? b.at : 0, live: b.state === "Working", over: over || b.state === "Forming", until: b.state === "Working" ? b.at + b.hold * own : over ? b.endT : 0, far: ["", far(b.target), far(b.stop)] },
     past: drawnPast(back ? [back] : [...(over ? [b] : []), ...pastShown(list)]), extra: map.filter((m) => m.v > lo - room && m.v < hi + room).map((m) => ({ v: m.v, text: m.name, kind: "look" })), now, step }) };
 }
 /* A finished bid opens in the middle of the chart. The others open at the newest candle. */

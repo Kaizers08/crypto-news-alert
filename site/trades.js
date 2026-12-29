@@ -45,6 +45,12 @@ function tradeShapes(d, g) {
   for (const l of [...d.levels].sort((a, b) => y(a.v) - y(b.v))) if (l.text && (l.kind !== "look" || g.W >= 500)) names.push([l, Math.max(y(l.v) + (l.under ? 15 : -5), names.length ? names.at(-1)[1] + 14 : 0)]);
   const put = [];
   const badge = (n) => { let X = x(n.t), Y = n.top ? g.T + 12 : y(n.v) + (n.side || 0) * 16; if (X < L - 10 || X > X1 + 10) return null; X = Math.max(L + 10, Math.min(X1 - 10, X)); for (let i = 0; i < 8 && put.some(([a, b]) => Math.hypot(a - X, b - Y) < 21); i++) X += X > X1 - 40 ? -22 : 22; put.push([X, Y]); return [h("g", { class: "step-dot" }, h("circle", { cx: X, cy: Y, r: 9.5 }), h("text", { x: X, y: Y + 4, "text-anchor": "middle" }, n.n)), n.tag && g.W >= 500 && h("text", { class: "setup-name", x: X + (X > X1 - 130 ? -14 : 14), y: Y + 4, "text-anchor": X > X1 - 130 ? "end" : "start" }, n.tag)]; };
+  const dots = d.notes.flatMap(badge);
+  /* The name of a box, in its middle, or beside the number that stands there. */
+  const boxName = (q) => {
+    const a = clampX(x(q.from)), b = clampX(x(q.to)), mid = (a + b) / 2, Y = y(q.lo) - y(q.hi) > 40 ? y(q.hi) + 16 : (y(q.lo) + y(q.hi)) / 2 + 4, half = q.name.length * 3.6, hit = put.find(([X, V]) => Math.abs(X - mid) < half + 11 && Math.abs(V + 4 - Y) < 16), left = hit && hit[0] - a > b - hit[0];
+    return h("text", { class: "setup-name", x: hit ? hit[0] + (left ? -14 : 14) : mid, y: Y, "text-anchor": hit ? (left ? "end" : "start") : "middle" }, q.name);
+  };
   return [
     ...d.bids.map((k) => h("line", { class: `bid-line ${k.kind}`, x1: x(k.from), x2: Math.max(x(k.to), x(k.from) + 3), y1: y(k.v), y2: y(k.v) })),
     ...d.boxes.map((q) => h("rect", { class: "span-box", x: clampX(x(q.from)), y: y(q.hi), width: Math.max(0, clampX(x(q.to)) - clampX(x(q.from))), height: Math.max(3, y(q.lo) - y(q.hi)), rx: 2 })),
@@ -61,8 +67,8 @@ function tradeShapes(d, g) {
     ...names.map(([l, at]) => h("text", { class: `zone-name level ${l.kind}`, x: l.kind === "look" ? L + 6 : X1 - (g.W < 500 && d.notes.length ? 72 : 6), y: at, "text-anchor": l.kind === "look" ? "start" : "end" }, g.W < 500 ? l.text.split(", ")[0] : l.text)),
     ...(d.look ? lookShapes(d.look, g) : []),
     ...d.rulers.map((r) => { const X = x(r.t), a = y(r.a), b = y(r.b), k = Math.sign(b - a) * Math.min(6, Math.abs(b - a) / 2); return h("path", { class: "ruler", d: `M${X - 5},${a}h10M${X},${a}V${b}M${X - 4},${b - k}L${X},${b}L${X + 4},${b - k}` }); }),
-    ...d.boxes.filter((q) => q.name && x(q.to) > L + 30 && x(q.from) < X1 - 30).map((q) => h("text", { class: "setup-name", x: (clampX(x(q.from)) + clampX(x(q.to))) / 2, y: y(q.lo) - y(q.hi) > 40 ? y(q.hi) + 16 : (y(q.lo) + y(q.hi)) / 2 + 4, "text-anchor": "middle" }, q.name)),
-    ...d.notes.flatMap(badge)].filter(Boolean);
+    ...d.boxes.filter((q) => q.name && x(q.to) > L + 30 && x(q.from) < X1 - 30).map(boxName),
+    ...dots].filter(Boolean);
 }
 /* The setup itself: its lines, its candle and its name. */
 function lookShapes(k, { x, y, L, X1, T, H, B }) {

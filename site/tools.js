@@ -475,7 +475,7 @@ function kitChart(s, frame) {
   const away = trading && fixedBids() && frame !== kit.frame;
   const trades = () => {
     const d = drawn(s, frame), key = playTrade ? playKey : (x) => x.t, all = [kit.past, playTrade ? plays.back : kit.back, ...d.list.map(key)].join();
-    sayLines(said, d.words);
+    if (d.tell) d.tell(said); else sayLines(said, d.words);
     if (which.dataset.all !== all) {
       which.dataset.all = all;
       which.replaceChildren(...pastPicker(d.list, key, playTrade ? plays.back : kit.back, d.first || "Now", (t) => { // An earlier bid is put in the middle of the chart.

@@ -51,7 +51,7 @@ function tvChart(s, frame) {
   draw();
   /* The rest of the page asks this chart to update itself, but TradingView does that alone. */
   const panel = h("section", { class: "panel chart-panel" }, h("div", { class: "chart-head" }, h("div", {}, title, h("p", { class: "small muted" }, "Live price of this exchange, shown by TradingView.")), h("div", { class: "chips" }, full, go)), h("div", { class: "picks one" }, tvPick(draw)), box,
-    h("p", { class: "small muted" }, `The app cannot read this price, so its setups and bids are not drawn here, and the bid prices in the list still follow ${feedName()}. Choose “Candles” to see them. If the chart says the symbol does not exist, that exchange does not have ${s}.`));
+    h("p", { class: "small muted" }, `The app cannot read this price, so its setups and bids are not drawn here, and the bid prices in the list still follow ${feedName()}. Choose “Candles” to see them. If the chart says the symbol does not exist, that exchange does not have ${s}.`), tvPlan(s));
   panel.control = { update() {}, draw() {}, reset() {}, zoomed: null };
   kit.chart = { s, frame, box: panel, look: "tv", lines: "" };
   return panel;
