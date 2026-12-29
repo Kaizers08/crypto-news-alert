@@ -1404,6 +1404,45 @@
    ],
    "engine": "local",
    "time": 1798562586
+  },
+  "4f8e5770d2de": {
+   "what_happened": "Bitcoin faces downside risk as US Treasury yields climb.",
+   "already_known": "Yes, the headline is a standard market analysis, not a breaking event.",
+   "next_effects": "Prices may dip slightly if yields continue to rise, but the move is likely small.",
+   "case_up": "Yields keep climbing and risk aversion increases.",
+   "case_down": "Yields stabilize or Bitcoin finds support at current levels.",
+   "would_prove_wrong": "Treasury yields fall or Bitcoin rallies despite the report.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "4f8e5770d2de"
+   ],
+   "engine": "local",
+   "time": 1798564243
+  },
+  "e230a1990405": {
+   "what_happened": "Nvidia shares rose briefly at the open but quickly fell back down.",
+   "already_known": "The price action is already visible in the 24-hour data.",
+   "next_effects": "No significant price moves are expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden reversal of the current downtrend.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "e230a1990405"
+   ],
+   "engine": "local",
+   "time": 1798564243
   }
  },
  "alerts": [
@@ -2284,7 +2323,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798520935,
+   "ai": 1798564305,
    "agents": 1798521715,
    "meme": 1798531130,
    "l1": 1798525243,
@@ -2327,7 +2366,7 @@
    "dot": 1798526037,
    "cosmos": 1798561705,
    "btc": 1798563422,
-   "sui": 1798520935,
+   "sui": 1798564305,
    "ton": 1798521715,
    "near": 1798525243
   },
@@ -6631,7 +6670,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7708,7 +7747,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "0G",
@@ -8820,7 +8859,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9904,7 +9943,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "0G",
@@ -14033,7 +14072,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "0G",
@@ -18552,7 +18591,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798563422,
+   "at": 1798564305,
    "source": "own",
    "known": [
     "0G",

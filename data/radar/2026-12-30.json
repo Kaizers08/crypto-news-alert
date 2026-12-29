@@ -11,5 +11,17 @@
   "due": 1798646416,
   "entry": 157.7,
   "result": null
+ },
+ {
+  "id": "1798564305-BANK-big",
+  "symbol": "BANK",
+  "class": "crypto",
+  "pair": "BANKUSDT",
+  "kind": "big",
+  "p": 0.793,
+  "created": 1798564305,
+  "due": 1798650705,
+  "entry": 0.0205,
+  "result": null
  }
 ]

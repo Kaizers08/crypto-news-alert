@@ -124,6 +124,26 @@
   "story": "59dac991980e"
  },
  {
+  "id": "5509517e50f0",
+  "title": "10-year-old Palestinian girl killed by Israeli gunfire in Gaza",
+  "summary": "A 10-year-old Palestinian girl, Rawan al-Marnakh, has been killed by Israeli gunfire in northern Gaza.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/10-year-old-palestinian-girl-killed-by-israeli-gunfire-in-gaza?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798562341,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5509517e50f0"
+ },
+ {
   "id": "9196becaca2d",
   "title": "Finland's president tells BBC how Putin apologised for downed Russian missile",
   "summary": "Alexander Stubb said it is \"quite rare\" for Vladimir Putin to issue such an apology.",
@@ -147,5 +167,69 @@
    "origin": "BBC"
   },
   "story": "aa8eb3796951"
+ },
+ {
+  "id": "29eab54ba640",
+  "title": "Russian attack on Ukraine kills three people",
+  "summary": "At least three people were killed and four injured in Russian attacks on Ukraine's Zaporizhzhia Tuesday morning.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/russian-attack-on-ukraine-kills-three-people?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798562699,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c9df3937ec2"
+ },
+ {
+  "id": "e230a1990405",
+  "title": "Nvidia technical analysis: Converging 5-minute MAs give buyers a level to lean against",
+  "summary": "Nvidia shares moved higher at the open today and extended above a topside trend line on the 5-minute chart. The price reached $143.15, but the momentum on the break faded fast (within the first 5 minute bar). The price has since rotated back to the downside, bringing a key technical area into play…",
+  "link": "https://investinglive.com/education/nvidia-technical-analysis-converging-5-minute-mas-give-buyers-a-level-to-lean-against/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798562732,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "e230a1990405"
+ },
+ {
+  "id": "4f8e5770d2de",
+  "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
+  "summary": "Bitcoin could fall toward $45,000 as geopolitical uncertainty and monetary policy concerns drive long-term government bond yields higher.",
+  "link": "https://cointelegraph.com/markets/bitcoin-faces-45k-downside-risk-us-treasury-yields-climb?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798563151,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "4f8e5770d2de"
  }
 ]

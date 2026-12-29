@@ -1,0 +1,56 @@
+[
+ {
+  "id": "4f8e5770d2de-BTC",
+  "story": "4f8e5770d2de",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798564305,
+  "news_time": 1798563151,
+  "due": 1798650705,
+  "entry": 48122.73,
+  "result": null
+ },
+ {
+  "id": "4f8e5770d2de-ETH",
+  "story": "4f8e5770d2de",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798564305,
+  "news_time": 1798563151,
+  "due": 1798650705,
+  "entry": 1540.75,
+  "result": null
+ }
+]

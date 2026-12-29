@@ -10,7 +10,11 @@
   "created": 1798473854,
   "due": 1798560254,
   "entry": 86.09,
-  "result": null
+  "result": {
+   "move": 0.00139,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798473854-SOXSB",
@@ -23,7 +27,11 @@
   "created": 1798473854,
   "due": 1798560254,
   "entry": 38.41,
-  "result": null
+  "result": {
+   "move": -0.02291,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798473854-CATI",
@@ -36,7 +44,11 @@
   "created": 1798473854,
   "due": 1798560254,
   "entry": 0.04794,
-  "result": null
+  "result": {
+   "move": -0.16062,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798478959-FRAX",
