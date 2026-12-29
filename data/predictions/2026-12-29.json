@@ -220,7 +220,13 @@
   "news_time": 1798480247,
   "due": 1798567090,
   "entry": 3600.89990234375,
-  "result": null
+  "result": {
+   "time": 1798567200,
+   "price": 3562.60009765625,
+   "move": -0.01064,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1be9c5b5f681-ETH",
