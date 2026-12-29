@@ -3258,6 +3258,46 @@
   "story": "1e6697697fb2"
  },
  {
+  "id": "6fe99f13f39d",
+  "title": "Avalanche kills four soldiers in Indian-administered Kashmir",
+  "summary": "India's army says the soldiers were killed while on operational duty in Kupwara district on Monday.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/avalanche-kills-four-soldiers-in-indian-administered-kashmir?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798549273,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6fe99f13f39d"
+ },
+ {
+  "id": "52fa5850dfc2",
+  "title": "Israeli former PM Bennett submits bill to designate Qatar as ‘enemy state’",
+  "summary": "Naftali Bennet claims Qatar is running a worldwide propaganda campaign against Israel, but offers no evidence.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/israeli-former-pm-bennett-submits-bill-to-designate-qatar-as-enemy-state?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798549380,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "52fa5850dfc2"
+ },
+ {
   "id": "120f852afa68",
   "title": "I’m 32 and want to invest in prediction markets. Is this a bad way to diversify my portfolio?",
   "summary": "“Would allocating 1% to 5% of my portfolio to prediction markets be prudent, and could it provide a meaningful hedge against broader market risk?”",
@@ -3276,6 +3316,31 @@
    "origin": "MarketWatch"
   },
   "story": "120f852afa68"
+ },
+ {
+  "id": "7c9df3937ec2",
+  "title": "Russian attacks kill three in Ukraine’s Zaporizhzhia before prisoner swap",
+  "summary": "Kyiv and Moscow plan to exchange 700 prisoners each as Ukraine warns of another major attack before New Year's truce.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/russian-attacks-kill-three-in-ukraines-zaporizhzhia-before-prisoner-swap?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798549876,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c9df3937ec2"
  },
  {
   "id": "7d5736fdcb38",
