@@ -1483,6 +1483,26 @@
    ],
    "engine": "local",
    "time": 1798566750
+  },
+  "6a8b45b41fb6": {
+   "what_happened": "US regulators expanded a probe into Tesla's electronic door handles to nearly all vehicles.",
+   "already_known": "Tesla stock has already dropped 1.9% today. The market likely priced in the investigation before this specific expansion.",
+   "next_effects": "This news is unlikely to move prices significantly in the next 24 hours.",
+   "case_up": "No clear reason to expect a price increase.",
+   "case_down": "No clear reason to expect a price decrease.",
+   "would_prove_wrong": "A sudden surge in Tesla recall filings or a confirmed safety defect could trigger a sell-off.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "TSLA",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "6a8b45b41fb6"
+   ],
+   "engine": "local",
+   "time": 1798571502
   }
  },
  "alerts": [
@@ -2374,8 +2394,8 @@
    "l2": 1798569910,
    "smart": 1798529195,
    "gaming": 1798570693,
-   "nft": 1798527643,
-   "meta": 1798527643,
+   "nft": 1798571536,
+   "meta": 1798571536,
    "privacy": 1798535758,
    "usa": 1798529195,
    "defi": 1798532749,
@@ -6714,7 +6734,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7316,6 +7336,7 @@
     "HYPE",
     "ICP",
     "IMX",
+    "INIT",
     "INJ",
     "IOST",
     "IOTA",
@@ -7571,7 +7592,6 @@
     "IBM",
     "ILMN",
     "INFQ",
-    "INIT",
     "INTC",
     "INTU",
     "INTW",
@@ -7791,7 +7811,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "0G",
@@ -8903,7 +8923,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9987,7 +10007,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "0G",
@@ -14116,7 +14136,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "0G",
@@ -18635,7 +18655,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798570693,
+   "at": 1798571536,
    "source": "own",
    "known": [
     "0G",

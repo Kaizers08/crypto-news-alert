@@ -79,5 +79,34 @@
   "due": 1798653188,
   "entry": 48116.1,
   "result": null
+ },
+ {
+  "id": "6a8b45b41fb6-TSLA",
+  "story": "6a8b45b41fb6",
+  "symbol": "TSLA",
+  "class": "stock",
+  "rank": 0,
+  "event": "enforcement",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.25,
+  "group": "enforcement|stock|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798571536,
+  "news_time": 1798570107,
+  "due": 1798657936,
+  "entry": 383.9700012207031,
+  "result": null
  }
 ]

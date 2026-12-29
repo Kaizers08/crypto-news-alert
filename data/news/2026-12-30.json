@@ -503,6 +503,26 @@
   "story": "a9388b564771"
  },
  {
+  "id": "fb349f37db5b",
+  "title": "Gold breaks below another key floor as the dollar and yields move higher",
+  "summary": "Gold is under pressure today, with the fundamental winds blowing in the direction of the sellers. The US dollar is mostly higher, and US Treasury yields are also moving higher. Of note, the 10-year yield is putting more room between the 5% level and the current yield of 5.068%. Both are headwinds f…",
+  "link": "https://investinglive.com/commodities/gold-breaks-below-another-key-floor-as-the-dollar-and-yields-move-higher/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798568318,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "fb349f37db5b"
+ },
+ {
   "id": "285114fb0a9f",
   "title": "Would You Let an AI Agent Trade Without Asking? One in Eight Brits Say Yes",
   "summary": "A Financial Conduct Authority survey shows some Britons are ready to hand AI agents investing decisions, while many expect no protection or don't know what would apply to losses.",
@@ -563,6 +583,72 @@
   "story": "2db3362548b2"
  },
  {
+  "id": "6a8b45b41fb6",
+  "title": "US expands Tesla door handle probe to almost all vehicles in the country",
+  "summary": "US agency investigates Tesla models with electronic door handles, affecting nearly 3.7 million Teslas.",
+  "link": "https://www.aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798570107,
+  "tags": {
+   "assets": [
+    "TSLA"
+   ],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {
+    "TSLA": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "6a8b45b41fb6"
+ },
+ {
+  "id": "6b493d3bb03a",
+  "title": "India says Bangladesh’s ousted PM Hasina wants to return voluntarily",
+  "summary": "Protests erupt across Bangladesh as Sheikh Hasina pledges another attempt to return despite facing a death sentence.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/india-says-bangladeshs-ousted-pm-hasina-wants-to-return-voluntarily?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798570271,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b493d3bb03a"
+ },
+ {
+  "id": "b81cc4303c7e",
+  "title": "US envoy likens Cuba to Houthis at emergency UN meeting",
+  "summary": "US envoy Mike Waltz defended President Donald Trump’s order for strikes on Cuba at the UN Security Council.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/us-envoy-likens-cuba-to-houthis-at-emergency-un-meeting?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798570372,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b81cc4303c7e"
+ },
+ {
   "id": "68c79c3497e1",
   "title": "Judge halts CFTC approval of single-stock perpetual futures, says agency ‘acted unlawfully’",
   "summary": "Following the CFTC's green light for single-stock perpetuals, the Capital Markets Alliance, including Citadel Securities, sued the agency.",
@@ -581,5 +667,25 @@
    "origin": "The Block"
   },
   "story": "68c79c3497e1"
+ },
+ {
+  "id": "986600df8ce4",
+  "title": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+  "summary": "Agencies release annual asset-size thresholds under Community Reinvestment Act regulations",
+  "link": "https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261229a.htm",
+  "source": "Federal Reserve",
+  "official": true,
+  "time": 1798570800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Federal Reserve"
+  },
+  "story": "986600df8ce4"
  }
 ]
