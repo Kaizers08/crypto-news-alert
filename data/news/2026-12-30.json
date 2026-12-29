@@ -211,6 +211,28 @@
   "story": "e230a1990405"
  },
  {
+  "id": "f29acc7449c4",
+  "title": "Why is Trump doubling down on the Monroe Doctrine now?",
+  "summary": "Trump imposed the presidential policy in justifying US strikes on Cuba.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/why-is-trump-doubling-down-on-the-monroe-doctrine-now?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798562837,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f29acc7449c4"
+ },
+ {
   "id": "4f8e5770d2de",
   "title": "Bitcoin faces $45K downside risk as US Treasury yields climb",
   "summary": "Bitcoin could fall toward $45,000 as geopolitical uncertainty and monetary policy concerns drive long-term government bond yields higher.",
@@ -231,5 +253,47 @@
    "origin": "Cointelegraph"
   },
   "story": "4f8e5770d2de"
+ },
+ {
+  "id": "431ec560e698",
+  "title": "Why has Trump accused Cuba of funding Black Lives Matter?",
+  "summary": "The allegations hark back to Cold War-era accusations linking civil rights groups to communist influence, analysts say.",
+  "link": "https://www.aljazeera.com/news/2026/12/29/why-has-trump-accused-cuba-of-funding-black-lives-matter?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798563891,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "84bd22f1752b"
+ },
+ {
+  "id": "d8c8d33c1c83",
+  "title": "Three dead after storms in US northeast as West Coast braces for more severe weather",
+  "summary": "After already being hit by severe storms last week, parts of the eastern US are struggling with power outages and flooded roads with the latest bad weather.",
+  "link": "https://www.bbc.co.uk/news/articles/cmeqqj05qlj4o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798564197,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d8c8d33c1c83"
  }
 ]
