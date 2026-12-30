@@ -2568,6 +2568,26 @@
   "story": "ae39f6635785"
  },
  {
+  "id": "5f4bb1474dad",
+  "title": "UK house prices slip into annual decline as housing market ends 2026 on a soft note",
+  "summary": "UK December Nationwide house prices -0.4% vs -0.2% m/m expected Prior -0.2% UK December Nationwide house prices -0.1% vs +0.2% y/y expected Prior 0.0% That's a miss on estimates as UK annual house price growth grinds to a halt in 2026. Of note, the 0.1% annual decline marks the weakest outturn sinc…",
+  "link": "https://investinglive.com/news/uk-house-prices-slip-into-annual-decline-as-housing-market-ends-2026-on-a-soft-note/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798614058,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "5f4bb1474dad"
+ },
+ {
   "id": "aa6e8a4bc169",
   "title": "UK December Nationwide house prices -0.4% vs -0.2% m/m expected",
   "summary": "UK December Nationwide house prices -0.4% vs -0.2% m/m expected Prior -0.2% UK December Nationwide house prices % vs +0.2% y/y expected Prior 0.0% More details to follow.. This article was written by Justin Low at investinglive.com.",
@@ -2706,5 +2726,25 @@
    "origin": "Cointelegraph"
   },
   "story": "13328428ac45"
+ },
+ {
+  "id": "17a4d6e4f50c",
+  "title": "Spain December preliminary CPI +3.5% vs +3.7% y/y expected",
+  "summary": "Spain December preliminary CPI +3.5% vs +3.7% y/y expected Prior +4.0% Spain December preliminary HICP +% vs +3.8% y/y expected Prior +4.1% More details to follow... This article was written by Justin Low at investinglive.com.",
+  "link": "https://investinglive.com/news/spain-december-preliminary-cpi-3-5-vs-3-7-y-y-expected/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798617652,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "17a4d6e4f50c"
  }
 ]

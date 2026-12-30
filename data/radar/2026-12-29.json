@@ -280,7 +280,11 @@
   "created": 1798527643,
   "due": 1798614043,
   "entry": 0.000405,
-  "result": null
+  "result": {
+   "move": 0.00494,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798532749-EDEN",

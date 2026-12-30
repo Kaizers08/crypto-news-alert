@@ -228,5 +228,18 @@
   "due": 1798702799,
   "entry": 32.22,
   "result": null
+ },
+ {
+  "id": "1798617959-ALGO",
+  "symbol": "ALGO",
+  "class": "crypto",
+  "pair": "ALGOUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798617959,
+  "due": 1798704359,
+  "entry": 0.1193,
+  "result": null
  }
 ]
