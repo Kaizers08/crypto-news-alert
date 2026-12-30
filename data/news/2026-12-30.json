@@ -4175,6 +4175,26 @@
   "story": "331185bb6aef"
  },
  {
+  "id": "e02f5c1e5bd1",
+  "title": "Expedition to Chernobyl: A Cultural Journey into the Exclusion Zone",
+  "summary": "Forty years after nuclear disaster, a man returns to the exclusion zone to preserve a disappearing culture amid war.",
+  "link": "https://www.aljazeera.com/video/witness/2026/12/30/expedition-to-chernobyl-a-cultural-journey-into-the-exclusion-zone-2?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798642800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e02f5c1e5bd1"
+ },
+ {
   "id": "f6ab7bad2da3",
   "title": "Bishop says more than 30 Christians beheaded in Mozambique",
   "summary": "The latest attacks have drawn condemnation from countries around the world.",
@@ -4193,5 +4213,25 @@
    "origin": "BBC"
   },
   "story": "f6ab7bad2da3"
+ },
+ {
+  "id": "7c43e2b3b0dc",
+  "title": "Germany questions legality of US strikes on Cuba",
+  "summary": "Germany has said the US strikes on Cuba have no basis in international law.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/germany-questions-legality-of-us-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798642932,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c43e2b3b0dc"
  }
 ]
