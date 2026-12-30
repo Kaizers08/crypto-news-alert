@@ -2262,6 +2262,46 @@
   "story": "31f9fc7e8074"
  },
  {
+  "id": "96c6553600c8",
+  "title": "Singapore charges man with assaulting elderly stall owner who patted his daughter's head",
+  "summary": "A video of the alleged assault in August went viral, sparking sympathy for the elderly noodle stall owner.",
+  "link": "https://www.bbc.co.uk/news/articles/cmwyyd0j8nndo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798606921,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "96c6553600c8"
+ },
+ {
+  "id": "4e5b9ecf9657",
+  "title": "AI allegations against award-winning Australian writer prompt magazine to remove stories",
+  "summary": "The journal says it pulled stories by Kailum Graves due to \"troubling\" claims they were AI-generated.",
+  "link": "https://www.bbc.co.uk/news/articles/cjy55nv46xzpo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798607368,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "4e5b9ecf9657"
+ },
+ {
   "id": "28cf6519e33d",
   "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort",
   "summary": "It's not quite the end to the year that gold bugs would have hoped for. The precious metal continues to struggle in holiday-thin trading and is now hovering around $3,550, with a test of the $3,500 mark looking quite plausible as we get to the turn of the year. Looking at the daily chart, the main…",
@@ -2342,5 +2382,45 @@
    "origin": "investingLive"
   },
   "story": "a44273ff476a"
+ },
+ {
+  "id": "c831e8655b24",
+  "title": "Sudan’s year of war in numbers: Drones, displacement and hunger",
+  "summary": "Drones cause the most confirmed civilian deaths in 2026 as food costs nearly quadruple and 33.7 million people need aid.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798609599,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c831e8655b24"
+ },
+ {
+  "id": "4ca801cac22d",
+  "title": "'The space mission that's kept me awake at night'",
+  "summary": "Luca Parmitano is training as the pilot for Nasa's next Artemis launch in 2027.",
+  "link": "https://www.bbc.co.uk/news/articles/c95yy5vpmmnlo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798610725,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "4ca801cac22d"
  }
 ]
