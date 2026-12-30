@@ -343,5 +343,30 @@
   "due": 1798716035,
   "entry": 0.1112,
   "result": null
+ },
+ {
+  "id": "1798632046-ENA",
+  "symbol": "ENA",
+  "class": "crypto",
+  "pair": "ENAUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798632046,
+  "due": 1798718446,
+  "entry": 0.1251,
+  "result": null
+ },
+ {
+  "id": "1798632046-SUPER-big",
+  "symbol": "SUPER",
+  "class": "crypto",
+  "pair": "SUPERUSDT",
+  "kind": "big",
+  "p": 0.773,
+  "created": 1798632046,
+  "due": 1798718446,
+  "entry": 0.1119,
+  "result": null
  }
 ]

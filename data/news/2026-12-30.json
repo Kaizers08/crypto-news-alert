@@ -3405,5 +3405,68 @@
    "origin": "BBC"
   },
   "story": "5ac16b1e7bd2"
+ },
+ {
+  "id": "916972939b76",
+  "title": "Fan violence halts football game in Mogadishu",
+  "summary": "According to local media reports, young Somali footballer Ahmed Zakariye has died following fan violence at a game.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/fan-violence-halts-football-game-in-mogadishu?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798630415,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "916972939b76"
+ },
+ {
+  "id": "0df4ef2b0ba4",
+  "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
+  "summary": "Coinbase director Conor Grogan analyzed Bitcoin’s earliest mining activity and identified another 20,800 BTC potentially belonging to Satoshi Nakamoto.",
+  "link": "https://cointelegraph.com/news/satoshi-nakamoto-extra-20800-bitcoin?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798631063,
+  "tags": {
+   "assets": [
+    "BTC",
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "0df4ef2b0ba4"
+ },
+ {
+  "id": "15290e414135",
+  "title": "The Fed may be finished hiking sooner than markets think. Why this strategist sees a dovish pivot coming.",
+  "summary": "Tom Lee forecast the Federal Reserve becoming neutral in 2027 before starting to loosen monetary policy.",
+  "link": "https://www.marketwatch.com/story/the-fed-may-be-finished-hiking-sooner-than-markets-think-why-this-strategist-sees-a-dovish-pivot-coming-ef6173a3?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798631220,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "15290e414135"
  }
 ]

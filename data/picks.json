@@ -436,5 +436,29 @@
    "made": -0.06402,
    "time": 1798616700
   }
+ },
+ {
+  "id": "1798632000-3h-TAO",
+  "s": "TAO",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "momentum",
+   "agree"
+  ],
+  "chance": 0.4812,
+  "facts": {
+   "above": 0.557,
+   "btc": 1,
+   "rank": 0.016,
+   "volume": 3.16
+  },
+  "at": 1798632054,
+  "due": 1799150400,
+  "entry": 154.7,
+  "stop": 166.64285714285714,
+  "target": 130.81428571428572,
+  "proven": false,
+  "result": null
  }
 ]

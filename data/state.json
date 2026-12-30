@@ -2154,6 +2154,30 @@
    ],
    "engine": "local",
    "time": 1798628789
+  },
+  "0df4ef2b0ba4": {
+   "what_happened": "A Coinbase executive claims to have found another 20,800 BTC belonging to Satoshi Nakamoto.",
+   "already_known": "The market has already priced in the previous discovery of Satoshi's coins.",
+   "next_effects": "This story is likely a repeat of old analysis rather than new supply news.",
+   "case_up": "It could briefly boost sentiment if investors believe more coins are being identified.",
+   "case_down": "The market likely ignores this as it adds no new supply constraints.",
+   "would_prove_wrong": "If Bitcoin price drops immediately after this headline.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "COIN",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "0df4ef2b0ba4"
+   ],
+   "engine": "local",
+   "time": 1798631998
   }
  },
  "alerts": [
@@ -6144,7 +6168,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798628002,
+   "at": 1798632046,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6922,7 +6946,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798628002
+   "tried": 1798632046
   },
   "okx|spot": {
    "coins": [
@@ -7434,7 +7458,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8510,7 +8534,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "0G",
@@ -9622,7 +9646,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10706,7 +10730,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "0G",
@@ -14817,7 +14841,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "0G",
@@ -19336,7 +19360,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798631200,
+   "at": 1798632046,
    "source": "own",
    "known": [
     "0G",
@@ -23505,20 +23529,20 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798621200,
-   "4h": 1798617600
+   "3h": 1798632000,
+   "4h": 1798632000
   },
   "looks": {
    "3h": {
-    "at": 1798621200,
+    "at": 1798632000,
     "coins": 61,
-    "setups": 25,
-    "pick": null
+    "setups": 53,
+    "pick": "TAO"
    },
    "4h": {
-    "at": 1798617600,
+    "at": 1798632000,
     "coins": 61,
-    "setups": 48,
+    "setups": 38,
     "pick": null
    }
   }
