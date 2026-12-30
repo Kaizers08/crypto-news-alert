@@ -4042,6 +4042,28 @@
   "story": "b6ed95781f0c"
  },
  {
+  "id": "4a898a64e313",
+  "title": "EURUSD breaks the floor. Sellers take control.",
+  "summary": "The EURUSD moved higher yesterday, but the rally stalled against the falling 200-hour MA (green line on the chart below). The buyers had their opportunity to take back some control. They could not get the job done. The subsequent move lower took the price back toward the floor that had been develop…",
+  "link": "https://investinglive.com/technical-analysis/eurusd-breaks-the-floor-sellers-take-control/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798639889,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "4a898a64e313"
+ },
+ {
   "id": "300d8cbfe4ed",
   "title": "South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks",
   "summary": "Bitcoin Magazine South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks South Korea's Fair Trade Commission rejected an examiner’s recommendation for conditional approval, warning that combining Naver’s payment business with Upbit could give on…",
@@ -4107,5 +4129,69 @@
    "origin": "The Block"
   },
   "story": "7754b2d9a9f4"
+ },
+ {
+  "id": "dfc7d1eae182",
+  "title": "USDJPY spikes lower. The 100-hour MA is the next battle.",
+  "summary": "The USDJPY took a tumble lower overnight, falling from 162.79 to 162.05 (74 pips) in a short time before bouncing back higher. The sharp move fueled speculation that Japanese authorities may have intervened to support the yen. However, there has been no confirmation of intervention. The move comes…",
+  "link": "https://investinglive.com/technical-analysis/usdjpy-spikes-lower-the-100-hour-ma-is-the-next-battle/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798642077,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "dfc7d1eae182"
+ },
+ {
+  "id": "331185bb6aef",
+  "title": "CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline",
+  "summary": "Bitcoin Magazine CFTC Chairman Michael Selig Vows to Appeal Stock Perpetuals Halt as Agency Faces Jan. 5 Deadline Selig said the Commodity Futures Trading Commission was disappointed with Judge Lorna G. Schofield’s decision to suspend contract approvals covering a market with daily volume above $1…",
+  "link": "https://bitcoinmagazine.com/news/cftc-chairman-michael-selig-vows-to-appeal",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798642800,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "331185bb6aef"
+ },
+ {
+  "id": "f6ab7bad2da3",
+  "title": "Bishop says more than 30 Christians beheaded in Mozambique",
+  "summary": "The latest attacks have drawn condemnation from countries around the world.",
+  "link": "https://www.bbc.co.uk/news/articles/cm3vvwq30vx2o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798642896,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "f6ab7bad2da3"
  }
 ]

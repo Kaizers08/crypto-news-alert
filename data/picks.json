@@ -460,5 +460,29 @@
   "target": 130.81428571428572,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798642800-3h-DOT",
+  "s": "DOT",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "supertrend",
+   "level"
+  ],
+  "chance": 0.4678,
+  "facts": {
+   "above": 0.607,
+   "btc": 1,
+   "rank": 0.721,
+   "volume": 1.62
+  },
+  "at": 1798643685,
+  "due": 1799161200,
+  "entry": 0.535,
+  "stop": 0.5555714285714286,
+  "target": 0.49385714285714283,
+  "proven": false,
+  "result": null
  }
 ]

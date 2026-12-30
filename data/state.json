@@ -2292,6 +2292,56 @@
    ],
    "engine": "local",
    "time": 1798642742
+  },
+  "331185bb6aef": {
+   "what_happened": "The CFTC Chairman plans to appeal a ruling that halted stock perpetual futures.",
+   "already_known": "The halt is already in place and the appeal is announced.",
+   "next_effects": "The appeal could delay the halt, but the Jan. 5 deadline remains.",
+   "case_up": "The appeal might fail if the court supports the agency.",
+   "case_down": "The appeal might succeed, allowing the market to resume.",
+   "would_prove_wrong": "A court ruling upholding the halt or a new regulatory action.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "331185bb6aef"
+   ],
+   "engine": "local",
+   "time": 1798643579
+  },
+  "dfc7d1eae182": {
+   "what_happened": "USDJPY fell sharply overnight before recovering. Japanese intervention is unconfirmed.",
+   "already_known": "The price drop has already occurred. No official confirmation of intervention exists.",
+   "next_effects": "The FOMC Minutes are scheduled in 4 hours. This is the only confirmed event.",
+   "case_up": "No clear reason to expect a major move in the next 24 hours.",
+   "case_down": "No clear reason to expect a major move in the next 24 hours.",
+   "would_prove_wrong": "A sudden announcement of Japanese intervention or a surprise FOMC decision.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "dfc7d1eae182"
+   ],
+   "engine": "local",
+   "time": 1798643579
+  },
+  "4a898a64e313": {
+   "what_happened": "EURUSD broke a support level and sellers took control.",
+   "already_known": "The rally stalled against a key moving average.",
+   "next_effects": "The FOMC Meeting Minutes are scheduled in 4 hours.",
+   "case_up": "No clear reason for a price move.",
+   "case_down": "No clear reason for a price move.",
+   "would_prove_wrong": "A sudden shift in sentiment from the FOMC Minutes.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "4a898a64e313"
+   ],
+   "engine": "local",
+   "time": 1798643579
   }
  },
  "alerts": [
@@ -7578,7 +7628,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8654,7 +8704,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "0G",
@@ -9766,7 +9816,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10850,7 +10900,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "0G",
@@ -14961,7 +15011,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "0G",
@@ -19480,7 +19530,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798642780,
+   "at": 1798643673,
    "source": "own",
    "known": [
     "0G",
@@ -21255,7 +21305,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798639350,
+   "at": 1798643673,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22107,7 +22157,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798639350
+   "tried": 1798643673
   },
   "bybit|spot": {
    "coins": [
@@ -23653,15 +23703,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798632000,
+   "3h": 1798642800,
    "4h": 1798632000
   },
   "looks": {
    "3h": {
-    "at": 1798632000,
+    "at": 1798642800,
     "coins": 61,
-    "setups": 53,
-    "pick": "TAO"
+    "setups": 35,
+    "pick": "DOT"
    },
    "4h": {
     "at": 1798632000,
@@ -23672,7 +23722,7 @@
   }
  },
  "emotion": {
-  "at": 1798639350,
+  "at": 1798643673,
   "days": [
    [
     1795651200,
