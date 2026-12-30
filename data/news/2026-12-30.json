@@ -2646,5 +2646,65 @@
    "origin": "Al Jazeera"
   },
   "story": "b36afee5c95d"
+ },
+ {
+  "id": "018d863490ba",
+  "title": "As a crypto millionaire eyes its coast, Nevis debates its future",
+  "summary": "Plans for a tax-free luxury enclave with its own civil code have prompted fierce opposition from some islanders.",
+  "link": "https://www.aljazeera.com/features/longform/2026/12/30/as-a-crypto-millionaire-eyes-its-coast-nevis-debates-its-future?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798615745,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "018d863490ba"
+ },
+ {
+  "id": "98c236a2a456",
+  "title": "US mother arrested for leaving baby alone in car while shopping",
+  "summary": "A mother was arrested in Florida after a passer-by alerted authorities to an infant left alone in a locked car.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/us-mother-arrested-for-leaving-baby-alone-in-car-while-shopping?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798616423,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "98c236a2a456"
+ },
+ {
+  "id": "13328428ac45",
+  "title": "South Korea blocks Naver Financial’s bid for Upbit operator Dunamu",
+  "summary": "The FTC warned that the deal could restrict competition in eight markets, including crypto trading, online payments and won-denominated stablecoin issuance.",
+  "link": "https://cointelegraph.com/news/south-koreas-ftc-blocks-naver-acquisition-upbit-dunamu?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798616657,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "13328428ac45"
  }
 ]
