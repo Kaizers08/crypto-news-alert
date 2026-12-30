@@ -2262,6 +2262,26 @@
   "story": "31f9fc7e8074"
  },
  {
+  "id": "28cf6519e33d",
+  "title": "Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort",
+  "summary": "It's not quite the end to the year that gold bugs would have hoped for. The precious metal continues to struggle in holiday-thin trading and is now hovering around $3,550, with a test of the $3,500 mark looking quite plausible as we get to the turn of the year. Looking at the daily chart, the main…",
+  "link": "https://investinglive.com/commodities/gold-chart-of-the-day-the-3-500-mark-is-starting-to-look-a-little-too-close-for-comfort/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798608043,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "28cf6519e33d"
+ },
+ {
   "id": "f40f771d5205",
   "title": "US strikes Cuba live: Trump says Rubio in talks with Cuban leaders",
   "summary": "Cuba denies holding talks with US and rejects Trump's claims that it was developing offensive weapons as false.",
@@ -2302,5 +2322,25 @@
    "origin": "Al Jazeera"
   },
   "story": "65b3cfa4ee25"
+ },
+ {
+  "id": "a44273ff476a",
+  "title": "Is the Santa Claus rally already running out of Christmas cheer?",
+  "summary": "Santa did make an appearance on Wall Street on Christmas Eve. However, it seems that he might have left a few presents behind. For those unfamiliar, the concept of the Santa Claus rally refers to the tendency for US stocks to rise during the final five trading days of December and the first two of…",
+  "link": "https://investinglive.com/stocks/is-the-santa-claus-rally-already-running-out-of-christmas-cheer/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798609243,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "a44273ff476a"
  }
 ]

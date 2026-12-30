@@ -2927,6 +2927,10 @@
    "MMT": {
     "name": "Momentum",
     "rank": 515
+   },
+   "YB": {
+    "name": "Yield Basis",
+    "rank": 640
    }
   },
   "unknown": [],
@@ -7281,7 +7285,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8358,7 +8362,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "0G",
@@ -9470,7 +9474,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10554,7 +10558,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "0G",
@@ -13127,6 +13131,7 @@
     "RLEVI",
     "RLFTO",
     "RLFUS",
+    "RLGHL",
     "RLGIH",
     "RLGN",
     "RLGND",
@@ -13981,6 +13986,7 @@
     "RSKYW",
     "RSLAB",
     "RSLB",
+    "RSLBT",
     "RSLDB",
     "RSLDE",
     "RSLF",
@@ -14681,7 +14687,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "0G",
@@ -19200,7 +19206,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798610036,
+   "at": 1798610808,
    "source": "own",
    "known": [
     "0G",
@@ -22031,7 +22037,6 @@
     "TIA",
     "TNSR",
     "TOWNS",
-    "TREE",
     "TRUMP",
     "TRX",
     "TWT",
@@ -22107,7 +22112,6 @@
     "CLEAR",
     "CLOUD",
     "COINX",
-    "COOK",
     "CORE",
     "CORN",
     "CRCLX",
@@ -22144,7 +22148,6 @@
     "KAS",
     "KCS",
     "KII",
-    "KUB",
     "LAVA",
     "LIT",
     "LMWR",
@@ -22199,7 +22202,6 @@
     "USAT",
     "USDG",
     "USDTB",
-    "USDY",
     "VELO",
     "VERONA",
     "VOOI",
@@ -22215,7 +22217,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798584064,
+   "at": 1798610808,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22596,7 +22598,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798588686
+   "tried": 1798610808
   }
  },
  "dominance": {
@@ -23379,14 +23381,14 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798599600,
+   "3h": 1798610400,
    "4h": 1798603200
   },
   "looks": {
    "3h": {
-    "at": 1798599600,
+    "at": 1798610400,
     "coins": 61,
-    "setups": 30,
+    "setups": 50,
     "pick": null
    },
    "4h": {
