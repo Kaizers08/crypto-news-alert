@@ -2728,6 +2728,26 @@
   "story": "13328428ac45"
  },
  {
+  "id": "b8f8f540063f",
+  "title": "Israel considers 427 new settlement homes in occupied West Bank",
+  "summary": "Peace Now says plans would legalise an outpost near Beit Sahour and add nearly 400 homes in Bruchin settlement.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/israel-considers-427-new-settlement-homes-in-occupied-west-bank?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798617571,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b8f8f540063f"
+ },
+ {
   "id": "17a4d6e4f50c",
   "title": "Spain December preliminary CPI +3.5% vs +3.7% y/y expected",
   "summary": "Spain December preliminary CPI +3.5% vs +3.7% y/y expected Prior +4.0% Spain December preliminary HICP +% vs +3.8% y/y expected Prior +4.1% More details to follow... This article was written by Justin Low at investinglive.com.",
@@ -2748,6 +2768,51 @@
   "story": "17a4d6e4f50c"
  },
  {
+  "id": "ee1768baeb27",
+  "title": "Turkiye says Russian-made S-400 missile systems leave the country",
+  "summary": "Ankara is transferring ownership of Russian S-400 defence systems as it plans to purchase F-35 fighter jets from the US.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/turkiye-says-russian-made-s-400-missile-systems-leave-the-country?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798617996,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "ee1768baeb27"
+ },
+ {
+  "id": "698356f756a8",
+  "title": "Dune to show in China after premiere cancelled over Dalai Lama row",
+  "summary": "The Chinese premiere of the film was cancelled after its costume designer said an outfit was inspired by the Dalai Lama.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/dune-to-show-in-china-after-premiere-cancelled-over-dalai-lama-row?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798618057,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "698356f756a8"
+ },
+ {
   "id": "0780001eeea5",
   "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
   "summary": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
@@ -2766,5 +2831,45 @@
    "origin": "Cointelegraph"
   },
   "story": "0780001eeea5"
+ },
+ {
+  "id": "48c6eb1a649e",
+  "title": "In 2026, everyone could block and no one could build",
+  "summary": "The year’s wars and vetoes did not produce a multipolar order. They produced paralysis and stagnation.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/30/in-2026-everyone-could-block-and-no-one-could-build?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798618185,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "48c6eb1a649e"
+ },
+ {
+  "id": "fd6211d15691",
+  "title": "Andreeva wins in South Korea as tennis stars balance burnout and big money",
+  "summary": "Top women's players talk to Al Jazeera about the pressures and rivalries that will shape the 2027 season",
+  "link": "https://www.aljazeera.com/sports/2026/12/30/andreeva-wins-in-south-korea-as-tennis-stars-balance-burnout-and-big-money?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798618995,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fd6211d15691"
  }
 ]

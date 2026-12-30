@@ -2061,6 +2061,21 @@
    ],
    "engine": "local",
    "time": 1798613265
+  },
+  "ee1768baeb27": {
+   "what_happened": "Turkey is moving its S-400 missile systems to make room for US F-35 jets.",
+   "already_known": "This event is confirmed by the headline and summary.",
+   "next_effects": "The news involves US defense sales and Turkey's military alignment. This usually signals a shift in geopolitical risk.",
+   "case_up": "A shift to US systems could reduce tensions in the region, potentially lowering oil prices.",
+   "case_down": "Increased US military spending or a new conflict risk could push oil prices up.",
+   "would_prove_wrong": "If the F-35 deal is delayed or if Turkey faces immediate sanctions, the market might react negatively.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "ee1768baeb27"
+   ],
+   "engine": "local",
+   "time": 1798619585
   }
  },
  "alerts": [
@@ -2987,7 +3002,7 @@
   "at": {
    "ai": 1798607698,
    "agents": 1798608486,
-   "meme": 1798575840,
+   "meme": 1798619608,
    "l1": 1798612464,
    "l2": 1798613293,
    "smart": 1798617174,
@@ -3001,7 +3016,7 @@
    "perp": 1798617959,
    "lend": 1798617959,
    "stake": 1798618777,
-   "restake": 1798575840,
+   "restake": 1798619608,
    "rwa": 1798579903,
    "token": 1798580687,
    "stock": 1798576678,
@@ -7332,7 +7347,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8408,7 +8423,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "0G",
@@ -9520,7 +9535,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10604,7 +10619,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "0G",
@@ -14733,7 +14748,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "0G",
@@ -19252,7 +19267,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798618777,
+   "at": 1798619608,
    "source": "own",
    "known": [
     "0G",
@@ -21033,7 +21048,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798613293,
+   "at": 1798619608,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21885,7 +21900,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798615374
+   "tried": 1798619608
   },
   "bybit|spot": {
    "coins": [
@@ -23446,7 +23461,7 @@
   }
  },
  "emotion": {
-  "at": 1798615624,
+  "at": 1798619608,
   "days": [
    [
     1795651200,
