@@ -3096,5 +3096,65 @@
    "origin": "Al Jazeera"
   },
   "story": "968bd1da90cb"
+ },
+ {
+  "id": "1fa668f8e5e0",
+  "title": "How much room for error do you really have in a prop trading challenge?",
+  "summary": "When taking on a prop trading challenge, it is only natural to think about how many winning trades that you'll need in order to hit your profit target. But let's try and flip that question around for a moment. How many times can you actually afford to be wrong before your challenge ends up in smoke…",
+  "link": "https://investinglive.com/education/how-much-room-for-error-do-you-really-have-in-a-prop-trading-challenge/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798623716,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "1fa668f8e5e0"
+ },
+ {
+  "id": "216d7abed718",
+  "title": "Bittensor stops producing blocks amid suspected crypto exploit",
+  "summary": "About $39 million worth of TAO left five Bittensor accounts before block production stopped, while Wrapped TAO plunged 77%.",
+  "link": "https://cointelegraph.com/news/bittensor-halts-block-production-suspected-12m-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798624866,
+  "tags": {
+   "assets": [],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "216d7abed718"
+ },
+ {
+  "id": "f578e2eaf773",
+  "title": "How NFL star Rob Gronkowski built this $13 million real estate portfolio after frugal lifestyle in his rookie years",
+  "summary": "Rob Gronkowski may be known for his larger-than-life personality, Super Bowl rings, and party-boy reputation, but the NFL legend has revealed that when it comes to money, he has been surprisingly conservative.",
+  "link": "https://www.marketwatch.com/story/how-nfl-star-rob-gronkowski-built-this-13-million-real-estate-portfolio-after-frugal-lifestyle-in-his-rookie-years-8c405eff?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798624980,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "f578e2eaf773"
  }
 ]

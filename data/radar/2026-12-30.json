@@ -305,5 +305,30 @@
   "due": 1798710795,
   "entry": 0.03512,
   "result": null
+ },
+ {
+  "id": "1798625600-WLD",
+  "symbol": "WLD",
+  "class": "crypto",
+  "pair": "WLDUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798625600,
+  "due": 1798712000,
+  "entry": 0.2534,
+  "result": null
+ },
+ {
+  "id": "1798625600-RED-big",
+  "symbol": "RED",
+  "class": "crypto",
+  "pair": "REDUSDT",
+  "kind": "big",
+  "p": 0.82,
+  "created": 1798625600,
+  "due": 1798712000,
+  "entry": 0.13975,
+  "result": null
  }
 ]

@@ -550,5 +550,64 @@
   "due": 1798699693,
   "entry": 48683.8,
   "result": null
+ },
+ {
+  "id": "216d7abed718-BTC",
+  "story": "216d7abed718",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798625600,
+  "news_time": 1798624866,
+  "due": 1798712000,
+  "entry": 48683.23,
+  "result": null
+ },
+ {
+  "id": "216d7abed718-ETH",
+  "story": "216d7abed718",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.43,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798625600,
+  "news_time": 1798624866,
+  "due": 1798712000,
+  "entry": 1574.86,
+  "result": null
  }
 ]

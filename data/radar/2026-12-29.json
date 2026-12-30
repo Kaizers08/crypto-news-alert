@@ -314,7 +314,11 @@
   "created": 1798534866,
   "due": 1798621266,
   "entry": 2.889,
-  "result": null
+  "result": {
+   "move": 0.64798,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798534866-BANANA-big",
@@ -343,7 +347,11 @@
   "created": 1798534866,
   "due": 1798621266,
   "entry": 0.2945,
-  "result": null
+  "result": {
+   "move": -0.07029,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798538937-DIA-big",
@@ -355,7 +363,11 @@
   "created": 1798538937,
   "due": 1798625337,
   "entry": 0.175,
-  "result": null
+  "result": {
+   "move": -0.17771,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798545267-BANK",
