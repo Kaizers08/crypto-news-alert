@@ -2404,6 +2404,28 @@
   "story": "c831e8655b24"
  },
  {
+  "id": "8e95e5b09734",
+  "title": "Google says hackers stole code from Gemini AI models",
+  "summary": "Tech giant's announcement prompts calls for greater clarity about nature of the breach.",
+  "link": "https://www.aljazeera.com/economy/2026/12/30/google-says-hackers-stole-code-from-gemini-ai-models?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798610632,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "8e95e5b09734"
+ },
+ {
   "id": "4ca801cac22d",
   "title": "'The space mission that's kept me awake at night'",
   "summary": "Luca Parmitano is training as the pilot for Nasa's next Artemis launch in 2027.",
@@ -2422,5 +2444,25 @@
    "origin": "BBC"
   },
   "story": "4ca801cac22d"
+ },
+ {
+  "id": "3fec9e6a8686",
+  "title": "Residents in India’s Lakshadweep protest as cargo curbs empty shop shelves",
+  "summary": "BJP-appointed administrator imposes regulations mandating additional clearance for boats carrying goods to the islands.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/residents-in-indias-lakshadweep-protest-as-cargo-curbs-empty-shop-shelves?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798610755,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3fec9e6a8686"
  }
 ]
