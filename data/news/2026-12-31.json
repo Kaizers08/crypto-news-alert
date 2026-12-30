@@ -277,6 +277,26 @@
   "story": "d9fe36083faf"
  },
  {
+  "id": "4b46c9751e77",
+  "title": "Aston Villa vs Liverpool LIVE: Premier League",
+  "summary": "Follow updates from the Premier League clash, including the build-up, analysis, and live text commentary of the game.",
+  "link": "https://www.aljazeera.com/sports/liveblog/2026/12/30/aston-villa-vs-liverpool-live-premier-league?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798650900,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4b46c9751e77"
+ },
+ {
   "id": "adfb19a36254",
   "title": "New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout",
   "summary": "New York's top financial regulator is synchronizing its stablecoin regulation with the GENIUS Act, which became law last year.",
@@ -337,5 +357,51 @@
    "origin": "The Block"
   },
   "story": "0a44b1743e66"
+ },
+ {
+  "id": "70adfb2da5be",
+  "title": "Analysis: Vance and Rubio navigate 2028 tightrope after Cuba attack",
+  "summary": "The two potential presidential contenders have to balance Trump’s legacy-defining ambitions with a frustrated Republican base.",
+  "link": "https://www.bbc.co.uk/news/articles/c9gkkg7pr32no?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798652151,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "70adfb2da5be"
+ },
+ {
+  "id": "d8459840e375",
+  "title": "SpaceX Stock Sinks After Musk’s Engineers Get Caught Secretly Using Claude to Train Grok",
+  "summary": "SpaceX reportedly cut off employees’ access to Claude in November after Anthropic complained about how engineers were using its AI. Tesla staff lost access for a few days as well.",
+  "link": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798652792,
+  "tags": {
+   "assets": [
+    "TSLA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Elon Musk"
+   ],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "d8459840e375"
  }
 ]
