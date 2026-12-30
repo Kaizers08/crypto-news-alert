@@ -215,5 +215,18 @@
   "due": 1798697208,
   "entry": 0.071,
   "result": null
+ },
+ {
+  "id": "1798616399-DASH",
+  "symbol": "DASH",
+  "class": "crypto",
+  "pair": "DASHUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798616399,
+  "due": 1798702799,
+  "entry": 32.22,
+  "result": null
  }
 ]

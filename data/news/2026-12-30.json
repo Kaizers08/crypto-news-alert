@@ -2586,5 +2586,65 @@
    "origin": "investingLive"
   },
   "story": "aa6e8a4bc169"
+ },
+ {
+  "id": "78bd9f42a809",
+  "title": "Vikings lead traditional torchlight procession in Scotland",
+  "summary": "Thousands gathered in Edinburgh to watch some 15,000 torchbearers march through the city’s streets.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/vikings-lead-traditional-torchlight-procession-in-scotland?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798615196,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "78bd9f42a809"
+ },
+ {
+  "id": "a96f0742ce13",
+  "title": "Peru deploys helicopters to rescue people amid record El Nino rains",
+  "summary": "Peru has deployed helicopters to rescue people stranded by weeks of heavy rain and flooding linked to El Nino.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/peru-deploys-helicopters-to-rescue-people-amid-record-el-nino-rains?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798615231,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a96f0742ce13"
+ },
+ {
+  "id": "b36afee5c95d",
+  "title": "Between blueberries and a ‘ceasefire’: A year of fighting for life in Gaza",
+  "summary": "Gaza correspondent Maram Humaid writes on trying to return to normal in Gaza, even when the reality is anything but that",
+  "link": "https://www.aljazeera.com/features/2026/12/30/between-blueberries-and-a-ceasefire-in-gaza-a-year-of-fighting-for-life?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798615448,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b36afee5c95d"
  }
 ]
