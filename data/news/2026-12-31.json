@@ -1145,6 +1145,48 @@
   "story": "2b82eebbabcb"
  },
  {
+  "id": "2d04a58bba17",
+  "title": "Will the US strike on Cuba bolster China’s claim on Taiwan?",
+  "summary": "Trump seems to have thrown his weight behind Beijing on the issue.",
+  "link": "https://www.aljazeera.com/video/inside-story/2026/12/30/will-the-us-strike-on-cuba-bolster-chinas-claim-on-taiwan?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798664410,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2d04a58bba17"
+ },
+ {
+  "id": "c5baf713ec4e",
+  "title": "‘A sad, sick joke’: Schumer picks pro-Israel Fetterman for top Senate panel",
+  "summary": "The Democrat's appointment to the Foreign Relations Committee highlights party divisions over Israel and Gaza.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/a-sad-sick-joke-schumer-picks-pro-israel-fetterman-for-top-senate-panel?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798664570,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c5baf713ec4e"
+ },
+ {
   "id": "ecc2066ff334",
   "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
   "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
