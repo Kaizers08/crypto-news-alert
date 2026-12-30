@@ -3712,5 +3712,109 @@
    "origin": "Al Jazeera"
   },
   "story": "cfe163af8e1a"
+ },
+ {
+  "id": "0f056eb7db09",
+  "title": "How 2027 will be ‘year of the machines’ with fewer jobs for Brits: Report",
+  "summary": "Rising costs, inflation and the advance of AI mark 2027 as a challenging year for UK households and workers.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/how-2027-will-be-year-of-the-machines-with-fewer-jobs-for-brits-report?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798635218,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "0f056eb7db09"
+ },
+ {
+  "id": "7e830e12485e",
+  "title": "A Ukrainian's double life as a stage director and air defence volunteer",
+  "summary": "Oleh Tokar divides his days and nights between working backstage and hunting down Russian drones bound for the capital.",
+  "link": "https://www.bbc.co.uk/news/videos/cr7443w7kyp7o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798635754,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "7e830e12485e"
+ },
+ {
+  "id": "312bae1ee7f7",
+  "title": "Would Bitcoin survive a zombie apocalypse? Big Questions",
+  "summary": "The Bitcoin network has seen a near 100% uptime since it launched, and its advocates say not even a zombie apocalypse could bring it down",
+  "link": "https://cointelegraph.com/magazine/would-bitcoin-survive-a-zombie-apocalypse-big-questions?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798635780,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "312bae1ee7f7"
+ },
+ {
+  "id": "568d979b4160",
+  "title": "US judge freezes approvals for stock perps on Coinbase and Kalshi",
+  "summary": "CFTC Chairman Michael Selig said the agency plans to appeal the ruling, which affects contracts on Coinbase, Bitnomial and Kalshi.",
+  "link": "https://cointelegraph.com/news/us-judge-cftc-stock-perpetual-coinbase-bitnomial-kalshi?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798636072,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "424e731216f7"
+ },
+ {
+  "id": "6c28b47e3fce",
+  "title": "Gucci owner shares fall after its boss said they 'milk' big spenders 'like cows'",
+  "summary": "Kering told media outlets the comments \"do not reflect the substance or spirit of the discussion\".",
+  "link": "https://www.bbc.co.uk/news/articles/c68jj04n48meo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798636144,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6c28b47e3fce"
  }
 ]

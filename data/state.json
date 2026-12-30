@@ -2198,6 +2198,46 @@
    ],
    "engine": "local",
    "time": 1798632864
+  },
+  "424e731216f7": {
+   "what_happened": "A US judge stayed the CFTC's approval of stock perpetual futures, ruling the products likely overstepped their authority.",
+   "already_known": "The ruling is confirmed by a judge. The CFTC plans to appeal.",
+   "next_effects": "The immediate impact is a halt to new bets on Coinbase and Kalshi. The CFTC's appeal could lead to a reversal, but that is uncertain.",
+   "case_up": "The news is already priced in. Prices have not reacted significantly yet.",
+   "case_down": "The CFTC's appeal might succeed, restoring the products. This would be a negative outcome for the ruling.",
+   "would_prove_wrong": "A court reversal or a CFTC decision to withdraw the appeal would prove the news has no lasting effect.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "COIN",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "424e731216f7",
+    "568d979b4160"
+   ],
+   "engine": "local",
+   "time": 1798636862
+  },
+  "312bae1ee7f7": {
+   "what_happened": "A Cointelegraph article asks if Bitcoin can survive a zombie apocalypse.",
+   "already_known": "The network has had 100% uptime since launch.",
+   "next_effects": "No price movement expected.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A major hack or network failure.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "312bae1ee7f7"
+   ],
+   "engine": "local",
+   "time": 1798636862
   }
  },
  "alerts": [
@@ -3158,8 +3198,8 @@
    "infra": 1798622800,
    "depin": 1798624395,
    "storage": 1798624745,
-   "oracle": 1798593702,
-   "zk": 1798593702,
+   "oracle": 1798636923,
+   "zk": 1798636923,
    "interop": 1798606054,
    "modular": 1798601279,
    "pay": 1798601279,
@@ -4438,6 +4478,7 @@
     "ZEC",
     "ZEN",
     "ZK",
+    "ZKC",
     "ZKP"
    ],
    "interop": [
@@ -7478,7 +7519,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8554,7 +8595,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "0G",
@@ -9666,7 +9707,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10750,7 +10791,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "0G",
@@ -14861,7 +14902,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "0G",
@@ -19380,7 +19421,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798636056,
+   "at": 1798636923,
    "source": "own",
    "known": [
     "0G",
