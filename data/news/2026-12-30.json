@@ -3259,5 +3259,69 @@
    "origin": "BBC"
   },
   "story": "9680ca94677a"
+ },
+ {
+  "id": "e407051bc649",
+  "title": "Why Iran has warned South Korea over naval operations near Hormuz",
+  "summary": "Iran warns that South Korea will face 'consequences' for expanding naval operations to areas nearer its shores.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/why-iran-has-warned-south-korea-over-naval-operations-near-hormuz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798627757,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e407051bc649"
+ },
+ {
+  "id": "142d578f9562",
+  "title": "Bangladesh launches security crackdown after Sheikh Hasina’s failed return",
+  "summary": "Authorities say the operation is aimed at eliminating 'terrorism' after former PM's attempted return triggered violence.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/bangladesh-launches-security-crackdown-after-sheikh-hasinas-failed-return?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798628005,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fb9de40602cf"
+ },
+ {
+  "id": "7c76624523a4",
+  "title": "The Year in Crypto ETFs 2026: Wall Street Built More Doors as Investors Headed for the Exits",
+  "summary": "Morgan Stanley, BlackRock and Bitwise all launched new crypto funds this year. Meanwhile, spot Bitcoin ETFs are all but certain to post their first year of net outflows.",
+  "link": "https://decrypt.co/385785/year-crypto-etfs-2026-wall-street-built-more-doors-investors-head-exits",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798628463,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "BlackRock"
+   ],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "7c76624523a4"
  }
 ]

@@ -2139,6 +2139,21 @@
    ],
    "engine": "local",
    "time": 1798627192
+  },
+  "7c76624523a4": {
+   "what_happened": "Crypto ETFs are expected to show net outflows for the first time this year.",
+   "already_known": "The article discusses the full year of 2026, so this is historical data, not a breaking event.",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden shift in market sentiment regarding ETF flows.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "7c76624523a4"
+   ],
+   "engine": "local",
+   "time": 1798628789
   }
  },
  "alerts": [
@@ -2292,7 +2307,7 @@
  },
  "tried": {},
  "calendar": {
-  "fetched": 1798606845,
+  "fetched": 1798628767,
   "events": [
    {
     "time": 1798401600,
@@ -7419,7 +7434,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8495,7 +8510,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "0G",
@@ -9607,7 +9622,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10691,7 +10706,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "0G",
@@ -14802,7 +14817,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "0G",
@@ -19321,7 +19336,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798628002,
+   "at": 1798628828,
    "source": "own",
    "known": [
     "0G",
