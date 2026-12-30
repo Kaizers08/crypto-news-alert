@@ -1338,5 +1338,71 @@
    "origin": "The Block"
   },
   "story": "c4ebaf0b0597"
+ },
+ {
+  "id": "6bf62d0c0d85",
+  "title": "Trump signs law banning war, death bets on US prediction markets: Report",
+  "summary": "Lucrative wagers on Polymarket ahead of US military strikes on Cuba have renewed insider trading concerns, highlighting the limits of the new law’s reach.",
+  "link": "https://cointelegraph.com/news/trump-signs-law-banning-war-death-bets-on-us-prediction-markets-report?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798668687,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "0243d21cfa11"
+ },
+ {
+  "id": "4e08c954124a",
+  "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
+  "summary": "Crypto heads into 2027 with hopes of a market recovery and a focus on real-world adoption.",
+  "link": "https://www.theblock.co/news/markets/2026-12-30-bitcoin-recovery-quantum-security-600-billion-stablecoin-market-cryptos-2027-outlook-455360",
+  "source": "The Block",
+  "official": false,
+  "time": 1798669862,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "4e08c954124a"
+ },
+ {
+  "id": "667554743516",
+  "title": "NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s",
+  "summary": "Bitcoin Magazine NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s The NSA and four other U.S. government offices urged companies to speed up their move to post-quantum cryptography, flagging categories that include the elliptic curve behind bitcoin's signatures. This…",
+  "link": "https://bitcoinmagazine.com/news/nsa-urges-faster-post-quantum-migration",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798669959,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "667554743516"
  }
 ]
