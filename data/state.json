@@ -2464,6 +2464,21 @@
    ],
    "engine": "local",
    "time": 1798668311
+  },
+  "3871b3134ed9": {
+   "what_happened": "Fed minutes suggest more rate hikes. Google AI code theft is confirmed. Oil stocks jumped significantly.",
+   "already_known": "Market has already reacted to these events. Prices moved today.",
+   "next_effects": "No new catalysts are scheduled for the next 24 hours.",
+   "case_up": "No clear reason to expect a price move.",
+   "case_down": "No new information to change the current trend.",
+   "would_prove_wrong": "A sudden, unannounced Fed policy reversal or a new Google breach report.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "3871b3134ed9"
+   ],
+   "engine": "local",
+   "time": 1798669209
   }
  },
  "alerts": [
@@ -3405,6 +3420,10 @@
    "ARKM": {
     "name": "Arkham",
     "rank": 392
+   },
+   "XPL": {
+    "name": "Plasma",
+    "rank": 182
    }
   },
   "unknown": [],
@@ -3423,7 +3442,7 @@
    "meta": 1798658712,
    "privacy": 1798667463,
    "usa": 1798665116,
-   "defi": 1798625600,
+   "defi": 1798669243,
    "dex": 1798666686,
    "perp": 1798661901,
    "lend": 1798661901,
@@ -3435,7 +3454,7 @@
    "exchange": 1798664247,
    "infra": 1798666686,
    "depin": 1798668381,
-   "storage": 1798624745,
+   "storage": 1798669243,
    "oracle": 1798636923,
    "zk": 1798636923,
    "interop": 1798649486,
@@ -7761,7 +7780,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8837,7 +8856,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "0G",
@@ -9949,7 +9968,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11033,7 +11052,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "0G",
@@ -15144,7 +15163,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "0G",
@@ -19663,7 +19682,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798668381,
+   "at": 1798669243,
    "source": "own",
    "known": [
     "0G",

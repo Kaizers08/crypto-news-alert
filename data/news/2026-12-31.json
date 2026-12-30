@@ -879,6 +879,26 @@
   "story": "c5b833921fe4"
  },
  {
+  "id": "9b45dd31826f",
+  "title": "Watch: On the ground in Cuba after US strikes",
+  "summary": "The BBC's Will Grant has landed on the island just days after the US attacked a warehouse in the Port of Havana, claiming it was an \"attack drone\" facility.",
+  "link": "https://www.bbc.co.uk/news/videos/c83vv9ry3v1ro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798660743,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9b45dd31826f"
+ },
+ {
   "id": "03745769b9a7",
   "title": "In Lebanon’s capital, one crisis bleeds into the next",
   "summary": "Ali Hashem was hoping for a quiet evening. The chaos that unfolded highlighted the country Lebanon has turned into.",
@@ -1205,6 +1225,53 @@
    "origin": "BBC"
   },
   "story": "ecc2066ff334"
+ },
+ {
+  "id": "3871b3134ed9",
+  "title": "investingLive Americas FX news wrap 30 Dec: It's a Wrap: Hawkish Fed minutes add to stock market woes",
+  "summary": "Oil falls 3%, with Brent near $87, as US crude stocks jump by 5 million barrels Google’s Gemini AI code was stolen. Wall Street still doesn’t know how bad it is Fed minutes: Almost all participants see further rate hikes as appropriate European stocks rise as US stocks slide US crude oil inventorie…",
+  "link": "https://investinglive.com/news/investinglive-americas-fx-news-wrap-30-dec-it-s-a-wrap-hawkish-fed-minutes-add-to-stock-market-woes/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798665707,
+  "tags": {
+   "assets": [
+    "GOOGL",
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "3871b3134ed9"
+ },
+ {
+  "id": "fcdda428f105",
+  "title": "Trump weighs resuming major Iran strikes in days as security team meets",
+  "summary": "Market impact: Oil is the market most exposed to the outcome, and the risks look uneven. Crude had already fallen before any result emerged, so a decision to strike could prompt a fast rebound, made worse by thin year-end volumes. A meeting that ends without news may bring little reaction, since tr…",
+  "link": "https://investinglive.com/commodities/trump-weighs-resuming-major-iran-strikes-in-days-as-security-team-meets/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798665969,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "fcdda428f105"
  },
  {
   "id": "fa3d7be3e436",
