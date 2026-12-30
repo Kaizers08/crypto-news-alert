@@ -2238,6 +2238,30 @@
    ],
    "engine": "local",
    "time": 1798636862
+  },
+  "8cf7d77f2822": {
+   "what_happened": "Bitcoin is down 44.5% for 2026. Fed Minutes are released in 5 hours.",
+   "already_known": "Yes. The price drop and the upcoming event are confirmed facts.",
+   "next_effects": "The Fed Minutes could cause volatility in BTC and SP500.",
+   "case_up": "Minutes show dovish Fed policy.",
+   "case_down": "Minutes show hawkish Fed policy.",
+   "would_prove_wrong": "Minutes show neutral policy or market ignores the news.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "8cf7d77f2822"
+   ],
+   "engine": "local",
+   "time": 1798639323
   }
  },
  "alerts": [
@@ -7524,7 +7548,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8600,7 +8624,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "0G",
@@ -9712,7 +9736,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10796,7 +10820,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "0G",
@@ -14907,7 +14931,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "0G",
@@ -19426,7 +19450,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798638507,
+   "at": 1798639350,
    "source": "own",
    "known": [
     "0G",
@@ -21201,7 +21225,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798635282,
+   "at": 1798639350,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22053,7 +22077,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798635282
+   "tried": 1798639350
   },
   "bybit|spot": {
    "coins": [
@@ -23618,7 +23642,7 @@
   }
  },
  "emotion": {
-  "at": 1798635282,
+  "at": 1798639350,
   "days": [
    [
     1795651200,

@@ -3856,5 +3856,67 @@
    "origin": "Al Jazeera"
   },
   "story": "dfe652eeb288"
+ },
+ {
+  "id": "277a730a012e",
+  "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
+  "summary": "The proposed Hinoki upgrade would replace the cryptographic proofs underpinning Zcash’s Ironwood shielded pool with quantum-resistant alternatives.",
+  "link": "https://cointelegraph.com/news/zcash-co-founder-quantum-proof-private-transactions-weeks?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798638537,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "277a730a012e"
+ },
+ {
+  "id": "8cf7d77f2822",
+  "title": "Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom",
+  "summary": "Bitcoin Magazine Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom The bitcoin price traded near $48,600 Wednesday morning after an overnight bounce from $47,640.41, leaving bitcoin 44.5% lower for 2026 after a December sell-off driven by cryptography fears. T…",
+  "link": "https://bitcoinmagazine.com/markets/bitcoin-price-holds-near-48600",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798639021,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "8cf7d77f2822"
+ },
+ {
+  "id": "d38beb6817e5",
+  "title": "Should I dip into my 401(k) to pay my credit-card debt? What happens if I lose my job?",
+  "summary": "Juggling retirement planning with saving and paying off debt can be tough — but not impossible.",
+  "link": "https://www.marketwatch.com/story/should-i-dip-into-my-401-k-to-pay-my-credit-card-debt-what-happens-if-i-lose-my-job-7b7c7327?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798639200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "d38beb6817e5"
  }
 ]
