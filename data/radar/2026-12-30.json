@@ -330,5 +330,18 @@
   "due": 1798712000,
   "entry": 0.13975,
   "result": null
+ },
+ {
+  "id": "1798629635-SUPER",
+  "symbol": "SUPER",
+  "class": "crypto",
+  "pair": "SUPERUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798629635,
+  "due": 1798716035,
+  "entry": 0.1112,
+  "result": null
  }
 ]
