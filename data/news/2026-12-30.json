@@ -3672,5 +3672,45 @@
    "origin": "MarketWatch"
   },
   "story": "07330c88c6ab"
+ },
+ {
+  "id": "721b967ba73b",
+  "title": "Santos goalkeeper Diogenes missing after speedboat accident in Brazil",
+  "summary": "Diogenes, 25, is unaccounted for, while authorities confirmed three deaths from the speedboat accident on Tuesday.",
+  "link": "https://www.aljazeera.com/sports/2026/12/30/santos-goalkeeper-diogenes-missing-speedboat-accident-rio?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798634542,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "721b967ba73b"
+ },
+ {
+  "id": "cfe163af8e1a",
+  "title": "German police suspect Leverkusen explosion that killed eight was deliberate",
+  "summary": "A 56-year-old suspect was seriously injured during the incident and remains in a critical condition.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/german-police-suspect-leverkusen-explosion-that-killed-eight-was-deliberate?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798634976,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cfe163af8e1a"
  }
 ]
