@@ -3345,5 +3345,25 @@
    "origin": "Decrypt"
   },
   "story": "7c76624523a4"
+ },
+ {
+  "id": "d3530081a14b",
+  "title": "Iraq says progress made in al-Zaidi’s talks with Iran-aligned armed group",
+  "summary": "Kataib Hezbollah reports 'positive outcomes' but has not agreed to disarm, as Baghdad targets June 30 deadline.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/iraq-says-progress-made-in-al-zaidis-talks-with-iran-aligned-armed-group?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798630105,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d3530081a14b"
  }
 ]
