@@ -323,7 +323,13 @@
   "news_time": 1798494718,
   "due": 1798582554,
   "entry": 7418.97021484375,
-  "result": null
+  "result": {
+   "time": 1798641050,
+   "price": 7399.1298828125,
+   "move": -0.00267,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "348926563d68-OIL",
@@ -526,7 +532,13 @@
   "news_time": 1798520250,
   "due": 1798607335,
   "entry": 98.08000183105469,
-  "result": null
+  "result": {
+   "time": 1798641046,
+   "price": 98.29010009765625,
+   "move": 0.00214,
+   "vs_market": 0.00318,
+   "hit": false
+  }
  },
  {
   "id": "d48efa4123bd-BTC",
@@ -661,7 +673,13 @@
   "news_time": 1798549876,
   "due": 1798637465,
   "entry": 7418.97021484375,
-  "result": null,
+  "result": {
+   "time": 1798641050,
+   "price": 7399.1298828125,
+   "move": -0.00267,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "745ec939072a",
    "8e35cdc2aabe",

@@ -2262,6 +2262,21 @@
    ],
    "engine": "local",
    "time": 1798639323
+  },
+  "300d8cbfe4ed": {
+   "what_happened": "South Korea's Fair Trade Commission blocked a $11.4 billion takeover by Naver.",
+   "already_known": "The news is confirmed and specific details are provided.",
+   "next_effects": "This event is unrelated to the allowed asset classes.",
+   "case_up": "No immediate market impact is expected.",
+   "case_down": "No immediate market impact is expected.",
+   "would_prove_wrong": "A sudden surge in Korean tech stocks could indirectly affect sentiment, but this is unlikely to move the allowed assets.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "300d8cbfe4ed"
+   ],
+   "engine": "local",
+   "time": 1798641069
   }
  },
  "alerts": [
@@ -7548,7 +7563,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8624,7 +8639,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "0G",
@@ -9736,7 +9751,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10820,7 +10835,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "0G",
@@ -14931,7 +14946,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "0G",
@@ -19450,7 +19465,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798640254,
+   "at": 1798641110,
    "source": "own",
    "known": [
     "0G",

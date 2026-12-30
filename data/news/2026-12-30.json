@@ -3998,5 +3998,27 @@
    "origin": "MarketWatch"
   },
   "story": "d38beb6817e5"
+ },
+ {
+  "id": "300d8cbfe4ed",
+  "title": "South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks",
+  "summary": "Bitcoin Magazine South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks South Korea's Fair Trade Commission rejected an examiner’s recommendation for conditional approval, warning that combining Naver’s payment business with Upbit could give on…",
+  "link": "https://bitcoinmagazine.com/news/south-koreas-fair-commission-naver-dunamu",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798640700,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "300d8cbfe4ed"
  }
 ]
