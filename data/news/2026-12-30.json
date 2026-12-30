@@ -4000,6 +4000,48 @@
   "story": "d38beb6817e5"
  },
  {
+  "id": "82fb70f981ef",
+  "title": "Which countries support US aggression towards Cuba, and why?",
+  "summary": "Latin American support for Trump's strike on Cuba is down to transactional interests, observers say.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/which-countries-support-us-aggression-towards-cuba-and-why?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798639376,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "82fb70f981ef"
+ },
+ {
+  "id": "b6ed95781f0c",
+  "title": "Tourist bypasses security and parachutes from Tower of Pisa",
+  "summary": "A man used a standard admission ticket to enter the Leaning Tower of Pisa before",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tourist-bypasses-security-and-parachutes-from-tower-of-pisa?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798639555,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b6ed95781f0c"
+ },
+ {
   "id": "300d8cbfe4ed",
   "title": "South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks",
   "summary": "Bitcoin Magazine South Korea’s Fair Trade Commission Blocks Naver’s $11.4 Billion Takeover of Dunamu, Citing Competition Risks South Korea's Fair Trade Commission rejected an examiner’s recommendation for conditional approval, warning that combining Naver’s payment business with Upbit could give on…",
@@ -4020,5 +4062,27 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "300d8cbfe4ed"
+ },
+ {
+  "id": "3af0a29bce0e",
+  "title": "Trump’s tariffs have been ‘abject failure’ in achieving any goals: Experts",
+  "summary": "After nearly two years of tariffs, none of the stated goals of more manufacturing, jobs and tax revenue have come true.",
+  "link": "https://www.aljazeera.com/economy/2026/12/30/trumps-tariffs-have-been-abject-failure-in-achieving-any-goals-experts?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798640800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "3af0a29bce0e"
  }
 ]
