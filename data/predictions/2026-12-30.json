@@ -58,7 +58,8 @@
   "entry": 1540.75,
   "result": null,
   "also": [
-   "65cc6b942c55"
+   "65cc6b942c55",
+   "79c9ce3aec27"
   ]
  },
  {
@@ -357,6 +358,125 @@
   "news_time": 1798582363,
   "due": 1798668912,
   "entry": 62.61000061035156,
+  "result": null
+ },
+ {
+  "id": "79c9ce3aec27-BTC",
+  "story": "79c9ce3aec27",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.68,
+  "group": "war|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798600505,
+  "news_time": 1798597836,
+  "due": 1798686905,
+  "entry": 48321.06,
+  "result": null
+ },
+ {
+  "id": "79c9ce3aec27-SP500",
+  "story": "79c9ce3aec27",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.61,
+  "group": "war|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798600505,
+  "news_time": 1798597836,
+  "due": 1798686905,
+  "entry": 7393.39990234375,
+  "result": null
+ },
+ {
+  "id": "79c9ce3aec27-OIL",
+  "story": "79c9ce3aec27",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.592,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798600505,
+  "news_time": 1798597836,
+  "due": 1798686905,
+  "entry": 78.63999938964844,
+  "result": null
+ },
+ {
+  "id": "79c9ce3aec27-GOLD",
+  "story": "79c9ce3aec27",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.275,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798600505,
+  "news_time": 1798597836,
+  "due": 1798686905,
+  "entry": 3565.0,
   "result": null
  }
 ]
