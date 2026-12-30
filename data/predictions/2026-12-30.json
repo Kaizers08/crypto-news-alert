@@ -245,7 +245,13 @@
   "news_time": 1798578666,
   "due": 1798668723,
   "entry": 3556.199951171875,
-  "result": null
+  "result": {
+   "time": 1798671600,
+   "price": 3538.39990234375,
+   "move": -0.00501,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "85db88d89e60-SP500",
@@ -304,7 +310,13 @@
   "news_time": 1798578666,
   "due": 1798668723,
   "entry": 78.75,
-  "result": null,
+  "result": {
+   "time": 1798671600,
+   "price": 77.43000030517578,
+   "move": -0.01676,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "0cfb0e4315ec"
   ]
