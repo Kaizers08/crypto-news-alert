@@ -2993,6 +2993,46 @@
   "story": "65ab53598773"
  },
  {
+  "id": "874b7dc196c9",
+  "title": "From Saddam to Khamenei, the US has learned little about regime change",
+  "summary": "Twenty years after Saddam’s execution, Washington still fails to anticipate the consequences of removing leaders.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/30/from-saddam-to-khamenei-the-us-has-learned-little-about-regime-change?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798621200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "874b7dc196c9"
+ },
+ {
+  "id": "4785083e1aad",
+  "title": "Mongolia names 11-year-old boy as its highest Buddhist leader",
+  "summary": "An 11-year-old boy has been enthroned as Mongolia’s most senior Buddhist leader.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/mongolia-names-11-year-old-boy-as-its-highest-buddhist-leader?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798621249,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c5ddafc35206"
+ },
+ {
   "id": "f1ae6c25ef57",
   "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
   "summary": "The largest losses stemmed primarily from failures in key management, infrastructure, and processes rather than isolated smart-contract bugs.",
@@ -3011,5 +3051,50 @@
    "origin": "The Block"
   },
   "story": "f1ae6c25ef57"
+ },
+ {
+  "id": "c4b0ff845248",
+  "title": "Russian attacks on Ukraine kill at least one, trap miners underground",
+  "summary": "Russian attacks cause power cuts in Kyiv, nine other regions, hours before a New Year ceasefire is set to take effect.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/russian-attacks-on-ukraine-kill-at-least-one-trap-miners-underground?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798621803,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "7c9df3937ec2"
+ },
+ {
+  "id": "968bd1da90cb",
+  "title": "UN warns heavy rain worsening Gaza crisis as tents flood for second day",
+  "summary": "Flooding at 16 displacement sites affects more than 3,100 people as crews struggle with shortages of pumps and fuel.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/un-warns-heavy-rain-worsening-gaza-crisis-as-tents-flood-for-second-day?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798622215,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "968bd1da90cb"
  }
 ]
