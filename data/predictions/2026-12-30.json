@@ -136,7 +136,13 @@
   "news_time": 1798570107,
   "due": 1798657936,
   "entry": 383.9700012207031,
-  "result": null
+  "result": {
+   "time": 1798658710,
+   "price": 382.4599914550781,
+   "move": -0.00393,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "65cc6b942c55-COIN",

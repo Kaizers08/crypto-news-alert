@@ -565,6 +565,28 @@
   "story": "9122bb322747"
  },
  {
+  "id": "b5545b96b84a",
+  "title": "Trump says the US made billions in Venezuela. Is Cuba next?",
+  "summary": "Havana's state-owned cobalt and nickel reserves are among the resources Trump could target for investment.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/trump-says-the-us-made-billions-in-venezuela-is-cuba-next?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798656961,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b5545b96b84a"
+ },
+ {
   "id": "633619279d66",
   "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
   "summary": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
@@ -625,5 +647,27 @@
    "origin": "Cointelegraph"
   },
   "story": "aa189ffe75a0"
+ },
+ {
+  "id": "0243d21cfa11",
+  "title": "Trump signs DEATH BETS Act, banning prediction market bets on war and assassination",
+  "summary": "One of the bill's sponsors, Sen. Adam Schiff, D-Calif., called it the first bill regulating prediction markets to pass in this Congress.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-30-trump-signs-death-bets-act-banning-prediction-market-bets-on-war-and-assassination-458058",
+  "source": "The Block",
+  "official": false,
+  "time": 1798658030,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "0243d21cfa11"
  }
 ]
