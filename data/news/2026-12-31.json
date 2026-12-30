@@ -627,6 +627,28 @@
   "story": "fc6f06bcaa83"
  },
  {
+  "id": "e592890ac25b",
+  "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
+  "summary": "A report says Israel shared intelligence with Trump in June 2025, indicating that Iran had provided drones to Cuba.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/netanyahu-denies-knowledge-of-israel-intel-sharing-on-iran-drones-in-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798657685,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e592890ac25b"
+ },
+ {
   "id": "aa189ffe75a0",
   "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
   "summary": "Researchers claim to have developed a faster method for attacking two elliptic curves using conventional computers, though Bitcoin and Ethereum face no immediate threat.",
@@ -691,6 +713,48 @@
   "story": "14b94ddd68b4"
  },
  {
+  "id": "000456ffa961",
+  "title": "Snap agrees to pay up to $500m over teen safety and usage limits",
+  "summary": "Snapchat's parent company agrees to multi-million dollar settlement and introduces new safeguards.",
+  "link": "https://www.aljazeera.com/economy/2026/12/30/snap-agrees-to-pay-up-to-500m-over-teen-safety-and-usage-limits?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798658513,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "000456ffa961"
+ },
+ {
+  "id": "633d443f6c5d",
+  "title": "Trump’s proposed Somalia remittance ban threatens a vital lifeline",
+  "summary": "Somalia received $3.13 billion in remittances in 2025, supporting families through decades of conflict.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/trump-us-remittance-ban-somalia?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798658514,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "633d443f6c5d"
+ },
+ {
   "id": "e67995b506ab",
   "title": "Should a 35-year-old buy a mobile home? Can you sue your landlord for not fixing the elevator? These were our most-read Dollar Signs columns of 2026.",
   "summary": "Handling high housing costs and annoying co-workers were prominent themes in this year’s questions",
@@ -729,5 +793,45 @@
    "origin": "MarketWatch"
   },
   "story": "ba0c6883de0e"
+ },
+ {
+  "id": "b309b1a6e115",
+  "title": "Jerusalem Daily: Israel joins UNICEF after killing children in Gaza",
+  "summary": "Israel is set to join UNICEF’s Executive Board despite its military killing more than 20,000 Palestinian children in Gaz",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_music-dnrbltn-261230-takieddiner-jerusalem_daily-301226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798659155,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b309b1a6e115"
+ },
+ {
+  "id": "de58121c1c40",
+  "title": "New York overhauls stablecoin rules ahead of GENIUS Act rollout",
+  "summary": "The state updated its regulatory framework as it seeks federal certification to continue supervising stablecoin issuers.",
+  "link": "https://cointelegraph.com/news/new-york-overhauls-stablecoin-rules-genius-act-rollout?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798659507,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "adfb19a36254"
  }
 ]
