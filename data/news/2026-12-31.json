@@ -977,5 +977,47 @@
    "origin": "MarketWatch"
   },
   "story": "37f768cc563d"
+ },
+ {
+  "id": "7dcfb5f8cecd",
+  "title": "New Ukraine peace talks possible in January, Kremlin says",
+  "summary": "President Vladimir Putin called President Trump to tell him he wants a 'comprehensive' settlement, not just a pause.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/new-ukraine-peace-talks-possible-in-january-kremlin-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798662375,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "faa3e8c8b29d"
+ },
+ {
+  "id": "472d7ff059de",
+  "title": "Greece to enforce social media ban for under-15s from January 1",
+  "summary": "Countries including Australia, the UK, Italy, France and Norway have already adopted or announced bans on social media.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/greece-to-enforce-social-media-ban-for-under-15s-from-january-1?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798662904,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "472d7ff059de"
  }
 ]
