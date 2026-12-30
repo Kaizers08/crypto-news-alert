@@ -2746,5 +2746,25 @@
    "origin": "investingLive"
   },
   "story": "17a4d6e4f50c"
+ },
+ {
+  "id": "0780001eeea5",
+  "title": "What EU crypto users need to know about the Jan. 1 tax deadline",
+  "summary": "EU crypto platforms face a Friday deadline to collect tax residency details from existing users, with missing information potentially blocking withdrawals.",
+  "link": "https://cointelegraph.com/news/eu-crypto-user-jan-1-dac8-tax-deadline?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798618175,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "0780001eeea5"
  }
 ]
