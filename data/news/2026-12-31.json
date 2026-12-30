@@ -879,6 +879,26 @@
   "story": "c5b833921fe4"
  },
  {
+  "id": "03745769b9a7",
+  "title": "In Lebanon’s capital, one crisis bleeds into the next",
+  "summary": "Ali Hashem was hoping for a quiet evening. The chaos that unfolded highlighted the country Lebanon has turned into.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/in-lebanons-capital-one-crisis-bleeds-into-the-next?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798660769,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "03745769b9a7"
+ },
+ {
   "id": "a2f1cd3c9c95",
   "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
   "summary": "Zcash’s native token ZEC is up more than 80% this year as ETF inflows exceed $260 million and developers work to improve network security.",
@@ -917,5 +937,45 @@
    "origin": "MarketWatch"
   },
   "story": "24d53d45b84f"
+ },
+ {
+  "id": "78b0aa20dda9",
+  "title": "‘I have no financial safety net’: I’m 66, rely on Social Security and have just $500 in savings. What hope do I have?",
+  "summary": "“Sometimes I wonder whether wealthier Americans should trade places with people like me.”",
+  "link": "https://www.marketwatch.com/story/i-have-no-financial-safety-net-im-66-rely-on-social-security-and-have-500-in-savings-what-politician-speaks-for-me-be2126cb?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798661700,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "78b0aa20dda9"
+ },
+ {
+  "id": "37f768cc563d",
+  "title": "Stocks got cheaper in 2026 without falling. But don’t get too excited yet.",
+  "summary": "Surprisingly, the stock market became more overvalued this year despite posting a decent gain",
+  "link": "https://www.marketwatch.com/story/stocks-got-cheaper-in-2026-without-falling-but-dont-get-too-excited-yet-40709084?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798662060,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "37f768cc563d"
  }
 ]
