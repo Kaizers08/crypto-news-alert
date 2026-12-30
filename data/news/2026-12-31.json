@@ -275,5 +275,25 @@
    "origin": "BBC"
   },
   "story": "d9fe36083faf"
+ },
+ {
+  "id": "adfb19a36254",
+  "title": "New York regulator aligns stablecoin rules with GENIUS Act ahead of January rollout",
+  "summary": "New York's top financial regulator is synchronizing its stablecoin regulation with the GENIUS Act, which became law last year.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-30-new-york-regulator-aligns-stablecoin-rules-with-genius-act-ahead-of-january-rollout-458052",
+  "source": "The Block",
+  "official": false,
+  "time": 1798651338,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "adfb19a36254"
  }
 ]
