@@ -1821,6 +1821,26 @@
   "story": "e167f0cbdff7"
  },
  {
+  "id": "55d6665c9df4",
+  "title": "US arrests businessman with alleged ties to Venezuela’s Nicolas Maduro",
+  "summary": "The US Department of Justice has accused Walid Badih El Hage of bribery to acquire contracts during Maduro's tenure.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/us-arrests-businessman-with-alleged-ties-to-venezuelas-nicolas-maduro?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798593205,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "55d6665c9df4"
+ },
+ {
   "id": "03806fb59aad",
   "title": "Google says cutting-edge AI code stolen in Christmas hack",
   "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
@@ -1841,5 +1861,25 @@
    "origin": "BBC"
   },
   "story": "03806fb59aad"
+ },
+ {
+  "id": "349b56f18ebc",
+  "title": "Cuba backlash puts distance between US and European allies",
+  "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
+  "link": "https://www.bbc.co.uk/news/videos/cvgll0pk1pzzo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798594391,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "349b56f18ebc"
  }
 ]
