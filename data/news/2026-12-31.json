@@ -919,6 +919,28 @@
   "story": "a2f1cd3c9c95"
  },
  {
+  "id": "f67c1b3ead07",
+  "title": "AUDUSD Technicals: AUDUSD sellers take back control",
+  "summary": "The AUDUSD is moving lower today, with the technicals tilting more in favor of the sellers. Looking at the hourly chart above, the rebound off the December 16 low saw the price move back above the 100- and 200-hour moving averages. However, the buyers ran into problems at the 50% midpoint of the mo…",
+  "link": "https://investinglive.com/technical-analysis/audusd-technicals-audusd-sellers-take-back-control/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798661092,
+  "tags": {
+   "assets": [
+    "AUDUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "f67c1b3ead07"
+ },
+ {
   "id": "24d53d45b84f",
   "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
   "summary": "Annualized revenue run-rate for Palantir’s Mavin AI battlefield-management system has crossed $1 billion, and will likely reach $2 billion next year, says William Blair’s Louie DiPalma.",
@@ -1019,5 +1041,107 @@
    "origin": "Al Jazeera"
   },
   "story": "472d7ff059de"
+ },
+ {
+  "id": "d32eb8fb8301",
+  "title": "Israeli strike in Tripoli marks first attack in northern Lebanon since June",
+  "summary": "The Israeli military said it targeted an arms shipment for Hezbollah, but the Lebanese army said no weapons were found.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/israeli-strike-in-tripoli-marks-first-attack-in-northern-lebanon-since-june?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798663236,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d32eb8fb8301"
+ },
+ {
+  "id": "1ffe5a7a5054",
+  "title": "Three Colombian soldiers killed in drone attacks blamed on rebel group",
+  "summary": "President Abelardo de la Espriella has blamed Cuba for supporting groups allegedly behind a series of attacks.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/three-colombian-soldiers-killed-in-drone-attacks-blamed-on-rebel-group?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798663300,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1ffe5a7a5054"
+ },
+ {
+  "id": "b770e710a92f",
+  "title": "Event calendar in Asia Thursday, Dec. 31, 2026: China PMIs after impactful FOMC minutes",
+  "summary": "The minutes of the Federal Reserve's December 8-9 meeting, released on Wednesday, landed on the hawkish side. All participants backed the 25 basis point rate hike, and almost all saw further increases as likely to be appropriate. A couple were open to moves larger than 25 basis points if inflation…",
+  "link": "https://investinglive.com/central-banks/event-calendar-in-asia-thursday-dec-31-2026-china-pmis-after-impactful-fomc-minutes/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798664044,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "b770e710a92f"
+ },
+ {
+  "id": "96cccdeb405a",
+  "title": "Lawmakers call on Israel to release Palestinian US citizen Hatem Mohtaseb",
+  "summary": "Democratic representatives say that Israel must release US citizen detained without charge while visiting family.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/lawmakers-call-on-israel-to-release-palestinian-us-citizen-hatem-mohtaseb?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798664139,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "96cccdeb405a"
+ },
+ {
+  "id": "2b82eebbabcb",
+  "title": "Meta’s AI Chief Apologizes After Leaked Audio Reveals What He Thinks of Human Workers",
+  "summary": "Alexandr Wang called humans “so stupid” and described a future where AI replaces entrepreneurs and tech giants drain the economy. He says he was asked to be deliberately provocative",
+  "link": "https://decrypt.co/385846/meta-ai-chief-apologizes-leaked-audio-reveals",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798664212,
+  "tags": {
+   "assets": [
+    "META"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "2b82eebbabcb"
  }
 ]

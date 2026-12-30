@@ -2377,6 +2377,41 @@
    ],
    "engine": "local",
    "time": 1798661850
+  },
+  "2b82eebbabcb": {
+   "what_happened": "Meta's AI head apologized after leaked audio showed him calling humans stupid.",
+   "already_known": "The apology and audio leak are confirmed facts.",
+   "next_effects": "Meta stock is already down 3.8% today. The apology may cause minor selling.",
+   "case_up": "No clear reason for a major price move.",
+   "case_down": "Market could react negatively to the tone of the apology.",
+   "would_prove_wrong": "If investors ignore the apology and focus on Meta's earnings.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "META",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "2b82eebbabcb"
+   ],
+   "engine": "local",
+   "time": 1798665055
+  },
+  "f67c1b3ead07": {
+   "what_happened": "AUDUSD sellers are taking control on the hourly chart.",
+   "already_known": "AUDUSD has already fallen 0.4% in the last 24 hours.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "No reason to expect a sudden price move.",
+   "case_down": "No reason to expect a sudden price move.",
+   "would_prove_wrong": "A sudden reversal in AUDUSD momentum or a major unrelated economic release.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "f67c1b3ead07"
+   ],
+   "engine": "local",
+   "time": 1798665055
   }
  },
  "alerts": [
@@ -3335,7 +3370,7 @@
    "nft": 1798658712,
    "meta": 1798658712,
    "privacy": 1798623609,
-   "usa": 1798621435,
+   "usa": 1798665116,
    "defi": 1798625600,
    "dex": 1798622800,
    "perp": 1798661901,
@@ -3370,7 +3405,7 @@
    "btc": 1798650363,
    "sui": 1798651148,
    "ton": 1798651925,
-   "near": 1798621160
+   "near": 1798665116
   },
   "coins": {
    "ai": [
@@ -7672,7 +7707,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8748,7 +8783,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "0G",
@@ -9860,7 +9895,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10944,7 +10979,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "0G",
@@ -15055,7 +15090,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "0G",
@@ -19574,7 +19609,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798664247,
+   "at": 1798665116,
    "source": "own",
    "known": [
     "0G",
@@ -23747,15 +23782,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798653600,
+   "3h": 1798664400,
    "4h": 1798660800
   },
   "looks": {
    "3h": {
-    "at": 1798653600,
+    "at": 1798664400,
     "coins": 61,
-    "setups": 50,
-    "pick": "VET"
+    "setups": 39,
+    "pick": null
    },
    "4h": {
     "at": 1798660800,

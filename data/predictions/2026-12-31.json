@@ -233,5 +233,34 @@
   "due": 1798748301,
   "entry": 281.239990234375,
   "result": null
+ },
+ {
+  "id": "2b82eebbabcb-META",
+  "story": "2b82eebbabcb",
+  "symbol": "META",
+  "class": "stock",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798665116,
+  "news_time": 1798664212,
+  "due": 1798751516,
+  "entry": 705.1900024414062,
+  "result": null
  }
 ]
