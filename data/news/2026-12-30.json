@@ -3176,5 +3176,68 @@
    "origin": "MarketWatch"
   },
   "story": "051791c97acc"
+ },
+ {
+  "id": "bca129ad0129",
+  "title": "Amsterdam protesters condemn US military strikes on Cuba",
+  "summary": "Amsterdam became the latest city to see protests against US military intervention in Cuba",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/amsterdam-protesters-condemn-us-military-strikes-on-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798625746,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bca129ad0129"
+ },
+ {
+  "id": "90f11d197f19",
+  "title": "Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play",
+  "summary": "Buyers could propel Bitcoin past $50,000 amid relatively weak selling pressure near the top of its trading range, according to Glassnode.",
+  "link": "https://cointelegraph.com/markets/bitcoin-buyers-coinbase-binance-focus-50k-breakout-in-play?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798626356,
+  "tags": {
+   "assets": [
+    "BTC",
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "90f11d197f19"
+ },
+ {
+  "id": "9680ca94677a",
+  "title": "Co-pilot who survived Nigeria plane crash dies in hospital",
+  "summary": "All five crew members are now dead - investigators are trying to determine the cause of the crash.",
+  "link": "https://www.bbc.co.uk/news/articles/cmgee132pp40o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798626518,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9680ca94677a"
  }
 ]

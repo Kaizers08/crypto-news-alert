@@ -2115,6 +2115,30 @@
    ],
    "engine": "local",
    "time": 1798625556
+  },
+  "90f11d197f19": {
+   "what_happened": "Analysts say Bitcoin buyers might push the price above $50,000.",
+   "already_known": "Bitcoin is currently flat over the last 24 hours.",
+   "next_effects": "The FOMC Minutes are scheduled for later today.",
+   "case_up": "Weak selling pressure could allow a breakout.",
+   "case_down": "No official confirmation exists for the $50K level.",
+   "would_prove_wrong": "A new FOMC announcement or strong selling could reverse the trend.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 1
+    },
+    {
+     "symbol": "COIN",
+     "direction": 1
+    }
+   ],
+   "source_ids": [
+    "90f11d197f19"
+   ],
+   "engine": "local",
+   "time": 1798627192
   }
  },
  "alerts": [
@@ -7395,7 +7419,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8471,7 +8495,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "0G",
@@ -9583,7 +9607,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10667,7 +10691,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "0G",
@@ -14778,7 +14802,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "0G",
@@ -19297,7 +19321,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798626387,
+   "at": 1798627226,
    "source": "own",
    "known": [
     "0G",
@@ -21072,7 +21096,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798623609,
+   "at": 1798627226,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21924,7 +21948,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798623609
+   "tried": 1798627226
   },
   "bybit|spot": {
    "coins": [
@@ -23485,7 +23509,7 @@
   }
  },
  "emotion": {
-  "at": 1798623609,
+  "at": 1798627226,
   "days": [
    [
     1795651200,
