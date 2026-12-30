@@ -178,7 +178,11 @@
   "created": 1798511313,
   "due": 1798597713,
   "entry": 4.638,
-  "result": null
+  "result": {
+   "move": -0.02221,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798516844-ALGO",

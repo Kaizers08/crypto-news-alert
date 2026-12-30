@@ -126,5 +126,31 @@
   "due": 1798672107,
   "entry": 0.02643,
   "result": null
+ },
+ {
+  "id": "1798599630-TAO",
+  "symbol": "TAO",
+  "class": "crypto",
+  "pair": "TAOUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798599630,
+  "due": 1798686030,
+  "entry": 179.9,
+  "result": null
+ },
+ {
+  "id": "1798599630-FRAX",
+  "symbol": "FRAX",
+  "class": "crypto",
+  "pair": "FRAXUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798599630,
+  "due": 1798686030,
+  "entry": 0.2893,
+  "result": null
  }
 ]
