@@ -3858,6 +3858,26 @@
   "story": "dfe652eeb288"
  },
  {
+  "id": "b8339e623689",
+  "title": "Morning Kickstart: US dollar mostly higher as markets await the Fed minutes",
+  "summary": "The US dollar is mostly higher to start the North American session, with the AUD the weakest of the major currencies and the JPY the strongest. US stock futures are implying a mixed opening, with the Nasdaq 100 leading the way higher after two consecutive days of broader market declines. US Treasur…",
+  "link": "https://investinglive.com/news/morning-kickstart-us-dollar-mostly-higher-as-markets-await-the-fed-minutes/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798636951,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "b8339e623689"
+ },
+ {
   "id": "277a730a012e",
   "title": "Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
   "summary": "The proposed Hinoki upgrade would replace the cryptographic proofs underpinning Zcash’s Ironwood shielded pool with quantum-resistant alternatives.",
@@ -3876,6 +3896,46 @@
    "origin": "Cointelegraph"
   },
   "story": "277a730a012e"
+ },
+ {
+  "id": "3772b0872dae",
+  "title": "‘Houthis of the Caribbean’: Could Cuba threaten shipping as the US claims?",
+  "summary": "Experts say Cuba likely possesses some capability to disrupt shipping lanes but lacks the will to do so.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/houthis-of-the-caribbean-could-cuba-threaten-shipping-as-the-us-claims?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798638710,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3772b0872dae"
+ },
+ {
+  "id": "b238792e1542",
+  "title": "Israel joining UNICEF board despite killing more than 20,000 children",
+  "summary": "Israel will join UNICEF’s executive board from January 1st, despite killing nearly 22,000 Palestinian children.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/israel-joining-unicef-board-despite-killing-more-than-20000-children?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798639006,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a6b1d3b5f566"
  },
  {
   "id": "8cf7d77f2822",
@@ -3898,6 +3958,26 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "8cf7d77f2822"
+ },
+ {
+  "id": "c55fb2c76b37",
+  "title": "Ben-Gvir’s appointment as head of Knesset child rights body draws criticism",
+  "summary": "Yair Fink, a Democrats party lawmaker, says appointment of 'convicted terrorist' as head of committee 'makes no sense'.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/ben-gvir-appointment-head-of-knesset-child-rights-body-draws-criticism?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798639150,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c55fb2c76b37"
  },
  {
   "id": "d38beb6817e5",
