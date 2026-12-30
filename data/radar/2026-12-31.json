@@ -62,5 +62,18 @@
   "due": 1798733547,
   "entry": 0.07234,
   "result": null
+ },
+ {
+  "id": "1798653963-MSTRB",
+  "symbol": "MSTRB",
+  "class": "crypto",
+  "pair": "MSTRBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798653963,
+  "due": 1798740363,
+  "entry": 62.23,
+  "result": null
  }
 ]

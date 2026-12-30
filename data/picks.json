@@ -507,5 +507,31 @@
   "target": 0.5105714285714287,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798653600-3h-VET",
+  "s": "VET",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "momentum",
+   "breakout",
+   "triangle",
+   "tbreak"
+  ],
+  "chance": 0.455,
+  "facts": {
+   "above": 0.328,
+   "btc": 1,
+   "rank": 0.049,
+   "volume": 7.77
+  },
+  "at": 1798653974,
+  "due": 1799172000,
+  "entry": 0.003875,
+  "stop": 0.004063285714285715,
+  "target": 0.003498428571428571,
+  "proven": false,
+  "result": null
  }
 ]

@@ -277,6 +277,26 @@
   "story": "d9fe36083faf"
  },
  {
+  "id": "d3c7c8b72498",
+  "title": "European stocks rise as US stocks slide",
+  "summary": "s London/European traders head for the exits, the major European stock indices are closing higher, with the German DAX leading the way. In contrast, the major US indices are lower, with the Russell 2000 leading the declines and the AI/chip sector once again under pressure. The divergence between Eu…",
+  "link": "https://investinglive.com/news/european-stocks-rise-as-us-stocks-slide/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798650684,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d3c7c8b72498"
+ },
+ {
   "id": "4b46c9751e77",
   "title": "Aston Villa vs Liverpool LIVE: Premier League",
   "summary": "Follow updates from the Premier League clash, including the build-up, analysis, and live text commentary of the game.",
@@ -379,6 +399,26 @@
    "origin": "BBC"
   },
   "story": "70adfb2da5be"
+ },
+ {
+  "id": "514f6e7628d6",
+  "title": "Spain’s king nominates right-wing leader to face parliamentary PM vote",
+  "summary": "The leader of the far-right Vox party has pledged its full support for the right-wing People’s Party's candidate.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/spains-king-nominates-right-wing-leader-to-face-parliamentary-pm-vote?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798652531,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "514f6e7628d6"
  },
  {
   "id": "d8459840e375",
