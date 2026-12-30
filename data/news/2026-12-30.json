@@ -3550,6 +3550,26 @@
   "story": "9cd051c5fdd7"
  },
  {
+  "id": "538338138c29",
+  "title": "Giant hailstones pelt Argentina during severe storm",
+  "summary": "Giant hailstones battered the city of Cordoba during a powerful storm, as torrential rain dumped 43mm in 35 minutes.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/giant-hailstones-pelt-argentina-during-severe-storm?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798631958,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "538338138c29"
+ },
+ {
   "id": "930c7bf21ac2",
   "title": "The SpaceX ‘safety net’ is gone. Now Tesla has to turn hype into reality.",
   "summary": "In 2027, investors will be looking for Tesla to achieve milestones and not just bank on a nice “narrative.”",
@@ -3592,5 +3612,25 @@
    "origin": "MarketWatch"
   },
   "story": "54a77c8f68bb"
+ },
+ {
+  "id": "0caad6f544fd",
+  "title": "Tensions flare in Beirut as Hezbollah supporters block major roads",
+  "summary": "Major roads in Beirut have reopened following renewed protests by Hezbollah supporters.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/tensions-flare-in-beirut-as-hezbollah-supporters-block-major-roads?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798633133,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6ff7187a2219"
  }
 ]
