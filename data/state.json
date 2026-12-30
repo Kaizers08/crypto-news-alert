@@ -1982,6 +1982,38 @@
    ],
    "engine": "local",
    "time": 1798603637
+  },
+  "0d7c54a393ea": {
+   "what_happened": "InvestingLive reports a small AUD/USD option expiry near the spot price.",
+   "already_known": "Yes, the event is scheduled and the market has reacted slightly.",
+   "next_effects": "The expiry is too small to move major markets. The FOMC minutes later may cause more volatility.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A large hedge fund liquidating positions at that exact moment.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "AUDUSD",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "0d7c54a393ea"
+   ],
+   "engine": "local",
+   "time": 1798607655
   }
  },
  "alerts": [
@@ -2902,7 +2934,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798564305,
+   "ai": 1798607698,
    "agents": 1798565096,
    "meme": 1798575840,
    "l1": 1798569135,
@@ -2945,7 +2977,7 @@
    "dot": 1798569910,
    "cosmos": 1798605277,
    "btc": 1798606848,
-   "sui": 1798564305,
+   "sui": 1798607698,
    "ton": 1798565096,
    "near": 1798569135
   },
@@ -7249,7 +7281,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8326,7 +8358,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "0G",
@@ -9438,7 +9470,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10522,7 +10554,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "0G",
@@ -14651,7 +14683,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "0G",
@@ -19170,7 +19202,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798606848,
+   "at": 1798607698,
    "source": "own",
    "known": [
     "0G",
@@ -23368,7 +23400,7 @@
   }
  },
  "emotion": {
-  "at": 1798603713,
+  "at": 1798607698,
   "days": [
    [
     1795651200,

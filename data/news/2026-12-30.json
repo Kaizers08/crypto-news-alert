@@ -2218,5 +2218,47 @@
    "origin": "Al Jazeera"
   },
   "story": "4a19c1fad1d3"
+ },
+ {
+  "id": "0d7c54a393ea",
+  "title": "FX option expiries for 30 December 10am New York cut",
+  "summary": "There aren't any major expiries to take note of on the day, although there is one that could be of relevance given the prevailing market conditions. That being for AUD/USD at the 0.6490 level, just 5 pips away from the spot price. While the expiries aren't particularly large, they could still be re…",
+  "link": "https://investinglive.com/orders/fx-option-expiries-for-30-december-10am-new-york-cut/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798606243,
+  "tags": {
+   "assets": [
+    "AUDUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "0d7c54a393ea"
+ },
+ {
+  "id": "31f9fc7e8074",
+  "title": "North Korea stole record $7bn in crypto in 2026, Seoul spy agency says",
+  "summary": "The record haul includes October’s Binance heist, as South Korea's spy agency warns of AI-driven attacks next year.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/north-korea-stole-record-7bn-in-crypto-in-2026-seoul-spy-agency-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798606765,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "31f9fc7e8074"
  }
 ]
