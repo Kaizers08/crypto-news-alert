@@ -3365,5 +3365,45 @@
    "origin": "Al Jazeera"
   },
   "story": "d3530081a14b"
+ },
+ {
+  "id": "707da71193d7",
+  "title": "Russia and Ukraine carry out deadly strikes ahead of new year ceasefire",
+  "summary": "The attacks took place as a large prisoner exchange between Moscow and Kyiv was due to be carried out.",
+  "link": "https://www.bbc.co.uk/news/articles/cm4gg0113lwwo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798630151,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "707da71193d7"
+ },
+ {
+  "id": "5ac16b1e7bd2",
+  "title": "Resident investigated after eight killed in German building collapse",
+  "summary": "A seven-year-old girl was among those killed. Police say they are investigating footage that appears to show a glow in the building before the incident.",
+  "link": "https://www.bbc.co.uk/news/articles/cxvggedm53j8o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798630230,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "5ac16b1e7bd2"
  }
 ]
