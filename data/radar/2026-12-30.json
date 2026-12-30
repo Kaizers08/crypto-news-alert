@@ -165,5 +165,17 @@
   "due": 1798688449,
   "entry": 0.1492,
   "result": null
+ },
+ {
+  "id": "1798603713-CETUS-big",
+  "symbol": "CETUS",
+  "class": "crypto",
+  "pair": "CETUSUSDT",
+  "kind": "big",
+  "p": 0.763,
+  "created": 1798603713,
+  "due": 1798690113,
+  "entry": 0.01709,
+  "result": null
  }
 ]

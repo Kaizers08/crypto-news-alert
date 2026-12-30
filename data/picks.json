@@ -403,5 +403,28 @@
   "target": 30.531428571428577,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798603200-4h-NIGHT",
+  "s": "NIGHT",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "sweep"
+  ],
+  "chance": 0.5779,
+  "facts": {
+   "above": 0.23,
+   "btc": -1,
+   "rank": 1.0,
+   "volume": 1.34
+  },
+  "at": 1798603720,
+  "due": 1798948800,
+  "entry": 0.04215,
+  "stop": 0.044764285714285715,
+  "target": 0.039535714285714285,
+  "proven": false,
+  "result": null
  }
 ]

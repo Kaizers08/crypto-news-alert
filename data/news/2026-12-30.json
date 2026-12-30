@@ -2132,5 +2132,51 @@
    "origin": "BBC"
   },
   "story": "67499ab980fe"
+ },
+ {
+  "id": "abfdacfeee75",
+  "title": "investingLive Asia-Pacific market news: Chip shares sink Seoul",
+  "summary": "Is Oracle's $15.7 billion chip loan another case of AI's circular financing? The US economy looks fine. That may not protect your shares Hedge funds are betting big against the euro. Don't assume a rebound is due China's 2027 subsidies favour EVs over fridges, phones and petrol cars PBOC sets USD/…",
+  "link": "https://investinglive.com/news/investinglive-asia-pacific-market-news-chip-shares-sink-seoul/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798603057,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "abfdacfeee75"
+ },
+ {
+  "id": "9fca6deef4be",
+  "title": "Coinbase confirms $87.5M loss from Christmas Day exploit",
+  "summary": "Coinbase said it detected the fraudulent deposits within eight minutes and has since introduced an automated safeguard to halt Solana processing.",
+  "link": "https://cointelegraph.com/news/coinbase-confirms-875m-loss-from-christmas-day-exploit?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798603096,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "9fca6deef4be"
  }
 ]

@@ -1939,6 +1939,49 @@
    ],
    "engine": "local",
    "time": 1798600463
+  },
+  "9fca6deef4be": {
+   "what_happened": "Coinbase lost $87.5M to a fraud attack on Christmas Day.",
+   "already_known": "The loss is confirmed. The safeguard is active.",
+   "next_effects": "This news likely moves crypto prices down. It has little effect on stocks or oil.",
+   "case_up": "The market may react if the hack is worse than expected.",
+   "case_down": "The market may ignore this if it is already priced in.",
+   "would_prove_wrong": "If prices stay flat or rise despite the news.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "COIN",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "9fca6deef4be"
+   ],
+   "engine": "local",
+   "time": 1798603637
+  },
+  "abfdacfeee75": {
+   "what_happened": "Chip shares fell in Seoul. Hedge funds are betting against the euro.",
+   "already_known": "The market has already reacted to these themes. Bitcoin and ETH are down. The Euro is down. The S&P 500 is up.",
+   "next_effects": "The FOMC minutes will be released in 15 hours. This is the only confirmed event that could move prices significantly today.",
+   "case_up": "If the minutes show the Fed is cutting rates soon, stocks and gold could rise.",
+   "case_down": "If the minutes show the Fed is keeping rates high, stocks and gold could fall.",
+   "would_prove_wrong": "If the minutes are neutral or if the market ignores them, prices will not move.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "abfdacfeee75"
+   ],
+   "engine": "local",
+   "time": 1798603637
   }
  },
  "alerts": [
@@ -7194,7 +7237,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8271,7 +8314,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "0G",
@@ -9383,7 +9426,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10467,7 +10510,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "0G",
@@ -14596,7 +14639,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "0G",
@@ -19115,7 +19158,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798602818,
+   "at": 1798603713,
    "source": "own",
    "known": [
     "0G",
@@ -23295,7 +23338,7 @@
  "monitor": {
   "seen": {
    "3h": 1798599600,
-   "4h": 1798588800
+   "4h": 1798603200
   },
   "looks": {
    "3h": {
@@ -23305,15 +23348,15 @@
     "pick": null
    },
    "4h": {
-    "at": 1798588800,
+    "at": 1798603200,
     "coins": 61,
-    "setups": 29,
-    "pick": "DASH"
+    "setups": 48,
+    "pick": "NIGHT"
    }
   }
  },
  "emotion": {
-  "at": 1798599630,
+  "at": 1798603713,
   "days": [
    [
     1795651200,

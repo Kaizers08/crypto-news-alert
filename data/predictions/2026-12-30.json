@@ -28,7 +28,8 @@
   "also": [
    "7c22a90f0289",
    "65cc6b942c55",
-   "85db88d89e60"
+   "85db88d89e60",
+   "9fca6deef4be"
   ]
  },
  {
@@ -59,7 +60,8 @@
   "result": null,
   "also": [
    "65cc6b942c55",
-   "79c9ce3aec27"
+   "79c9ce3aec27",
+   "9fca6deef4be"
   ]
  },
  {
@@ -477,6 +479,35 @@
   "news_time": 1798597836,
   "due": 1798686905,
   "entry": 3565.0,
+  "result": null
+ },
+ {
+  "id": "9fca6deef4be-COIN",
+  "story": "9fca6deef4be",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.83,
+  "group": "hack|stock|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798603713,
+  "news_time": 1798603096,
+  "due": 1798690113,
+  "entry": 96.4000015258789,
   "result": null
  }
 ]
