@@ -241,5 +241,18 @@
   "due": 1798704359,
   "entry": 0.1193,
   "result": null
+ },
+ {
+  "id": "1798621160-SAGA",
+  "symbol": "SAGA",
+  "class": "crypto",
+  "pair": "SAGAUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798621160,
+  "due": 1798707560,
+  "entry": 0.0113,
+  "result": null
  }
 ]
