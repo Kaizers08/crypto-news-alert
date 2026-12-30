@@ -445,6 +445,26 @@
   "story": "d8459840e375"
  },
  {
+  "id": "436032bcea7e",
+  "title": "California reels from another winter storm as New Year's parade faces uncertainty",
+  "summary": "Much of southern California is on flood watch as storms are expected to dump excessive rain and bring powerful winds.",
+  "link": "https://www.bbc.co.uk/news/articles/cm2kkvd35dldo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798654162,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "436032bcea7e"
+ },
+ {
   "id": "934b4ebe1c04",
   "title": "Bittensor co-founder pledges to repay users after $39M hack",
   "summary": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
@@ -503,5 +523,25 @@
    "origin": "MarketWatch"
   },
   "story": "b34c864ae36b"
+ },
+ {
+  "id": "8f5ba943683c",
+  "title": "An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude",
+  "summary": "An MIT mathematician has already run eight checks on the mysterious submission, with six passing and none failing. Some clues point to Anthropic’s Claude having a hand in the proof.",
+  "link": "https://decrypt.co/385827/anonymous-github-user-solved-math-biggest-problems-claude",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798656364,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Decrypt"
+  },
+  "story": "8f5ba943683c"
  }
 ]

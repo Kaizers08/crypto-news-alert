@@ -75,5 +75,18 @@
   "due": 1798740363,
   "entry": 62.23,
   "result": null
+ },
+ {
+  "id": "1798657155-SPCXB",
+  "symbol": "SPCXB",
+  "class": "crypto",
+  "pair": "SPCXBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798657155,
+  "due": 1798743555,
+  "entry": 148.95,
+  "result": null
  }
 ]
