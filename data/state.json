@@ -2178,6 +2178,26 @@
    ],
    "engine": "local",
    "time": 1798631998
+  },
+  "930c7bf21ac2": {
+   "what_happened": "MarketWatch says Tesla must deliver real results in 2027 instead of relying on hype.",
+   "already_known": "This is a long-term view. It is not new information for today's market.",
+   "next_effects": "No immediate price movement is expected. The news targets 2027.",
+   "case_up": "None. The article does not mention any immediate catalyst.",
+   "case_down": "None. The article does not mention any immediate catalyst.",
+   "would_prove_wrong": "A sudden announcement of a major Tesla product launch or safety recall today.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "TSLA",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "930c7bf21ac2"
+   ],
+   "engine": "local",
+   "time": 1798632864
   }
  },
  "alerts": [
@@ -7458,7 +7478,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8534,7 +8554,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "0G",
@@ -9646,7 +9666,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10730,7 +10750,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "0G",
@@ -14841,7 +14861,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "0G",
@@ -19360,7 +19380,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798632046,
+   "at": 1798632905,
    "source": "own",
    "known": [
     "0G",
@@ -22185,6 +22205,7 @@
     "TIA",
     "TNSR",
     "TOWNS",
+    "TREE",
     "TRUMP",
     "TRX",
     "TWT",
@@ -22260,6 +22281,7 @@
     "CLEAR",
     "CLOUD",
     "COINX",
+    "COOK",
     "CORE",
     "CORN",
     "CRCLX",
@@ -22296,6 +22318,7 @@
     "KAS",
     "KCS",
     "KII",
+    "KUB",
     "LAVA",
     "LIT",
     "LMWR",
@@ -22350,6 +22373,7 @@
     "USAT",
     "USDG",
     "USDTB",
+    "USDY",
     "VELO",
     "VERONA",
     "VOOI",
@@ -22365,7 +22389,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798610808,
+   "at": 1798632905,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22746,7 +22770,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798610808
+   "tried": 1798632905
   }
  },
  "dominance": {

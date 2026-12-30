@@ -3347,6 +3347,26 @@
   "story": "7c76624523a4"
  },
  {
+  "id": "c6a8dc700e39",
+  "title": "investingLive European session wrap: Markets in a quiet mood as the year winds down",
+  "summary": "Headlines: Is the Santa Claus rally already running out of Christmas cheer? European stock market open: A quiet start as year-end trading winds down Gold chart of the day: The $3,500 mark is starting to look a little too close for comfort Gold's December seasonality looks set to fall flat, will Jan…",
+  "link": "https://investinglive.com/news/investinglive-european-session-wrap-markets-in-a-quiet-mood-as-the-year-winds-down/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798628807,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "377660e85643"
+ },
+ {
   "id": "d3530081a14b",
   "title": "Iraq says progress made in al-Zaidi’s talks with Iran-aligned armed group",
   "summary": "Kataib Hezbollah reports 'positive outcomes' but has not agreed to disarm, as Baghdad targets June 30 deadline.",
@@ -3468,5 +3488,109 @@
    "origin": "MarketWatch"
   },
   "story": "15290e414135"
+ },
+ {
+  "id": "4143b22b444e",
+  "title": "Corsican crime figure shot dead in French Riviera",
+  "summary": "Joseph Menconi was ambushed in his car near the famous Promenade de la Croisette in Cannes.",
+  "link": "https://www.bbc.co.uk/news/articles/c64ggenxepklo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798631423,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "4143b22b444e"
+ },
+ {
+  "id": "75efe242dd61",
+  "title": "UAE orders trial of flydubai co-pilot for attempted murder and hijacking",
+  "summary": "Prosecutors say they discovered video material produced by the man intended to promote al-Qaeda.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/uae-orders-trial-of-flydubai-co-pilot-for-attempted-murder-and-hijacking?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798631466,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "75efe242dd61"
+ },
+ {
+  "id": "9cd051c5fdd7",
+  "title": "Nigerian singer Seyi Vibez wanted by police after concert no-show sparks deadly rampage",
+  "summary": "There have been several deadly crowd-related incidents in Nigeria during the festive season.",
+  "link": "https://www.bbc.co.uk/news/articles/cm0rrzk28w1ko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798631785,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9cd051c5fdd7"
+ },
+ {
+  "id": "930c7bf21ac2",
+  "title": "The SpaceX ‘safety net’ is gone. Now Tesla has to turn hype into reality.",
+  "summary": "In 2027, investors will be looking for Tesla to achieve milestones and not just bank on a nice “narrative.”",
+  "link": "https://www.marketwatch.com/story/the-spacex-safety-net-is-gone-now-tesla-has-to-turn-hype-into-reality-e88ab099?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798632000,
+  "tags": {
+   "assets": [
+    "TSLA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "930c7bf21ac2"
+ },
+ {
+  "id": "54a77c8f68bb",
+  "title": "Wall Street faces two ‘death crosses.’ Can Santa Claus still deliver a rally?",
+  "summary": "The S&P 500 and Dow saw their first ‘death crosses’ since April 2025 — but is an end-of-year rally out of reach? Plus, why Wall Street isn’t giving up on Aptiv.",
+  "link": "https://www.marketwatch.com/story/wall-street-faces-two-death-crosses-can-santa-claus-still-deliver-a-rally-9c23e60d?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798632060,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "54a77c8f68bb"
  }
 ]
