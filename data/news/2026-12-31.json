@@ -543,5 +543,87 @@
    "origin": "Decrypt"
   },
   "story": "8f5ba943683c"
+ },
+ {
+  "id": "9122bb322747",
+  "title": "FOMC meeting minutes ahead. Stocks under pressure and near the lows for the day.",
+  "summary": "Traders will be looking for more clues on the pace of Fed rate hikes in 2027. The minutes from the December 8–9 FOMC meeting will be released at the top of the hour (2 PM ET). Recall, the Fed raised rates by 25 basis points at that meeting, bringing the target range to 4.00% to 4.25%. There were no…",
+  "link": "https://investinglive.com/central-banks/fomc-meeting-minutes-ahead-stocks-under-pressure-and-near-the-lows-for-the-day/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798656904,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9122bb322747"
+ },
+ {
+  "id": "633619279d66",
+  "title": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+  "summary": "Minutes of the Federal Open Market Committee, December 8-9, 2026",
+  "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261230a.htm",
+  "source": "Federal Reserve",
+  "official": true,
+  "time": 1798657200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Federal Reserve"
+  },
+  "story": "633619279d66"
+ },
+ {
+  "id": "fc6f06bcaa83",
+  "title": "The VIX is at its lowest level since October — and that could spell trouble for stocks in the new year",
+  "summary": "Wall Street’s ‘fear index’ is flashing complacency just as a flood of economic data approaches",
+  "link": "https://www.marketwatch.com/story/the-vix-is-at-its-lowest-level-since-october-and-that-could-spell-trouble-for-stocks-in-the-new-year-40d5743f?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798657260,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "fc6f06bcaa83"
+ },
+ {
+  "id": "aa189ffe75a0",
+  "title": "Ethereum researcher claims AI advance that could weaken crypto wallet security",
+  "summary": "Researchers claim to have developed a faster method for attacking two elliptic curves using conventional computers, though Bitcoin and Ethereum face no immediate threat.",
+  "link": "https://cointelegraph.com/news/ethereum-foundation-researcher-claims-unverified-advance-in-elliptic-curve-cryptography?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798657785,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "aa189ffe75a0"
  }
 ]

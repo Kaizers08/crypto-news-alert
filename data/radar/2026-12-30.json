@@ -43,7 +43,11 @@
   "created": 1798567562,
   "due": 1798653962,
   "entry": 0.01684,
-  "result": null
+  "result": {
+   "move": -0.16924,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798567562-HYPE",
@@ -56,7 +60,11 @@
   "created": 1798567562,
   "due": 1798653962,
   "entry": 64.2,
-  "result": null
+  "result": {
+   "move": 0.00935,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798567562-NEAR",
@@ -69,7 +77,11 @@
   "created": 1798567562,
   "due": 1798653962,
   "entry": 2.259,
-  "result": null
+  "result": {
+   "move": 0.07614,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798570693-SPCXB",
@@ -82,7 +94,11 @@
   "created": 1798570693,
   "due": 1798657093,
   "entry": 156.41,
-  "result": null
+  "result": {
+   "move": -0.04648,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798572395-PENGU",
