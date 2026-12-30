@@ -2046,6 +2046,21 @@
    ],
    "engine": "local",
    "time": 1798612423
+  },
+  "b3b55316d6c4": {
+   "what_happened": "Bryson DeChambeau gave up bankruptcy claims against LIV Golf.",
+   "already_known": "LIV Golf filed for bankruptcy in September.",
+   "next_effects": "No clear link to BTC, ETH, SP500, GOLD, or OIL.",
+   "case_up": "No reason for prices to rise.",
+   "case_down": "No reason for prices to fall.",
+   "would_prove_wrong": "If crypto or oil markets react to LIV Golf news.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "b3b55316d6c4"
+   ],
+   "engine": "local",
+   "time": 1798613265
   }
  },
  "alerts": [
@@ -2974,7 +2989,7 @@
    "agents": 1798608486,
    "meme": 1798575840,
    "l1": 1798612464,
-   "l2": 1798569910,
+   "l2": 1798613293,
    "smart": 1798573224,
    "gaming": 1798570693,
    "nft": 1798571536,
@@ -3010,7 +3025,7 @@
    "op": 1798570693,
    "matic": 1798604496,
    "avax": 1798604496,
-   "dot": 1798569910,
+   "dot": 1798613293,
    "cosmos": 1798605277,
    "btc": 1798606848,
    "sui": 1798607698,
@@ -7317,7 +7332,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8394,7 +8409,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "0G",
@@ -9506,7 +9521,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10590,7 +10605,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "0G",
@@ -14719,7 +14734,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "0G",
@@ -19238,7 +19253,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798612464,
+   "at": 1798613293,
    "source": "own",
    "known": [
     "0G",
@@ -21019,7 +21034,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798609262,
+   "at": 1798613293,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21871,7 +21886,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798609262
+   "tried": 1798613293
   },
   "bybit|spot": {
    "coins": [

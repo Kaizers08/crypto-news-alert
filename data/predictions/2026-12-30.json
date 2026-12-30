@@ -509,5 +509,34 @@
   "due": 1798690113,
   "entry": 96.4000015258789,
   "result": null
+ },
+ {
+  "id": "b3b55316d6c4-BTC",
+  "story": "b3b55316d6c4",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "insolvency",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.5,
+  "group": "insolvency|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798613293,
+  "news_time": 1798612122,
+  "due": 1798699693,
+  "entry": 48683.8,
+  "result": null
  }
 ]
