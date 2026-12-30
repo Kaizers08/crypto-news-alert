@@ -2323,6 +2323,21 @@
    ],
    "engine": "local",
    "time": 1798650321
+  },
+  "0a44b1743e66": {
+   "what_happened": "Crypto market cap fell 58% from a 2025 peak. Bitcoin dropped below $41K.",
+   "already_known": "This data describes a past state in early December 2026.",
+   "next_effects": "No immediate price movement expected. The news is historical context.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden market crash or rally unrelated to this history.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "0a44b1743e66"
+   ],
+   "engine": "local",
+   "time": 1798652267
   }
  },
  "alerts": [
@@ -6319,7 +6334,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798648706,
+   "at": 1798652307,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7097,7 +7112,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798648706
+   "tried": 1798652307
   },
   "okx|spot": {
    "coins": [

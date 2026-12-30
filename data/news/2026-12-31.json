@@ -295,5 +295,47 @@
    "origin": "The Block"
   },
   "story": "adfb19a36254"
+ },
+ {
+  "id": "18d77e974c14",
+  "title": "Car leaves path of destruction in Colorado craft store crash",
+  "summary": "Local police released footage showing the vehicle inside the damaged store.",
+  "link": "https://www.bbc.co.uk/news/videos/c8vggpkve47yo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798651344,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "18d77e974c14"
+ },
+ {
+  "id": "0a44b1743e66",
+  "title": "The Trillion-Dollar Haircut",
+  "summary": "The Trillion-Dollar Haircut Total crypto market cap stands at $1.8 trillion, down 58% from its 2025 peak of $4.3 trillion. Bitcoin fell below $41K in early December 2026, its lowest since January 2024, while its market cap briefly dropped under $1T, also a first since 2024. Centralized exchange (CE…",
+  "link": "https://www.theblock.co/newsletters/data-and-insights/2026-12-30-the-trillion-dollar-haircut-etf-carnage-456572",
+  "source": "The Block",
+  "official": false,
+  "time": 1798652100,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "0a44b1743e66"
  }
 ]
