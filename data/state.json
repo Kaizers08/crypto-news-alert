@@ -2277,6 +2277,21 @@
    ],
    "engine": "local",
    "time": 1798641069
+  },
+  "7754b2d9a9f4": {
+   "what_happened": "A Coinbase executive claims Satoshi's Bitcoin fortune is higher than public trackers by $1 billion.",
+   "already_known": "The news is already priced in. Bitcoin and Coinbase have moved slightly positive today despite the announcement.",
+   "next_effects": "This is a data verification claim, not a new event. It does not change supply or demand.",
+   "case_up": "No. The claim is about historical data accuracy, not future price action.",
+   "case_down": "No. Even if false, it does not threaten the network or utility of Bitcoin.",
+   "would_prove_wrong": "If independent auditors confirm the $1 billion gap, the market would likely ignore it as noise.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "7754b2d9a9f4"
+   ],
+   "engine": "local",
+   "time": 1798642742
   }
  },
  "alerts": [
@@ -7563,7 +7578,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8639,7 +8654,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "0G",
@@ -9751,7 +9766,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10835,7 +10850,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "0G",
@@ -14946,7 +14961,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "0G",
@@ -19465,7 +19480,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798641918,
+   "at": 1798642780,
    "source": "own",
    "known": [
     "0G",
