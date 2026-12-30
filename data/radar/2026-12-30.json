@@ -10,7 +10,11 @@
   "created": 1798560016,
   "due": 1798646416,
   "entry": 157.7,
-  "result": null
+  "result": {
+   "move": -0.03424,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798564305-BANK-big",

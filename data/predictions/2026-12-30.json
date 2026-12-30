@@ -598,7 +598,7 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.43,
+  "score": 0.5,
   "group": "ai|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend",
@@ -616,7 +616,8 @@
   "result": null,
   "also": [
    "e0b8dcedc051",
-   "d816d9207477"
+   "d816d9207477",
+   "7f19f8f6f391"
   ]
  },
  {

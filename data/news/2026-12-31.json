@@ -171,5 +171,29 @@
    "origin": "MarketWatch"
   },
   "story": "5ec13dd88773"
+ },
+ {
+  "id": "7f19f8f6f391",
+  "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
+  "summary": "The Swiss issuer will liquidate its Dogecoin (TDOG), Ethereum Staking (TETH) and Solana Staking (TSOL) funds by early February, less than a year after launching them to muted demand.",
+  "link": "https://decrypt.co/385812/21shares-closing-dogecoin-ethereum-solana-etfs",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798650062,
+  "tags": {
+   "assets": [
+    "ETH",
+    "SOL",
+    "DOGE"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "7f19f8f6f391"
  }
 ]

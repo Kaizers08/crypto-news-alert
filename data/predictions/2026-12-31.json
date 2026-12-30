@@ -147,5 +147,63 @@
   "due": 1798733547,
   "entry": 3545.89990234375,
   "result": null
+ },
+ {
+  "id": "7f19f8f6f391-DOGE",
+  "story": "7f19f8f6f391",
+  "symbol": "DOGE",
+  "class": "crypto",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798650363,
+  "news_time": 1798650062,
+  "due": 1798736763,
+  "entry": 0.04626,
+  "result": null
+ },
+ {
+  "id": "7f19f8f6f391-SOL",
+  "story": "7f19f8f6f391",
+  "symbol": "SOL",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Decrypt"
+  ],
+  "created": 1798650363,
+  "news_time": 1798650062,
+  "due": 1798736763,
+  "entry": 59.43,
+  "result": null
  }
 ]
