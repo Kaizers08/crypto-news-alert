@@ -88,5 +88,57 @@
   "due": 1798743555,
   "entry": 148.95,
   "result": null
+ },
+ {
+  "id": "1798661035-TRX",
+  "symbol": "TRX",
+  "class": "crypto",
+  "pair": "TRXUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798661035,
+  "due": 1798747435,
+  "entry": 0.2863,
+  "result": null
+ },
+ {
+  "id": "1798661035-SUI",
+  "symbol": "SUI",
+  "class": "crypto",
+  "pair": "SUIUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798661035,
+  "due": 1798747435,
+  "entry": 0.5387,
+  "result": null
+ },
+ {
+  "id": "1798661035-NEAR",
+  "symbol": "NEAR",
+  "class": "crypto",
+  "pair": "NEARUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798661035,
+  "due": 1798747435,
+  "entry": 2.535,
+  "result": null
+ },
+ {
+  "id": "1798661035-FF",
+  "symbol": "FF",
+  "class": "crypto",
+  "pair": "FFUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798661035,
+  "due": 1798747435,
+  "entry": 0.02269,
+  "result": null
  }
 ]
