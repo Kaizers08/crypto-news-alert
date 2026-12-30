@@ -2005,5 +2005,25 @@
    "origin": "Bank of Japan"
   },
   "story": "b27e50e9cc71"
+ },
+ {
+  "id": "0663b8b7ce6a",
+  "title": "Nigerian presidential candidate pledges to restore fuel subsidies",
+  "summary": "Atiku Abubakar, 80, backs simpler taxes, state police and tougher security ahead of Nigeria's election.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/nigerian-presidential-candidate-pledges-to-restore-fuel-subsidies?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798597180,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0663b8b7ce6a"
  }
 ]
