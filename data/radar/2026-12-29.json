@@ -144,7 +144,11 @@
   "created": 1798502509,
   "due": 1798588909,
   "entry": 0.771,
-  "result": null
+  "result": {
+   "move": -0.01427,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798502509-AAVE",
@@ -157,7 +161,11 @@
   "created": 1798502509,
   "due": 1798588909,
   "entry": 97.33,
-  "result": null
+  "result": {
+   "move": -0.05887,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798511313-UNI",

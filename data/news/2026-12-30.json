@@ -1657,5 +1657,127 @@
    "origin": "Al Jazeera"
   },
   "story": "e5924a37aebd"
+ },
+ {
+  "id": "f5332e300bf7",
+  "title": "Why is March Brent cheaper than February? Oil's $2 price gap explained",
+  "summary": "Market impact: The switch may produce misleading headlines and chart signals, especially in thin holiday trade. Automated alerts and technical levels based on the front month are most at risk of a false signal. For the wider market, a firm premium on early barrels suggests immediate supply is still…",
+  "link": "https://investinglive.com/education/why-is-march-brent-cheaper-than-february-oil-s-2-price-gap-explained/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798589268,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "f5332e300bf7"
+ },
+ {
+  "id": "773075dd2892",
+  "title": "PBOC is expected to set the USD/CNY reference rate at 6.6802 – Reuters estimate",
+  "summary": "Chinese yuan heads for a gain of almost 5% in 2026, even against a strong dollar The Chinese yuan is ending 2026 with one of the more surprising gains in currency markets. It has risen almost 5% against the US dollar, even though the dollar itself has been strong. A year when both climb is unusual,…",
+  "link": "https://investinglive.com/central-banks/pboc-is-expected-to-set-the-usd-cny-reference-rate-at-6-6802-reuters-estimate/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798590929,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "75a7ebc3245c"
+ },
+ {
+  "id": "9621762270e7",
+  "title": "‘Keeps hope alive’: A year of seeking accountability for US foreign policy",
+  "summary": "As 2026 saw escalations of US military actions abroad, some groups have pursued domestic justice.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/keeps-hope-alive-a-year-of-seeking-accountability-for-us-foreign-policy?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798591512,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9621762270e7"
+ },
+ {
+  "id": "f7d24da8d1f8",
+  "title": "10 stocks make up a third of the US market. Do their profits justify it?",
+  "summary": "Market impact: Heavy concentration means earnings and guidance from a few companies can move whole indexes, even when most other shares are steady. Passive funds add to that link, because money flowing in or out is spread according to size. A change of heart on the leaders could therefore spread qu…",
+  "link": "https://investinglive.com/stocks/10-stocks-make-up-a-third-of-the-us-market-do-their-profits-justify-it/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798592022,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "f7d24da8d1f8"
+ },
+ {
+  "id": "ea71c1232e1e",
+  "title": "Muslims in German town to lose prayer space after AfD resolution",
+  "summary": "Velten's Muslim and Christian leaders criticise the town council's decision to drop the group's prayer lease.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/muslims-in-german-town-to-lose-prayer-space-after-afd-resolution?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798592216,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ea71c1232e1e"
+ },
+ {
+  "id": "e167f0cbdff7",
+  "title": "Massachusetts judge holds firm, denies Kalshi’s bid to dismiss state’s sports betting lawsuit",
+  "summary": "A judge denied Kalshi’s motion to dismiss the state’s complaint, which alleges the platform illegally offered sports betting.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-29-massachusetts-judge-firm-denies-kalshis-bid-dismiss-states-sports-betting-lawsuit-458013",
+  "source": "The Block",
+  "official": false,
+  "time": 1798592859,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "The Block"
+  },
+  "story": "e167f0cbdff7"
  }
 ]
