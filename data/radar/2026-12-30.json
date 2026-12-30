@@ -279,5 +279,31 @@
   "due": 1798708397,
   "entry": 5.464,
   "result": null
+ },
+ {
+  "id": "1798624395-RED",
+  "symbol": "RED",
+  "class": "crypto",
+  "pair": "REDUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798624395,
+  "due": 1798710795,
+  "entry": 0.13666,
+  "result": null
+ },
+ {
+  "id": "1798624395-ZAMA",
+  "symbol": "ZAMA",
+  "class": "crypto",
+  "pair": "ZAMAUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798624395,
+  "due": 1798710795,
+  "entry": 0.03512,
+  "result": null
  }
 ]

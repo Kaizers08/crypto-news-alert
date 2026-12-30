@@ -3012,6 +3012,14 @@
    "SAGA": {
     "name": "Saga",
     "rank": 1473
+   },
+   "ZAMA": {
+    "name": "Zama",
+    "rank": 249
+   },
+   "RED": {
+    "name": "RedStone",
+    "rank": 259
    }
   },
   "unknown": [],
@@ -3037,11 +3045,11 @@
    "stake": 1798618777,
    "restake": 1798619608,
    "rwa": 1798623609,
-   "token": 1798580687,
+   "token": 1798624395,
    "stock": 1798620391,
    "exchange": 1798620391,
    "infra": 1798622800,
-   "depin": 1798580687,
+   "depin": 1798624395,
    "storage": 1798581466,
    "oracle": 1798593702,
    "zk": 1798593702,
@@ -3985,7 +3993,6 @@
     "GLWB",
     "GMEB",
     "GOOGLB",
-    "GPROB",
     "GSB",
     "HOODB",
     "IBMB",
@@ -4017,7 +4024,6 @@
     "QCOMB",
     "QNTB",
     "QQQB",
-    "RDDTB",
     "RKLBB",
     "SECZB",
     "SHAZB",
@@ -5554,7 +5560,6 @@
     "QTUM",
     "RARE",
     "RE",
-    "RED",
     "RENDER",
     "RESOLV",
     "REZ",
@@ -5960,6 +5965,7 @@
     "RDDT",
     "RDW",
     "RECALL",
+    "RED",
     "RIVER",
     "RIVN",
     "RKLB",
@@ -6075,7 +6081,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798620391,
+   "at": 1798624395,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6853,7 +6859,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798620391
+   "tried": 1798624395
   },
   "okx|spot": {
    "coins": [
@@ -7365,7 +7371,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8441,7 +8447,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "0G",
@@ -9553,7 +9559,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10637,7 +10643,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "0G",
@@ -14766,7 +14772,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "0G",
@@ -19285,7 +19291,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798623609,
+   "at": 1798624395,
    "source": "own",
    "known": [
     "0G",
