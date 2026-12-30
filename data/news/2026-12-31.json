@@ -1632,5 +1632,25 @@
    "origin": "Cointelegraph"
   },
   "story": "49e160c8a85b"
+ },
+ {
+  "id": "847627242691",
+  "title": "Israeli president condemns racism after attacks on Palestinian citizens",
+  "summary": "Herzog tells Palestinian citizens of Israel that there is ‘zero tolerance’ for racism in any form.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/israeli-president-condemns-racism-after-attacks-on-palestinian-citizens?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798673359,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "847627242691"
  }
 ]
