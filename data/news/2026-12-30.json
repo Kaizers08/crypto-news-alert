@@ -2090,5 +2090,27 @@
    "origin": "investingLive"
   },
   "story": "4c7f5b4b4d09"
+ },
+ {
+  "id": "d17092a1dab6",
+  "title": "Trump says Rubio holding daily talks with Cuba after US strikes",
+  "summary": "Donald Trump said US Secretary of State Marco Rubio is holding hourly talks with Cuban officials to deliver US terms.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/aje-onl-nf_rubio-holding-talks-with-cuba-after-us-strikes-291226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798599573,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d17092a1dab6"
  }
 ]
