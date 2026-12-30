@@ -1143,5 +1143,25 @@
    "origin": "Decrypt"
   },
   "story": "2b82eebbabcb"
+ },
+ {
+  "id": "ecc2066ff334",
+  "title": "Second 48-hour ceasefire between Ukraine and Russia takes effect",
+  "summary": "The New Year truce, which is due to remain in place until the evening of 1 January, follows deadly strikes from both sides.",
+  "link": "https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798664607,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ecc2066ff334"
  }
 ]
