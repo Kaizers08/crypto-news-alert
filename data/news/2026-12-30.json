@@ -1841,6 +1841,26 @@
   "story": "55d6665c9df4"
  },
  {
+  "id": "db46e79216a2",
+  "title": "PBOC sets USD/ CNY reference rate for today at 6.6998 (vs. estimate at 6.6802)",
+  "summary": "The PBOC allows the yuan to fluctuate within a +/- 2% range, around this reference rate. Earlier: PBOC is expected to set the USD/CNY reference rate at 6.6802 – Reuters estimate PBOC injects 211.5 billion yuan of overnight reverse repurchase operations, rate 1.25% 103 billion yuan of overnight reve…",
+  "link": "https://investinglive.com/central-banks/pboc-sets-usd-cny-reference-rate-for-today-at-6-6998-vs-estimate-at-6-6802/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798593390,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "75a7ebc3245c"
+ },
+ {
   "id": "03806fb59aad",
   "title": "Google says cutting-edge AI code stolen in Christmas hack",
   "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
@@ -1863,6 +1883,26 @@
   "story": "03806fb59aad"
  },
  {
+  "id": "6f97bbf88932",
+  "title": "China's 2027 subsidies favour EVs over fridges, phones and petrol cars",
+  "summary": "Market impact: Electric car makers are the clearest potential winners, while appliance, smartphone and petrol car sellers face losing a source of demand. The end of support could also leave a gap in early 2027 if shoppers brought purchases forward. The buyback pledge may offer some support to large…",
+  "link": "https://investinglive.com/stocks/china-s-2027-subsidies-favour-evs-over-fridges-phones-and-petrol-cars/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798594274,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "6f97bbf88932"
+ },
+ {
   "id": "349b56f18ebc",
   "title": "Cuba backlash puts distance between US and European allies",
   "summary": "The BBC's Tom Bateman explains how the emergency UN meeting seemed to put distance between US and its European allies.",
@@ -1881,6 +1921,28 @@
    "origin": "BBC"
   },
   "story": "349b56f18ebc"
+ },
+ {
+  "id": "3793b7fe3669",
+  "title": "Hedge funds are betting big against the euro. Don't assume a rebound is due",
+  "summary": "Market impact: A weaker euro helps European exporters when overseas sales are converted back home, but it raises the cost of oil and other goods priced in dollars. That could make the European Central Bank's inflation job harder. A stronger dollar can also weigh on gold and on Asian currencies. Wit…",
+  "link": "https://investinglive.com/education/hedge-funds-are-betting-big-against-the-euro-don-t-assume-a-rebound-is-due/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798594779,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "3793b7fe3669"
  },
  {
   "id": "5c15694a8306",

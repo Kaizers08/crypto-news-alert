@@ -1892,6 +1892,21 @@
    ],
    "engine": "local",
    "time": 1798596144
+  },
+  "3793b7fe3669": {
+   "what_happened": "Hedge funds are betting against the euro.",
+   "already_known": "The euro has already dropped 0.4% in the last 24 hours.",
+   "next_effects": "A weaker euro could raise oil costs and make the ECB's inflation job harder.",
+   "case_up": "European exporters might benefit from cheaper overseas sales.",
+   "case_down": "A stronger dollar usually weighs on gold.",
+   "would_prove_wrong": "If the ECB acts aggressively to fight inflation despite the weak euro.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "3793b7fe3669"
+   ],
+   "engine": "local",
+   "time": 1798596983
   }
  },
  "alerts": [
@@ -7143,7 +7158,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8220,7 +8235,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "0G",
@@ -9332,7 +9347,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10416,7 +10431,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "0G",
@@ -14545,7 +14560,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "0G",
@@ -19064,7 +19079,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798596172,
+   "at": 1798597016,
    "source": "own",
    "known": [
     "0G",
@@ -20845,7 +20860,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798592927,
+   "at": 1798597016,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21697,7 +21712,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798592927
+   "tried": 1798597016
   },
   "bybit|spot": {
    "coins": [
