@@ -3714,6 +3714,26 @@
   "story": "cfe163af8e1a"
  },
  {
+  "id": "9318a1dd5bdb",
+  "title": "New Dune film to be released in China despite cancellation of premiere",
+  "summary": "The premiere was reportedly cancelled after the costume designer said an outfit was inspired by the exiled Tibetan leader, the Dalai Lama.",
+  "link": "https://www.bbc.co.uk/news/articles/cvzeede52dldo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798635081,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9318a1dd5bdb"
+ },
+ {
   "id": "0f056eb7db09",
   "title": "How 2027 will be ‘year of the machines’ with fewer jobs for Brits: Report",
   "summary": "Rising costs, inflation and the advance of AI mark 2027 as a challenging year for UK households and workers.",
@@ -3816,5 +3836,25 @@
    "origin": "BBC"
   },
   "story": "6c28b47e3fce"
+ },
+ {
+  "id": "dfe652eeb288",
+  "title": "Train crashes into SUV stuck on railway tracks in New York",
+  "summary": "Footage captures the moment a train slams into an SUV stuck on a railway track in New York.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/train-crashes-into-suv-stuck-on-railway-tracks-in-new-york?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798636387,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "dfe652eeb288"
  }
 ]

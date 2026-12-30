@@ -368,5 +368,30 @@
   "due": 1798718446,
   "entry": 0.1119,
   "result": null
+ },
+ {
+  "id": "1798637731-COW",
+  "symbol": "COW",
+  "class": "crypto",
+  "pair": "COWUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798637731,
+  "due": 1798724131,
+  "entry": 0.145,
+  "result": null
+ },
+ {
+  "id": "1798637731-COW-big",
+  "symbol": "COW",
+  "class": "crypto",
+  "pair": "COWUSDT",
+  "kind": "big",
+  "p": 0.809,
+  "created": 1798637731,
+  "due": 1798724131,
+  "entry": 0.145,
+  "result": null
  }
 ]
