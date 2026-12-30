@@ -58,7 +58,8 @@
   "entry": 7355.7998046875,
   "result": null,
   "also": [
-   "411551713f7f"
+   "411551713f7f",
+   "c5b833921fe4"
   ]
  },
  {
@@ -204,6 +205,33 @@
   "news_time": 1798650062,
   "due": 1798736763,
   "entry": 59.43,
+  "result": null
+ },
+ {
+  "id": "c5b833921fe4-GOOGL",
+  "story": "c5b833921fe4",
+  "symbol": "GOOGL",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.88,
+  "group": "hack|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798661901,
+  "news_time": 1798659569,
+  "due": 1798748301,
+  "entry": 281.239990234375,
   "result": null
  }
 ]

@@ -127,7 +127,11 @@
   "created": 1798574989,
   "due": 1798661389,
   "entry": 0.01485,
-  "result": null
+  "result": {
+   "move": 0.20539,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798578241-FIL",

@@ -140,5 +140,18 @@
   "due": 1798747435,
   "entry": 0.02269,
   "result": null
+ },
+ {
+  "id": "1798661901-ENJ",
+  "symbol": "ENJ",
+  "class": "crypto",
+  "pair": "ENJUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798661901,
+  "due": 1798748301,
+  "entry": 0.02065,
+  "result": null
  }
 ]

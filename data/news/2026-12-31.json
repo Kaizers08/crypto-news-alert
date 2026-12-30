@@ -627,6 +627,26 @@
   "story": "fc6f06bcaa83"
  },
  {
+  "id": "65b9c52cb3d4",
+  "title": "Fed minutes: Almost all participants see further rate hikes as appropriate",
+  "summary": "The minutes from the Federal Reserve's December 8–9 FOMC meeting have been released: Almost all participants judged further rate hikes would likely be appropriate under their baseline outlooks. All participants supported a 25-basis-point rate hike. Some participants raised their rate path outlook r…",
+  "link": "https://investinglive.com/central-banks/fed-minutes-almost-all-participants-see-further-rate-hikes-as-appropriate/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798657530,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "65b9c52cb3d4"
+ },
+ {
   "id": "e592890ac25b",
   "title": "Netanyahu denies knowledge of Israel intel-sharing on Iran drones in Cuba",
   "summary": "A report says Israel shared intelligence with Trump in June 2025, indicating that Iran had provided drones to Cuba.",
@@ -833,5 +853,69 @@
    "origin": "Cointelegraph"
   },
   "story": "adfb19a36254"
+ },
+ {
+  "id": "c5b833921fe4",
+  "title": "Google’s Gemini AI code was stolen. Wall Street still doesn’t know how bad it is",
+  "summary": "Google’s Gemini AI code was stolen. The market still doesn’t know how bad it is. Alphabet faces a new source of uncertainty following a Christmas cyberattack. Whether hackers obtained software code or the underlying AI model weights could make an enormous difference, not just for Google, but for th…",
+  "link": "https://investinglive.com/news/google-s-gemini-ai-code-was-stolen-wall-street-still-doesn-t-know-how-bad-it-is/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798659569,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "GOOGL": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "c5b833921fe4"
+ },
+ {
+  "id": "a2f1cd3c9c95",
+  "title": "Zcash nears $1K, heads for back-to-back annual gains despite crypto downturn",
+  "summary": "Zcash’s native token ZEC is up more than 80% this year as ETF inflows exceed $260 million and developers work to improve network security.",
+  "link": "https://cointelegraph.com/news/zcash-nears-1k-back-to-back-annual-gains-despite-crypto-downturn?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798661065,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "a2f1cd3c9c95"
+ },
+ {
+  "id": "24d53d45b84f",
+  "title": "Palantir deepens U.S. defense ties, with Pentagon AI revenue set to double in 2027, analyst says",
+  "summary": "Annualized revenue run-rate for Palantir’s Mavin AI battlefield-management system has crossed $1 billion, and will likely reach $2 billion next year, says William Blair’s Louie DiPalma.",
+  "link": "https://www.marketwatch.com/story/palantir-deepens-u-s-defense-ties-with-pentagon-ai-revenue-set-to-double-in-2027-analyst-says-dafd1550?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798661460,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "24d53d45b84f"
  }
 ]
