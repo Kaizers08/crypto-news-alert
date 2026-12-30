@@ -1862,6 +1862,21 @@
    ],
    "engine": "local",
    "time": 1798587364
+  },
+  "03806fb59aad": {
+   "what_happened": "Google reports AI code was stolen in a Christmas hack.",
+   "already_known": "This event is confirmed by Google's own statement.",
+   "next_effects": "Market prices are unlikely to move significantly.",
+   "case_up": "Cyber-attacks do not directly impact Google's stock or Bitcoin.",
+   "case_down": "No evidence suggests this hack will cause a stock sell-off.",
+   "would_prove_wrong": "If Google's stock drops sharply or Bitcoin surges due to panic.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "03806fb59aad"
+   ],
+   "engine": "local",
+   "time": 1798594499
   }
  },
  "alerts": [
@@ -2800,7 +2815,7 @@
    "fan": 1798558989,
    "eth": 1798586547,
    "sol": 1798577454,
-   "bsc": 1798551007,
+   "bsc": 1798594535,
    "base": 1798562623,
    "arb": 1798574989,
    "op": 1798570693,
@@ -4549,7 +4564,6 @@
     "GMEB",
     "GMT",
     "GOOGLB",
-    "GPROB",
     "GPS",
     "GRAM",
     "HAEDAL",
@@ -4599,7 +4613,6 @@
     "MUB",
     "MUBARAK",
     "MUUB",
-    "MVLLB",
     "NBISB",
     "NEAR",
     "NEIRO",
@@ -7115,7 +7128,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8192,7 +8205,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "0G",
@@ -9304,7 +9317,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10388,7 +10401,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "0G",
@@ -11047,7 +11060,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -11310,6 +11322,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -14517,7 +14530,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "0G",
@@ -19036,7 +19049,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798593702,
+   "at": 1798594535,
    "source": "own",
    "known": [
     "0G",

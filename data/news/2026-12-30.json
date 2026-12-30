@@ -1819,5 +1819,27 @@
    "origin": "The Block"
   },
   "story": "e167f0cbdff7"
+ },
+ {
+  "id": "03806fb59aad",
+  "title": "Google says cutting-edge AI code stolen in Christmas hack",
+  "summary": "The breach adds to a wave of cyber-attacks that have been linked to the rise of advanced new AI systems.",
+  "link": "https://www.bbc.co.uk/news/articles/cw3dd82971jgo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798593661,
+  "tags": {
+   "assets": [
+    "GOOGL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "03806fb59aad"
  }
 ]
