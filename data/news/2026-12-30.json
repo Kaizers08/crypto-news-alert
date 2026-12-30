@@ -2871,5 +2871,45 @@
    "origin": "Al Jazeera"
   },
   "story": "fd6211d15691"
+ },
+ {
+  "id": "6f158e8a4f00",
+  "title": "South Korea set to end year with no foreign adoptions, for first time in 70 years",
+  "summary": "Since the 1950s, South Korea has sent some 170,000 children and babies abroad for adoption.",
+  "link": "https://www.bbc.co.uk/news/articles/cqkggzx1818ro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798619119,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6f158e8a4f00"
+ },
+ {
+  "id": "5a3ab61762e4",
+  "title": "Two fighter jets collide on airport runway",
+  "summary": "Two F-16 fighter jets collided while taxiing at Tucson International Airport in Arizona.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/two-fighter-jets-collide-on-airport-runway?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798620190,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0459527b70ad"
  }
 ]
