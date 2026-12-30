@@ -4233,5 +4233,87 @@
    "origin": "Al Jazeera"
   },
   "story": "7c43e2b3b0dc"
+ },
+ {
+  "id": "ef1af142bbe6",
+  "title": "Indian airline SpiceJet extends flight suspensions as financial woes deepen",
+  "summary": "SpiceJet has cancelled all flights from December 5 until January 21, but cofounder says talks are ongoing to save it.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/indian-airline-spicejet-extends-flight-suspensions-as-financial-woes-deepen?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798643284,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ef1af142bbe6"
+ },
+ {
+  "id": "795d98bbffe5",
+  "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
+  "summary": "Sudan's foreign minister told Al Jazeera that they have 'neutralised' the group that attacked its border with Ethiopia.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/sudans-fm-ethiopia-has-allowed-its-territory-to-be-used-by-rebel-groups?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798644356,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "795d98bbffe5"
+ },
+ {
+  "id": "17ffd7ba8b98",
+  "title": "Meta AI boss apologises for using slur and calling humans 'stupid' in leaked audio",
+  "summary": "Alexandr Wang apologised for his language and said his comments had been taken \"out of context\".",
+  "link": "https://www.bbc.co.uk/news/articles/c6877pgrel7jo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798644739,
+  "tags": {
+   "assets": [
+    "META"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "17ffd7ba8b98"
+ },
+ {
+  "id": "ee6df9683ed0",
+  "title": "The secret to value stocks’ blowout success in 2026 came from an unlikely source",
+  "summary": "The Russell 1000 Value Index is on track to trounce the Russell Growth Index this year by the widest margin since 2000.",
+  "link": "https://www.marketwatch.com/story/the-secret-to-value-stocks-blowout-success-in-2026-came-from-an-unlikely-source-4b4ef36a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798644780,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "ee6df9683ed0"
  }
 ]
