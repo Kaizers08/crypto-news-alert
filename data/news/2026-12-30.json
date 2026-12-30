@@ -2260,5 +2260,27 @@
    "origin": "Al Jazeera"
   },
   "story": "31f9fc7e8074"
+ },
+ {
+  "id": "f40f771d5205",
+  "title": "US strikes Cuba live: Trump says Rubio in talks with Cuban leaders",
+  "summary": "Cuba denies holding talks with US and rejects Trump's claims that it was developing offensive weapons as false.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/30/us-strikes-cuba-live-trump-says-rubio-in-talks-with-cuban-leaders?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798608600,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d17092a1dab6"
  }
 ]
