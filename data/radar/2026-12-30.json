@@ -152,5 +152,18 @@
   "due": 1798686030,
   "entry": 0.2893,
   "result": null
+ },
+ {
+  "id": "1798602049-MMT",
+  "symbol": "MMT",
+  "class": "crypto",
+  "pair": "MMTUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798602049,
+  "due": 1798688449,
+  "entry": 0.1492,
+  "result": null
  }
 ]
