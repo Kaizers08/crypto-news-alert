@@ -26,7 +26,11 @@
   "created": 1798564305,
   "due": 1798650705,
   "entry": 0.0205,
-  "result": null
+  "result": {
+   "move": -0.23902,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798567562-CETUS",

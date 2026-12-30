@@ -173,6 +173,66 @@
   "story": "5ec13dd88773"
  },
  {
+  "id": "fc66cd4363cc",
+  "title": "Switzerland offers to negotiate US-Cuba crisis as European criticism grows",
+  "summary": "Switzerland has a long history of acting as a diplomatic intermediary between Washington ‌and Havana ​under a mandate.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/switzerland-offers-to-negotiate-us-cuba-crisis-as-european-criticism-grows?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798649497,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fc66cd4363cc"
+ },
+ {
+  "id": "261baadd5e4d",
+  "title": "Cuban president says US claims of drone threat ‘completely ridiculous’",
+  "summary": "Experts say images shared by Washington of drones it targeted do not have major offensive capabilities.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/cuban-president-says-us-claims-of-drone-threat-completely-ridiculous?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798649875,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "261baadd5e4d"
+ },
+ {
+  "id": "9a4ab204e2e7",
+  "title": "Record crises, eroding rules: Is the world becoming more unstable?",
+  "summary": "After a year of record-breaking humanitarian crises, experts talk peace, politics and the laws of war.",
+  "link": "https://www.aljazeera.com/video/talk-to-al-jazeera/2026/12/30/record-crises-eroding-rules-is-the-world-becoming-more-unstable?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798650000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "9a4ab204e2e7"
+ },
+ {
   "id": "7f19f8f6f391",
   "title": "21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs",
   "summary": "The Swiss issuer will liquidate its Dogecoin (TDOG), Ethereum Staking (TETH) and Solana Staking (TSOL) funds by early February, less than a year after launching them to muted demand.",
@@ -195,5 +255,25 @@
    "origin": "Decrypt"
   },
   "story": "7f19f8f6f391"
+ },
+ {
+  "id": "d9fe36083faf",
+  "title": "Snapchat owner agrees to pay up to $500m in US child safety settlement",
+  "summary": "The firm said it would introduce features such as daily screen-time limits to teens in some US states.",
+  "link": "https://www.bbc.co.uk/news/articles/cwm22x8rrjvgo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798650281,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d9fe36083faf"
  }
 ]
