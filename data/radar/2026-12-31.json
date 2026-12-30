@@ -179,5 +179,18 @@
   "due": 1798751516,
   "entry": 0.044,
   "result": null
+ },
+ {
+  "id": "1798672430-XPL",
+  "symbol": "XPL",
+  "class": "crypto",
+  "pair": "XPLUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798672430,
+  "due": 1798758830,
+  "entry": 0.02506,
+  "result": null
  }
 ]

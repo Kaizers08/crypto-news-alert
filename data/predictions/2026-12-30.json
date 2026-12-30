@@ -336,7 +336,13 @@
   "news_time": 1798581585,
   "due": 1798668723,
   "entry": 59.42,
-  "result": null
+  "result": {
+   "time": 1798671600,
+   "price": 59.87,
+   "move": 0.00757,
+   "vs_market": -0.02338,
+   "hit": false
+  }
  },
  {
   "id": "35760848bcd6-BTC",
@@ -366,7 +372,13 @@
   "news_time": 1798582363,
   "due": 1798668912,
   "entry": 48213.91,
-  "result": null
+  "result": {
+   "time": 1798671600,
+   "price": 49646.72,
+   "move": 0.02972,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "35760848bcd6-MSTR",

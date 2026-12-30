@@ -1227,6 +1227,28 @@
   "story": "ecc2066ff334"
  },
  {
+  "id": "e16bb2a1bf9f",
+  "title": "Oil falls 3%, with Brent near $87, as US crude stocks jump by 5 million barrels",
+  "summary": "Market impact: Crude's muted response to conflict headlines suggests traders want evidence of lost barrels before paying up for risk. That leaves the market vulnerable to a sharp rebound if supply is actually hit, since little fear appears to be priced in. Cheaper crude offers some relief to fuel i…",
+  "link": "https://investinglive.com/commodities/oil-falls-3-with-brent-near-87-as-us-crude-stocks-jump-by-5-million-barrels/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798665248,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "e16bb2a1bf9f"
+ },
+ {
   "id": "3871b3134ed9",
   "title": "investingLive Americas FX news wrap 30 Dec: It's a Wrap: Hawkish Fed minutes add to stock market woes",
   "summary": "Oil falls 3%, with Brent near $87, as US crude stocks jump by 5 million barrels Google’s Gemini AI code was stolen. Wall Street still doesn’t know how bad it is Fed minutes: Almost all participants see further rate hikes as appropriate European stocks rise as US stocks slide US crude oil inventorie…",
@@ -1362,6 +1384,48 @@
   "story": "0243d21cfa11"
  },
  {
+  "id": "7e63d116e6f4",
+  "title": "Only 17 companies have ranked among America's top three spenders since 1950",
+  "summary": "Market impact: For investors, the list is a reminder that leadership in spending tends to follow the big infrastructure needs of each era. Today that puts chipmakers, power suppliers and data centre builders in line for the money, but it also leaves them dependent on a small group of customers. A c…",
+  "link": "https://investinglive.com/stock-market-update/only-17-companies-have-ranked-among-america-s-top-three-spenders-since-1950/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798668745,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "7e63d116e6f4"
+ },
+ {
+  "id": "37a5fd9b4717",
+  "title": "Tankers are being hit in the Gulf. So why is oil falling?",
+  "summary": "Market impact: Oil's calm depends on a few critical places staying open, so the danger is concentrated even if prices don't show it. Traders may get an earlier warning from export volumes, freight rates and insurance costs than from attack reports. A real loss of supply would probably lift Brent mo…",
+  "link": "https://investinglive.com/commodities/tankers-are-being-hit-in-the-gulf-so-why-is-oil-falling/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798669365,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "37a5fd9b4717"
+ },
+ {
   "id": "4e08c954124a",
   "title": "Crypto’s 2027 outlook: Bitcoin’s recovery, quantum security and a $600 billion stablecoin market",
   "summary": "Crypto heads into 2027 with hopes of a market recovery and a focus on real-world adoption.",
@@ -1468,5 +1532,65 @@
    "origin": "MarketWatch"
   },
   "story": "fed7f3aad265"
+ },
+ {
+  "id": "4345b8a0bf49",
+  "title": "How are Cubans reacting to the US attack on Havana?",
+  "summary": "Cuban leaders rally against US attacks, call for unity as uncertainty lingers over capital.",
+  "link": "https://www.aljazeera.com/news-analysis/2026/12/30/how-are-cubans-reacting-to-the-us-attack-on-havana?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798670522,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4345b8a0bf49"
+ },
+ {
+  "id": "774be2492bc0",
+  "title": "Liverpool come back to rout 10-man Aston Villa 5-2 in thriller",
+  "summary": "Liverpool were 2-0 down at Villa Park after 26 minutes but were revitalised by Mings' dismissal late in the first half.",
+  "link": "https://www.aljazeera.com/sports/2026/12/30/liverpool-come-back-to-rout-10-man-aston-villa-5-2-in-thriller?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798670817,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "774be2492bc0"
+ },
+ {
+  "id": "48233ca6edc4",
+  "title": "12 of 16 Fed hiking cycles led to recession. Three clues to whether 2027 will too",
+  "summary": "Market impact: The three clues give traders something to test in the weeks ahead. Oil has already dropped this week, so how retail shares behave is one early check, although a single week proves little. The dollar matters most for Asia, since a lasting peak would ease pressure on the region's curre…",
+  "link": "https://investinglive.com/central-banks/12-of-16-fed-hiking-cycles-led-to-recession-three-clues-to-whether-2027-will-too/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798671456,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "48233ca6edc4"
  }
 ]

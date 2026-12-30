@@ -2551,6 +2551,26 @@
    ],
    "engine": "local",
    "time": 1798670948
+  },
+  "e16bb2a1bf9f": {
+   "what_happened": "Oil prices fell 3% as US crude stocks jumped by 5 million barrels.",
+   "already_known": "The drop is already reflected in the -1.7% 24h change for OIL.",
+   "next_effects": "Prices may rebound slightly if traders need more proof of supply cuts.",
+   "case_up": "A confirmed supply disruption would cause a sharp oil rally.",
+   "case_down": "More inventory data showing rising stocks would keep oil lower.",
+   "would_prove_wrong": "New data showing stocks are falling instead of rising.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "e16bb2a1bf9f"
+   ],
+   "engine": "local",
+   "time": 1798672394
   }
  },
  "alerts": [
@@ -7852,7 +7872,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8928,7 +8948,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "0G",
@@ -10040,7 +10060,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11124,7 +11144,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "0G",
@@ -15235,7 +15255,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "0G",
@@ -19754,7 +19774,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798671036,
+   "at": 1798672430,
    "source": "own",
    "known": [
     "0G",
@@ -21529,7 +21549,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798663474,
+   "at": 1798672430,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22381,7 +22401,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798668306
+   "tried": 1798672430
   },
   "bybit|spot": {
    "coins": [
