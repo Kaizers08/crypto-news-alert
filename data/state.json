@@ -2503,6 +2503,54 @@
    ],
    "engine": "local",
    "time": 1798670049
+  },
+  "3c7b1baa7b04": {
+   "what_happened": "Bitcoin rallied 3.8% in the last 6 hours to nearly $50,000.",
+   "already_known": "The price surge is already reflected in the current market data.",
+   "next_effects": "Prices are likely to remain flat or correct slightly downward.",
+   "case_up": "A new Fed rate hike announcement.",
+   "case_down": "No new catalysts are expected.",
+   "would_prove_wrong": "A sudden regulatory crackdown on crypto exchanges.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "3c7b1baa7b04"
+   ],
+   "engine": "local",
+   "time": 1798670948
+  },
+  "7a470d6845c0": {
+   "what_happened": "Bitcoin developers are moving closer to a post-quantum upgrade after a technical compromise between two proposals.",
+   "already_known": "The market has already reacted to this. Bitcoin is up 1.5% in the last 24 hours.",
+   "next_effects": "This technical progress is unlikely to cause a major price spike in the next 24 hours.",
+   "case_up": "A sudden surge in developer activity could attract short-term attention.",
+   "case_down": "The upgrade timeline is uncertain and remains vague.",
+   "would_prove_wrong": "If the upgrade is delayed or rejected by the community, prices could drop.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "7a470d6845c0"
+   ],
+   "engine": "local",
+   "time": 1798670948
   }
  },
  "alerts": [
@@ -7804,7 +7852,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8880,7 +8928,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "0G",
@@ -9992,7 +10040,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11076,7 +11124,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "0G",
@@ -15187,7 +15235,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "0G",
@@ -19706,7 +19754,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798670106,
+   "at": 1798671036,
    "source": "own",
    "known": [
     "0G",
