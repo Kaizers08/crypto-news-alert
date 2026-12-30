@@ -1881,5 +1881,47 @@
    "origin": "BBC"
   },
   "story": "349b56f18ebc"
+ },
+ {
+  "id": "5c15694a8306",
+  "title": "Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents",
+  "summary": "Mustafa Suleyman predicts AI agents will be able to run entire companies in 2027, earn their own keep and purchase resources needed to keep themselves running.",
+  "link": "https://cointelegraph.com/news/microsoft-ai-ceo-calls-for-outright-ban-on-self-sustaining-ai-agents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798595658,
+  "tags": {
+   "assets": [
+    "MSFT"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "5c15694a8306"
+ },
+ {
+  "id": "b27e50e9cc71",
+  "title": "Payment and Settlement Statistics (Nov.)",
+  "summary": "",
+  "link": "http://www.boj.or.jp/en/statistics/set/kess/release/2026/kess2611.pdf",
+  "source": "Bank of Japan",
+  "official": true,
+  "time": 1798596000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Bank of Japan"
+  },
+  "story": "b27e50e9cc71"
  }
 ]

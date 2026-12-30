@@ -1877,6 +1877,21 @@
    ],
    "engine": "local",
    "time": 1798594499
+  },
+  "5c15694a8306": {
+   "what_happened": "Microsoft's AI CEO predicts autonomous AI agents.",
+   "already_known": "The market has already priced in Microsoft's AI strategy.",
+   "next_effects": "No clear reason to expect a price move in the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden regulatory ban on AI agents.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "5c15694a8306"
+   ],
+   "engine": "local",
+   "time": 1798596144
   }
  },
  "alerts": [
@@ -7128,7 +7143,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8205,7 +8220,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "0G",
@@ -9317,7 +9332,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10401,7 +10416,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "0G",
@@ -14530,7 +14545,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "0G",
@@ -19049,7 +19064,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798595326,
+   "at": 1798596172,
    "source": "own",
    "known": [
     "0G",
