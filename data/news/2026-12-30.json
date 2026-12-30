@@ -1515,6 +1515,28 @@
   "story": "3c994069b4ab"
  },
  {
+  "id": "4eb3a3c1044d",
+  "title": "Burry says the AI bubble has burst. So why isn't he shorting Nvidia?",
+  "summary": "Market impact: Nvidia is the obvious pressure point, but weaker AI spending would also reach memory makers such as Samsung Electronics and SK Hynix, along with Taiwan's chip sector. Companies that borrow heavily to build data centres look more vulnerable than those funding projects from existing pr…",
+  "link": "https://investinglive.com/stocks/burry-says-the-ai-bubble-has-burst-so-why-isn-t-he-shorting-nvidia/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798587558,
+  "tags": {
+   "assets": [
+    "NVDA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "4eb3a3c1044d"
+ },
+ {
   "id": "e4368b155c9a",
   "title": "Iran warns Seoul over expanding naval operations near Strait of Hormuz",
   "summary": "South Korea's parliament voted to extend its naval unit's mandate to waters south of Oman to aid ship transits.",
@@ -1573,5 +1595,67 @@
    "origin": "Al Jazeera"
   },
   "story": "ca34dd997939"
+ },
+ {
+  "id": "c1c27e1983da",
+  "title": "Astronauts complete spacewalk to repair ISS cooling system",
+  "summary": "NASA and CSA astronauts Anil Menon and Joshua Kutryk completed a six-hour spacewalk to repair a faulty cooling pump.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/29/astronauts-complete-spacewalk-to-repair-iss-cooling-system?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798588714,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c1c27e1983da"
+ },
+ {
+  "id": "5c1e19c42d86",
+  "title": "Iran war live: Trump says Tehran ‘desperate’ for deal; Yemen fighting rages",
+  "summary": "US president says Iran is 'holding out' because of Democratic threats of once the party takes control of Congress.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/30/iran-war-live-trump-says-tehran-desperate-for-deal-yemen-fighting-rages?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798588800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5c1e19c42d86"
+ },
+ {
+  "id": "e5924a37aebd",
+  "title": "Mahamid Arabs fleeing Niger raise tensions along Nigeria border",
+  "summary": "Border residents weigh security concerns against family ties and livelihoods.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/mahamid-arabs-fleeing-niger-raise-tensions-along-nigeria-border?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798588868,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e5924a37aebd"
  }
 ]
