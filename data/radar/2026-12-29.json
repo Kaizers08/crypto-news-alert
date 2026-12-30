@@ -431,7 +431,11 @@
   "created": 1798556655,
   "due": 1798643055,
   "entry": 0.01412,
-  "result": null
+  "result": {
+   "move": 0.02762,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798556655-SOXLB",
@@ -444,7 +448,11 @@
   "created": 1798556655,
   "due": 1798643055,
   "entry": 38.42,
-  "result": null
+  "result": {
+   "move": -0.05778,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798556655-STRK",
@@ -457,7 +465,11 @@
   "created": 1798556655,
   "due": 1798643055,
   "entry": 0.05756,
-  "result": null
+  "result": {
+   "move": 0.27641,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798556655-ZEC",
@@ -470,6 +482,10 @@
   "created": 1798556655,
   "due": 1798643055,
   "entry": 837.6,
-  "result": null
+  "result": {
+   "move": 0.12942,
+   "vs_market": null,
+   "hit": false
+  }
  }
 ]

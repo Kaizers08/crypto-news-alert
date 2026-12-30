@@ -1,186 +1,5 @@
 {
  "analyses": {
-  "ec88e0eda74a": {
-   "what_happened": "A Decrypt article claims Ripple won a federal bank charter and a Moody's rating.",
-   "already_known": "The headline states this happened in 'The Year in XRP 2026'. This implies the event is past or future fiction.",
-   "next_effects": "XRP prices are down 1.2% in the last 24 hours. No other assets are directly affected.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "If Ripple actually received a charter today, the news would be verified and prices might rise.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "XRP",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "ec88e0eda74a"
-   ],
-   "engine": "local",
-   "time": 1798305680
-  },
-  "f84106785c95": {
-   "what_happened": "Coinbase lost $86 million in a Christmas Day hack.",
-   "already_known": "The loss is confirmed by onchain data showing withdrawal patterns.",
-   "next_effects": "Prices may drop due to fear of contagion.",
-   "case_up": "The market is currently calm with no immediate panic.",
-   "case_down": "Further losses or regulatory action could trigger a crash.",
-   "would_prove_wrong": "If Coinbase proves the hack was a false flag or insurance covers the loss.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "f84106785c95"
-   ],
-   "engine": "local",
-   "time": 1798308798
-  },
-  "b7740f332162": {
-   "what_happened": "Ukraine claims Russia fired North Korean missiles at a Kyiv power plant.",
-   "already_known": "The market has seen no price drops from similar war news recently.",
-   "next_effects": "Prices are unlikely to move significantly.",
-   "case_up": "No clear reason for prices to rise.",
-   "case_down": "No clear reason for prices to fall.",
-   "would_prove_wrong": "A confirmed massive strike on Kyiv infrastructure.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "b7740f332162"
-   ],
-   "engine": "local",
-   "time": 1798312885
-  },
-  "303868726016": {
-   "what_happened": "North Korean hackers breached Binance executives' computers and stole $6.3 billion.",
-   "already_known": "The theft amount and the specific companies breached are confirmed in the report.",
-   "next_effects": "This is a major security failure for a top exchange. It will likely cause a sharp sell-off in crypto assets.",
-   "case_up": "The market has not yet reacted to this specific headline. The price changes shown are from the last 24 hours, not this event.",
-   "case_down": "If the stolen funds are recovered quickly or if regulators issue a calm statement, the crash could be limited.",
-   "would_prove_wrong": "If the stolen money is already gone and the market has already priced in the loss, the price might not drop further.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "303868726016"
-   ],
-   "engine": "local",
-   "time": 1798312885
-  },
-  "4d129d150bff": {
-   "what_happened": "Israel claims an air strike targeted Hezbollah's top military commander.",
-   "already_known": "This is a confirmed event, not a rumor. It marks the most significant Israeli attack on Hezbollah since last month.",
-   "next_effects": "Past data shows war news involving crypto usually causes prices to drop, but the hit rate is zero in this specific case.",
-   "case_up": "The past hit rate is 0.0%, meaning no similar event caused a drop before.",
-   "case_down": "No other data suggests a price drop is likely.",
-   "would_prove_wrong": "A sudden escalation into full-scale war could cause a sell-off despite past data.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4d129d150bff"
-   ],
-   "engine": "local",
-   "time": 1798322160
-  },
-  "7086cf115806": {
-   "what_happened": "Israel released video of a strike in Syria.",
-   "already_known": "This event is confirmed by the source.",
-   "next_effects": "No major market events are scheduled for the next 24 hours.",
-   "case_up": "Past data shows war news rarely moves crypto prices.",
-   "case_down": "Past data shows war news rarely moves crypto prices.",
-   "would_prove_wrong": "A sudden escalation of conflict would change the outcome.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "7086cf115806"
-   ],
-   "engine": "local",
-   "time": 1798346263
-  },
-  "4a5822af5731": {
-   "what_happened": "A BBC story about a woman helping others after her own financial struggles.",
-   "already_known": "Yes, this is a human interest story with no market impact.",
-   "next_effects": "No price movement expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "Only if the woman's story triggers a massive donation event or policy change.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4a5822af5731"
-   ],
-   "engine": "local",
-   "time": 1798356272
-  },
-  "1ed1a70b3489": {
-   "what_happened": "A report claims government Bitcoin sales caused market anxiety in 2026.",
-   "already_known": "The headline refers to past events in 2026. It does not describe a new event happening now.",
-   "next_effects": "No new events are scheduled for the next 24 hours.",
-   "case_up": "No",
-   "case_down": "No",
-   "would_prove_wrong": "A new government sale announcement today would prove this story is not priced in.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "1ed1a70b3489"
-   ],
-   "engine": "local",
-   "time": 1798373102
-  },
-  "ab95cf4ac24b": {
-   "what_happened": "Two women died in Riyadh from missile debris linked to Houthi attacks.",
-   "already_known": "This is the first death in Saudi capital from such attacks since October.",
-   "next_effects": "No specific market-moving events are scheduled for the next 24 hours.",
-   "case_up": "No clear pattern shows this specific news moves prices.",
-   "case_down": "Similar war news rarely moves crypto markets.",
-   "would_prove_wrong": "If major oil supply disruptions occur or Saudi stability collapses.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "ab95cf4ac24b"
-   ],
-   "engine": "local",
-   "time": 1798373926
-  },
-  "52c3ee78daf0": {
-   "what_happened": "A person sold their home and moved savings to Bitcoin to escape housing instability.",
-   "already_known": "The event is a personal anecdote, not a confirmed market event.",
-   "next_effects": "This story has no clear impact on prices.",
-   "case_up": "No reason for prices to rise.",
-   "case_down": "No reason for prices to fall.",
-   "would_prove_wrong": "A major housing crisis or government policy change.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "52c3ee78daf0"
-   ],
-   "engine": "local",
-   "time": 1798380842
-  },
   "4aec45d80a2f": {
    "what_happened": "Russia attacked Ukraine, killing at least 12 people.",
    "already_known": "Prices are already moving. Crypto is up. Oil is down.",
@@ -2377,6 +2196,105 @@
    ],
    "engine": "local",
    "time": 1798646136
+  },
+  "411551713f7f": {
+   "what_happened": "Bitcoin price tests $49K as markets brace for Fed minutes",
+   "already_known": "Bitcoin is already up 1.3% in the last 24 hours.",
+   "next_effects": "The FOMC Meeting Minutes are scheduled in 3 hours.",
+   "case_up": "If the minutes show aggressive rate hikes, Bitcoin could drop.",
+   "case_down": "If the minutes show dovish signals, Bitcoin could rise further.",
+   "would_prove_wrong": "If the minutes are released and show no major changes, the market reaction will be minimal.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 1
+    },
+    {
+     "symbol": "ETH",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "411551713f7f"
+   ],
+   "engine": "local",
+   "time": 1798646992
+  },
+  "fae058415cb1": {
+   "what_happened": "US crude oil inventories rose significantly more than expected.",
+   "already_known": "The data was released yesterday and is now historical fact.",
+   "next_effects": "Prices are likely to drop further today due to the bad news.",
+   "case_up": "A sudden market reversal or a new positive report could stop the fall.",
+   "case_down": "No further data release or a major economic report boosting demand.",
+   "would_prove_wrong": "Oil prices rise despite the inventory report.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "fae058415cb1"
+   ],
+   "engine": "local",
+   "time": 1798646992
+  },
+  "cad028916862": {
+   "what_happened": "The USDCHF pair stayed above key moving averages, showing short-term bullish momentum.",
+   "already_known": "This is a technical analysis of the current chart pattern, not a new fundamental event.",
+   "next_effects": "The FOMC Meeting Minutes are scheduled in 3 hours. This is the only confirmed event that could move markets.",
+   "case_up": "If the minutes show hawkish tone, USDCHF could rise further.",
+   "case_down": "If the minutes show dovish tone, USDCHF could drop despite the current chart.",
+   "would_prove_wrong": "A sudden shift in market sentiment or a major economic release outside the minutes would invalidate the current trend.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "cad028916862"
+   ],
+   "engine": "local",
+   "time": 1798646992
+  },
+  "d816d9207477": {
+   "what_happened": "USDJPY fell sharply overnight before bouncing back.",
+   "already_known": "The drop is confirmed by price data. No official intervention has been announced.",
+   "next_effects": "If Japan confirms intervention soon, USDJPY could fall further.",
+   "case_up": "If the market views this as a false alarm, the pair may stay stable.",
+   "case_down": "Real intervention would likely push USDJPY lower and hurt risk assets.",
+   "would_prove_wrong": "Official confirmation of no intervention would confirm the bounce.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "USDJPY",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "d816d9207477"
+   ],
+   "engine": "local",
+   "time": 1798646992
   }
  },
  "alerts": [
@@ -2525,7 +2443,7 @@
   }
  ],
  "gemini": {
-  "day": "2026-12-30",
+  "day": "2026-12-31",
   "count": 0
  },
  "tried": {},
@@ -3347,8 +3265,8 @@
    "modular": 1798645309,
    "pay": 1798645309,
    "pow": 1798606571,
-   "social": 1798602049,
-   "fan": 1798602818,
+   "social": 1798647147,
+   "fan": 1798647147,
    "eth": 1798630404,
    "sol": 1798621997,
    "bsc": 1798638507,
@@ -7663,7 +7581,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8739,7 +8657,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "0G",
@@ -9851,7 +9769,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10935,7 +10853,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "0G",
@@ -15046,7 +14964,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "0G",
@@ -19565,7 +19483,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798646171,
+   "at": 1798647147,
    "source": "own",
    "known": [
     "0G",
@@ -23739,7 +23657,7 @@
  "monitor": {
   "seen": {
    "3h": 1798642800,
-   "4h": 1798632000
+   "4h": 1798646400
   },
   "looks": {
    "3h": {
@@ -23749,10 +23667,10 @@
     "pick": "DOT"
    },
    "4h": {
-    "at": 1798632000,
+    "at": 1798646400,
     "coins": 61,
-    "setups": 38,
-    "pick": null
+    "setups": 50,
+    "pick": "ZRO"
    }
   }
  },

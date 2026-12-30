@@ -4131,6 +4131,28 @@
   "story": "7754b2d9a9f4"
  },
  {
+  "id": "d816d9207477",
+  "title": "USDJPY races lower on intervention fears, but bounces. The 100-hour MA is now the next battle zone.",
+  "summary": "The USDJPY took a tumble lower overnight, falling from 162.79 to 162.05 (74 pips) in a short time before bouncing back higher. The sharp move fueled speculation that Japanese authorities may have intervened to support the yen. However, there has been no confirmation of intervention. The move comes…",
+  "link": "https://investinglive.com/technical-analysis/usdjpy-races-lower-on-intervention-fears-but-bounces-the-100-hour-ma-is-now-the-next-battle-zone/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798642077,
+  "tags": {
+   "assets": [
+    "USDJPY"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d816d9207477"
+ },
+ {
   "id": "dfc7d1eae182",
   "title": "USDJPY spikes lower. The 100-hour MA is the next battle.",
   "summary": "The USDJPY took a tumble lower overnight, falling from 162.79 to 162.05 (74 pips) in a short time before bouncing back higher. The sharp move fueled speculation that Japanese authorities may have intervened to support the yen. However, there has been no confirmation of intervention. The move comes…",
@@ -4255,6 +4277,28 @@
   "story": "ef1af142bbe6"
  },
  {
+  "id": "cad028916862",
+  "title": "USDCHF moves above key hourly moving averages. Stay above keeps the buyers in control.",
+  "summary": "The USDCHF moved back above its 100- and 200-hour moving averages yesterday, and in trading today, the price has been able to stay above the area on the dips. That keeps the buyers more in control in the short term. Can they build on that momentum? Looking at the hourly chart, the pair reached a hi…",
+  "link": "https://investinglive.com/technical-analysis/usdchf-moves-above-key-hourly-moving-averages-stay-above-keeps-the-buyers-in-control/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798643905,
+  "tags": {
+   "assets": [
+    "USDCHF"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "cad028916862"
+ },
+ {
   "id": "795d98bbffe5",
   "title": "Sudan’s FM: Ethiopia has allowed its territory to be used by rebel groups",
   "summary": "Sudan's foreign minister told Al Jazeera that they have 'neutralised' the group that attacked its border with Ethiopia.",
@@ -4273,6 +4317,26 @@
    "origin": "Al Jazeera"
   },
   "story": "795d98bbffe5"
+ },
+ {
+  "id": "849bebda2822",
+  "title": "Russia strikes Kyiv, damaging kindergarten ahead of New Year ceasefire",
+  "summary": "Russian strikes damaged at least three high-rise buildings and a kindergarten in Kyiv.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-russia-strikes-kyiv-kindergarten-ceasefire?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798644695,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "707da71193d7"
  },
  {
   "id": "17ffd7ba8b98",
@@ -4317,6 +4381,50 @@
   "story": "ee6df9683ed0"
  },
  {
+  "id": "faa3e8c8b29d",
+  "title": "Kremlin: New round of Ukraine talks in Abu Dhabi as early as January",
+  "summary": "Trump and Putin spoke by phone today and the headlines are constructive. Trump said Russia has released 1,000 prisoners and that another 1,404 will be swapped tomorrow, 702 from each side. \"I get the strong feeling that President Putin would like to end the War, and see PEACE!\" he wrote on Truth So…",
+  "link": "https://investinglive.com/news/kremlin-new-round-of-ukraine-talks-in-abu-dhabi-as-early-as-january/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798645060,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "faa3e8c8b29d"
+ },
+ {
+  "id": "fae058415cb1",
+  "title": "US crude oil inventories rise 4.960M vs -2.100M expected",
+  "summary": "Crude oil: +4.960M vs -2.100M expected. Prior +0.828M. Distillates: +4.383M vs +2.562M expected. Prior +1.661M. Gasoline: -0.463M vs +3.258M expected. Prior +0.877M. The private American Petroleum Institute (API) data released yesterday, as reported by Julianne Geiger, showed: Crude oil: +8.5M barr…",
+  "link": "https://investinglive.com/commodities/us-crude-oil-inventories-rise-4-960m-vs-2-100m-expected/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798645155,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "fae058415cb1"
+ },
+ {
   "id": "e0b8dcedc051",
   "title": "Ethereum researcher says AI-assisted method beats standard attack on two elliptic curves, withholds details",
   "summary": "Antonio Sanso said his team's AI-assisted cryptanalysis now outperforms the standard method to crack the P-521 curve, with P-256 still under development.",
@@ -4337,5 +4445,67 @@
    "origin": "The Block"
   },
   "story": "e0b8dcedc051"
+ },
+ {
+  "id": "0a71c49e1fea",
+  "title": "Gifting $19,000 tax-free sounds simple — until family expectations and strings attached get in the way",
+  "summary": "Giving annual cash gifts is a common part of retirement planning, but proceed with caution.",
+  "link": "https://www.marketwatch.com/story/gifting-19-000-tax-free-sounds-simple-until-family-expectations-and-strings-attached-get-in-the-way-fc0ad235?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798646160,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "0a71c49e1fea"
+ },
+ {
+  "id": "855f766999f7",
+  "title": "How close is Iraq to gaining control over Iran-aligned Kataib Hezbollah?",
+  "summary": "Baghdad and Kataib Hezbollah advance disarmament talks, signalling progress to bring militias under state control.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/how-close-iraq-getting-control-over-iran-aligned-kataib-hezbollah?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798646192,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "855f766999f7"
+ },
+ {
+  "id": "411551713f7f",
+  "title": "Bitcoin price tests $49K as markets brace for Fed minutes",
+  "summary": "Bitcoin gained ground as investors weighed the outlook for monetary tightening in early 2027.",
+  "link": "https://cointelegraph.com/markets/bitcoin-price-tests-49k-as-markets-brace-for-fed-minutes?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798646341,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "411551713f7f"
  }
 ]

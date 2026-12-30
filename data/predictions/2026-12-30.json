@@ -578,7 +578,10 @@
   "news_time": 1798624866,
   "due": 1798712000,
   "entry": 48683.23,
-  "result": null
+  "result": null,
+  "also": [
+   "d816d9207477"
+  ]
  },
  {
   "id": "216d7abed718-ETH",
@@ -610,7 +613,8 @@
   "entry": 1574.86,
   "result": null,
   "also": [
-   "e0b8dcedc051"
+   "e0b8dcedc051",
+   "d816d9207477"
   ]
  },
  {
@@ -640,7 +644,10 @@
   "news_time": 1798626356,
   "due": 1798713626,
   "entry": 48580.03,
-  "result": null
+  "result": null,
+  "also": [
+   "411551713f7f"
+  ]
  },
  {
   "id": "90f11d197f19-COIN",

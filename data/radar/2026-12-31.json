@@ -1,0 +1,66 @@
+[
+ {
+  "id": "1798647147-KORUB",
+  "symbol": "KORUB",
+  "class": "crypto",
+  "pair": "KORUBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798647147,
+  "due": 1798733547,
+  "entry": 5.89,
+  "result": null
+ },
+ {
+  "id": "1798647147-SNDKB",
+  "symbol": "SNDKB",
+  "class": "crypto",
+  "pair": "SNDKBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798647147,
+  "due": 1798733547,
+  "entry": 86.56,
+  "result": null
+ },
+ {
+  "id": "1798647147-SOXLB",
+  "symbol": "SOXLB",
+  "class": "crypto",
+  "pair": "SOXLBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798647147,
+  "due": 1798733547,
+  "entry": 36.0,
+  "result": null
+ },
+ {
+  "id": "1798647147-ANTB",
+  "symbol": "ANTB",
+  "class": "crypto",
+  "pair": "ANTBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798647147,
+  "due": 1798733547,
+  "entry": 149.42,
+  "result": null
+ },
+ {
+  "id": "1798647147-STRK-big",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "big",
+  "p": 0.752,
+  "created": 1798647147,
+  "due": 1798733547,
+  "entry": 0.07234,
+  "result": null
+ }
+]

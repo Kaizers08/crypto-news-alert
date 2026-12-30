@@ -1,0 +1,151 @@
+[
+ {
+  "id": "d816d9207477-USDJPY",
+  "story": "d816d9207477",
+  "symbol": "USDJPY",
+  "class": "forex",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|forex|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798647147,
+  "news_time": 1798642077,
+  "due": 1798733547,
+  "entry": 162.3249969482422,
+  "result": null
+ },
+ {
+  "id": "d816d9207477-SP500",
+  "story": "d816d9207477",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.43,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend",
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798647147,
+  "news_time": 1798642077,
+  "due": 1798733547,
+  "entry": 7355.7998046875,
+  "result": null,
+  "also": [
+   "411551713f7f"
+  ]
+ },
+ {
+  "id": "fae058415cb1-OIL",
+  "story": "fae058415cb1",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|commodity|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798647147,
+  "news_time": 1798645155,
+  "due": 1798733547,
+  "entry": 76.91999816894531,
+  "result": null
+ },
+ {
+  "id": "411551713f7f-ETH",
+  "story": "411551713f7f",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 1,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|crypto|UP",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798647147,
+  "news_time": 1798646341,
+  "due": 1798733547,
+  "entry": 1574.4,
+  "result": null
+ },
+ {
+  "id": "411551713f7f-GOLD",
+  "story": "411551713f7f",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.5,
+  "group": "ai|commodity|DOWN",
+  "notes": [
+   "A major economic event is due within 24 hours"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798647147,
+  "news_time": 1798646341,
+  "due": 1798733547,
+  "entry": 3545.89990234375,
+  "result": null
+ }
+]
