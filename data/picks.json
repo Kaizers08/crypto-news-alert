@@ -380,5 +380,28 @@
   "target": 1.3153000000000001,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798588800-4h-DASH",
+  "s": "DASH",
+  "frame": "4h",
+  "way": 1,
+  "setups": [
+   "reversal"
+  ],
+  "chance": 0.5715,
+  "facts": {
+   "above": 0.246,
+   "btc": -1,
+   "rank": 0.672,
+   "volume": 0.87
+  },
+  "at": 1798588998,
+  "due": 1798934400,
+  "entry": 29.25,
+  "stop": 27.968571428571423,
+  "target": 30.531428571428577,
+  "proven": false,
+  "result": null
  }
 ]

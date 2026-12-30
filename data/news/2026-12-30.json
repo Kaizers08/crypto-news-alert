@@ -1553,5 +1553,25 @@
    "origin": "Al Jazeera"
   },
   "story": "074c39b03582"
+ },
+ {
+  "id": "ca34dd997939",
+  "title": "Manchester City draw at Everton to stumble in Premier League title race",
+  "summary": "Gianluigi Donnarumma benched, but City fail to find a way past struggling Everton; Arsenal have chance to go six clear.",
+  "link": "https://www.aljazeera.com/sports/2026/12/29/man-city-stumble-in-everton-stalemate-brighton-held-by-spurs?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798588327,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ca34dd997939"
  }
 ]
