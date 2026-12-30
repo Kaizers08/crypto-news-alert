@@ -1612,5 +1612,25 @@
    "origin": "BBC"
   },
   "story": "4bafdfa7bef6"
+ },
+ {
+  "id": "49e160c8a85b",
+  "title": "US agencies name cryptographic algorithms at risk from AI advances",
+  "summary": "Five agencies urged faster migration away from vulnerable cryptography after mathematical discoveries by AI labs.",
+  "link": "https://cointelegraph.com/news/us-agencies-identify-cryptography-at-risk-from-ai-advances?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798673218,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "49e160c8a85b"
  }
 ]
