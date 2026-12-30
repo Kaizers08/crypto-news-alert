@@ -177,5 +177,18 @@
   "due": 1798690113,
   "entry": 0.01709,
   "result": null
+ },
+ {
+  "id": "1798606848-BANK-trade",
+  "symbol": "BANK",
+  "class": "crypto",
+  "pair": "BANKUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798606848,
+  "due": 1798693248,
+  "entry": 0.0178,
+  "result": null
  }
 ]

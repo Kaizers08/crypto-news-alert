@@ -195,7 +195,11 @@
   "created": 1798516844,
   "due": 1798603244,
   "entry": 0.1112,
-  "result": null
+  "result": {
+   "move": 0.02428,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798516844-KORUB",
@@ -208,7 +212,11 @@
   "created": 1798516844,
   "due": 1798603244,
   "entry": 6.24,
-  "result": null
+  "result": {
+   "move": -0.04006,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798516844-BEL-trade",
@@ -221,7 +229,11 @@
   "created": 1798516844,
   "due": 1798603244,
   "entry": 0.0791,
-  "result": null
+  "result": {
+   "move": -0.06068,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798520037-BARD",
@@ -234,7 +246,11 @@
   "created": 1798520037,
   "due": 1798606437,
   "entry": 0.0962,
-  "result": null
+  "result": {
+   "move": 0.00832,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798520935-LINK",

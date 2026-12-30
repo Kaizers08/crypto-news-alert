@@ -2115,6 +2115,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798585707
+  },
+  {
+   "symbol": "BANK",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798606848
   }
  ],
  "gemini": {
@@ -2123,7 +2135,7 @@
  },
  "tried": {},
  "calendar": {
-  "fetched": 1798584847,
+  "fetched": 1798606845,
   "events": [
    {
     "time": 1798401600,
@@ -2932,7 +2944,7 @@
    "avax": 1798604496,
    "dot": 1798569910,
    "cosmos": 1798605277,
-   "btc": 1798563422,
+   "btc": 1798606848,
    "sui": 1798564305,
    "ton": 1798565096,
    "near": 1798569135
@@ -5947,7 +5959,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798602049,
+   "at": 1798606848,
    "source": "coingecko",
    "known": [
     "0G",
@@ -6725,7 +6737,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798602049
+   "tried": 1798606848
   },
   "okx|spot": {
    "coins": [
@@ -7237,7 +7249,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8314,7 +8326,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "0G",
@@ -9426,7 +9438,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10510,7 +10522,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "0G",
@@ -14639,7 +14651,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "0G",
@@ -19158,7 +19170,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798606054,
+   "at": 1798606848,
    "source": "own",
    "known": [
     "0G",
