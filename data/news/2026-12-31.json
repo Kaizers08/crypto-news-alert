@@ -1205,5 +1205,71 @@
    "origin": "BBC"
   },
   "story": "ecc2066ff334"
+ },
+ {
+  "id": "fa3d7be3e436",
+  "title": "Fed officials float larger rate hikes as inflation progress stalls",
+  "summary": "Almost all Fed policymakers anticipated further monetary tightening, while Bitcoin held near $48,500 following the release of the December meeting minutes.",
+  "link": "https://cointelegraph.com/news/fed-officials-float-larger-rate-hikes-asinflation-progress-stalls?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798667173,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "fa3d7be3e436"
+ },
+ {
+  "id": "cf9cd08f6e23",
+  "title": "Sudan presents UN with evidence of drone attacks from Ethiopia",
+  "summary": "Sudan's foreign minister has accused Ethiopia of allowing its territory to be used for attacks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/30/30-12-clip-sudan-accuses-ethiopia-rsf-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798667312,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cf9cd08f6e23"
+ },
+ {
+  "id": "c4ebaf0b0597",
+  "title": "‘All done behind the scenes’: Vitalik Buterin details Ethereum’s planned switch to quantum-safe wallets",
+  "summary": "A second test network for Ethereum's forthcoming Hegota upgrade, which developers decided to split in two, went live Tuesday morning.",
+  "link": "https://www.theblock.co/news/ecosystems/2026-12-30-all-done-behind-the-scenes-vitalik-buterin-details-ethereums-planned-switch-to-quantum-safe-wallets-458064",
+  "source": "The Block",
+  "official": false,
+  "time": 1798668042,
+  "tags": {
+   "assets": [
+    "ETH"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Vitalik Buterin"
+   ],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "c4ebaf0b0597"
  }
 ]

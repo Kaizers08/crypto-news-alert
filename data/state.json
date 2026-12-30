@@ -2412,6 +2412,58 @@
    ],
    "engine": "local",
    "time": 1798665055
+  },
+  "c4ebaf0b0597": {
+   "what_happened": "Vitalik Buterin confirmed Ethereum is testing a new quantum-safe wallet feature.",
+   "already_known": "The market has already priced in this upgrade.",
+   "next_effects": "No significant price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden spike in ETH volume or price if the news is misinterpreted as a major security breach.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "ETH",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "c4ebaf0b0597"
+   ],
+   "engine": "local",
+   "time": 1798668311
+  },
+  "fa3d7be3e436": {
+   "what_happened": "Fed minutes suggest more rate hikes might come as inflation stays high. Bitcoin is trading near $48,500 after the release.",
+   "already_known": "The market has already reacted. Bitcoin and ETH are up recently. SP500 is down. No new price action is expected in the next 24 hours.",
+   "next_effects": "Prices are likely to remain flat. The news is already priced in. No immediate catalyst exists.",
+   "case_up": "If inflation data worsens significantly tomorrow, rates could rise faster than expected.",
+   "case_down": "If the market interprets the minutes as a pause in tightening, rates could slow down.",
+   "would_prove_wrong": "A sudden shift in Fed policy or a major economic report contradicting the minutes.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    },
+    {
+     "symbol": "ETH",
+     "direction": 0
+    },
+    {
+     "symbol": "SP500",
+     "direction": 0
+    },
+    {
+     "symbol": "GOLD",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "fa3d7be3e436"
+   ],
+   "engine": "local",
+   "time": 1798668311
   }
  },
  "alerts": [
@@ -3378,11 +3430,11 @@
    "stake": 1798662691,
    "restake": 1798663474,
    "rwa": 1798667463,
-   "token": 1798624395,
+   "token": 1798668381,
    "stock": 1798664247,
    "exchange": 1798664247,
    "infra": 1798666686,
-   "depin": 1798624395,
+   "depin": 1798668381,
    "storage": 1798624745,
    "oracle": 1798636923,
    "zk": 1798636923,
@@ -4328,6 +4380,7 @@
     "GLWB",
     "GMEB",
     "GOOGLB",
+    "GPROB",
     "GSB",
     "HOODB",
     "IBMB",
@@ -6418,7 +6471,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798664247,
+   "at": 1798668381,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7196,7 +7249,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798664247
+   "tried": 1798668381
   },
   "okx|spot": {
    "coins": [
@@ -7708,7 +7761,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8784,7 +8837,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "0G",
@@ -9896,7 +9949,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10980,7 +11033,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "0G",
@@ -15091,7 +15144,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "0G",
@@ -19610,7 +19663,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798667463,
+   "at": 1798668381,
    "source": "own",
    "known": [
     "0G",
