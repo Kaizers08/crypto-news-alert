@@ -125,5 +125,51 @@
    "origin": "MarketWatch"
   },
   "story": "0268d88e55ea"
+ },
+ {
+  "id": "d2a438e12dfc",
+  "title": "Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Bug",
+  "summary": "An attacker exploited a bug in the company's Solana deposit software to withdraw the funds, Coinbase says.",
+  "link": "https://decrypt.co/385809/coinbase-hack-cost-87-5-million-solana-bug",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798648618,
+  "tags": {
+   "assets": [
+    "SOL",
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "SOL": -1,
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "9fca6deef4be"
+ },
+ {
+  "id": "5ec13dd88773",
+  "title": "How far is the Fed willing to go to smother inflation? Meeting minutes may offer more clues about the December vote — and the next one.",
+  "summary": "Federal Reserve officials adopted a more aggressive stance in December on how high they might have to raise U.S. interest rates to tame inflation, but were they even more worried than they let on?",
+  "link": "https://www.marketwatch.com/story/how-far-is-the-fed-willing-to-go-to-smother-inflation-meeting-minutes-may-offer-more-clues-about-the-december-vote-and-the-next-one-494a11a5?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798648860,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "5ec13dd88773"
  }
 ]
