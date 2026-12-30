@@ -506,14 +506,15 @@
    "local": -1
   },
   "agreement": "agree",
-  "score": 0.83,
+  "score": 0.89,
   "group": "hack|stock|DOWN",
   "notes": [
    "A major economic event is due within 24 hours"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Bitcoin Magazine",
    "Cointelegraph"
   ],
   "created": 1798603713,

@@ -18,5 +18,69 @@
    "origin": "MarketWatch"
   },
   "story": "aa808693edc2"
+ },
+ {
+  "id": "cf9f6cdb57ee",
+  "title": "Cuba 'will not kneel before the empire', President Díaz-Canel says",
+  "summary": "The Cuban president strikes a defiant note two days after the US military launched an attack against a Cuban shipyard.",
+  "link": "https://www.bbc.co.uk/news/articles/c5y448l1mv9ko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798647132,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "cf9f6cdb57ee"
+ },
+ {
+  "id": "4cf4f1d0ac8a",
+  "title": "Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing",
+  "summary": "Bitcoin Magazine Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing Coinbase said an attacker used a flaw in its Solana deposit processing to make fake deposits across 54 accounts, and that the attacker had tested the method since May 2025. Th…",
+  "link": "https://bitcoinmagazine.com/news/coinbase-coin-puts-christmas-exploit-loss",
+  "source": "Bitcoin Magazine",
+  "official": false,
+  "time": 1798647386,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Bitcoin Magazine"
+  },
+  "story": "9fca6deef4be"
+ },
+ {
+  "id": "3cbc606e7670",
+  "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
+  "summary": "The deal would have given Naver control over the issuance, distribution and payments of stablecoins, the regulator said.",
+  "link": "https://www.aljazeera.com/news/2026/12/30/south-korean-regulator-blocks-navers-11b-purchase-of-crypto-exchange?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798647807,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "3cbc606e7670"
  }
 ]
