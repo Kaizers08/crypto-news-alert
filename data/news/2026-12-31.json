@@ -64,6 +64,29 @@
   "story": "9fca6deef4be"
  },
  {
+  "id": "5e90d3edcdd9",
+  "title": "Why Coinbase may need a new clearinghouse for Bitcoin perpetuals",
+  "summary": "A legal challenge by CME could force Coinbase to seek a new clearing partner for its leveraged Bitcoin perpetuals business in the US.",
+  "link": "https://cointelegraph.com/news/why-coinbase-may-need-new-clearinghouse-bitcoin-perpetuals?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798647692,
+  "tags": {
+   "assets": [
+    "BTC",
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "5e90d3edcdd9"
+ },
+ {
   "id": "3cbc606e7670",
   "title": "South Korean regulator blocks Naver’s $11b purchase of crypto exchange",
   "summary": "The deal would have given Naver control over the issuance, distribution and payments of stablecoins, the regulator said.",
@@ -82,5 +105,25 @@
    "origin": "Al Jazeera"
   },
   "story": "3cbc606e7670"
+ },
+ {
+  "id": "0268d88e55ea",
+  "title": "How do you stack up financially against your peers? Our most-read money stories answer that question and nine more worth asking in 2027.",
+  "summary": "Four of MarketWatch’s top 10 personal-finance stories this year were about buying, selling or owning a home. The most popular offered readers a way to see how their wealth stacks up.",
+  "link": "https://www.marketwatch.com/story/how-do-you-stack-up-financially-against-your-peers-our-most-read-money-stories-answer-that-question-and-nine-more-worth-asking-in-2027-f98418ca?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798648440,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "0268d88e55ea"
  }
 ]
