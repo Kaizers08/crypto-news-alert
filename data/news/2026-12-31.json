@@ -443,5 +443,25 @@
    "origin": "Decrypt"
   },
   "story": "d8459840e375"
+ },
+ {
+  "id": "934b4ebe1c04",
+  "title": "Bittensor co-founder pledges to repay users after $39M hack",
+  "summary": "Around $14 million in stolen TAO has been recovered as the decentralized AI network delays resuming operations.",
+  "link": "https://cointelegraph.com/news/bittensor-co-founder-pledges-reimburse-users-following-39m-hack?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798655150,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "934b4ebe1c04"
  }
 ]
