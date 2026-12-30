@@ -2076,6 +2076,21 @@
    ],
    "engine": "local",
    "time": 1798619585
+  },
+  "f1ae6c25ef57": {
+   "what_happened": "Crypto hack losses hit a record $9 billion in 2026.",
+   "already_known": "This data is from DefiLlama and covers the year 2026.",
+   "next_effects": "The headline is about 2026 losses, not today's market.",
+   "case_up": "No immediate market action is expected.",
+   "case_down": "No immediate market action is expected.",
+   "would_prove_wrong": "If the market reacts to the headline today, it would prove wrong.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "f1ae6c25ef57"
+   ],
+   "engine": "local",
+   "time": 1798621952
   }
  },
  "alerts": [
@@ -3037,7 +3052,7 @@
    "social": 1798602049,
    "fan": 1798602818,
    "eth": 1798586547,
-   "sol": 1798577454,
+   "sol": 1798621997,
    "bsc": 1798594535,
    "base": 1798606054,
    "arb": 1798618777,
@@ -7351,7 +7366,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8427,7 +8442,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "0G",
@@ -9539,7 +9554,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10623,7 +10638,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "0G",
@@ -14752,7 +14767,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "0G",
@@ -19271,7 +19286,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798621160,
+   "at": 1798621997,
    "source": "own",
    "known": [
     "0G",
@@ -23446,14 +23461,14 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798610400,
+   "3h": 1798621200,
    "4h": 1798617600
   },
   "looks": {
    "3h": {
-    "at": 1798610400,
+    "at": 1798621200,
     "coins": 61,
-    "setups": 50,
+    "setups": 25,
     "pick": null
    },
    "4h": {

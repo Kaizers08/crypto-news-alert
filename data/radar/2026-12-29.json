@@ -297,7 +297,11 @@
   "created": 1798532749,
   "due": 1798619149,
   "entry": 0.05438,
-  "result": null
+  "result": {
+   "move": -0.06399,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798534866-BANANA",
@@ -322,7 +326,11 @@
   "created": 1798534866,
   "due": 1798621266,
   "entry": 2.889,
-  "result": null
+  "result": {
+   "move": 1.54379,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798534866-FRAX-trade",

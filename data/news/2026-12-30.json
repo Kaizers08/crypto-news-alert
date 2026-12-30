@@ -2768,6 +2768,26 @@
   "story": "17a4d6e4f50c"
  },
  {
+  "id": "493589473949",
+  "title": "Spain inflation eases more than expected in December but core pressures persist",
+  "summary": "Spain December preliminary CPI +3.5% vs +3.7% y/y expected Prior +4.0% Spain December preliminary HICP +3.4% vs +3.8% y/y expected Prior +4.1% The figures are much softer than estimated, hinting at a decline in headline prices at least. However, core annual inflation continues to remain sticky at 2…",
+  "link": "https://investinglive.com/news/spain-inflation-eases-more-than-expected-in-december-but-core-pressures-persist/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798617652,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "493589473949"
+ },
+ {
   "id": "ee1768baeb27",
   "title": "Turkiye says Russian-made S-400 missile systems leave the country",
   "summary": "Ankara is transferring ownership of Russian S-400 defence systems as it plans to purchase F-35 fighter jets from the US.",
@@ -2893,6 +2913,26 @@
   "story": "6f158e8a4f00"
  },
  {
+  "id": "24d9326156b3",
+  "title": "European stock market open: A quiet start as year-end trading winds down",
+  "summary": "Eurostoxx +0.2% Germany DAX +0.3% France CAC 40 +0.2% UK FTSE +0.3% Spain IBEX flat Italy FTSE MIB +0.1% European indices are nudging a little higher to start the session but overall, there's not much conviction behind the moves. The slight gains here are marginal at best, considering the prevailin…",
+  "link": "https://investinglive.com/stocks/european-stock-market-open-a-quiet-start-as-year-end-trading-winds-down/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798619499,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "377660e85643"
+ },
+ {
   "id": "5a3ab61762e4",
   "title": "Two fighter jets collide on airport runway",
   "summary": "Two F-16 fighter jets collided while taxiing at Tucson International Airport in Arizona.",
@@ -2911,5 +2951,65 @@
    "origin": "Al Jazeera"
   },
   "story": "0459527b70ad"
+ },
+ {
+  "id": "a02f8508f064",
+  "title": "AI in 2027: Where forward-looking investors are searching for the next big opportunity",
+  "summary": "AI in 2027: The next big investment opportunity may be in scientific discovery Beyond chatbots, AI-generated content and coding assistants, artificial intelligence could help solve mathematical problems that have held back progress in medicine, physics, engineering and computing. For investors, thi…",
+  "link": "https://investinglive.com/stocks/ai-in-2027-where-forward-looking-investors-are-searching-for-the-next-big-opportunity/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798620404,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "a02f8508f064"
+ },
+ {
+  "id": "65ab53598773",
+  "title": "Photos: Freezing rains, sewage worsen Gaza’s displacement camp crisis",
+  "summary": "Over 1.4 million displaced in Gaza endure freezing winter storms, as makeshift shelters fail and diseases threaten them.",
+  "link": "https://www.aljazeera.com/gallery/2026/12/30/photos-freezing-rains-and-sewage-worsen-gazas-displacement-camp-crisis?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798620962,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "65ab53598773"
+ },
+ {
+  "id": "f1ae6c25ef57",
+  "title": "Crypto hack losses hit a record $9 billion in 2026, more than tripling 2025 levels: DefiLlama",
+  "summary": "The largest losses stemmed primarily from failures in key management, infrastructure, and processes rather than isolated smart-contract bugs.",
+  "link": "https://www.theblock.co/news/web3/2026-12-30-record-crypto-hack-in-2026-defillama-454701",
+  "source": "The Block",
+  "official": false,
+  "time": 1798621262,
+  "tags": {
+   "assets": [],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "f1ae6c25ef57"
  }
 ]

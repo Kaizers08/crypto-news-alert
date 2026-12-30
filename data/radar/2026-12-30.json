@@ -254,5 +254,30 @@
   "due": 1798707560,
   "entry": 0.0113,
   "result": null
+ },
+ {
+  "id": "1798621997-BANANA",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798621997,
+  "due": 1798708397,
+  "entry": 5.464,
+  "result": null
+ },
+ {
+  "id": "1798621997-BANANA-big",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "big",
+  "p": 0.842,
+  "created": 1798621997,
+  "due": 1798708397,
+  "entry": 5.464,
+  "result": null
  }
 ]
