@@ -230,5 +230,57 @@
   "due": 1798761961,
   "entry": 0.02111,
   "result": null
+ },
+ {
+  "id": "1798679550-ETH",
+  "symbol": "ETH",
+  "class": "crypto",
+  "pair": "ETHUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798679550,
+  "due": 1798765950,
+  "entry": 1648.79,
+  "result": null
+ },
+ {
+  "id": "1798679550-XLM",
+  "symbol": "XLM",
+  "class": "crypto",
+  "pair": "XLMUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798679550,
+  "due": 1798765950,
+  "entry": 0.1114,
+  "result": null
+ },
+ {
+  "id": "1798679550-INJ",
+  "symbol": "INJ",
+  "class": "crypto",
+  "pair": "INJUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798679550,
+  "due": 1798765950,
+  "entry": 5.271,
+  "result": null
+ },
+ {
+  "id": "1798679550-PUMP",
+  "symbol": "PUMP",
+  "class": "crypto",
+  "pair": "PUMPUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798679550,
+  "due": 1798765950,
+  "entry": 0.0037,
+  "result": null
  }
 ]

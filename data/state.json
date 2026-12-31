@@ -2571,6 +2571,26 @@
    ],
    "engine": "local",
    "time": 1798672394
+  },
+  "ba5104df02fa": {
+   "what_happened": "Bitcoin price rose 5.9% in the last 24 hours.",
+   "already_known": "The price move is already reflected in current market data.",
+   "next_effects": "No new events are scheduled for the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A major sell-off from developers or a regulatory crackdown.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "ba5104df02fa"
+   ],
+   "engine": "local",
+   "time": 1798679518
   }
  },
  "alerts": [
@@ -7876,7 +7896,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8952,7 +8972,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "0G",
@@ -9782,7 +9802,6 @@
     "ZIL",
     "ZK",
     "ZKC",
-    "ZKP",
     "ZRO"
    ],
    "rest": [
@@ -10062,9 +10081,10 @@
     "ZBCN",
     "ZEREBRO",
     "ZEUS",
+    "ZKP",
     "ZYLO"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11148,7 +11168,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "0G",
@@ -15259,7 +15279,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "0G",
@@ -19778,7 +19798,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798678729,
+   "at": 1798679550,
    "source": "own",
    "known": [
     "0G",
@@ -23970,7 +23990,7 @@
   }
  },
  "emotion": {
-  "at": 1798675561,
+  "at": 1798679550,
   "days": [
    [
     1795737600,

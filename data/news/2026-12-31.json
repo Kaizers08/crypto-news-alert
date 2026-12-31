@@ -1716,6 +1716,26 @@
   "story": "930998e3685f"
  },
  {
+  "id": "291f5006521e",
+  "title": "US companies plan 4% price rises in 2027. Why the Fed fears it’s becoming a habit",
+  "summary": "Market impact: This gives traders a different set of clues to follow. If the Fed is watching how companies behave, January's earnings season could matter for interest rates as well as shares. Firms that show they can raise prices may please shareholders while adding to the case for higher rates. Th…",
+  "link": "https://investinglive.com/central-banks/us-companies-plan-4-price-rises-in-2027-why-the-fed-fears-it-s-becoming-a-habit/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798675283,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "291f5006521e"
+ },
+ {
   "id": "0db7bfd1bbf0",
   "title": "Why does Gadarif matter in Sudan’s war?",
   "summary": "Its farms, grain reserves and border location give Gadarif major economic and military importance.",
@@ -1734,6 +1754,66 @@
    "origin": "Al Jazeera"
   },
   "story": "0db7bfd1bbf0"
+ },
+ {
+  "id": "ad123ed1a4b8",
+  "title": "Rising costs and fears of blackouts: Inside the battle to keep Britain's lights on",
+  "summary": "Questions are being raised about Britain's energy security and the system's increasing cost.",
+  "link": "https://www.bbc.co.uk/news/articles/cwz0kze7zxjmo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798675625,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ad123ed1a4b8"
+ },
+ {
+  "id": "4c23cd3eba10",
+  "title": "PBOC is expected to set the USD/CNY reference rate at 6.6659 – Reuters estimate",
+  "summary": "The People’s Bank of China is due to set the daily USD/CNY reference rate at around 0115 GMT (2115 US Eastern time), a fixing that remains one of the most closely watched signals in Asian foreign exchange markets. China operates a managed floating exchange rate system, under which the renminbi (yua…",
+  "link": "https://investinglive.com/central-banks/pboc-is-expected-to-set-the-usd-cny-reference-rate-at-6-6659-reuters-estimate/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798675721,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "75a7ebc3245c"
+ },
+ {
+  "id": "00f7895dd4bb",
+  "title": "How do oil traders make money if they don't bet on price? Three ways to profit",
+  "summary": "Market impact: The next chapter for these firms may be harder. If Gulf shipping returns to normal and 2027 brings the expected surplus, regional price gaps could narrow and leave less to earn from moving oil. A surplus could also push later prices above today's, which would make storage pay again.…",
+  "link": "https://investinglive.com/education/how-do-oil-traders-make-money-if-they-don-t-bet-on-price-three-ways-to-profit/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798675741,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "00f7895dd4bb"
  },
  {
   "id": "ec412d2fce8e",
@@ -1794,5 +1874,47 @@
    "origin": "Al Jazeera"
   },
   "story": "a9d8dde96335"
+ },
+ {
+  "id": "eb4cab0e05fc",
+  "title": "Israeli drone strikes Syrian passenger bus in north Lebanon",
+  "summary": "An Israeli drone struck a Syrian passenger bus in northern Lebanon, allegedly carrying weapons destined for Hezbollah.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/aje-onl-nf_israeli-drone-strikes-syrian-bus-in-north-lebanon-301226?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798677945,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "eb4cab0e05fc"
+ },
+ {
+  "id": "ba5104df02fa",
+  "title": "Bitcoin tests $50,000 as developers drop a divisive rule from their quantum plan",
+  "summary": "A narrower split between developers removes one source of uncertainty for bitcoin, but short covering makes the late jump a weak guide to conviction. Holding above $50,000, a level that has repeatedly capped rebounds this month, would be stronger evidence. Coinbase, Strategy and listed miners get t…",
+  "link": "https://investinglive.com/cryptocurrency/bitcoin-tests-50-000-as-developers-drop-a-divisive-rule-from-their-quantum-plan/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798678471,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "ba5104df02fa"
  }
 ]
