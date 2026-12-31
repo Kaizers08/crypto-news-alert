@@ -3548,8 +3548,8 @@
    "base": 1798696992,
    "arb": 1798706463,
    "op": 1798701773,
-   "matic": 1798691485,
-   "avax": 1798691485,
+   "matic": 1798735397,
+   "avax": 1798735397,
    "dot": 1798700993,
    "cosmos": 1798692258,
    "btc": 1798694658,
@@ -6179,6 +6179,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -6302,7 +6303,6 @@
     "FARTCOIN",
     "FHE",
     "FIGHT",
-    "FLEX",
     "FLNC",
     "FLOCK",
     "FLUID",
@@ -6384,6 +6384,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -6416,6 +6417,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -6572,8 +6574,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798734607,
-   "source": "coingecko",
+   "at": 1798735397,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -7862,7 +7864,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8938,7 +8940,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "0G",
@@ -10051,7 +10053,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11138,7 +11140,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "0G",
@@ -15246,7 +15248,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "0G",
@@ -19765,7 +19767,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798734607,
+   "at": 1798735397,
    "source": "own",
    "known": [
     "0G",
@@ -20718,6 +20720,7 @@
     "ALGO",
     "ALICE",
     "ALLO",
+    "ALPINE",
     "ALT",
     "ANIME",
     "ANKR",
@@ -20808,6 +20811,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -20893,6 +20897,7 @@
     "NIGHT",
     "NIL",
     "NMR",
+    "NOM",
     "NOT",
     "NXPC",
     "OG",
@@ -20957,6 +20962,7 @@
     "SPK",
     "SSV",
     "STEEM",
+    "STO",
     "STRK",
     "STX",
     "SUI",
@@ -20967,6 +20973,7 @@
     "SYRUP",
     "T",
     "TAO",
+    "THE",
     "THETA",
     "TIA",
     "TLM",
@@ -21070,6 +21077,7 @@
     "ASML",
     "ASTS",
     "ATH",
+    "AVAAI",
     "AVGO",
     "AXIS",
     "AXP",
@@ -21182,6 +21190,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -21249,6 +21258,7 @@
     "INTC",
     "INTU",
     "INTW",
+    "INX",
     "IONQ",
     "IREN",
     "IRYS",
@@ -21540,8 +21550,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798733831,
-   "source": "coingecko",
+   "at": 1798735397,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -22496,7 +22506,6 @@
     "ICP",
     "ID",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "JASMY",
@@ -22568,7 +22577,6 @@
     "S",
     "SAHARA",
     "SAND",
-    "SC",
     "SCR",
     "SEI",
     "SENT",
@@ -22636,6 +22644,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -22700,6 +22709,7 @@
     "HOODX",
     "HTX",
     "ICNT",
+    "INIT",
     "KAS",
     "KCS",
     "KII",
@@ -22730,7 +22740,6 @@
     "PIEVERSE",
     "PONS",
     "POPCAT",
-    "PRIME",
     "PUFFER",
     "PYBOBO",
     "PYUSD",
@@ -22774,8 +22783,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798721127,
-   "source": "coingecko",
+   "at": 1798735397,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
@@ -23958,7 +23967,7 @@
   }
  },
  "emotion": {
-  "at": 1798731472,
+  "at": 1798735397,
   "days": [
    [
     1795737600,
