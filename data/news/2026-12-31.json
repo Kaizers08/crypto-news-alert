@@ -2164,5 +2164,45 @@
    "origin": "investingLive"
   },
   "story": "6e6d82a6cd3f"
+ },
+ {
+  "id": "8b38d7b32c77",
+  "title": "Guterres praises UNIFIL mission in Lebanon as peacekeepers’ mandate ends",
+  "summary": "Despite the end of its mandate, UNIFIL will complete its withdrawal from Lebanon by the end of 2027.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/guterres-praises-unifil-mission-in-lebanon-as-peacekeepers-mandate-ends?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798686213,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8b38d7b32c77"
+ },
+ {
+  "id": "f49d0805a1c0",
+  "title": "Israeli president condemns racist attacks against Arab minority",
+  "summary": "Israeli President, Isaac Herzog, condemned racist attacks against Palestinian citizens of Israel.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/israeli-president-condemns-racist-attacks-against-arab-minority?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798686358,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f49d0805a1c0"
  }
 ]
