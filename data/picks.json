@@ -563,6 +563,57 @@
   "stop": 0.17652857142857142,
   "target": 0.16027142857142856,
   "proven": false,
+  "result": {
+   "how": "stop",
+   "exit": 0.17652857142857142,
+   "made": -0.05027,
+   "time": 1798674300
+  }
+ },
+ {
+  "id": "1798675200-3h-GRAM",
+  "s": "GRAM",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.5036,
+  "facts": {
+   "above": 0.689,
+   "btc": 1,
+   "rank": 0.164,
+   "volume": 1.21
+  },
+  "at": 1798675569,
+  "due": 1799193600,
+  "entry": 0.692,
+  "stop": 0.7175714285714284,
+  "target": 0.640857142857143,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798675200-4h-ARB",
+  "s": "ARB",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.6226,
+  "facts": {
+   "above": 0.607,
+   "btc": 1,
+   "rank": 0.066,
+   "volume": 1.15
+  },
+  "at": 1798675569,
+  "due": 1799020800,
+  "entry": 0.0975,
+  "stop": 0.10297142857142857,
+  "target": 0.09202857142857143,
+  "proven": false,
   "result": null
  }
 ]

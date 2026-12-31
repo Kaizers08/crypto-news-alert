@@ -161,7 +161,11 @@
   "created": 1798585707,
   "due": 1798672107,
   "entry": 0.02643,
-  "result": null
+  "result": {
+   "move": -0.12637,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798599630-TAO",

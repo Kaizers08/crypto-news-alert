@@ -192,5 +192,43 @@
   "due": 1798758830,
   "entry": 0.02506,
   "result": null
+ },
+ {
+  "id": "1798675561-BNB",
+  "symbol": "BNB",
+  "class": "crypto",
+  "pair": "BNBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798675561,
+  "due": 1798761961,
+  "entry": 463.8,
+  "result": null
+ },
+ {
+  "id": "1798675561-BTC",
+  "symbol": "BTC",
+  "class": "crypto",
+  "pair": "BTCUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798675561,
+  "due": 1798761961,
+  "entry": 49984.92,
+  "result": null
+ },
+ {
+  "id": "1798675561-ENJ-big",
+  "symbol": "ENJ",
+  "class": "crypto",
+  "pair": "ENJUSDT",
+  "kind": "big",
+  "p": 0.753,
+  "created": 1798675561,
+  "due": 1798761961,
+  "entry": 0.02111,
+  "result": null
  }
 ]
