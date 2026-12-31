@@ -2714,5 +2714,25 @@
    "origin": "Al Jazeera"
   },
   "story": "ceea7da261fb"
+ },
+ {
+  "id": "eeb5b7b5cbe6",
+  "title": "NSA issues follow-up notice flagging elliptic-curve algorithms for urgent post-quantum migration",
+  "summary": "The agencies again called for expeditious migration to PQC with \"an increased sense of urgency and prioritization.\"",
+  "link": "https://www.theblock.co/news/defi/2026-12-31-nsa-follow-up-notice-post-quantum-migration-458072",
+  "source": "The Block",
+  "official": false,
+  "time": 1798702979,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "The Block"
+  },
+  "story": "eeb5b7b5cbe6"
  }
 ]
