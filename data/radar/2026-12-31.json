@@ -539,5 +539,18 @@
   "due": 1798795481,
   "entry": 3.759,
   "result": null
+ },
+ {
+  "id": "1798709873-TURBO",
+  "symbol": "TURBO",
+  "class": "crypto",
+  "pair": "TURBOUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798709873,
+  "due": 1798796273,
+  "entry": 0.000568,
+  "result": null
  }
 ]
