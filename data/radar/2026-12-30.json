@@ -413,7 +413,11 @@
   "created": 1798625600,
   "due": 1798712000,
   "entry": 0.2534,
-  "result": null
+  "result": {
+   "move": 0.00237,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798625600-RED-big",
