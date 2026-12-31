@@ -2020,6 +2020,28 @@
   "story": "6e2e0b69a884"
  },
  {
+  "id": "a223092baa7d",
+  "title": "Oil rises more than 2% as Riyadh alert puts Saudi supply risk back in focus",
+  "summary": "Market impact The risk of disruption to Saudi supplies is back in the oil price, recovering much of Wednesday's inventory-led fall. Confirmed damage around Yanbu would matter far more than further alerts in Riyadh. Thin holiday trading may exaggerate moves in both directions. --- Earlier: Tankers a…",
+  "link": "https://investinglive.com/commodities/oil-rises-more-than-2-as-riyadh-alert-puts-saudi-supply-risk-back-in-focus/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798683231,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "a223092baa7d"
+ },
+ {
   "id": "84e3a0cd986b",
   "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
   "summary": "Bitcoin’s early Thursday rally came amid quantum-security developments and hawkish Fed minutes.",
@@ -2120,5 +2142,27 @@
    "origin": "Al Jazeera"
   },
   "story": "9f3b96005a38"
+ },
+ {
+  "id": "6e6d82a6cd3f",
+  "title": "investingLive Asia-Pacific market: US to put 15% tariff on refined copper from January 1",
+  "summary": "Summary US to put a 15% tariff on refined copper from January 1, 2027, with 30% planned from January 1, 2028 Brent near $86.90 and WTI near $78.80, both up about 3% Saudi-led coalition says it destroyed a missile aimed at a Riyadh tower China's manufacturing PMI at 49.5, below 50 for a third month;…",
+  "link": "https://investinglive.com/news/investinglive-asia-pacific-market-us-to-put-15-tariff-on-refined-copper-from-january-1/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798685628,
+  "tags": {
+   "assets": [
+    "COPPER"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "6e6d82a6cd3f"
  }
 ]

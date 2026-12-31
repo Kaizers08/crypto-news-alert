@@ -293,5 +293,34 @@
   "due": 1798769933,
   "entry": 0.6479621529579163,
   "result": null
+ },
+ {
+  "id": "a223092baa7d-OIL",
+  "story": "a223092baa7d",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 0,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798686767,
+  "news_time": 1798683231,
+  "due": 1798773167,
+  "entry": 78.48999786376953,
+  "result": null
  }
 ]

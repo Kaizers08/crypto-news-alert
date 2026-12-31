@@ -635,5 +635,28 @@
   "target": 0.09202857142857143,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798686000-3h-SHIB",
+  "s": "SHIB",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "sweep"
+  ],
+  "chance": 0.4848,
+  "facts": {
+   "above": 0.918,
+   "btc": 1,
+   "rank": 0.197,
+   "volume": 3.75
+  },
+  "at": 1798686775,
+  "due": 1799204400,
+  "entry": 3.09e-06,
+  "stop": 3.1985714285714286e-06,
+  "target": 2.8728571428571425e-06,
+  "proven": false,
+  "result": null
  }
 ]
