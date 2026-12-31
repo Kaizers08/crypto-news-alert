@@ -2616,6 +2616,30 @@
    ],
    "engine": "local",
    "time": 1798759103
+  },
+  "8aa5f76a473b": {
+   "what_happened": "Trump raised auto tariffs on Canada.",
+   "already_known": "The tariff increase is confirmed news.",
+   "next_effects": "Trade tensions could hurt the US auto sector and potentially lower consumer confidence.",
+   "case_up": "Oil prices might rise if supply disruptions occur.",
+   "case_down": "The SP500 could fall if trade war fears spread.",
+   "would_prove_wrong": "If markets ignore the news or if the tariffs are temporary.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "8aa5f76a473b"
+   ],
+   "engine": "local",
+   "time": 1798759998
   }
  },
  "alerts": [
@@ -3684,7 +3708,7 @@
    "pow": 1798737876,
    "social": 1798734607,
    "fan": 1798734607,
-   "eth": 1798716282,
+   "eth": 1798720431,
    "sol": 1798757466,
    "bsc": 1798725876,
    "base": 1798740340,
@@ -8003,7 +8027,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9079,7 +9103,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "0G",
@@ -10192,7 +10216,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11279,7 +11303,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "0G",
@@ -15387,7 +15411,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "0G",
@@ -19906,7 +19930,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798759144,
+   "at": 1798760031,
    "source": "own",
    "known": [
     "0G",

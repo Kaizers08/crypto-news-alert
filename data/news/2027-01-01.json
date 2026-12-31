@@ -1042,5 +1042,31 @@
    "origin": "The Block"
   },
   "story": "5986a94eb5f3"
+ },
+ {
+  "id": "8aa5f76a473b",
+  "title": "Trump raises US auto tariffs on Canada in trade war escalation",
+  "summary": "Experts say the levies could disrupt North America's automotive sector - the second-largest in the world behind China.",
+  "link": "https://www.bbc.co.uk/news/articles/cxr556j571y1o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798759588,
+  "tags": {
+   "assets": [],
+   "event": "tariff",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "8aa5f76a473b"
  }
 ]

@@ -243,5 +243,123 @@
   "due": 1798845544,
   "entry": 64.18599700927734,
   "result": null
+ },
+ {
+  "id": "8aa5f76a473b-BTC",
+  "story": "8aa5f76a473b",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "tariff",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.23,
+  "group": "tariff|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798760031,
+  "news_time": 1798759588,
+  "due": 1798846431,
+  "entry": 49239.61,
+  "result": null
+ },
+ {
+  "id": "8aa5f76a473b-SP500",
+  "story": "8aa5f76a473b",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "tariff",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.68,
+  "group": "tariff|stock|DOWN",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798760031,
+  "news_time": 1798759588,
+  "due": 1798846431,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "8aa5f76a473b-GOLD",
+  "story": "8aa5f76a473b",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 2,
+  "event": "tariff",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "tariff|commodity|UP",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798760031,
+  "news_time": 1798759588,
+  "due": 1798846431,
+  "entry": 3588.89990234375,
+  "result": null
+ },
+ {
+  "id": "8aa5f76a473b-OIL",
+  "story": "8aa5f76a473b",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 3,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|commodity|UP",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "BBC"
+  ],
+  "created": 1798760031,
+  "news_time": 1798759588,
+  "due": 1798846431,
+  "entry": 80.63999938964844,
+  "result": null
  }
 ]
