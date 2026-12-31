@@ -314,5 +314,25 @@
    "origin": "Cointelegraph"
   },
   "story": "f032088f0a29"
+ },
+ {
+  "id": "528f1bf5fd28",
+  "title": "Sen. Blumenthal presses Polymarket CEO over suspicious bets ahead of US strikes on Cuba",
+  "summary": "Sen. Richard Blumenthal, D-Conn., criticized the prediction market platform for being a \"notorious haven\" for insider trading.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-31-sen-blumenthal-presses-polymarket-ceo-over-suspicious-bets-ahead-of-us-strikes-on-cuba-458102",
+  "source": "The Block",
+  "official": false,
+  "time": 1798738862,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "528f1bf5fd28"
  }
 ]
