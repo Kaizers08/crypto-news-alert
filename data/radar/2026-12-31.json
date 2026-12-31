@@ -462,5 +462,30 @@
   "due": 1798783392,
   "entry": 0.04197,
   "result": null
+ },
+ {
+  "id": "1798702553-MINA",
+  "symbol": "MINA",
+  "class": "crypto",
+  "pair": "MINAUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798702553,
+  "due": 1798788953,
+  "entry": 0.05,
+  "result": null
+ },
+ {
+  "id": "1798702553-MINA-big",
+  "symbol": "MINA",
+  "class": "crypto",
+  "pair": "MINAUSDT",
+  "kind": "big",
+  "p": 0.837,
+  "created": 1798702553,
+  "due": 1798788953,
+  "entry": 0.05,
+  "result": null
  }
 ]

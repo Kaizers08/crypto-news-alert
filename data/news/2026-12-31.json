@@ -2654,5 +2654,65 @@
    "origin": "Al Jazeera"
   },
   "story": "31e1b9bf71b8"
+ },
+ {
+  "id": "266d0ec23a77",
+  "title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+  "summary": "Sudanese families want to return home, reopen businesses, and get their children back to school.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798701250,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "266d0ec23a77"
+ },
+ {
+  "id": "a6de80c7313e",
+  "title": "Bus crash in eastern Turkiye kills at least 23 people, injures 25",
+  "summary": "Bus plunged off a highway in the Tortum district of Erzurum province and overturned.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/bus-crash-in-eastern-turkiye-kills-at-least-23-people-injures-25?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798701451,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a6de80c7313e"
+ },
+ {
+  "id": "ceea7da261fb",
+  "title": "Who can hold the US accountable for the Havana strike?",
+  "summary": "The UN must not allow a permanent member of the Security Council to use the veto as a licence for impunity.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/31/who-can-hold-the-us-accountable-for-the-havana-strike?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798701863,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ceea7da261fb"
  }
 ]
