@@ -463,7 +463,11 @@
   "created": 1798632046,
   "due": 1798718446,
   "entry": 0.1251,
-  "result": null
+  "result": {
+   "move": 0.03997,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798632046-SUPER-big",
