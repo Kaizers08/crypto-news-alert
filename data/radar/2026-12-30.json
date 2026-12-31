@@ -228,7 +228,11 @@
   "created": 1798603713,
   "due": 1798690113,
   "entry": 0.01709,
-  "result": null
+  "result": {
+   "move": 0.25161,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798606848-BANK-trade",

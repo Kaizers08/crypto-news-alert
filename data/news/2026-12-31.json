@@ -2204,5 +2204,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f49d0805a1c0"
+ },
+ {
+  "id": "0ad5c034d902",
+  "title": "Al Jazeera cameraman killed in drone strike on hotel in Sudan",
+  "summary": "Al-Tayeb Hassan died in an attack on a hotel, Al Jazeera says, amid reports of multiple explosions across Gedaref city.",
+  "link": "https://www.bbc.co.uk/news/articles/cw0kkx3gdgz4o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798689825,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "a9d8dde96335"
  }
 ]
