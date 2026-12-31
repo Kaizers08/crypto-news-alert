@@ -2224,5 +2224,47 @@
    "origin": "BBC"
   },
   "story": "a9d8dde96335"
+ },
+ {
+  "id": "d0adcb99aac5",
+  "title": "Starting from nothing: How displaced Yemenis are rebuilding their lives",
+  "summary": "Displacement crisis worsens as host communities lack resources to support families fleeing Yemen's escalating conflict.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/starting-from-nothing-how-displaced-yemenis-are-rebuilding-their-lives?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798691315,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d0adcb99aac5"
+ },
+ {
+  "id": "26481ac7ca4d",
+  "title": "Trump signs legislation to ban Chinese cars from US market",
+  "summary": "The measure is one of the most significant motor industry actions by Washington in decades.",
+  "link": "https://www.bbc.co.uk/news/articles/cr622xg3x9z9o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798691442,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "26481ac7ca4d"
  }
 ]
