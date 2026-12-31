@@ -3506,6 +3506,26 @@
   "story": "9d742d0f1644"
  },
  {
+  "id": "5e67106b64c2",
+  "title": "Tehran says scientists assassinated: Israel’s history of killings in Iran",
+  "summary": "Assassinations mark the continuation of Israel’s covert operations, alongside open conflict.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/iran-says-scientists-assassinated-how-israel-carried-out-killings-in-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798719175,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5e67106b64c2"
+ },
+ {
   "id": "00849509dc4d",
   "title": "After a brutal year-end selloff, Wall Street sees Micron’s stock regaining its mojo in 2027",
   "summary": "Even after a brutal second half of 2026, Micron’s stock has still more than doubled this year as AI-driven demand for memory has outstripped supply. But can that supply shortage last?",
@@ -3526,6 +3546,26 @@
   "story": "00849509dc4d"
  },
  {
+  "id": "9112ddf4b812",
+  "title": "Latvia draws Polish firms seeking crypto licenses amid MiCA deadlock",
+  "summary": "Three presidential vetoes have left Poland unable to issue MiCA licenses, but firms licensed elsewhere in the EU can still serve Polish customers.",
+  "link": "https://cointelegraph.com/news/latvia-crypto-license-hub-poland-mica-deadlock?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798720200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "9112ddf4b812"
+ },
+ {
   "id": "8a080ff5b9d8",
   "title": "Forget the ‘death cross.’ The stock market just flashed a buy signal.",
   "summary": "Why I’m buying overlooked companies that benefit from AI-powered trading",
@@ -3544,5 +3584,45 @@
    "origin": "MarketWatch"
   },
   "story": "8a080ff5b9d8"
+ },
+ {
+  "id": "cb4e847d363c",
+  "title": "Wall Street’s 21 ‘favorite’ stocks for 2027 include one down 47% this year. Plus, a Warren Buffett moment we’ll cherish.",
+  "summary": "Two questions to take into the new year: How did stocks get cheaper without falling? And what do you make of a 10-year Treasury yielding 5% at the end of year?",
+  "link": "https://www.marketwatch.com/story/wall-streets-21-favorite-stocks-for-2027-include-one-down-47-this-year-plus-a-warren-buffett-moment-well-cherish-bbbaaa14?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798720260,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "cb4e847d363c"
+ },
+ {
+  "id": "65962e113e98",
+  "title": "A serial hacker? Bittensor attacker’s wallets linked to 19 incidents",
+  "summary": "Arisk traced funds to wallets linked to 19 incidents since September, with proceeds from earlier exploits helping finance subsequent attacks.",
+  "link": "https://cointelegraph.com/news/bittensor-exploit-points-serial-hacker-19-incidents?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798720829,
+  "tags": {
+   "assets": [],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "65962e113e98"
  }
 ]
