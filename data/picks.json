@@ -389,7 +389,12 @@
   "stop": 1.2031,
   "target": 1.3153000000000001,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 1.3153000000000001,
+   "made": 0.04255,
+   "time": 1798677000
+  }
  },
  {
   "id": "1798588800-4h-DASH",

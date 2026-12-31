@@ -1754,5 +1754,45 @@
    "origin": "MarketWatch"
   },
   "story": "ec412d2fce8e"
+ },
+ {
+  "id": "4cda28d175bf",
+  "title": "California hit with record breaking storm, impacting millions",
+  "summary": "A powerful winter storm is battering California, bringing blizzards and flash floods.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/california-hit-with-record-breaking-storm-impacting-millions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798677002,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4cda28d175bf"
+ },
+ {
+  "id": "a9d8dde96335",
+  "title": "Al Jazeera cameraman killed in drone strike on hotel in eastern Sudan",
+  "summary": "This is a breaking news story.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-cameraman-killed-in-drone-strike-on-hotel-in-eastern-sudan?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798677646,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a9d8dde96335"
  }
 ]
