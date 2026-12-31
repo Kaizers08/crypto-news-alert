@@ -2450,5 +2450,25 @@
    "origin": "Al Jazeera"
   },
   "story": "cb090c9f87ca"
+ },
+ {
+  "id": "f063f4d52ec8",
+  "title": "Brazil’s president dismisses US claims about Cuba’s drone programme",
+  "summary": "Brazil’s president dismisses US claims about Cuba’s drone programme",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/brazils-president-dismisses-us-claims-about-cubas-drone-programme?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798698258,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f063f4d52ec8"
  }
 ]
