@@ -2482,6 +2482,60 @@
    ],
    "engine": "local",
    "time": 1798729095
+  },
+  "bafb386e6a07": {
+   "what_happened": "Tokenized real-world assets grew 65% in 2026, but Ethereum's share of that volume dropped to 14%.",
+   "already_known": "The data shows this trend has already happened. Prices reflect the 2026 results.",
+   "next_effects": "No immediate price movement is expected. The headline describes a past shift in market share.",
+   "case_up": "None. The news is descriptive of a completed event.",
+   "case_down": "None. The drop in ETH's share does not imply a collapse of the RWA sector.",
+   "would_prove_wrong": "A sudden surge in RWA volume today that ETH fails to capture.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "bafb386e6a07"
+   ],
+   "engine": "local",
+   "time": 1798736984
+  },
+  "b5e3dfd1e122": {
+   "what_happened": "A researcher claims Ethereum pools could be drained due to a specific curve vulnerability.",
+   "already_known": "The headline states the researcher provided no publicly verifiable proof.",
+   "next_effects": "If proof appears soon, ETH could drop sharply. If false, prices may bounce back.",
+   "case_up": "No credible proof exists yet. The market has seen similar unverified warnings before.",
+   "case_down": "A confirmed exploit would cause panic selling in ETH and BTC.",
+   "would_prove_wrong": "Independent audits or code verification showing the curve is safe.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "b5e3dfd1e122"
+   ],
+   "engine": "local",
+   "time": 1798736984
+  },
+  "665889ab2b41": {
+   "what_happened": "EURUSD hit a new low of 1.05538 on the last trading day of 2026.",
+   "already_known": "The pair has already fallen 0.4% in the last 24 hours.",
+   "next_effects": "No events are scheduled for the next 24 hours.",
+   "case_up": "No new catalyst is identified to push prices further.",
+   "case_down": "No new catalyst is identified to push prices further.",
+   "would_prove_wrong": "A sudden economic report or geopolitical shock could move prices.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "665889ab2b41"
+   ],
+   "engine": "local",
+   "time": 1798736984
   }
  },
  "alerts": [
@@ -3536,7 +3590,7 @@
    "storage": 1798714023,
    "oracle": 1798723552,
    "zk": 1798723552,
-   "interop": 1798693026,
+   "interop": 1798737089,
    "modular": 1798733034,
    "pay": 1798733034,
    "pow": 1798694658,
@@ -7864,7 +7918,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8940,7 +8994,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "0G",
@@ -10053,7 +10107,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11140,7 +11194,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "0G",
@@ -15248,7 +15302,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "0G",
@@ -19767,7 +19821,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798736180,
+   "at": 1798737089,
    "source": "own",
    "known": [
     "0G",

@@ -10,7 +10,11 @@
   "created": 1798647147,
   "due": 1798733547,
   "entry": 5.89,
-  "result": null
+  "result": {
+   "move": -0.02377,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798647147-SNDKB",
@@ -23,7 +27,11 @@
   "created": 1798647147,
   "due": 1798733547,
   "entry": 86.56,
-  "result": null
+  "result": {
+   "move": -0.02426,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798647147-SOXLB",
@@ -36,7 +44,11 @@
   "created": 1798647147,
   "due": 1798733547,
   "entry": 36.0,
-  "result": null
+  "result": {
+   "move": -0.07056,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798647147-ANTB",
@@ -49,7 +61,11 @@
   "created": 1798647147,
   "due": 1798733547,
   "entry": 149.42,
-  "result": null
+  "result": {
+   "move": -0.0439,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798647147-STRK-big",
