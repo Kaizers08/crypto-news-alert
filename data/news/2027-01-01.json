@@ -60,5 +60,25 @@
    "origin": "Al Jazeera"
   },
   "story": "721740ea4bfa"
+ },
+ {
+  "id": "f1d94bb2ae50",
+  "title": "Al Jazeera staff honour colleague killed in Sudan drone strike",
+  "summary": "Al Jazeera staff have paid tribute to cameraman Eltayib Hassan, who was killed in a drone strike on a hotel in Gedaref,",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-al-jazeera-cameraman-killed-sudan-drone-strike?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798733535,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a9d8dde96335"
  }
 ]
