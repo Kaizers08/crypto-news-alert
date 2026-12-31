@@ -3447,6 +3447,28 @@
   "story": "916972939b76"
  },
  {
+  "id": "01aa850fa43c",
+  "title": "What reasons are US leaders giving for Cuba strikes?",
+  "summary": "Trump says the US struck a naval facility in Havana after days of speculation that military action would be launched.",
+  "link": "https://www.bbc.co.uk/news/articles/ckz66p2x3lzeo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798631024,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "01aa850fa43c"
+ },
+ {
   "id": "0df4ef2b0ba4",
   "title": "Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto",
   "summary": "Coinbase director Conor Grogan analyzed Bitcoin’s earliest mining activity and identified another 20,800 BTC potentially belonging to Satoshi Nakamoto.",

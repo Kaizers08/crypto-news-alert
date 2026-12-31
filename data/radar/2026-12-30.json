@@ -529,7 +529,11 @@
   "created": 1798643673,
   "due": 1798730073,
   "entry": 0.07364,
-  "result": null
+  "result": {
+   "move": 0.06477,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798643673-NVDAB",
@@ -542,7 +546,11 @@
   "created": 1798643673,
   "due": 1798730073,
   "entry": 138.26,
-  "result": null
+  "result": {
+   "move": -0.0209,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798643673-CRCLB",
@@ -555,7 +563,11 @@
   "created": 1798643673,
   "due": 1798730073,
   "entry": 44.63,
-  "result": null
+  "result": {
+   "move": -0.00538,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798643673-UNI",
@@ -568,7 +580,11 @@
   "created": 1798643673,
   "due": 1798730073,
   "entry": 4.775,
-  "result": null
+  "result": {
+   "move": 0.01487,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798643673-BANK",
@@ -581,6 +597,10 @@
   "created": 1798643673,
   "due": 1798730073,
   "entry": 0.0164,
-  "result": null
+  "result": {
+   "move": -0.03659,
+   "vs_market": null,
+   "hit": false
+  }
  }
 ]

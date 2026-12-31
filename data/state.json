@@ -1,192 +1,5 @@
 {
  "analyses": {
-  "4aec45d80a2f": {
-   "what_happened": "Russia attacked Ukraine, killing at least 12 people.",
-   "already_known": "Prices are already moving. Crypto is up. Oil is down.",
-   "next_effects": "No clear reason to expect a price move in 24 hours.",
-   "case_up": "War usually lowers crypto prices. But the hit rate is zero.",
-   "case_down": "Oil dropped already. This news does not explain that drop.",
-   "would_prove_wrong": "If markets react strongly to this specific attack today.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4aec45d80a2f"
-   ],
-   "engine": "local",
-   "time": 1798389418
-  },
-  "6ce8b748bc47": {
-   "what_happened": "Bitcoin and Ethereum ETFs had modest inflows on Christmas Eve. A Zcash ETF outperformed other crypto funds.",
-   "already_known": "The data shows BTC and ETH already rose 1.1% and 1.6% in the last 24 hours.",
-   "next_effects": "Past similar news about crypto ETFs moving up resulted in a 0% hit rate and a -0.35% average move.",
-   "case_up": "The news is already priced in. The market reacted yesterday.",
-   "case_down": "Past data suggests a slight dip after such news.",
-   "would_prove_wrong": "If massive new capital enters the market today despite the news.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "6ce8b748bc47"
-   ],
-   "engine": "local",
-   "time": 1798398720
-  },
-  "b93131e5be49": {
-   "what_happened": "Bitcoin mining difficulty fell 5.9% as miners pivot to AI.",
-   "already_known": "Yes, the 5.9% drop and miner revenue lows are already in the price data.",
-   "next_effects": "No clear catalyst for price movement in 24 hours.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A sudden surge in AI-related mining revenue or a regulatory ban on AI mining.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "b93131e5be49"
-   ],
-   "engine": "local",
-   "time": 1798406899
-  },
-  "2753b288e1d0": {
-   "what_happened": "China chip restrictions are becoming law. Trump warned against them but did not veto.",
-   "already_known": "The restrictions were already expected to pass. The news is just confirming the timeline.",
-   "next_effects": "Market risk is the harsher tone on US-China relations. This could hurt equities and chip stocks.",
-   "case_up": "If the tone softens quickly, the market may react positively.",
-   "case_down": "If trade tensions escalate further, stocks and chips could fall.",
-   "would_prove_wrong": "If the market ignores the tone and focuses on other factors.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "NVDA",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "2753b288e1d0"
-   ],
-   "engine": "local",
-   "time": 1798409269
-  },
-  "6ac3000b5733": {
-   "what_happened": "A report suggests Beijing might restrict rare earth exports to impact US AI chip plans.",
-   "already_known": "This is a new headline. It is not yet confirmed as a final government order.",
-   "next_effects": "If confirmed, chip stocks could drop. Rare earth producers might rise.",
-   "case_up": "No immediate proof exists that the restriction will happen today.",
-   "case_down": "Market participants may view this as a political threat rather than a concrete supply shock.",
-   "would_prove_wrong": "A formal announcement from Beijing stating no export ban is in place.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "NVDA",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "6ac3000b5733"
-   ],
-   "engine": "local",
-   "time": 1798409269
-  },
-  "6bf18f15ad1e": {
-   "what_happened": "The Bank of Japan summary of opinions suggests a 7-2 vote on 2027 rate hikes.",
-   "already_known": "The vote result is confirmed in the headline.",
-   "next_effects": "A vote for rate hikes could strengthen the yen and push Japanese bond yields up.",
-   "case_up": "Stronger yen might hurt USD/JPY.",
-   "case_down": "Higher yields could benefit risk assets like SP500.",
-   "would_prove_wrong": "If the market already priced in the vote, prices will not move.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "USDJPY",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": 1
-    }
-   ],
-   "source_ids": [
-    "6bf18f15ad1e"
-   ],
-   "engine": "local",
-   "time": 1798409269
-  },
-  "be0b47cdb45c": {
-   "what_happened": "Japan factory output rose 0.2%, missing forecasts. Retail sales also lagged.",
-   "already_known": "The data is confirmed. It is not a rumor.",
-   "next_effects": "The news is a mild negative for the yen. This slightly weakens the case for a quick interest rate rise.",
-   "case_up": "A softer yen normally cushions Japanese exporters' shares.",
-   "case_down": "The BOJ's Summary of Opinions is due at the same time and likely carries more weight than the factory data.",
-   "would_prove_wrong": "If the BOJ raises rates despite the weak data, the yen could strengthen.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "be0b47cdb45c"
-   ],
-   "engine": "local",
-   "time": 1798416836
-  },
-  "9113d04d8c1e": {
-   "what_happened": "The Bank of Japan released a statement suggesting a December rate hike is possible due to a weak yen, though some voices argue for cuts.",
-   "already_known": "The market has seen mixed signals. Yen weakness is a known factor. The statement presents both sides of the argument.",
-   "next_effects": "Prices are unlikely to move significantly. The text notes buyers have little reason to chase this release. The market impact is described as limited.",
-   "case_up": "A further slide in the yen could theoretically bring forward a rate hike, but the text explicitly states there is no urgency.",
-   "case_down": "The presence of views allowing for rate cuts provides a counter-argument that dampens bullish sentiment.",
-   "would_prove_wrong": "If the yen crashes immediately after this release, it would prove the 'weak yen' argument is strong enough to trigger a move.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "9113d04d8c1e"
-   ],
-   "engine": "local",
-   "time": 1798420335
-  },
-  "2a4c30a9a617": {
-   "what_happened": "Hackers attacked Coinbase during the holidays. Bitcoin briefly touched $50,000. ETH developers are working on quantum security.",
-   "already_known": "Bitcoin and Ethereum prices are already down slightly over 24 hours. COIN is up significantly today.",
-   "next_effects": "This is likely already priced in. The brief $50k spike suggests the market reacted quickly. Past crypto hack news has caused small price drops.",
-   "case_up": "A major breach could trigger a sell-off in COIN and BTC.",
-   "case_down": "If Coinbase fixes the issue quickly, the market may ignore the news.",
-   "would_prove_wrong": "If Coinbase announces a full fix within hours, prices might stabilize or rise.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "2a4c30a9a617"
-   ],
-   "engine": "local",
-   "time": 1798422292
-  },
   "aa8eb3796951": {
    "what_happened": "Ukraine claims success with new missiles against Russia.",
    "already_known": "The market has seen no reaction to this specific claim.",
@@ -201,61 +14,6 @@
    ],
    "engine": "local",
    "time": 1798425084
-  },
-  "0862546fecb9": {
-   "what_happened": "Singapore fined Nvidia for chip smuggling.",
-   "already_known": "The fine is confirmed by the BBC.",
-   "next_effects": "Nvidia may face regulatory pressure.",
-   "case_up": "The scandal involves an ex-executive.",
-   "case_down": "The firm is under scrutiny.",
-   "would_prove_wrong": "Nvidia denies the allegations.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "NVDA",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "0862546fecb9"
-   ],
-   "engine": "local",
-   "time": 1798426690
-  },
-  "296341ed3bc0": {
-   "what_happened": "Bitcoin dropped 1.4% in the last 24 hours.",
-   "already_known": "The price drop is already reflected in current market data.",
-   "next_effects": "No new events are scheduled for the next 24 hours.",
-   "case_up": "No new catalysts are expected to drive prices higher.",
-   "case_down": "No new negative events are expected to drive prices lower.",
-   "would_prove_wrong": "A sudden market crash or a major regulatory announcement would change the outlook.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "296341ed3bc0"
-   ],
-   "engine": "local",
-   "time": 1798429823
-  },
-  "852d439d307d": {
-   "what_happened": "Singapore charged Megaspeed for smuggling Nvidia chips.",
-   "already_known": "The charge is confirmed by Al Jazeera.",
-   "next_effects": "No clear reason to expect a price move in the next 24 hours.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A sudden surge in Nvidia chip demand or a major legal settlement.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "852d439d307d"
-   ],
-   "engine": "local",
-   "time": 1798430677
   },
   "1de42843071f": {
    "what_happened": "FX option expiries are scheduled for tomorrow, not today. The headline mentions a specific USD/JPY expiry at 163.00 with a volume of $503m.",
@@ -277,83 +35,6 @@
    "engine": "local",
    "time": 1798438508
   },
-  "beaed6f61f97": {
-   "what_happened": "The euro is expected to have its worst year since 2015.",
-   "already_known": "The 1.0700 level and 9% loss are already in the price data.",
-   "next_effects": "No price moves are expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden shift in central bank policy or a major economic report contradicting the trend.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "beaed6f61f97"
-   ],
-   "engine": "local",
-   "time": 1798441896
-  },
-  "0efa2bc95e97": {
-   "what_happened": "S&P 500 futures fell slightly overnight. A trader suggests waiting for a dip to buy.",
-   "already_known": "The price drop is already in the data. No new events are scheduled for the next 24 hours.",
-   "next_effects": "The market is likely to remain flat. The news is technical advice, not a fundamental event.",
-   "case_up": "Prices rise if the S&P 500 rallies strongly tomorrow morning.",
-   "case_down": "Prices fall if the S&P 500 continues to drop.",
-   "would_prove_wrong": "A major economic report or earnings release would change the outcome.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "0efa2bc95e97"
-   ],
-   "engine": "local",
-   "time": 1798441896
-  },
-  "765ffa7565cc": {
-   "what_happened": "An Israeli air strike hit a building in Lebanon, interrupting a live report.",
-   "already_known": "This event is confirmed by Al Jazeera.",
-   "next_effects": "No specific market-moving events are scheduled for the next 24 hours.",
-   "case_up": "Past data shows war news rarely moves crypto prices significantly.",
-   "case_down": "Past data shows war news has a very low hit rate for commodity prices.",
-   "would_prove_wrong": "A major escalation of conflict would likely move prices.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "765ffa7565cc"
-   ],
-   "engine": "local",
-   "time": 1798443565
-  },
-  "986c3c0b0421": {
-   "what_happened": "European stocks opened flat or slightly positive while US futures suggest a weaker US market.",
-   "already_known": "The news is already priced in. US futures are down 0.5% and European stocks are reacting calmly.",
-   "next_effects": "US markets may open lower, but the European data does not confirm a crash.",
-   "case_up": "If US futures drop further before the open, SP500 could fall.",
-   "case_down": "If US futures stabilize, the European flat open suggests no major shift.",
-   "would_prove_wrong": "A sudden spike in US futures or a major US economic report contradicting the current trend.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "GOLD",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "986c3c0b0421"
-   ],
-   "engine": "local",
-   "time": 1798448876
-  },
   "902fb92d59cc": {
    "what_happened": "Al Jazeera released a historical timeline about US-Cuba tensions from the 1950s.",
    "already_known": "The market has no reaction to this specific news.",
@@ -368,130 +49,6 @@
    ],
    "engine": "local",
    "time": 1798457044
-  },
-  "5280f127f550": {
-   "what_happened": "Google announced a comeback in its AI models after previous delays.",
-   "already_known": "The news is new but the stock has already dropped 1.3% today.",
-   "next_effects": "Prices are unlikely to move significantly in the next 24 hours.",
-   "case_up": "A rebound is possible if investors react positively to the AI progress.",
-   "case_down": "The stock may continue to fall if the AI news is seen as a temporary fix.",
-   "would_prove_wrong": "A sudden surge in Google shares or a major AI partnership announcement.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "GOOGL",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "5280f127f550"
-   ],
-   "engine": "local",
-   "time": 1798459411
-  },
-  "108701b3871e": {
-   "what_happened": "USD/JPY rose slightly to 162.70 during thin holiday trading.",
-   "already_known": "The market is already pricing in this move as it is a continuation of a sixth week of gains.",
-   "next_effects": "No major events are scheduled for the next 24 hours.",
-   "case_up": "No new catalysts are present to drive prices higher.",
-   "case_down": "No negative triggers exist to cause a crash.",
-   "would_prove_wrong": "A sudden announcement of Japanese intervention or a major economic release would change the outcome.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "108701b3871e"
-   ],
-   "engine": "local",
-   "time": 1798460273
-  },
-  "d61ad526841d": {
-   "what_happened": "Bitcoin dropped 2% after US sanctions on Cuba and China chip limits.",
-   "already_known": "The price drop is already reflected in current market data.",
-   "next_effects": "No new events are scheduled for the next 24 hours.",
-   "case_up": "Prices could rise if the sanctions are lifted quickly.",
-   "case_down": "Prices could fall if the sanctions are permanent.",
-   "would_prove_wrong": "A sudden market rally would show the news was already priced in.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "GOLD",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "d61ad526841d"
-   ],
-   "engine": "local",
-   "time": 1798468745
-  },
-  "fd221a5927af": {
-   "what_happened": "Strive (ASST) bought 94 Bitcoin.",
-   "already_known": "The purchase occurred between Dec. 19 and Dec. 24.",
-   "next_effects": "None expected in the next 24 hours.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A sudden market crash unrelated to Strive's actions.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "fd221a5927af"
-   ],
-   "engine": "local",
-   "time": 1798470561
-  },
-  "db04f90093aa": {
-   "what_happened": "MicroStrategy paused Bitcoin purchases and spent $243 million buying back STRC preferred stock.",
-   "already_known": "This event is confirmed by multiple sources and occurred between Dec 21 and Dec 27.",
-   "next_effects": "MSTR stock rose 7.7% in the last 24 hours. BTC and ETH fell 2.8% and 3.6% respectively.",
-   "case_up": "MSTR may rise further if the buyback is viewed as a capital efficiency move.",
-   "case_down": "BTC and ETH could fall if investors interpret the pause as a lack of conviction.",
-   "would_prove_wrong": "MSTR stock drops if the market sees the buyback as a distraction from Bitcoin accumulation.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "MSTR",
-     "direction": 1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "ce69ef95d5c6",
-    "db04f90093aa",
-    "fa569c1000fb"
-   ],
-   "engine": "local",
-   "time": 1798473804
   },
   "78579329143e": {
    "what_happened": "A generic daily crypto summary was published.",
@@ -3121,7 +2678,7 @@
   }
  ],
  "gemini": {
-  "day": "2026-12-31",
+  "day": "2027-01-01",
   "count": 0
  },
  "tried": {},
@@ -3980,8 +3537,8 @@
    "oracle": 1798723552,
    "zk": 1798723552,
    "interop": 1798693026,
-   "modular": 1798689124,
-   "pay": 1798689124,
+   "modular": 1798733034,
+   "pay": 1798733034,
    "pow": 1798694658,
    "social": 1798690708,
    "fan": 1798690708,
@@ -8305,7 +7862,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9381,7 +8938,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "0G",
@@ -10494,7 +10051,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11581,7 +11138,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "0G",
@@ -15689,7 +15246,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "0G",
@@ -20208,7 +19765,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798732251,
+   "at": 1798733034,
    "source": "own",
    "known": [
     "0G",
@@ -24383,7 +23940,7 @@
  "monitor": {
   "seen": {
    "3h": 1798729200,
-   "4h": 1798718400
+   "4h": 1798732800
   },
   "looks": {
    "3h": {
@@ -24393,10 +23950,10 @@
     "pick": "ETHFI"
    },
    "4h": {
-    "at": 1798718400,
+    "at": 1798732800,
     "coins": 61,
-    "setups": 40,
-    "pick": null
+    "setups": 41,
+    "pick": "JUP"
    }
   }
  },

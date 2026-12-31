@@ -1,0 +1,28 @@
+[
+ {
+  "id": "1798733034-SOXSB",
+  "symbol": "SOXSB",
+  "class": "crypto",
+  "pair": "SOXSBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798733034,
+  "due": 1798819434,
+  "entry": 41.76,
+  "result": null
+ },
+ {
+  "id": "1798733034-MON",
+  "symbol": "MON",
+  "class": "crypto",
+  "pair": "MONUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798733034,
+  "due": 1798819434,
+  "entry": 0.008526,
+  "result": null
+ }
+]

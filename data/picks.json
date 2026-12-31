@@ -752,5 +752,29 @@
   "target": 0.29374285714285714,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798732800-4h-JUP",
+  "s": "JUP",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "level",
+   "hue"
+  ],
+  "chance": 0.5989,
+  "facts": {
+   "above": 0.377,
+   "btc": 1,
+   "rank": 0.377,
+   "volume": 1.87
+  },
+  "at": 1798733045,
+  "due": 1799078400,
+  "entry": 0.19,
+  "stop": 0.20155714285714288,
+  "target": 0.17844285714285713,
+  "proven": false,
+  "result": null
  }
 ]
