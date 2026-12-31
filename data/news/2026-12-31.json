@@ -2734,5 +2734,45 @@
    "origin": "The Block"
   },
   "story": "eeb5b7b5cbe6"
+ },
+ {
+  "id": "391db6c43939",
+  "title": "Heaviest snowfall in decades kills at least 25 people in Kashmir",
+  "summary": "Avalanches kill at ‌least 21 ​people, including 4 Indian army personnel, while 4 more killed after boulder hit a car.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/heaviest-snowfall-in-decades-kills-at-least-25-people-in-kashmir?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798703208,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "391db6c43939"
+ },
+ {
+  "id": "821cee546244",
+  "title": "Household energy bills forecast to fall in spring - but by just 1%",
+  "summary": "Costs will remain high following a sharp rise in January, energy consultancy Cornwall Insight predicts.",
+  "link": "https://www.bbc.co.uk/news/articles/cr1eegddg6ewo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798704671,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "821cee546244"
  }
 ]
