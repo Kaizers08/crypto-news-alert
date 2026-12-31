@@ -411,5 +411,31 @@
   "due": 1798779426,
   "entry": 0.001367,
   "result": null
+ },
+ {
+  "id": "1798693798-CETUS",
+  "symbol": "CETUS",
+  "class": "crypto",
+  "pair": "CETUSUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798693798,
+  "due": 1798780198,
+  "entry": 0.01447,
+  "result": null
+ },
+ {
+  "id": "1798693798-CETUS-trade",
+  "symbol": "CETUS",
+  "class": "crypto",
+  "pair": "CETUSUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798693798,
+  "due": 1798780198,
+  "entry": 0.01447,
+  "result": null
  }
 ]

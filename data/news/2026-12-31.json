@@ -2266,5 +2266,25 @@
    "origin": "BBC"
   },
   "story": "26481ac7ca4d"
+ },
+ {
+  "id": "921983918754",
+  "title": "Is the stock market open on New Year’s Eve and New Year’s Day?",
+  "summary": "Wall Street enjoys another three-day holiday weekend this year as New Year’s Day falls on a Friday.",
+  "link": "https://www.marketwatch.com/story/is-the-stock-market-open-on-new-years-eve-and-new-years-day-8e83285c?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798693260,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "377660e85643"
  }
 ]
