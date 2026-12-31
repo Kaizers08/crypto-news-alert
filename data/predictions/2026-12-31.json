@@ -322,5 +322,94 @@
   "due": 1798773167,
   "entry": 78.48999786376953,
   "result": null
+ },
+ {
+  "id": "31269f44b671-BTC",
+  "story": "31269f44b671",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "etf_in",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": -1
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "etf_in|crypto|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798707351,
+  "news_time": 1798706309,
+  "due": 1798793751,
+  "entry": 51070.57,
+  "result": null
+ },
+ {
+  "id": "02a572811e9c-OIL",
+  "story": "02a572811e9c",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 0,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.625,
+  "group": "war|commodity|UP",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798707351,
+  "news_time": 1798706361,
+  "due": 1798793751,
+  "entry": 79.8499984741211,
+  "result": null
+ },
+ {
+  "id": "02a572811e9c-SP500",
+  "story": "02a572811e9c",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.48,
+  "group": "ai|stock|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798707351,
+  "news_time": 1798706361,
+  "due": 1798793751,
+  "entry": 7331.43994140625,
+  "result": null
  }
 ]

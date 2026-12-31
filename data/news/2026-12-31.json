@@ -2836,6 +2836,26 @@
   "story": "821cee546244"
  },
  {
+  "id": "2038a7c99f86",
+  "title": "Dozens killed after tour bus plunges down slope in Turkiye",
+  "summary": "23 people were killed and 25 more injured after a tour bus veered off an icy mountain road and plunged down a slope.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-tour-bus-plunges-down-slope-in-turkiye?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798705817,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2038a7c99f86"
+ },
+ {
   "id": "62dd831f8b3a",
   "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
   "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
@@ -2854,5 +2874,95 @@
    "origin": "BBC"
   },
   "story": "62dd831f8b3a"
+ },
+ {
+  "id": "92855a36e438",
+  "title": "Hezbollah protesters block roads near Lebanon’s central bank",
+  "summary": "The Central Bank of Lebanon has been at the heart of the ongoing dispute between Hezbollah and government.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/hezbollah-protesters-block-roads-near-lebanons-central-bank?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798706214,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "92855a36e438"
+ },
+ {
+  "id": "31269f44b671",
+  "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+  "summary": "US spot Bitcoin ETFs are on track for their first year of net outflows since launching in 2024, with investors pulling $7.34 billion so far this year.",
+  "link": "https://cointelegraph.com/news/bitcoin-etfs-53m-inflows-final-trading-2026?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798706309,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "etf_in",
+   "strength": 0.65,
+   "effects": {
+    "BTC": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "31269f44b671"
+ },
+ {
+  "id": "02a572811e9c",
+  "title": "Oil prices spike after reports Trump considering new strikes on Iran",
+  "summary": "Brent crude rises more than 4 percent following reports the Trump administration could resume major combat operations.",
+  "link": "https://www.aljazeera.com/economy/2026/12/31/oil-prices-spike-after-reports-trump-considering-new-strikes-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798706361,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "OIL": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "02a572811e9c"
+ },
+ {
+  "id": "6dcd387ea713",
+  "title": "Dozens feared dead after avalanche buries Kashmir village",
+  "summary": "Rescue operations are still under way and the death toll has not yet been confirmed.",
+  "link": "https://www.bbc.co.uk/news/articles/cwlyy8dexke3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798706896,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6dcd387ea713"
  }
 ]

@@ -2713,6 +2713,50 @@
    ],
    "engine": "local",
    "time": 1798697806
+  },
+  "02a572811e9c": {
+   "what_happened": "Oil prices rose 4% after reports Trump might strike Iran.",
+   "already_known": "The price jump happened before this news. The market likely priced it in already.",
+   "next_effects": "Oil may stay up or drop slightly. Stocks could fall if war fears grow.",
+   "case_up": "If Trump confirms strikes, oil could rise more.",
+   "case_down": "If reports are false, oil could fall back quickly.",
+   "would_prove_wrong": "Oil drops 2% within 4 hours if the story is debunked.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "02a572811e9c"
+   ],
+   "engine": "local",
+   "time": 1798707264
+  },
+  "31269f44b671": {
+   "what_happened": "Bitcoin ETFs had $53M inflows on the last trading day of 2026.",
+   "already_known": "The headline claims this is the penultimate day of 2026. This is factually impossible as the current date is 2024. The news contains a clear error.",
+   "next_effects": "The error makes the story unreliable. The data shows a 0% hit rate for similar ETF news.",
+   "case_up": "The past results show a -1.17% average move when similar news occurred.",
+   "case_down": "No specific down cases are listed, but the hit rate is zero.",
+   "would_prove_wrong": "The date in the headline is wrong. This proves the source is unreliable.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "31269f44b671"
+   ],
+   "engine": "local",
+   "time": 1798707264
   }
  },
  "alerts": [
@@ -3737,7 +3781,7 @@
    "pow": 1798694658,
    "social": 1798690708,
    "fan": 1798690708,
-   "eth": 1798662953,
+   "eth": 1798667751,
    "sol": 1798670106,
    "bsc": 1798682654,
    "base": 1798696992,
@@ -8055,7 +8099,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9131,7 +9175,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "0G",
@@ -10243,7 +10287,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11327,7 +11371,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "0G",
@@ -15438,7 +15482,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "0G",
@@ -19957,7 +20001,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798706463,
+   "at": 1798707351,
    "source": "own",
    "known": [
     "0G",
@@ -24149,7 +24193,7 @@
   }
  },
  "emotion": {
-  "at": 1798703347,
+  "at": 1798707351,
   "days": [
    [
     1795737600,
