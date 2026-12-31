@@ -560,5 +560,69 @@
    "origin": "The Block"
   },
   "story": "21c7ed0ab2bd"
+ },
+ {
+  "id": "99d4e38dc11d",
+  "title": "FCC approves second US data centre project in space",
+  "summary": "US regulator approves Starcloud's plan for 88,000 orbital satellites serving as data centres in low-Earth orbit.",
+  "link": "https://www.aljazeera.com/economy/2026/12/31/fcc-approves-second-us-data-centre-project-in-space?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798743920,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "99d4e38dc11d"
+ },
+ {
+  "id": "55030b89d0ab",
+  "title": "Mortgage rates stuck above 7% cap a tough year for home buyers. 2027 might not be much better.",
+  "summary": "2026 was supposed to be a reset for the housing market. It wasn’t.",
+  "link": "https://www.marketwatch.com/story/mortgage-rates-stuck-above-7-cap-a-tough-year-for-home-buyers-2027-might-not-be-much-better-a3e0258a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798744860,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "55030b89d0ab"
+ },
+ {
+  "id": "bbc51010dd05",
+  "title": "Best and worst crypto stocks of 2026: Riot Platforms bucks trend as Coinbase, Strategy and more slide",
+  "summary": "Crypto stocks had a rough 2026. MSTR fell 60% and COIN 58%, while Riot gained on AI data center deals. GEMI and XXII dropped over 90%.",
+  "link": "https://www.theblock.co/news/markets/2026-12-31-best-worst-crypto-stocks-2026-strategy-riot-coinbase-456332",
+  "source": "The Block",
+  "official": false,
+  "time": 1798745462,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Strategy"
+   ],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "bbc51010dd05"
  }
 ]

@@ -2566,6 +2566,21 @@
    ],
    "engine": "local",
    "time": 1798740320
+  },
+  "bbc51010dd05": {
+   "what_happened": "A report lists crypto stocks as the worst performers of 2026.",
+   "already_known": "The headline claims a 2026 summary. The data shows 2025 prices.",
+   "next_effects": "No price movement expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A new report confirming 2026 results.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "bbc51010dd05"
+   ],
+   "engine": "local",
+   "time": 1798745544
   }
  },
  "alerts": [
@@ -3604,7 +3619,7 @@
    "l1": 1798743478,
    "l2": 1798744744,
    "smart": 1798704916,
-   "gaming": 1798701773,
+   "gaming": 1798745572,
    "nft": 1798703347,
    "meta": 1798703347,
    "privacy": 1798711513,
@@ -3635,7 +3650,7 @@
    "bsc": 1798725876,
    "base": 1798740340,
    "arb": 1798706463,
-   "op": 1798701773,
+   "op": 1798745572,
    "matic": 1798735397,
    "avax": 1798735397,
    "dot": 1798744744,
@@ -7949,7 +7964,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9025,7 +9040,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "0G",
@@ -10138,7 +10153,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11225,7 +11240,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "0G",
@@ -15333,7 +15348,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "0G",
@@ -19852,7 +19867,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798744744,
+   "at": 1798745572,
    "source": "own",
    "known": [
     "0G",
@@ -23241,7 +23256,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798723678
+   "tried": 1798725772
   }
  },
  "dominance": {
