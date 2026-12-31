@@ -658,5 +658,28 @@
   "target": 2.8728571428571425e-06,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798696800-3h-TRX",
+  "s": "TRX",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.5264,
+  "facts": {
+   "above": 0.902,
+   "btc": 1,
+   "rank": 0.148,
+   "volume": 0.82
+  },
+  "at": 1798696998,
+  "due": 1799215200,
+  "entry": 0.2863,
+  "stop": 0.2842571428571429,
+  "target": 0.2903857142857143,
+  "proven": false,
+  "result": null
  }
 ]

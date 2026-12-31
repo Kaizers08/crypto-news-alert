@@ -437,5 +437,30 @@
   "due": 1798780198,
   "entry": 0.01447,
   "result": null
+ },
+ {
+  "id": "1798696992-ZEC",
+  "symbol": "ZEC",
+  "class": "crypto",
+  "pair": "ZECUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798696992,
+  "due": 1798783392,
+  "entry": 1043.4,
+  "result": null
+ },
+ {
+  "id": "1798696992-ZAMA-big",
+  "symbol": "ZAMA",
+  "class": "crypto",
+  "pair": "ZAMAUSDT",
+  "kind": "big",
+  "p": 0.753,
+  "created": 1798696992,
+  "due": 1798783392,
+  "entry": 0.04197,
+  "result": null
  }
 ]

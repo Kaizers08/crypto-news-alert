@@ -245,7 +245,11 @@
   "created": 1798606848,
   "due": 1798693248,
   "entry": 0.0178,
-  "result": null
+  "result": {
+   "move": -0.10112,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798610808-YB",

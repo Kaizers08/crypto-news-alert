@@ -2368,5 +2368,45 @@
    "origin": "Al Jazeera"
   },
   "story": "721b967ba73b"
+ },
+ {
+  "id": "d77d7e4580cd",
+  "title": "Why is Palestine uniting football’s fiercest rivals?",
+  "summary": "From Istanbul to Santiago, Palestine is uniting football’s fiercest rivals.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/why-is-palestine-uniting-footballs-fiercest-rivals?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798695953,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d77d7e4580cd"
+ },
+ {
+  "id": "76569fb4d27b",
+  "title": "AI in 2027: What experts and investment banks predict",
+  "summary": "AI spending is set to keep surging in 2027, with more AI agents at work and bigger security threats.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/ai-in-2027-what-experts-and-investment-banks-predict?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798696370,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "76569fb4d27b"
  }
 ]
