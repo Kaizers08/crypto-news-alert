@@ -2268,6 +2268,26 @@
   "story": "26481ac7ca4d"
  },
  {
+  "id": "fcbc1dfc14a0",
+  "title": "Antonio Guterres bids farewell as the UN Secretary-General",
+  "summary": "Antonio Guterres bids farewell as the UN Secretary-General",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/antonio-guterres-bids-farewell-as-the-un-secretary-general?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798692862,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fcbc1dfc14a0"
+ },
+ {
   "id": "921983918754",
   "title": "Is the stock market open on New Year’s Eve and New Year’s Day?",
   "summary": "Wall Street enjoys another three-day holiday weekend this year as New Year’s Day falls on a Friday.",
@@ -2286,5 +2306,47 @@
    "origin": "MarketWatch"
   },
   "story": "377660e85643"
+ },
+ {
+  "id": "edf3edde6403",
+  "title": "Inside the US exit from UNESCO and the $757m left unpaid",
+  "summary": "Washington's departure comes just three years after rejoining the UN agency in part to counter China's influence.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/inside-the-us-exit-from-unesco-and-the-757m-left-unpaid?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798693654,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "edf3edde6403"
+ },
+ {
+  "id": "1bbd981a58bb",
+  "title": "Bitcoin dev stands by Waystone compromise despite NSA warning",
+  "summary": "Matt Corallo says new Bitcoin wallets should avoid relying solely on secp256k1, even as the revised Waystone proposal allows it as a standalone option.",
+  "link": "https://cointelegraph.com/news/bitcoin-dev-stands-by-waystone-compromise-despite-nsa-warning?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798693747,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "1bbd981a58bb"
  }
 ]

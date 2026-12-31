@@ -2678,6 +2678,26 @@
    ],
    "engine": "local",
    "time": 1798686692
+  },
+  "1bbd981a58bb": {
+   "what_happened": "A Bitcoin developer defends a technical compromise against a government warning.",
+   "already_known": "Bitcoin and Ethereum prices are already up significantly today.",
+   "next_effects": "This story is unlikely to move prices further.",
+   "case_up": "No new market participants are mentioned.",
+   "case_down": "No immediate technical failure is confirmed.",
+   "would_prove_wrong": "A sudden security breach or regulatory ban.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "1bbd981a58bb"
+   ],
+   "engine": "local",
+   "time": 1798694630
   }
  },
  "alerts": [
@@ -3695,7 +3715,7 @@
    "interop": 1798693026,
    "modular": 1798689124,
    "pay": 1798689124,
-   "pow": 1798650363,
+   "pow": 1798694658,
    "social": 1798690708,
    "fan": 1798690708,
    "eth": 1798654198,
@@ -3708,7 +3728,7 @@
    "avax": 1798691485,
    "dot": 1798657155,
    "cosmos": 1798692258,
-   "btc": 1798650363,
+   "btc": 1798694658,
    "sui": 1798651148,
    "ton": 1798651925,
    "near": 1798665116
@@ -8016,7 +8036,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9092,7 +9112,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "0G",
@@ -10204,7 +10224,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11288,7 +11308,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "0G",
@@ -15399,7 +15419,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "0G",
@@ -19918,7 +19938,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798693798,
+   "at": 1798694658,
    "source": "own",
    "known": [
     "0G",
