@@ -7876,7 +7876,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8952,7 +8952,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "0G",
@@ -9596,7 +9596,6 @@
     "ENJ",
     "ENS",
     "ENSO",
-    "ERA",
     "ESP",
     "ETC",
     "ETH",
@@ -9783,6 +9782,7 @@
     "ZIL",
     "ZK",
     "ZKC",
+    "ZKP",
     "ZRO"
    ],
    "rest": [
@@ -9878,6 +9878,7 @@
     "ELON",
     "ELSA",
     "EPIC",
+    "ERA",
     "ESE",
     "ETHW",
     "EVA",
@@ -10061,10 +10062,9 @@
     "ZBCN",
     "ZEREBRO",
     "ZEUS",
-    "ZKP",
     "ZYLO"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11148,7 +11148,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "0G",
@@ -15259,7 +15259,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "0G",
@@ -19778,7 +19778,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798677944,
+   "at": 1798678729,
    "source": "own",
    "known": [
     "0G",
