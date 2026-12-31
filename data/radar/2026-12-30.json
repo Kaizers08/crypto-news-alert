@@ -346,7 +346,11 @@
   "created": 1798621997,
   "due": 1798708397,
   "entry": 5.464,
-  "result": null
+  "result": {
+   "move": -0.28715,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798621997-BANANA-big",
@@ -375,7 +379,11 @@
   "created": 1798624395,
   "due": 1798710795,
   "entry": 0.13666,
-  "result": null
+  "result": {
+   "move": -0.26848,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798624395-ZAMA",
@@ -388,7 +396,11 @@
   "created": 1798624395,
   "due": 1798710795,
   "entry": 0.03512,
-  "result": null
+  "result": {
+   "move": 0.19846,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798625600-WLD",

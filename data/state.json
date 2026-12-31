@@ -2787,6 +2787,38 @@
    ],
    "engine": "local",
    "time": 1798709034
+  },
+  "2774b96c2f3f": {
+   "what_happened": "Trump announced new tariffs. Copper miners rallied immediately.",
+   "already_known": "Copper prices surged 11.3% in the last 24 hours.",
+   "next_effects": "Prices may stay high if tariffs remain in place.",
+   "case_up": "Tariffs could raise costs for copper-dependent industries.",
+   "case_down": "Homebuilders are already losing money on this news.",
+   "would_prove_wrong": "If tariffs are delayed or removed, copper prices will fall.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "COPPER",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "2774b96c2f3f"
+   ],
+   "engine": "local",
+   "time": 1798711467
   }
  },
  "alerts": [
@@ -2968,6 +3000,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798708212
+  },
+  {
+   "symbol": "RED",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798711513
   }
  ],
  "gemini": {
@@ -3804,7 +3848,7 @@
    "gaming": 1798701773,
    "nft": 1798703347,
    "meta": 1798703347,
-   "privacy": 1798667463,
+   "privacy": 1798711513,
    "usa": 1798709873,
    "defi": 1798669243,
    "dex": 1798710649,
@@ -3812,7 +3856,7 @@
    "lend": 1798705694,
    "stake": 1798706463,
    "restake": 1798708212,
-   "rwa": 1798667463,
+   "rwa": 1798711513,
    "token": 1798668381,
    "stock": 1798709081,
    "exchange": 1798709081,
@@ -4711,7 +4755,6 @@
     "TQQQB",
     "TSLAB",
     "TSMB",
-    "TTWOB",
     "USARB",
     "USDEB",
     "USUAL",
@@ -8145,7 +8188,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9221,7 +9264,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "0G",
@@ -10334,7 +10377,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11421,7 +11464,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "0G",
@@ -12252,15 +12295,12 @@
     "ZRX"
    ],
    "rest": [
-    "10SET",
     "2U2",
-    "A8",
     "AB",
     "ACN",
     "AEON",
     "AI",
     "AIA",
-    "AIAV",
     "AIN",
     "AIO",
     "ALIGN",
@@ -15532,7 +15572,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "0G",
@@ -20051,7 +20091,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798710649,
+   "at": 1798711513,
    "source": "own",
    "known": [
     "0G",
@@ -24243,7 +24283,7 @@
   }
  },
  "emotion": {
-  "at": 1798707351,
+  "at": 1798711513,
   "days": [
    [
     1795737600,

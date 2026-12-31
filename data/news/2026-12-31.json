@@ -3090,5 +3090,29 @@
    "origin": "Al Jazeera"
   },
   "story": "c11e910cc512"
+ },
+ {
+  "id": "2774b96c2f3f",
+  "title": "Copper prices are surging. Here are the winners and losers from Trump’s latest tariff action.",
+  "summary": "Copper miners rallied following the tariff announcement, while industries sensitive to the spike, including homebuilders, edged lower.",
+  "link": "https://www.marketwatch.com/story/copper-prices-are-surging-here-are-the-winners-and-losers-from-trumps-latest-tariff-action-0bbc7af1?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798711140,
+  "tags": {
+   "assets": [
+    "COPPER"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "2774b96c2f3f"
  }
 ]

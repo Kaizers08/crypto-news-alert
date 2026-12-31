@@ -321,7 +321,10 @@
   "news_time": 1798683231,
   "due": 1798773167,
   "entry": 78.48999786376953,
-  "result": null
+  "result": null,
+  "also": [
+   "2774b96c2f3f"
+  ]
  },
  {
   "id": "31269f44b671-BTC",
@@ -410,7 +413,10 @@
   "news_time": 1798706361,
   "due": 1798793751,
   "entry": 7331.43994140625,
-  "result": null
+  "result": null,
+  "also": [
+   "2774b96c2f3f"
+  ]
  },
  {
   "id": "16549eeab1d0-BTC",
@@ -439,6 +445,35 @@
   "news_time": 1798708415,
   "due": 1798795481,
   "entry": 50834.63,
+  "result": null
+ },
+ {
+  "id": "2774b96c2f3f-COPPER",
+  "story": "2774b96c2f3f",
+  "symbol": "COPPER",
+  "class": "commodity",
+  "rank": 0,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|commodity|UP",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798711513,
+  "news_time": 1798711140,
+  "due": 1798797913,
+  "entry": 6.124499797821045,
   "result": null
  }
 ]
