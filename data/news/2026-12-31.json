@@ -3935,5 +3935,25 @@
    "origin": "Decrypt"
   },
   "story": "0dbf91b71a65"
+ },
+ {
+  "id": "5e044ebb2e26",
+  "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
+  "summary": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
+  "link": "https://www.marketwatch.com/story/the-house-feels-hostile-as-we-age-we-spent-35-000-making-our-forever-home-safe-for-our-retirement-dc9fb13f?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798727280,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "5e044ebb2e26"
  }
 ]
