@@ -2470,5 +2470,27 @@
    "origin": "Al Jazeera"
   },
   "story": "f063f4d52ec8"
+ },
+ {
+  "id": "e4305bed0df0",
+  "title": "Cuba is no Venezuela",
+  "summary": "The Trump administration will find it hard to repeat the Venezuelan scenario in Havana.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/31/cuba-is-no-venezuela?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798698513,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e4305bed0df0"
  }
 ]
