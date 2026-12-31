@@ -3070,5 +3070,25 @@
    "origin": "The Block"
   },
   "story": "16549eeab1d0"
+ },
+ {
+  "id": "c11e910cc512",
+  "title": "Guatemala receives final US deportees as 73,000 return in 2026",
+  "summary": "Guatemala receives final US deportees as 73,000 return in 2026",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/guatemala-receives-final-us-deportees-as-73000-return-in-2026?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798708457,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c11e910cc512"
  }
 ]
