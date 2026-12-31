@@ -2551,6 +2551,21 @@
    ],
    "engine": "local",
    "time": 1798738706
+  },
+  "d4cd20dd7b2a": {
+   "what_happened": "Crypto treasury firms sold tokens to fund AI data centers.",
+   "already_known": "This event is confirmed in the headline and summary.",
+   "next_effects": "No specific price moves are predicted for the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "No specific outcome is required to disprove this analysis.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "d4cd20dd7b2a"
+   ],
+   "engine": "local",
+   "time": 1798740320
   }
  },
  "alerts": [
@@ -3618,7 +3633,7 @@
    "eth": 1798712362,
    "sol": 1798714023,
    "bsc": 1798725876,
-   "base": 1798696992,
+   "base": 1798740340,
    "arb": 1798706463,
    "op": 1798701773,
    "matic": 1798735397,
@@ -5588,7 +5603,6 @@
     "RSR",
     "SAND",
     "SAPIEN",
-    "SC",
     "SIGN",
     "SKL",
     "SNX",
@@ -7937,7 +7951,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9013,7 +9027,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "0G",
@@ -10126,7 +10140,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11213,7 +11227,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "0G",
@@ -15321,7 +15335,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "0G",
@@ -19840,7 +19854,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798739515,
+   "at": 1798740340,
    "source": "own",
    "known": [
     "0G",
@@ -24013,15 +24027,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798729200,
+   "3h": 1798740000,
    "4h": 1798732800
   },
   "looks": {
    "3h": {
-    "at": 1798729200,
+    "at": 1798740000,
     "coins": 61,
-    "setups": 46,
-    "pick": "ETHFI"
+    "setups": 55,
+    "pick": "POL"
    },
    "4h": {
     "at": 1798732800,

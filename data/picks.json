@@ -776,5 +776,28 @@
   "target": 0.17844285714285713,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798740000-3h-POL",
+  "s": "POL",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hue"
+  ],
+  "chance": 0.5081,
+  "facts": {
+   "above": 0.213,
+   "btc": 1,
+   "rank": 0.393,
+   "volume": 0.97
+  },
+  "at": 1798740351,
+  "due": 1799258400,
+  "entry": 0.05515,
+  "stop": 0.057197142857142856,
+  "target": 0.05105571428571428,
+  "proven": false,
+  "result": null
  }
 ]
