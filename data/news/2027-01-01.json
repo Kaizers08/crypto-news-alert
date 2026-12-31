@@ -928,5 +928,27 @@
    "origin": "Al Jazeera"
   },
   "story": "a9d8dde96335"
+ },
+ {
+  "id": "8974940e8196",
+  "title": "Trump says US working to get stranded Americans out of Cuba",
+  "summary": "The US president said he had been briefed on Israeli intelligence that Cuba could target his Florida estate - though Israel's former prime minister has denied knowledge of this.",
+  "link": "https://www.bbc.co.uk/news/articles/c6d99l5721g3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798753587,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "8974940e8196"
  }
 ]

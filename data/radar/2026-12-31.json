@@ -213,7 +213,11 @@
   "created": 1798665116,
   "due": 1798751516,
   "entry": 0.0635,
-  "result": null
+  "result": {
+   "move": -0.04409,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798665116-HBAR",
@@ -226,7 +230,11 @@
   "created": 1798665116,
   "due": 1798751516,
   "entry": 0.044,
-  "result": null
+  "result": {
+   "move": -0.01523,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798672430-XPL",
