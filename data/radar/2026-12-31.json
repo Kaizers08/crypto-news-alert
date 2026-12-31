@@ -718,5 +718,18 @@
   "due": 1798816302,
   "entry": 0.1388,
   "result": null
+ },
+ {
+  "id": "1798730697-NVDAB",
+  "symbol": "NVDAB",
+  "class": "crypto",
+  "pair": "NVDABUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798730697,
+  "due": 1798817097,
+  "entry": 135.66,
+  "result": null
  }
 ]
