@@ -603,5 +603,18 @@
   "due": 1798797913,
   "entry": 0.10186,
   "result": null
+ },
+ {
+  "id": "1798716362-AERO",
+  "symbol": "AERO",
+  "class": "crypto",
+  "pair": "AEROUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798716362,
+  "due": 1798802762,
+  "entry": 0.4505,
+  "result": null
  }
 ]
