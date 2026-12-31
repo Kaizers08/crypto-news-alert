@@ -3504,5 +3504,45 @@
    "origin": "BBC"
   },
   "story": "9d742d0f1644"
+ },
+ {
+  "id": "00849509dc4d",
+  "title": "After a brutal year-end selloff, Wall Street sees Micron’s stock regaining its mojo in 2027",
+  "summary": "Even after a brutal second half of 2026, Micron’s stock has still more than doubled this year as AI-driven demand for memory has outstripped supply. But can that supply shortage last?",
+  "link": "https://www.marketwatch.com/story/after-a-brutal-year-end-selloff-wall-street-sees-microns-stock-regaining-its-mojo-in-2027-fee9dcd3?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798720200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "00849509dc4d"
+ },
+ {
+  "id": "8a080ff5b9d8",
+  "title": "Forget the ‘death cross.’ The stock market just flashed a buy signal.",
+  "summary": "Why I’m buying overlooked companies that benefit from AI-powered trading",
+  "link": "https://www.marketwatch.com/story/forget-the-death-cross-the-stock-market-just-flashed-a-buy-signal-dc52bb7e?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798720260,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "8a080ff5b9d8"
  }
 ]
