@@ -2736,6 +2736,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798606848
+  },
+  {
+   "symbol": "HOME",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798682654
   }
  ],
  "gemini": {
@@ -3581,7 +3593,7 @@
    "fan": 1798647147,
    "eth": 1798642266,
    "sol": 1798670106,
-   "bsc": 1798638507,
+   "bsc": 1798682654,
    "base": 1798653175,
    "arb": 1798662691,
    "op": 1798657929,
@@ -5240,6 +5252,7 @@
     "ADX",
     "AGPUB",
     "AI",
+    "ALABB",
     "ALICE",
     "ALLO",
     "ALPINE",
@@ -7896,7 +7909,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8972,7 +8985,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "0G",
@@ -9616,6 +9629,7 @@
     "ENJ",
     "ENS",
     "ENSO",
+    "ERA",
     "ESP",
     "ETC",
     "ETH",
@@ -9897,7 +9911,6 @@
     "ELON",
     "ELSA",
     "EPIC",
-    "ERA",
     "ESE",
     "ETHW",
     "EVA",
@@ -10084,7 +10097,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11168,7 +11181,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "0G",
@@ -15279,7 +15292,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "0G",
@@ -19798,7 +19811,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798681866,
+   "at": 1798682654,
    "source": "own",
    "known": [
     "0G",
