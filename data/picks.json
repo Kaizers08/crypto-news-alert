@@ -704,5 +704,28 @@
   "target": 0.6607142857142857,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798718400-3h-STRK",
+  "s": "STRK",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "momentum"
+  ],
+  "chance": 0.5884,
+  "facts": {
+   "above": 0.82,
+   "btc": 1,
+   "rank": 1.0,
+   "volume": 1.49
+  },
+  "at": 1798718781,
+  "due": 1799236800,
+  "entry": 0.08238,
+  "stop": 0.07207285714285713,
+  "target": 0.1029942857142857,
+  "proven": false,
+  "result": null
  }
 ]

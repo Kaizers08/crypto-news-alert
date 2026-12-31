@@ -446,7 +446,11 @@
   "created": 1798629635,
   "due": 1798716035,
   "entry": 0.1112,
-  "result": null
+  "result": {
+   "move": -0.09083,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798632046-ENA",
@@ -471,7 +475,11 @@
   "created": 1798632046,
   "due": 1798718446,
   "entry": 0.1119,
-  "result": null
+  "result": {
+   "move": -0.12422,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798637731-COW",
