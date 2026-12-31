@@ -50,5 +50,18 @@
   "due": 1798820231,
   "entry": 84.82,
   "result": null
+ },
+ {
+  "id": "1798737876-AMP",
+  "symbol": "AMP",
+  "class": "crypto",
+  "pair": "AMPUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798737876,
+  "due": 1798824276,
+  "entry": 0.000496,
+  "result": null
  }
 ]

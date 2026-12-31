@@ -3557,6 +3557,10 @@
    "MON": {
     "name": "Monad",
     "rank": 132
+   },
+   "AMP": {
+    "name": "Amp",
+    "rank": 393
    }
   },
   "unknown": [],
@@ -3593,7 +3597,7 @@
    "interop": 1798737089,
    "modular": 1798733034,
    "pay": 1798733034,
-   "pow": 1798694658,
+   "pow": 1798737876,
    "social": 1798734607,
    "fan": 1798734607,
    "eth": 1798712362,
@@ -3606,7 +3610,7 @@
    "avax": 1798735397,
    "dot": 1798700993,
    "cosmos": 1798736180,
-   "btc": 1798694658,
+   "btc": 1798698276,
    "sui": 1798695435,
    "ton": 1798696215,
    "near": 1798709873
@@ -7918,7 +7922,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8994,7 +8998,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "0G",
@@ -10107,7 +10111,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11194,7 +11198,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "0G",
@@ -15302,7 +15306,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "0G",
@@ -19821,7 +19825,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798737089,
+   "at": 1798737876,
    "source": "own",
    "known": [
     "0G",
@@ -20774,7 +20778,6 @@
     "ALGO",
     "ALICE",
     "ALLO",
-    "ALPINE",
     "ALT",
     "ANIME",
     "ANKR",
@@ -20865,7 +20868,6 @@
     "ETHFI",
     "EUL",
     "F",
-    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -20951,7 +20953,6 @@
     "NIGHT",
     "NIL",
     "NMR",
-    "NOM",
     "NOT",
     "NXPC",
     "OG",
@@ -21016,7 +21017,6 @@
     "SPK",
     "SSV",
     "STEEM",
-    "STO",
     "STRK",
     "STX",
     "SUI",
@@ -21027,7 +21027,6 @@
     "SYRUP",
     "T",
     "TAO",
-    "THE",
     "THETA",
     "TIA",
     "TLM",
@@ -21131,7 +21130,6 @@
     "ASML",
     "ASTS",
     "ATH",
-    "AVAAI",
     "AVGO",
     "AXIS",
     "AXP",
@@ -21244,7 +21242,6 @@
     "ELSA",
     "EQT",
     "ESPORTS",
-    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -21312,7 +21309,6 @@
     "INTC",
     "INTU",
     "INTW",
-    "INX",
     "IONQ",
     "IREN",
     "IRYS",
@@ -21604,8 +21600,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798735397,
-   "source": "own",
+   "at": 1798737876,
+   "source": "coingecko",
    "known": [
     "0G",
     "1000000MOG",
@@ -22456,7 +22452,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798733831
+   "tried": 1798737876
   },
   "bybit|spot": {
    "coins": [

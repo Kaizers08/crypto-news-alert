@@ -102,7 +102,13 @@
   "news_time": 1798645155,
   "due": 1798733547,
   "entry": 76.91999816894531,
-  "result": null
+  "result": {
+   "time": 1798736400,
+   "price": 80.80000305175781,
+   "move": 0.05044,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "411551713f7f-ETH",
@@ -166,7 +172,13 @@
   "news_time": 1798646341,
   "due": 1798733547,
   "entry": 3545.89990234375,
-  "result": null,
+  "result": {
+   "time": 1798736400,
+   "price": 3589.800048828125,
+   "move": 0.01238,
+   "vs_market": null,
+   "hit": false
+  },
   "also": [
    "6e2e0b69a884"
   ]
