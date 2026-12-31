@@ -972,6 +972,36 @@
   "story": "7dfc18768ab6"
  },
  {
+  "id": "9e80c096d59c",
+  "title": "It's a Wrap: 2026 — The year inflation returned, yields surged and the AI trade lost its momentum",
+  "summary": "2026: A year of changing market expectations If there was one development that defined the financial markets in 2026, it was the reversal in interest rate expectations. The year started with expectations for additional Federal Reserve easing. It ended with the Fed raising rates to 4.00%–4.25%, infl…",
+  "link": "https://investinglive.com/news/it-s-a-wrap-2026-the-year-inflation-returned-yields-surged-and-the-ai-trade-lost-its-momentum/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798754537,
+  "tags": {
+   "assets": [],
+   "event": "inflation_hot",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "EURUSD": -1,
+    "GBPUSD": -1,
+    "AUDUSD": -1,
+    "USDJPY": 1,
+    "USDCHF": 1,
+    "USDCAD": 1,
+    "USDPHP": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "9e80c096d59c"
+ },
+ {
   "id": "7214e66019ad",
   "title": "Trump taps EPA chief Lee Zeldin as acting US ambassador to United Nations",
   "summary": "The appointment comes as Mike Waltz prepares to leave his UN post for a new role in the White House.",

@@ -2601,6 +2601,21 @@
    ],
    "engine": "local",
    "time": 1798749523
+  },
+  "9e80c096d59c": {
+   "what_happened": "A market review article claims 2026 saw the Fed raise rates to 4.00%–4.25% and the AI trade lost momentum.",
+   "already_known": "The headline describes a past year (2026). It is a retrospective summary, not breaking news.",
+   "next_effects": "No immediate price impact is expected. The data shows no upcoming events.",
+   "case_up": "None. The text is historical analysis, not a new catalyst.",
+   "case_down": "None. The text is historical analysis, not a new catalyst.",
+   "would_prove_wrong": "A new Fed rate announcement today or a surprise AI earnings report would change the context.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "9e80c096d59c"
+   ],
+   "engine": "local",
+   "time": 1798759103
   }
  },
  "alerts": [
@@ -7988,7 +8003,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9064,7 +9079,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "0G",
@@ -10177,7 +10192,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11264,7 +11279,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "0G",
@@ -15372,7 +15387,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "0G",
@@ -19891,7 +19906,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798758252,
+   "at": 1798759144,
    "source": "own",
    "known": [
     "0G",
@@ -24082,7 +24097,7 @@
   }
  },
  "emotion": {
-  "at": 1798755091,
+  "at": 1798759144,
   "days": [
    [
     1795737600,

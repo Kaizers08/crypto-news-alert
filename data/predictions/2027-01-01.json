@@ -1,0 +1,247 @@
+[
+ {
+  "id": "9e80c096d59c-BTC",
+  "story": "9e80c096d59c",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "inflation_hot",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.23,
+  "group": "inflation_hot|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 49377.76,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-SP500",
+  "story": "9e80c096d59c",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "inflation_hot",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-EURUSD",
+  "story": "9e80c096d59c",
+  "symbol": "EURUSD",
+  "class": "forex",
+  "rank": 2,
+  "event": "inflation_hot",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 1.0539628267288208,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-GBPUSD",
+  "story": "9e80c096d59c",
+  "symbol": "GBPUSD",
+  "class": "forex",
+  "rank": 3,
+  "event": "inflation_hot",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 1.2677162885665894,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-AUDUSD",
+  "story": "9e80c096d59c",
+  "symbol": "AUDUSD",
+  "class": "forex",
+  "rank": 4,
+  "event": "inflation_hot",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 0.647794246673584,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-USDJPY",
+  "story": "9e80c096d59c",
+  "symbol": "USDJPY",
+  "class": "forex",
+  "rank": 5,
+  "event": "inflation_hot",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 162.75,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-USDCHF",
+  "story": "9e80c096d59c",
+  "symbol": "USDCHF",
+  "class": "forex",
+  "rank": 6,
+  "event": "inflation_hot",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 0.8739500045776367,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-USDCAD",
+  "story": "9e80c096d59c",
+  "symbol": "USDCAD",
+  "class": "forex",
+  "rank": 7,
+  "event": "inflation_hot",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 1.4462000131607056,
+  "result": null
+ },
+ {
+  "id": "9e80c096d59c-USDPHP",
+  "story": "9e80c096d59c",
+  "symbol": "USDPHP",
+  "class": "forex",
+  "rank": 8,
+  "event": "inflation_hot",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "inflation_hot|forex|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "investingLive"
+  ],
+  "created": 1798759144,
+  "news_time": 1798754537,
+  "due": 1798845544,
+  "entry": 64.18599700927734,
+  "result": null
+ }
+]
