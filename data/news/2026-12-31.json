@@ -3256,5 +3256,27 @@
    "origin": "BBC"
   },
   "story": "ddec2f199a2f"
+ },
+ {
+  "id": "531422e39b10",
+  "title": "Bitcoin active addresses fall 11% in a week to lowest since 2019",
+  "summary": "Bitcoin transaction fees fell to their lowest level since January 2020, even as the number of daily transactions rose 37% over Christmas week.",
+  "link": "https://cointelegraph.com/markets/bitcoin-active-addresses-fall-2019-levels-return?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798712750,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "531422e39b10"
  }
 ]

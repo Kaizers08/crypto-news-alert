@@ -2839,6 +2839,21 @@
    ],
    "engine": "local",
    "time": 1798712335
+  },
+  "531422e39b10": {
+   "what_happened": "Bitcoin active addresses dropped 11% in a week.",
+   "already_known": "The price data shows BTC up 4.6% in the last 24 hours.",
+   "next_effects": "This news is likely priced in. It indicates low network usage, not necessarily low demand.",
+   "case_up": "No reason to expect a price drop given the current upward trend.",
+   "case_down": "No reason to expect a price rise from this specific metric.",
+   "would_prove_wrong": "A sudden surge in transaction fees or a market crash unrelated to usage.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "531422e39b10"
+   ],
+   "engine": "local",
+   "time": 1798713204
   }
  },
  "alerts": [
@@ -3870,7 +3885,7 @@
    "meta": 1798703347,
    "privacy": 1798711513,
    "usa": 1798709873,
-   "defi": 1798669243,
+   "defi": 1798713243,
    "dex": 1798710649,
    "perp": 1798705694,
    "lend": 1798705694,
@@ -3881,7 +3896,7 @@
    "stock": 1798709081,
    "exchange": 1798709081,
    "infra": 1798710649,
-   "depin": 1798668381,
+   "depin": 1798713243,
    "storage": 1798669243,
    "oracle": 1798680329,
    "zk": 1798680329,
@@ -8209,7 +8224,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9285,7 +9300,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "0G",
@@ -10398,7 +10413,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11485,7 +11500,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "0G",
@@ -15593,7 +15608,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "0G",
@@ -20112,7 +20127,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798712362,
+   "at": 1798713243,
    "source": "own",
    "known": [
     "0G",
@@ -21887,7 +21902,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798709081,
+   "at": 1798713243,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22739,7 +22754,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798709081
+   "tried": 1798713243
   },
   "bybit|spot": {
    "coins": [
