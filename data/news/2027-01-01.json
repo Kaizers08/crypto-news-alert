@@ -970,5 +970,47 @@
    "origin": "BBC"
   },
   "story": "7dfc18768ab6"
+ },
+ {
+  "id": "7214e66019ad",
+  "title": "Trump taps EPA chief Lee Zeldin as acting US ambassador to United Nations",
+  "summary": "The appointment comes as Mike Waltz prepares to leave his UN post for a new role in the White House.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/trump-taps-epa-chief-lee-zeldin-as-acting-us-ambassador-to-united-nations?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798756068,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7214e66019ad"
+ },
+ {
+  "id": "5986a94eb5f3",
+  "title": "Crypto VC funding fell 40% in 2026, with fewer but larger deals",
+  "summary": "Prediction markets accounted for 27% of crypto venture funding in 2026, according to The Block Pro data dashboard.",
+  "link": "https://www.theblock.co/news/deals/2026-12-31-crypto-vc-funding-fell-40-in-2026-with-fewer-but-larger-deals-458118",
+  "source": "The Block",
+  "official": false,
+  "time": 1798756333,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "5986a94eb5f3"
  }
 ]
