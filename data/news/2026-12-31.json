@@ -2492,5 +2492,45 @@
    "origin": "Al Jazeera"
   },
   "story": "e4305bed0df0"
+ },
+ {
+  "id": "2c4c52b76ef3",
+  "title": "I study war for a living. Here’s why I’m hopeful about 2027",
+  "summary": "The world is at war. But that’s not the whole story.",
+  "link": "https://www.aljazeera.com/opinions/2026/12/31/i-study-war-for-a-living-heres-why-im-hopeful-about-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798698908,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2c4c52b76ef3"
+ },
+ {
+  "id": "566e44d818a5",
+  "title": "Israel killed one Palestinian every six hours in 2026, B’Tselem says",
+  "summary": "Israeli rights group documents 1,535 Palestinian deaths as demolitions in the occupied West Bank hit a 20-year high.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/israel-killed-one-palestinian-every-six-hours-in-2026-btselem-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798699710,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "566e44d818a5"
  }
 ]
