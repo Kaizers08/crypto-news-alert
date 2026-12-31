@@ -629,5 +629,42 @@
   "due": 1798810726,
   "entry": 0.1368,
   "result": null
+ },
+ {
+  "id": "1798725876-ENA",
+  "symbol": "ENA",
+  "class": "crypto",
+  "pair": "ENAUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798725876,
+  "due": 1798812276,
+  "entry": 0.1291,
+  "result": null
+ },
+ {
+  "id": "1798725876-BANANA-big",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "big",
+  "p": 0.776,
+  "created": 1798725876,
+  "due": 1798812276,
+  "entry": 4.28,
+  "result": null
+ },
+ {
+  "id": "1798725876-COW-big",
+  "symbol": "COW",
+  "class": "crypto",
+  "pair": "COWUSDT",
+  "kind": "big",
+  "p": 0.776,
+  "created": 1798725876,
+  "due": 1798812276,
+  "entry": 0.1381,
+  "result": null
  }
 ]
