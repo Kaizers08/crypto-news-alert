@@ -908,5 +908,25 @@
    "origin": "BBC"
   },
   "story": "958dbdf997db"
+ },
+ {
+  "id": "3883b6a14016",
+  "title": "UN Condemns drone strike that killed Al Jazeera cameraman in Sudan",
+  "summary": "UN spokesperson Stephane Dujarric condemned a drone strike on a hotel in Sudan that killed Al Jazeera cameraman",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/un-condemns-drone-strike-that-killed-al-jazeera-cameraman-in-sudan?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798751876,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a9d8dde96335"
  }
 ]
