@@ -582,6 +582,26 @@
   "story": "99d4e38dc11d"
  },
  {
+  "id": "93c5642b10fd",
+  "title": "US yields surge in 2026 as the Fed/Markets gets it wrong",
+  "summary": "The US bond market is not going quietly into the New Year. Yields are sharply higher across the curve, with the 2-year yield knocking on the door of 5.00% and the 10-year yield now extending above 5.20%. The 5-year yield is leading the move higher among the major maturities. Contributing to the ris…",
+  "link": "https://investinglive.com/news/us-yields-surge-in-2026-as-the-fed-markets-gets-it-wrong/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798744253,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "93c5642b10fd"
+ },
+ {
   "id": "afb25d28f842",
   "title": "In rare move, Trump administration continues TPS legal status for Ukraine",
   "summary": "The US has ended Temporary Protected Status for 15 countries in a controversial immigration enforcement initiative.",
@@ -686,5 +706,45 @@
    "origin": "The Block"
   },
   "story": "bbc51010dd05"
+ },
+ {
+  "id": "64b2161067fc",
+  "title": "Cuba opposition leader released after 57-hour detention, NGO says",
+  "summary": "Cuban authorities have moved dissident Cuesta Morua from detention to indefinite house arrest, according to NGO.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/cuba-opposition-leader-released-after-57-hour-detention-ngo-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798746162,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "64b2161067fc"
+ },
+ {
+  "id": "e3145e08d910",
+  "title": "Thai devotees embrace symbolic rebirth inside coffins for 2027",
+  "summary": "Devotees in Thailand gathered at Wat Takien temple to take part in a Buddhist New Year ritual, lying in coffins",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/thai-devotees-embrace-symbolic-rebirth-inside-coffins-for-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798746818,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e3145e08d910"
  }
 ]
