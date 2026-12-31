@@ -294,6 +294,26 @@
   "story": "56be0fb3fc6e"
  },
  {
+  "id": "ec4d49af4cb1",
+  "title": "Actor sues over Grand Theft Auto 6 character's resemblance to him",
+  "summary": "George Anthony Richardson says images of Boobie Ike are \"substantially\" similar to his own likeness.",
+  "link": "https://www.bbc.co.uk/news/articles/cj3vv9nvnk5go?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798736953,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ec4d49af4cb1"
+ },
+ {
   "id": "f032088f0a29",
   "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
   "summary": "Bitcoin sought to close the yearly candle above a key psychological level while stocks slumped into the year’s last Wall Street trading session.",
@@ -418,6 +438,26 @@
   "story": "cdb5482d9e79"
  },
  {
+  "id": "169316cbbf80",
+  "title": "Pressure piles on Lebanon’s army to confront Hezbollah, keep civil peace",
+  "summary": "US and Israeli pressure, as well as calls from inside Lebanon, are increasing for the LAF to confront Hezbollah.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/pressure-piles-on-lebanons-army-to-confront-hezbollah-keep-civil-peace?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798740832,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "169316cbbf80"
+ },
+ {
   "id": "221436b9df39",
   "title": "How the stock market has been transformed heading into 2027",
   "summary": "Also in Weekend Reads: Areas with vibrant job markets and less expensive housing, and the Moneyist’s advice on how to worry less when you are retired.",
@@ -436,5 +476,47 @@
    "origin": "MarketWatch"
   },
   "story": "221436b9df39"
+ },
+ {
+  "id": "4fbb5c1faffe",
+  "title": "Cuba deploys military vehicle in Havana after US strike",
+  "summary": "Cuban soldiers and an armoured vehicle were seen in Havana’s Revolution Square after a US strike on a naval shipyard.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/31-12-clip-cuba-military-deployment-havana-us-strike?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798740995,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4fbb5c1faffe"
+ },
+ {
+  "id": "cb8065b8deef",
+  "title": "Trump signs law targeting Chinese vehicle technology over US security fears",
+  "summary": "The new legislation expands restrictions on foreign involvement in the US auto industry, drawing criticism from Beijing.",
+  "link": "https://www.aljazeera.com/economy/2026/12/31/trump-signs-law-targeting-chinese-vehicle-technology-over-us-security-fears?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798741235,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cb8065b8deef"
  }
 ]
