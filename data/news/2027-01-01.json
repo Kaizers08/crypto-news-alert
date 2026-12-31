@@ -582,6 +582,28 @@
   "story": "99d4e38dc11d"
  },
  {
+  "id": "afb25d28f842",
+  "title": "In rare move, Trump administration continues TPS legal status for Ukraine",
+  "summary": "The US has ended Temporary Protected Status for 15 countries in a controversial immigration enforcement initiative.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/in-rare-move-trump-administration-continues-tps-legal-status-for-ukraine?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798744702,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "afb25d28f842"
+ },
+ {
   "id": "55030b89d0ab",
   "title": "Mortgage rates stuck above 7% cap a tough year for home buyers. 2027 might not be much better.",
   "summary": "2026 was supposed to be a reset for the housing market. It wasn’t.",
@@ -600,6 +622,46 @@
    "origin": "MarketWatch"
   },
   "story": "55030b89d0ab"
+ },
+ {
+  "id": "379bfeeef6dd",
+  "title": "Could the war in Sudan spread beyond its borders?",
+  "summary": "Tensions between Khartoum and Addis Ababa are surging.",
+  "link": "https://www.aljazeera.com/video/inside-story/2026/12/31/could-the-war-in-sudan-spread-beyond-its-borders?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798745090,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "379bfeeef6dd"
+ },
+ {
+  "id": "62c992d32479",
+  "title": "‘Nothing changed’ in Israeli violations of Palestinian rights in 2026: UN",
+  "summary": "Rights office says killings, displacement and annexation of Palestinian land persisted through December with impunity.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/nothing-changed-in-israeli-violations-of-palestinian-rights-in-2026-un?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798745101,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "62c992d32479"
  },
  {
   "id": "bbc51010dd05",
