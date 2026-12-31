@@ -4055,5 +4055,65 @@
    "origin": "BBC"
   },
   "story": "545280cb49a5"
+ },
+ {
+  "id": "2c634d6a9bd4",
+  "title": "US unemployment claims rise slightly as states recover from system breaches",
+  "summary": "US jobless claims rise 6,000 to 188,000 while continuing claims remain at 1.6 million.",
+  "link": "https://www.aljazeera.com/economy/2026/12/31/us-unemployment-claims-rise-slightly-as-states-recover-from-system-breaches?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798731417,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2c634d6a9bd4"
+ },
+ {
+  "id": "cf41f65e7528",
+  "title": "U.S. layoffs fell in 2026 to a 57-year low by one measure. There’s good news and bad news.",
+  "summary": "The last time jobless claims were this low was in 1969, when the U.S. population was much smaller.",
+  "link": "https://www.marketwatch.com/story/u-s-layoffs-fell-in-2026-to-a-57-year-low-by-one-measure-theres-good-news-and-bad-news-d9f50c34?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798731420,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "cf41f65e7528"
+ },
+ {
+  "id": "3baa86605c79",
+  "title": "Palestinian-American detained by Israel on hunger strike, says family",
+  "summary": "Hatem Mohtaseb's family have had no contact with him since Sunday and say they have been left in the dark.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/palestinian-american-detained-by-israel-on-hunger-strike-says-family?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798731870,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3baa86605c79"
  }
 ]
