@@ -727,5 +727,30 @@
   "target": 0.1029942857142857,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798729200-3h-ETHFI",
+  "s": "ETHFI",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "ema50",
+   "level",
+   "hue"
+  ],
+  "chance": 0.4823,
+  "facts": {
+   "above": 0.689,
+   "btc": 1,
+   "rank": 0.197,
+   "volume": 1.82
+  },
+  "at": 1798729911,
+  "due": 1799247600,
+  "entry": 0.3296,
+  "stop": 0.3475285714285714,
+  "target": 0.29374285714285714,
+  "proven": false,
+  "result": null
  }
 ]

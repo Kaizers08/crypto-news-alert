@@ -666,5 +666,57 @@
   "due": 1798812276,
   "entry": 0.1381,
   "result": null
+ },
+ {
+  "id": "1798729902-WLD",
+  "symbol": "WLD",
+  "class": "crypto",
+  "pair": "WLDUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798729902,
+  "due": 1798816302,
+  "entry": 0.2352,
+  "result": null
+ },
+ {
+  "id": "1798729902-TRUMP",
+  "symbol": "TRUMP",
+  "class": "crypto",
+  "pair": "TRUMPUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798729902,
+  "due": 1798816302,
+  "entry": 0.728,
+  "result": null
+ },
+ {
+  "id": "1798729902-AVAX",
+  "symbol": "AVAX",
+  "class": "crypto",
+  "pair": "AVAXUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798729902,
+  "due": 1798816302,
+  "entry": 5.593,
+  "result": null
+ },
+ {
+  "id": "1798729902-ONDO",
+  "symbol": "ONDO",
+  "class": "crypto",
+  "pair": "ONDOUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798729902,
+  "due": 1798816302,
+  "entry": 0.1388,
+  "result": null
  }
 ]

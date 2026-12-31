@@ -3937,6 +3937,26 @@
   "story": "0dbf91b71a65"
  },
  {
+  "id": "393bbae6bd96",
+  "title": "Three trades that defined 2026: #3 The year the oil market broke all the rules",
+  "summary": "It’s fitting that we are ending the year on yet-another oil/Iran headline . The surprise US-Israel war on Iran during negotiations was the defining geopolitical event of the year and a major one for markets. The first day of strikes saw the US bomb a girl’s school and that was a sign of a Pentagon…",
+  "link": "https://investinglive.com/commodities/three-trades-that-defined-2026-3-the-year-the-oil-market-broke-all-the-rules/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798727189,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "393bbae6bd96"
+ },
+ {
   "id": "5e044ebb2e26",
   "title": "‘The house feels hostile as we age’: We spent $35,000 making our ‘forever’ home safe for our retirement",
   "summary": "Our home of 30 years isn’t meant for aging in place, but we can’t afford to leave it.",
@@ -3995,5 +4015,25 @@
    "origin": "The Block"
   },
   "story": "8ac37565fa31"
+ },
+ {
+  "id": "7dded3672983",
+  "title": "Medicare says it’s ‘crushing’ waste, fraud and abuse with AI-backed prior authorizations",
+  "summary": "Critics are raising concerns about denials of care and lack of information about appeals.",
+  "link": "https://www.marketwatch.com/story/medicare-says-its-crushing-waste-fraud-and-abuse-with-ai-backed-prior-authorizations-2d4da186?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798729380,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "7dded3672983"
  }
 ]
