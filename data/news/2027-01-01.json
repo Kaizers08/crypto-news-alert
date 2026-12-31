@@ -356,6 +356,26 @@
   "story": "528f1bf5fd28"
  },
  {
+  "id": "1d918badb7ab",
+  "title": "'This is no way to live': Cubans call for change after US strikes",
+  "summary": "Cubans in Havana tell the BBC about what change they wish to see in their country.",
+  "link": "https://www.bbc.co.uk/news/videos/cqe882jrwwweo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798739480,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "1d918badb7ab"
+ },
+ {
   "id": "94be8db68f15",
   "title": "The year’s most popular Moneyist letter came from a Walmart worker in his 70s",
   "summary": "Other popular letters concerned the future of Social Security and a marital dispute over an $8,000 trip to Italy.",
@@ -868,5 +888,25 @@
    "origin": "Al Jazeera"
   },
   "story": "526e0f9937a1"
+ },
+ {
+  "id": "958dbdf997db",
+  "title": "'The toughest year for Cubans' - BBC reports from Havana",
+  "summary": "The BBC's Will Grant reports from the streets of Havana, Cuba, where tensions remain high following US strikes.",
+  "link": "https://www.bbc.co.uk/news/videos/crx22yjz8q5eo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798751342,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "958dbdf997db"
  }
 ]
