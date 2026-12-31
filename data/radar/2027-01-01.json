@@ -63,5 +63,44 @@
   "due": 1798824276,
   "entry": 0.000496,
   "result": null
+ },
+ {
+  "id": "1798743923-SPCXB",
+  "symbol": "SPCXB",
+  "class": "crypto",
+  "pair": "SPCXBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798743923,
+  "due": 1798830323,
+  "entry": 151.07,
+  "result": null
+ },
+ {
+  "id": "1798743923-ADA",
+  "symbol": "ADA",
+  "class": "crypto",
+  "pair": "ADAUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798743923,
+  "due": 1798830323,
+  "entry": 0.1231,
+  "result": null
+ },
+ {
+  "id": "1798743923-LINK",
+  "symbol": "LINK",
+  "class": "crypto",
+  "pair": "LINKUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798743923,
+  "due": 1798830323,
+  "entry": 7.37,
+  "result": null
  }
 ]

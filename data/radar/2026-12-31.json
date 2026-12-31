@@ -94,7 +94,11 @@
   "created": 1798653963,
   "due": 1798740363,
   "entry": 62.23,
-  "result": null
+  "result": {
+   "move": 0.0188,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798657155-SPCXB",
@@ -107,7 +111,11 @@
   "created": 1798657155,
   "due": 1798743555,
   "entry": 148.95,
-  "result": null
+  "result": {
+   "move": 0.01208,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798661035-TRX",

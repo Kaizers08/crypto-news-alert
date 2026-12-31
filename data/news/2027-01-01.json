@@ -538,5 +538,27 @@
    "origin": "MarketWatch"
   },
   "story": "6f8dc111aa54"
+ },
+ {
+  "id": "21c7ed0ab2bd",
+  "title": "CryptoQuant says bitcoin price could hit $99,000 in 2027 depending on Fed and quantum developments",
+  "summary": "CryptoQuant's downside, base, and upside estimates for bitcoin's 2027 high are $74,000, $84,000, and $99,000.",
+  "link": "https://www.theblock.co/news/markets/2026-12-31-cryptoquant-says-bitcoin-price-could-hit-99000-in-2027-depending-on-fed-and-quantum-developments-458106",
+  "source": "The Block",
+  "official": false,
+  "time": 1798743698,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "21c7ed0ab2bd"
  }
 ]
