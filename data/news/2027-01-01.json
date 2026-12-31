@@ -356,6 +356,26 @@
   "story": "94be8db68f15"
  },
  {
+  "id": "bbe76447ed40",
+  "title": "Crypto’s New Year’s resolutions: What industry leaders want to see in 2027",
+  "summary": "From making stablecoins part of everyday life to preparing blockchains for quantum computing, crypto executives share their priorities for the year ahead.",
+  "link": "https://cointelegraph.com/magazine/cryptos-new-years-resolutions-what-industry-leaders-want-2027?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798740000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "bbe76447ed40"
+ },
+ {
   "id": "d4cd20dd7b2a",
   "title": "Out of Crypto, Into AI: Why Treasury Firms Swapped Tokens for Data Centers",
   "summary": "In 2026, crypto treasury companies and Bitcoin miners sold billions of dollars in tokens to chase AI. Here's why they did it, and how the bet is going so far.",
@@ -376,5 +396,45 @@
    "origin": "Decrypt"
   },
   "story": "d4cd20dd7b2a"
+ },
+ {
+  "id": "cdb5482d9e79",
+  "title": "World welcomes 2027 with fireworks, music and traditional ceremonies",
+  "summary": "Kiribati leads the way as celebrations move across time zones, from Sydney Harbour to New York’s Times Square.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/world-welcomes-2027-with-fireworks-music-and-traditional-ceremonies?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798740089,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "cdb5482d9e79"
+ },
+ {
+  "id": "221436b9df39",
+  "title": "How the stock market has been transformed heading into 2027",
+  "summary": "Also in Weekend Reads: Areas with vibrant job markets and less expensive housing, and the Moneyist’s advice on how to worry less when you are retired.",
+  "link": "https://www.marketwatch.com/story/how-the-stock-market-has-been-transformed-heading-into-2027-f71b8478?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798740960,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "221436b9df39"
  }
 ]
