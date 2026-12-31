@@ -3516,6 +3516,10 @@
    "XPL": {
     "name": "Plasma",
     "rank": 182
+   },
+   "FET": {
+    "name": "Artificial Superintelligence Alliance",
+    "rank": 158
    }
   },
   "unknown": [],
@@ -7872,7 +7876,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8948,7 +8952,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "0G",
@@ -10060,7 +10064,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11144,7 +11148,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "0G",
@@ -15255,7 +15259,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "0G",
@@ -19774,7 +19778,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798675561,
+   "at": 1798676378,
    "source": "own",
    "known": [
     "0G",
@@ -21549,7 +21553,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798672430,
+   "at": 1798676378,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22401,7 +22405,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798672430
+   "tried": 1798676378
   },
   "bybit|spot": {
    "coins": [
