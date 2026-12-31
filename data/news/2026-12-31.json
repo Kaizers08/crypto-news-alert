@@ -3526,6 +3526,26 @@
   "story": "5e67106b64c2"
  },
  {
+  "id": "451f43b89d8a",
+  "title": "Turkish football fans set to unite at New Year’s march for Gaza in Istanbul",
+  "summary": "Pro-Palestinian flags and banners have become a regular sight in Turkish stadiums amid Israel's genocidal war on Gaza.",
+  "link": "https://www.aljazeera.com/sports/2026/12/31/turkish-football-fans-set-to-unite-at-new-years-march-for-gaza-in-istanbul?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798720142,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "451f43b89d8a"
+ },
+ {
   "id": "00849509dc4d",
   "title": "After a brutal year-end selloff, Wall Street sees Micron’s stock regaining its mojo in 2027",
   "summary": "Even after a brutal second half of 2026, Micron’s stock has still more than doubled this year as AI-driven demand for memory has outstripped supply. But can that supply shortage last?",
@@ -3604,6 +3624,30 @@
    "origin": "MarketWatch"
   },
   "story": "cb4e847d363c"
+ },
+ {
+  "id": "d34fca232be5",
+  "title": "Iran warns it is 'locked and loaded', as Trump reportedly weighs major US strikes",
+  "summary": "Oil prices jump more than 6% on the reports that the US president discussed resuming major combat operations at a meeting on Wednesday.",
+  "link": "https://www.bbc.co.uk/news/articles/c6zjjnpp0nmko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798720397,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "d34fca232be5"
  },
  {
   "id": "65962e113e98",
