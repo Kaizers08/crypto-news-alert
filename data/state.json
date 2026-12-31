@@ -7538,6 +7538,7 @@
     "PHA",
     "PIXEL",
     "POL",
+    "PROVE",
     "PUMP",
     "PYTH",
     "QTUM",
@@ -7660,7 +7661,6 @@
     "POR",
     "PROMPT",
     "PROS",
-    "PROVE",
     "PYUSD",
     "RON",
     "SAFE",
@@ -7896,7 +7896,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8972,7 +8972,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "0G",
@@ -10084,7 +10084,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11168,7 +11168,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "0G",
@@ -15279,7 +15279,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "0G",
@@ -19798,7 +19798,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798680329,
+   "at": 1798681099,
    "source": "own",
    "known": [
     "0G",
@@ -21573,7 +21573,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798676378,
+   "at": 1798681099,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22425,7 +22425,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798676378
+   "tried": 1798681099
   },
   "bybit|spot": {
    "coins": [
