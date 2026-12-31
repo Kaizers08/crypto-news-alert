@@ -274,7 +274,11 @@
   "created": 1798610808,
   "due": 1798697208,
   "entry": 0.071,
-  "result": null
+  "result": {
+   "move": -0.16197,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798616399-DASH",
