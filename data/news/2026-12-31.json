@@ -1916,5 +1916,45 @@
    "origin": "investingLive"
   },
   "story": "ba5104df02fa"
+ },
+ {
+  "id": "d6dbbe83e1d2",
+  "title": "UN calls for ‘urgent action’ over Cuba opposition leader’s detention",
+  "summary": "Following the US strikes, rights groups report a surge in dissident arrests and surveillance under the Cuban government.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/un-calls-for-urgent-action-over-cuba-opposition-leaders-detention?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798680351,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d6dbbe83e1d2"
+ },
+ {
+  "id": "8820ef5d9cb6",
+  "title": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
+  "summary": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
+  "link": "https://www.bbc.co.uk/news/articles/cm933gg8dwl2o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798681139,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "8820ef5d9cb6"
  }
 ]
