@@ -3705,7 +3705,7 @@
    "agents": 1798696215,
    "meme": 1798663474,
    "l1": 1798700220,
-   "l2": 1798657155,
+   "l2": 1798700993,
    "smart": 1798661035,
    "gaming": 1798657929,
    "nft": 1798658712,
@@ -3741,7 +3741,7 @@
    "op": 1798657929,
    "matic": 1798691485,
    "avax": 1798691485,
-   "dot": 1798657155,
+   "dot": 1798700993,
    "cosmos": 1798692258,
    "btc": 1798694658,
    "sui": 1798695435,
@@ -7668,7 +7668,6 @@
     "MEME",
     "MET",
     "METIS",
-    "MINA",
     "MMT",
     "MON",
     "MORPHO",
@@ -7801,6 +7800,7 @@
     "MENGO",
     "MERL",
     "MEW",
+    "MINA",
     "MOODENG",
     "NES",
     "NFT",
@@ -8051,7 +8051,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8680,7 +8680,6 @@
     "MEME",
     "MET",
     "METIS",
-    "MINA",
     "MMT",
     "MON",
     "MORPHO",
@@ -8952,6 +8951,7 @@
     "MERL",
     "META",
     "MEW",
+    "MINA",
     "MINIMAX",
     "MOODENG",
     "MOONSHOT",
@@ -9127,7 +9127,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "0G",
@@ -10239,7 +10239,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10976,7 +10976,6 @@
     "MEGA",
     "MEME",
     "METIS",
-    "MINA",
     "MMT",
     "MORPHO",
     "MOVE",
@@ -11239,6 +11238,7 @@
     "METEORA",
     "MEW",
     "MIHAO",
+    "MINA",
     "MIRANETWORK",
     "MNT",
     "MONAD",
@@ -11323,7 +11323,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "0G",
@@ -15434,7 +15434,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "0G",
@@ -19212,7 +19212,6 @@
     "MEME",
     "MET",
     "METIS",
-    "MINA",
     "MIRA",
     "MMT",
     "MON",
@@ -19688,6 +19687,7 @@
     "META",
     "METU",
     "MEW",
+    "MINA",
     "MINIMAX",
     "MINIMAXHKD",
     "MO",
@@ -19953,7 +19953,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798700220,
+   "at": 1798700993,
    "source": "own",
    "known": [
     "0G",
@@ -21067,7 +21067,6 @@
     "MEME",
     "MET",
     "METIS",
-    "MINA",
     "MIRA",
     "MMT",
     "MON",
@@ -21490,6 +21489,7 @@
     "MERL",
     "META",
     "MEW",
+    "MINA",
     "MINIMAX",
     "MNST",
     "MNT",
@@ -21728,7 +21728,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798696992,
+   "at": 1798700993,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22580,7 +22580,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798696992
+   "tried": 1798700993
   },
   "bybit|spot": {
    "coins": [

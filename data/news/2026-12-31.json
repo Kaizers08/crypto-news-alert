@@ -2452,6 +2452,26 @@
   "story": "cb090c9f87ca"
  },
  {
+  "id": "51cfb9005ed4",
+  "title": "Heads up: German markets are closed today for New Year's Eve",
+  "summary": "Well, just a quick heads up for those tuning in to European trading today. German markets are already done and dusted for 2026, with the Xetra, Frankfurt Stock Exchange, and Eurex all closed for New Year's Eve. Trading will only resume next week on 4 January. As for the DAX, Germany's benchmark ind…",
+  "link": "https://investinglive.com/news/heads-up-german-markets-are-closed-today-for-new-year-s-eve/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798698009,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "51cfb9005ed4"
+ },
+ {
   "id": "f063f4d52ec8",
   "title": "Brazil’s president dismisses US claims about Cuba’s drone programme",
   "summary": "Brazil’s president dismisses US claims about Cuba’s drone programme",
@@ -2514,6 +2534,26 @@
   "story": "2c4c52b76ef3"
  },
  {
+  "id": "7c70250f1594",
+  "title": "Iran claims that seven oil tankers hit naval mines in the Strait of Hormuz",
+  "summary": "Iranian state media is reporting that seven oil tankers have struck naval mines and caught fire after entering what Tehran describes as a restricted zone east of the Strait of Hormuz. The Iranian military claims that the latest incidents bring the total number of affected vessels to 13 over the pas…",
+  "link": "https://investinglive.com/commodities/iran-claims-that-seven-oil-tankers-hit-naval-mines-in-the-strait-of-hormuz/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798699291,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "7c70250f1594"
+ },
+ {
   "id": "566e44d818a5",
   "title": "Israel killed one Palestinian every six hours in 2026, B’Tselem says",
   "summary": "Israeli rights group documents 1,535 Palestinian deaths as demolitions in the occupied West Bank hit a 20-year high.",
@@ -2532,5 +2572,27 @@
    "origin": "Al Jazeera"
   },
   "story": "566e44d818a5"
+ },
+ {
+  "id": "ed3bfc5cedc3",
+  "title": "Trump signs order banning money transfers to Somalia from or through US",
+  "summary": "Trump bans money transfers to Somalia, where remittances account for nearly a quarter of the country’s GDP.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/trump-signs-order-banning-money-transfers-to-somalia-from-or-through-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798699983,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ed3bfc5cedc3"
  }
 ]
