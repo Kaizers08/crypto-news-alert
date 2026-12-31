@@ -950,5 +950,25 @@
    "origin": "BBC"
   },
   "story": "8974940e8196"
+ },
+ {
+  "id": "7dfc18768ab6",
+  "title": "Fireworks, drones and bell tolling at new year celebrations across the world",
+  "summary": "Large parts of Asia and the Middle East, including the United Arab Emirates, have welcomed 2027.",
+  "link": "https://www.bbc.co.uk/news/videos/c3qjj4x7vvjeo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798754494,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "7dfc18768ab6"
  }
 ]
