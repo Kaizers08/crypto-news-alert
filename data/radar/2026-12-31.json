@@ -616,5 +616,18 @@
   "due": 1798802762,
   "entry": 0.4505,
   "result": null
+ },
+ {
+  "id": "1798724326-COW",
+  "symbol": "COW",
+  "class": "crypto",
+  "pair": "COWUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798724326,
+  "due": 1798810726,
+  "entry": 0.1368,
+  "result": null
  }
 ]

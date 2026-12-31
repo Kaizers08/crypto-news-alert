@@ -3692,6 +3692,26 @@
   "story": "65962e113e98"
  },
  {
+  "id": "ce2e13b945ff",
+  "title": "Yemeni parties demand UN action after Houthi attack kills two in Taiz",
+  "summary": "Political bloc says Houthi attack hit residential areas in besieged Taiz, killing two and wounding at least 47.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/yemeni-parties-demand-un-action-after-houthi-attack-kills-two-in-taiz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798721981,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ce2e13b945ff"
+ },
+ {
   "id": "bf94aba8c798",
   "title": "My financial planner is targeting a 12% return in my 60s. Is that realistic?",
   "summary": "“He charges between 0.75% and 1% of the value of a client’s portfolio, depending on its size.”",
@@ -3710,5 +3730,85 @@
    "origin": "MarketWatch"
   },
   "story": "bf94aba8c798"
+ },
+ {
+  "id": "e7358ccd613a",
+  "title": "‘I just want it to end’: Cubans reflect on the US strikes in Havana",
+  "summary": "Residents in Havana's Casablanca neighbourhood say they were terrified by Monday's US bombing campaign at a nearby site.",
+  "link": "https://www.aljazeera.com/features/longform/2026/12/31/i-just-want-it-to-end-cubans-reflect-on-the-us-strikes-in-havana?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798723146,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e7358ccd613a"
+ },
+ {
+  "id": "1b99e53291f2",
+  "title": "Protests rock Indian city over ‘AI-generated exam paper’",
+  "summary": "Hundreds of aspiring teachers are protesting in India's Prayagraj over allegations of AI-generated question papers.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/protests-rock-indian-city-over-ai-generated-exam?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798723709,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1b99e53291f2"
+ },
+ {
+  "id": "f6673038207b",
+  "title": "Dozens killed after avalanche buries village in Kashmir",
+  "summary": "At least 65 people have been killed after an avalanche buried a remote village in Kashmir’s Gurez Valley.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/dozens-killed-after-avalanche-buries-village-in-kashmir?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798723718,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6dcd387ea713"
+ },
+ {
+  "id": "b508c23e959b",
+  "title": "Social Security’s future, Dolly Parton’s estate and college kids moving into retirement communities: Here are the most popular retirement stories of 2026",
+  "summary": "Readers wanted to know about filing taxes and the issues bubbling with Medicare Advantage and Social Security",
+  "link": "https://www.marketwatch.com/story/social-securitys-future-dolly-partons-estate-and-college-kids-moving-into-retirement-communities-here-are-the-most-popular-retirement-stories-of-2026-f25492fd?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798723800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "b508c23e959b"
  }
 ]
