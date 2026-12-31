@@ -3402,5 +3402,45 @@
    "origin": "MarketWatch"
   },
   "story": "5dc65066d283"
+ },
+ {
+  "id": "60b7e7b21824",
+  "title": "Man kills 9-year-old Roma girl in Hungary after alleged racist threats",
+  "summary": "Prime Minister Peter Magyar says man suspected of shooting dead a nine-year-old Roma girl posted racist threats online.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/man-kills-9-year-old-roma-girl-in-hungary-after-alleged-racist-threats?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798716493,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "60b7e7b21824"
+ },
+ {
+  "id": "49d18424eee1",
+  "title": "Turkiye expects return to F-35 programme after removal of S-400s",
+  "summary": "Ankara says it expects US to lift sanctions, restrictions on Turkiye after Russia's S-400 systems left the country.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/turkiye-expects-return-to-f-35-programme-after-removal-of-s-400s?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798716544,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "49d18424eee1"
  }
 ]
