@@ -3690,5 +3690,25 @@
    "origin": "Cointelegraph"
   },
   "story": "65962e113e98"
+ },
+ {
+  "id": "bf94aba8c798",
+  "title": "My financial planner is targeting a 12% return in my 60s. Is that realistic?",
+  "summary": "“He charges between 0.75% and 1% of the value of a client’s portfolio, depending on its size.”",
+  "link": "https://www.marketwatch.com/story/my-financial-planner-is-targeting-a-12-return-in-my-60s-is-that-realistic-5b88fb27?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798722900,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "bf94aba8c798"
  }
 ]
