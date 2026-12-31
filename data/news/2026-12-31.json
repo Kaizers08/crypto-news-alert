@@ -3026,5 +3026,49 @@
    "origin": "investingLive"
   },
   "story": "0f84f2d281dc"
+ },
+ {
+  "id": "17d99c247be2",
+  "title": "LIVE: About 60 feared dead as avalanche hits India-administered Kashmir",
+  "summary": "Around 60 people are feared killed by an avalanche in Gurez village of the disputed Himalayan region.",
+  "link": "https://www.aljazeera.com/news/liveblog/2026/12/31/live-about-60-feared-dead-as-avalanche-hits-india-administered-kashmir?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798707839,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "17d99c247be2"
+ },
+ {
+  "id": "16549eeab1d0",
+  "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+  "summary": "The North Korean man allegedly took part in an organized online fraud scheme targeting American and Canadian nationals.",
+  "link": "https://www.theblock.co/news/regulation/2026-12-31-cambodia-detains-north-korean-man-bitcoin-458079",
+  "source": "The Block",
+  "official": false,
+  "time": 1798708415,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "16549eeab1d0"
  }
 ]

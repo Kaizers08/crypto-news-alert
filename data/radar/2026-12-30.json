@@ -358,7 +358,11 @@
   "created": 1798621997,
   "due": 1798708397,
   "entry": 5.464,
-  "result": null
+  "result": {
+   "move": -0.32613,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798624395-RED",

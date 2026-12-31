@@ -307,7 +307,7 @@
    "local": 1
   },
   "agreement": "ai_only",
-  "score": 0.48,
+  "score": 0.55,
   "group": "ai|commodity|UP",
   "notes": [
    "Goes against the 7-day trend"
@@ -363,7 +363,7 @@
    "local": 1
   },
   "agreement": "agree",
-  "score": 0.625,
+  "score": 0.68,
   "group": "war|commodity|UP",
   "notes": [
    "Goes against the 7-day trend"
@@ -410,6 +410,35 @@
   "news_time": 1798706361,
   "due": 1798793751,
   "entry": 7331.43994140625,
+  "result": null
+ },
+ {
+  "id": "16549eeab1d0-BTC",
+  "story": "16549eeab1d0",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "enforcement",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.23,
+  "group": "enforcement|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "The Block"
+  ],
+  "created": 1798709081,
+  "news_time": 1798708415,
+  "due": 1798795481,
+  "entry": 50834.63,
   "result": null
  }
 ]
