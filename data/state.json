@@ -7876,7 +7876,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8952,7 +8952,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "0G",
@@ -9783,7 +9783,6 @@
     "ZIL",
     "ZK",
     "ZKC",
-    "ZKP",
     "ZRO"
    ],
    "rest": [
@@ -10062,9 +10061,10 @@
     "ZBCN",
     "ZEREBRO",
     "ZEUS",
+    "ZKP",
     "ZYLO"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11148,7 +11148,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "0G",
@@ -15259,7 +15259,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "0G",
@@ -19778,7 +19778,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798676378,
+   "at": 1798677154,
    "source": "own",
    "known": [
     "0G",
@@ -22509,6 +22509,7 @@
     "ICP",
     "ID",
     "IMX",
+    "INIT",
     "INJ",
     "IO",
     "JASMY",
@@ -22712,7 +22713,6 @@
     "HOODX",
     "HTX",
     "ICNT",
-    "INIT",
     "KAS",
     "KCS",
     "KII",
@@ -22750,7 +22750,6 @@
     "RATS",
     "RECALL",
     "ROAM",
-    "SAFE",
     "SKR",
     "SLX",
     "SONIC",
@@ -22787,7 +22786,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798654787,
+   "at": 1798677154,
    "source": "coingecko",
    "known": [
     "0G",
@@ -23168,7 +23167,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798654787
+   "tried": 1798677154
   }
  },
  "dominance": {
