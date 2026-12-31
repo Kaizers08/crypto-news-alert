@@ -24,5 +24,31 @@
   "due": 1798819434,
   "entry": 0.008526,
   "result": null
+ },
+ {
+  "id": "1798733831-ANTB",
+  "symbol": "ANTB",
+  "class": "crypto",
+  "pair": "ANTBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798733831,
+  "due": 1798820231,
+  "entry": 144.19,
+  "result": null
+ },
+ {
+  "id": "1798733831-SNDKB",
+  "symbol": "SNDKB",
+  "class": "crypto",
+  "pair": "SNDKBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798733831,
+  "due": 1798820231,
+  "entry": 84.82,
+  "result": null
  }
 ]

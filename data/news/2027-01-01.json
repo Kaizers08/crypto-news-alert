@@ -20,5 +20,45 @@
    "origin": "Decrypt"
   },
   "story": "82f291e8141b"
+ },
+ {
+  "id": "99524696b229",
+  "title": "700 prisoners freed in final Russia-Ukraine exchange of 2026",
+  "summary": "Russia and Ukraine have completed a major prisoner-of-war exchange, with 700 servicemen released over two days",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/700-prisoners-freed-in-final-russia-ukraine-exchange-of-2026?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798733004,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "99524696b229"
+ },
+ {
+  "id": "721740ea4bfa",
+  "title": "Russia, Ukraine accuse each other of truce breaches, swap 700 prisoners",
+  "summary": "Russia reports a reduction in fighting along the front line, but efforts to end the war remain stalled.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/russia-ukraine-accuse-each-other-of-truce-breaches-swap-700-prisoners?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798733131,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "721740ea4bfa"
  }
 ]
