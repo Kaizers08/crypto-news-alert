@@ -178,7 +178,11 @@
   "created": 1798599630,
   "due": 1798686030,
   "entry": 179.9,
-  "result": null
+  "result": {
+   "move": -0.13396,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798599630-FRAX",
@@ -191,7 +195,11 @@
   "created": 1798599630,
   "due": 1798686030,
   "entry": 0.2893,
-  "result": null
+  "result": {
+   "move": -0.16384,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798602049-MMT",
@@ -204,7 +212,11 @@
   "created": 1798602049,
   "due": 1798688449,
   "entry": 0.1492,
-  "result": null
+  "result": {
+   "move": 0.05831,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798603713-CETUS-big",
