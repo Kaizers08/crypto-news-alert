@@ -3320,6 +3320,26 @@
   "story": "a21a3e1c8cac"
  },
  {
+  "id": "37a02a9470c0",
+  "title": "What happened to the year of peacemaking?",
+  "summary": "Some world leaders expected 2026 to be a year of peacemaking. AJLabs tracks how instead it became a year of war.",
+  "link": "https://www.aljazeera.com/video/by-the-numbers-3/2026/12/31/what-happened-to-the-year-of-peacemaking?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798714905,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "37a02a9470c0"
+ },
+ {
   "id": "379171a07b6c",
   "title": "Tour bus crashes in Turkey, killing 23 and injuring 25",
   "summary": "The vehicle had been travelling to Georgia for New Year's celerations before it plunge 50ft into a ravine.",
@@ -3338,5 +3358,49 @@
    "origin": "BBC"
   },
   "story": "379171a07b6c"
+ },
+ {
+  "id": "31b79c262358",
+  "title": "From the Castros to President Diaz-Canel: Who holds power in Cuba?",
+  "summary": "The Trump administration claims to be in talks with Cuba's leaders, but won't be drawn on who.",
+  "link": "https://www.aljazeera.com/features/2026/12/31/from-the-castros-to-president-diaz-canel-who-holds-power-in-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798715901,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "31b79c262358"
+ },
+ {
+  "id": "5dc65066d283",
+  "title": "Quantum of solace? Bitcoin’s year-end rally bursts through $50,000 on cryptography hopes",
+  "summary": "An agreement by developers on a combined approach to tackling fears that bitcoin’s cryptography could be hacked might be behind Thursday’s rally.",
+  "link": "https://www.marketwatch.com/story/quantum-of-solace-bitcoins-year-end-rally-bursts-through-50-000-on-cryptography-hopes-3ee7dc6a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798716480,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "5dc65066d283"
  }
 ]
