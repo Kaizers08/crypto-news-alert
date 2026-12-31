@@ -3712,6 +3712,29 @@
   "story": "ce2e13b945ff"
  },
  {
+  "id": "df26ff54b9b3",
+  "title": "Morning Kickstart: Stocks under pressure as 2026 winds down. Copper and Bitcoin surge.",
+  "summary": "The major US stock indices are looking at another lower opening after falling for the third consecutive day yesterday. The more hawkish FOMC meeting minutes did little to help the prospects for a Santa Claus rally. Heading into the new year, the market is pricing in around an 85% chance of a Januar…",
+  "link": "https://investinglive.com/technical-analysis/morning-kickstart-stocks-under-pressure-as-2026-winds-down-copper-and-bitcoin-surge/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798722694,
+  "tags": {
+   "assets": [
+    "BTC",
+    "COPPER"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "df26ff54b9b3"
+ },
+ {
   "id": "bf94aba8c798",
   "title": "My financial planner is targeting a 12% return in my 60s. Is that realistic?",
   "summary": "“He charges between 0.75% and 1% of the value of a client’s portfolio, depending on its size.”",
@@ -3810,5 +3833,107 @@
    "origin": "MarketWatch"
   },
   "story": "b508c23e959b"
+ },
+ {
+  "id": "a3b889a7a01d",
+  "title": "US initial jobless claims 188K vs 190K estimate",
+  "summary": "Initial jobless claims: 188K, up 6K. Prior revised to 182K from 181K. Four-week moving average of initial claims: 186,250 vs 184,500 last week. Continuing claims: 1.637 million. Prior revised to 1.638 million from 1.652 million. Four-week moving average of continuing claims: 1.648 million vs 1.667…",
+  "link": "https://investinglive.com/news/us-initial-jobless-claims-188k-vs-190k-estimate/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798723828,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "a3b889a7a01d"
+ },
+ {
+  "id": "27456ba237fc",
+  "title": "Why was JD Vance missing when Trump announced the Cuba strikes?",
+  "summary": "Trump, Rubio and Hegseth have all defended Monday's attack, but the vice president has stayed out of public view.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/why-was-jd-vance-missing-when-trump-announced-the-cuba-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798724540,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "27456ba237fc"
+ },
+ {
+  "id": "3c3106604582",
+  "title": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
+  "summary": "Iraq to Sudan: 27 Al Jazeera journalists killed since 1996",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/iraq-to-sudan-27-al-jazeera-journalists-killed-since-1996?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798724933,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3c3106604582"
+ },
+ {
+  "id": "55207e83637f",
+  "title": "New report on Epstein abuses at his Zorro Ranch: Key takeaways",
+  "summary": "Revelations include that Epstein exploited sex offender registry loopholes.",
+  "link": "https://www.aljazeera.com/features/2026/12/31/new-report-on-epstein-abuses-at-his-zorro-ranch-key-takeaways?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798725328,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fa33874ad3b4"
+ },
+ {
+  "id": "0dbf91b71a65",
+  "title": "Crypto Crystal Ball 2027: Will Congress Ever Pass the Clarity Act?",
+  "summary": "Experts say a crypto market structure bill could still pass in a Democrat-controlled Congress, but it'll have to start from scratch.",
+  "link": "https://decrypt.co/385228/crypto-crystal-ball-2027-will-congress-ever-pass-clarity-act",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798725662,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "0dbf91b71a65"
  }
 ]
