@@ -828,5 +828,45 @@
    "origin": "MarketWatch"
   },
   "story": "befb03812e36"
+ },
+ {
+  "id": "35ecab3a8713",
+  "title": "Pakistan says 23 soldiers, 45 fighters killed in two provinces",
+  "summary": "Eighteen soldiers died in a drone attack on a security post in Balochistan near the Afghan border, military says.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/pakistan-says-23-soldiers-45-fighters-killed-in-two-provinces?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798749976,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "35ecab3a8713"
+ },
+ {
+  "id": "526e0f9937a1",
+  "title": "Lula excludes former environment minister from new cabinet",
+  "summary": "The Brazilian president said environmentalist Marina Silva was 'tired', an assessment she disputes.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/lula-excludes-former-environment-minister-from-new-cabinet?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798750560,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "526e0f9937a1"
  }
 ]
