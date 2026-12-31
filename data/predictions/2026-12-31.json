@@ -481,7 +481,7 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.23,
+  "score": 0.3,
   "group": "enforcement|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"
@@ -539,7 +539,7 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.452,
+  "score": 0.539,
   "group": "ai|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"

@@ -822,5 +822,28 @@
   "target": 0.03624857142857143,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798750800-3h-STX",
+  "s": "STX",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hue"
+  ],
+  "chance": 0.5094,
+  "facts": {
+   "above": 0.23,
+   "btc": 1,
+   "rank": 0.77,
+   "volume": 0.46
+  },
+  "at": 1798751180,
+  "due": 1799269200,
+  "entry": 0.1745,
+  "stop": 0.18538571428571426,
+  "target": 0.1527285714285714,
+  "proven": false,
+  "result": null
  }
 ]

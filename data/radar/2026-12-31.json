@@ -128,7 +128,11 @@
   "created": 1798661035,
   "due": 1798747435,
   "entry": 0.2863,
-  "result": null
+  "result": {
+   "move": 0.0021,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798661035-SUI",
@@ -141,7 +145,11 @@
   "created": 1798661035,
   "due": 1798747435,
   "entry": 0.5387,
-  "result": null
+  "result": {
+   "move": 0.01931,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798661035-NEAR",
@@ -154,7 +162,11 @@
   "created": 1798661035,
   "due": 1798747435,
   "entry": 2.535,
-  "result": null
+  "result": {
+   "move": -0.00434,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798661035-FF",
@@ -167,7 +179,11 @@
   "created": 1798661035,
   "due": 1798747435,
   "entry": 0.02269,
-  "result": null
+  "result": {
+   "move": -0.01851,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798661901-ENJ",
@@ -180,7 +196,11 @@
   "created": 1798661901,
   "due": 1798748301,
   "entry": 0.02065,
-  "result": null
+  "result": {
+   "move": -0.06731,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798665116-ARKM",
