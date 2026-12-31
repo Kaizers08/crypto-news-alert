@@ -80,5 +80,67 @@
    "origin": "Al Jazeera"
   },
   "story": "a9d8dde96335"
+ },
+ {
+  "id": "ec661a4afc9b",
+  "title": "ServiceNow stands out on this list of beaten-down stocks expected to recover in 2027",
+  "summary": "Among the S&P 500’s worst 15 performers of 2026, Wall Street analysts expect four to roar back by over 50% in 2027.",
+  "link": "https://www.marketwatch.com/story/servicenow-stands-out-on-this-list-of-beaten-down-stocks-expected-to-recover-in-2027-000ed415?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798735380,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "ec661a4afc9b"
+ },
+ {
+  "id": "63ca1a3d32a3",
+  "title": "Why wealth advisers scrambled to get clients into a strategy that books losses on purpose",
+  "summary": "A hot new financial product supercharges tax-loss harvesting.",
+  "link": "https://www.marketwatch.com/story/why-wealth-advisers-scrambled-to-get-clients-into-a-strategy-that-books-losses-on-purpose-7709e483?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798735620,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "63ca1a3d32a3"
+ },
+ {
+  "id": "9467e71f3bf4",
+  "title": "Three big things that will shape the U.S. economy in 2027",
+  "summary": "Will inflation slow? Is the AI boom over? What about the “low-hire, low-fire” labor market?",
+  "link": "https://www.marketwatch.com/story/three-big-things-that-will-shape-the-u-s-economy-in-2027-3e4d2133?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798735920,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "9467e71f3bf4"
  }
 ]
