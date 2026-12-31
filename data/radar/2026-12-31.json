@@ -398,5 +398,18 @@
   "due": 1798776299,
   "entry": 69.69,
   "result": null
+ },
+ {
+  "id": "1798693026-CKB",
+  "symbol": "CKB",
+  "class": "crypto",
+  "pair": "CKBUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798693026,
+  "due": 1798779426,
+  "entry": 0.001367,
+  "result": null
  }
 ]
