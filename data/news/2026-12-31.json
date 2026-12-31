@@ -3278,5 +3278,45 @@
    "origin": "Cointelegraph"
   },
   "story": "531422e39b10"
+ },
+ {
+  "id": "3d9e095fe274",
+  "title": "Al Jazeera journalist killed in Sudan: Remembering 25 fallen colleagues",
+  "summary": "Al Jazeera has lost 25 colleagues, killed in the line of duty since we started broadcasting in 1996.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/al-jazeera-journalist-killed-in-sudan-remembering-25-fallen-colleagues?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798713421,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "3d9e095fe274"
+ },
+ {
+  "id": "a21a3e1c8cac",
+  "title": "Photos: New Year 2027 celebrations around the world",
+  "summary": "Cities worldwide welcomed 2027 with spectacular fireworks, dazzling light shows and street celebrations.",
+  "link": "https://www.aljazeera.com/gallery/2026/12/31/photos-new-year-2027-celebrations-around-the-world?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798713487,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a21a3e1c8cac"
  }
 ]
