@@ -2834,5 +2834,25 @@
    "origin": "BBC"
   },
   "story": "821cee546244"
+ },
+ {
+  "id": "62dd831f8b3a",
+  "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
+  "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
+  "link": "https://www.bbc.co.uk/news/articles/crvgg8qxqn5wo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798706133,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "62dd831f8b3a"
  }
 ]
