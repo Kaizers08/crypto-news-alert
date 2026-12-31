@@ -292,5 +292,27 @@
    "origin": "Al Jazeera"
   },
   "story": "56be0fb3fc6e"
+ },
+ {
+  "id": "f032088f0a29",
+  "title": "Bitcoin battles for $50K as US stocks fall in last 2026 trading session",
+  "summary": "Bitcoin sought to close the yearly candle above a key psychological level while stocks slumped into the year’s last Wall Street trading session.",
+  "link": "https://cointelegraph.com/markets/bitcoin-battles-50k-us-stocks-fall-last-2026-trading-session?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798738321,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "f032088f0a29"
  }
 ]
