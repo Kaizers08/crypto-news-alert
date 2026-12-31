@@ -2819,6 +2819,26 @@
    ],
    "engine": "local",
    "time": 1798711467
+  },
+  "94784ecf823f": {
+   "what_happened": "Iran's foreign minister warned that US military strikes would risk the wider Middle East and jeopardize peace efforts.",
+   "already_known": "Oil prices rose 2.9% in the last 24 hours. Bitcoin and Ethereum also gained recently.",
+   "next_effects": "Oil prices could rise further if tensions escalate. Other assets may not react significantly.",
+   "case_up": "US military strikes on Iran.",
+   "case_down": "US and Iran reach a de-escalation agreement.",
+   "would_prove_wrong": "Oil prices fall despite the warning, or no new strikes occur.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    }
+   ],
+   "source_ids": [
+    "94784ecf823f"
+   ],
+   "engine": "local",
+   "time": 1798712335
   }
  },
  "alerts": [
@@ -3857,7 +3877,7 @@
    "stake": 1798706463,
    "restake": 1798708212,
    "rwa": 1798711513,
-   "token": 1798668381,
+   "token": 1798672762,
    "stock": 1798709081,
    "exchange": 1798709081,
    "infra": 1798710649,
@@ -3871,7 +3891,7 @@
    "pow": 1798694658,
    "social": 1798690708,
    "fan": 1798690708,
-   "eth": 1798667751,
+   "eth": 1798712362,
    "sol": 1798670106,
    "bsc": 1798682654,
    "base": 1798696992,
@@ -5434,6 +5454,7 @@
     "ZAMA",
     "ZBT",
     "ZK",
+    "ZKC",
     "ZKP",
     "ZRO",
     "ZRX"
@@ -7676,7 +7697,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798708212
+   "tried": 1798710562
   },
   "okx|spot": {
    "coins": [
@@ -8188,7 +8209,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9264,7 +9285,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "0G",
@@ -10377,7 +10398,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11464,7 +11485,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "0G",
@@ -15572,7 +15593,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "0G",
@@ -20091,7 +20112,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798711513,
+   "at": 1798712362,
    "source": "own",
    "known": [
     "0G",

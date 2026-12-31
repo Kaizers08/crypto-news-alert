@@ -425,7 +425,11 @@
   "created": 1798625600,
   "due": 1798712000,
   "entry": 0.13975,
-  "result": null
+  "result": {
+   "move": -0.28995,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798629635-SUPER",

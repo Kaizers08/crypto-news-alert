@@ -3092,6 +3092,108 @@
   "story": "c11e910cc512"
  },
  {
+  "id": "94784ecf823f",
+  "title": "Oil prices surge as Iran warns against fresh US military strikes",
+  "summary": "Just when it looked like we might quietly see out the year, geopolitical tensions are turning up the heat on oil prices again. Iranian foreign minister, Abbas Araqchi, is out warning today that any renewed US attack on Iran would put the wider Middle East at risk and jeopardise efforts to bring an…",
+  "link": "https://investinglive.com/commodities/oil-prices-surge-as-iran-warns-against-fresh-us-military-strikes/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798708552,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "94784ecf823f"
+ },
+ {
+  "id": "125a0953d391",
+  "title": "At least 4,400 died or missing at sea in 2026, UN Refugee Agency says",
+  "summary": "Number of people ​dying or going missing rose by 15 percent to 2,233 on Mediterranean ​routes, UN data shows.",
+  "link": "https://www.aljazeera.com/news/2026/12/31/at-least-4400-died-or-missing-at-sea-in-2026-un-refugee-agency-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798710637,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "125a0953d391"
+ },
+ {
+  "id": "070ce43a81ae",
+  "title": "Palestinians hope 2027 finally brings peace after years of Israel’s war",
+  "summary": "After more than three years of Israel’s genocidal war on Gaza, Palestinians are hoping 2027 brings peace and security.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/palestinians-hope-2027-finally-brings-peace-after-years-of-israels-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798710701,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "070ce43a81ae"
+ },
+ {
+  "id": "39b8b1a974a6",
+  "title": "What’s next for the global economy in 2027?",
+  "summary": "A historic oil shock and an AI boom shaped 2026, while rising living costs and mounting debt cloud the outlook for 2027.",
+  "link": "https://www.aljazeera.com/video/counting-the-cost/2026/12/31/whats-next-for-the-global-economy-in-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798710971,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "39b8b1a974a6"
+ },
+ {
+  "id": "19ca3661b46f",
+  "title": "Handala rises over Istanbul ahead of New Year’s Day Palestine march",
+  "summary": "An 18-metre Handala balloon has been erected in Istanbul ahead of a New Year’s Day march for Palestine.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2026/12/31/handala-rises-over-istanbul-ahead-of-new-years-day-palestine-march?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798710984,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "19ca3661b46f"
+ },
+ {
   "id": "2774b96c2f3f",
   "title": "Copper prices are surging. Here are the winners and losers from Trump’s latest tariff action.",
   "summary": "Copper miners rallied following the tariff announcement, while industries sensitive to the spike, including homebuilders, edged lower.",
@@ -3114,5 +3216,45 @@
    "origin": "MarketWatch"
   },
   "story": "2774b96c2f3f"
+ },
+ {
+  "id": "e4e73c5794f0",
+  "title": "7 celebrities who celebrated their success by buying homes for their parents",
+  "summary": "For some of the world’s biggest celebrities, the most meaningful real estate purchases of their careers haven’t been the multimillion-dollar mansions they bought for themselves—but the properties they gifted to their parents.",
+  "link": "https://www.marketwatch.com/story/7-celebrities-who-celebrated-their-success-by-buying-homes-for-their-parents-0f94b6fc?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798711320,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "e4e73c5794f0"
+ },
+ {
+  "id": "ddec2f199a2f",
+  "title": "UK woman trafficked to Epstein ranch, New Mexico investigation alleges",
+  "summary": "A new report into pedophile financier Jeffery Epstein's ranch in New Mexico has uncovered Andrew Mountbatten Windsor allegedly visited.",
+  "link": "https://www.bbc.co.uk/news/articles/c39ww88kpjpro?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798711904,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "ddec2f199a2f"
  }
 ]
