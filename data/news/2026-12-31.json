@@ -3975,5 +3975,25 @@
    "origin": "The Block"
   },
   "story": "44f6b9f304e7"
+ },
+ {
+  "id": "8ac37565fa31",
+  "title": "Fake Android VPN app gives hackers access to crypto wallet private keys: Kaspersky",
+  "summary": "Kaspersky said it uncovered an Android backdoor disguised as a VPN application that can allow hackers steal crypto wallet keys.",
+  "link": "https://www.theblock.co/news/ecosystems/2026-12-31-fake-android-vpn-app-gives-hackers-access-to-crypto-wallet-private-keys-kaspersky-458087",
+  "source": "The Block",
+  "official": false,
+  "time": 1798728885,
+  "tags": {
+   "assets": [],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "8ac37565fa31"
  }
 ]

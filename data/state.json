@@ -2901,6 +2901,30 @@
    ],
    "engine": "local",
    "time": 1798726686
+  },
+  "8ac37565fa31": {
+   "what_happened": "Kaspersky found a fake Android VPN app that steals crypto wallet keys.",
+   "already_known": "This is a confirmed security report from a major firm.",
+   "next_effects": "Users may panic and sell crypto to secure funds.",
+   "case_up": "This news is new and not priced in.",
+   "case_down": "Past data shows crypto hacks cause small price drops.",
+   "would_prove_wrong": "If users ignore the risk or if the app is not widely used.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "8ac37565fa31"
+   ],
+   "engine": "local",
+   "time": 1798729095
   }
  },
  "alerts": [
@@ -8277,7 +8301,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9353,7 +9377,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "0G",
@@ -10466,7 +10490,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11553,7 +11577,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "0G",
@@ -15661,7 +15685,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "0G",
@@ -20180,7 +20204,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798728289,
+   "at": 1798729128,
    "source": "own",
    "known": [
     "0G",
