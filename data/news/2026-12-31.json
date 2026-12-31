@@ -1918,6 +1918,26 @@
   "story": "ba5104df02fa"
  },
  {
+  "id": "2c58cb8718e2",
+  "title": "PBOC sets USD/ CNY reference rate for today at 6.6988 (vs. estimate at 6.6659)",
+  "summary": "The PBOC allows the yuan to fluctuate within a +/- 2% range, around this reference rate. More here . PBOC injects 993.5 billion yuan of overnight reverse repurchase operations, rate 1.25% 211.5 billion yuan of overnight reverse repos mature today Net injection 782 billion yuan This article was writ…",
+  "link": "https://investinglive.com/central-banks/pboc-sets-usd-cny-reference-rate-for-today-at-6-6988-vs-estimate-at-6-6659/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798679847,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "75a7ebc3245c"
+ },
+ {
   "id": "d6dbbe83e1d2",
   "title": "UN calls for ‘urgent action’ over Cuba opposition leader’s detention",
   "summary": "Following the US strikes, rights groups report a surge in dissident arrests and surveillance under the Cuban government.",
@@ -1938,6 +1958,26 @@
   "story": "d6dbbe83e1d2"
  },
  {
+  "id": "7d9caf2ba0df",
+  "title": "China PMI: Manufacturing 49.5 (expected 49.5) Services 50.0 (prior 49.7)",
+  "summary": "I'll have more to come on this separately Manufacturing PMI: 49.5 expected 49.5, prior 49.4 Non-manufacturing PMI: 50.0 prior 49.7 Composite PMI: 50.4 prior 50.0 Preview/background here: Event calendar in Asia Thursday, Dec. 31, 2026: China PMIs after impactful FOMC minutes This article was written…",
+  "link": "https://investinglive.com/news/china-pmi-manufacturing-49-5-expected-49-5-services-50-0-prior-49-7/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798680741,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "7d9caf2ba0df"
+ },
+ {
   "id": "8820ef5d9cb6",
   "title": "Australian supermarket giant Woolworths says cyber-attack cost it $647m",
   "summary": "The retailer shut down its website earlier this month after hackers gained access to its systems.",
@@ -1956,5 +1996,49 @@
    "origin": "BBC"
   },
   "story": "8820ef5d9cb6"
+ },
+ {
+  "id": "6e2e0b69a884",
+  "title": "China's factories shrink for a third month, but high-tech makers are still growing",
+  "summary": "Market impact The headline number matched forecasts, so there is little surprise to move markets. The better non-manufacturing and composite readings are mildly supportive for the yuan and the Australian dollar, although AUD/USD is down a few tics. Weakness in energy-intensive industries is less he…",
+  "link": "https://investinglive.com/news/china-s-factories-shrink-for-a-third-month-but-high-tech-makers-are-still-growing/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798681648,
+  "tags": {
+   "assets": [
+    "AUDUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "6e2e0b69a884"
+ },
+ {
+  "id": "84e3a0cd986b",
+  "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+  "summary": "Bitcoin’s early Thursday rally came amid quantum-security developments and hawkish Fed minutes.",
+  "link": "https://cointelegraph.com/markets/bitcoin-briefly-tops-51k-as-350m-in-btc-shorts-liquidated?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798683245,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "84e3a0cd986b"
  }
 ]

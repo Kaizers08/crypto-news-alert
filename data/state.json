@@ -2591,6 +2591,53 @@
    ],
    "engine": "local",
    "time": 1798679518
+  },
+  "84e3a0cd986b": {
+   "what_happened": "Bitcoin rallied briefly after $350M in shorts were liquidated.",
+   "already_known": "The rally is happening now. The short liquidation is confirmed.",
+   "next_effects": "Prices may dip slightly as the liquidation ends. The rally is likely fading.",
+   "case_up": "Quantum security fears or Fed hawkishness could push prices higher.",
+   "case_down": "Profit taking after the short squeeze could lower prices.",
+   "would_prove_wrong": "If Bitcoin drops below $50,000, the rally was a false start.",
+   "status": "unconfirmed",
+   "affected": [],
+   "source_ids": [
+    "84e3a0cd986b"
+   ],
+   "engine": "local",
+   "time": 1798683467
+  },
+  "6e2e0b69a884": {
+   "what_happened": "China's factory output shrank for a third month.",
+   "already_known": "The headline number matched forecasts.",
+   "next_effects": "AUDUSD is down slightly. SP500 and GOLD are down.",
+   "case_up": "High-tech makers are growing. This supports the yuan.",
+   "case_down": "Energy-intensive industries are weak.",
+   "would_prove_wrong": "If high-tech growth slows or energy demand spikes.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "AUDUSD",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "6e2e0b69a884"
+   ],
+   "engine": "local",
+   "time": 1798683467
   }
  },
  "alerts": [
@@ -3552,6 +3599,10 @@
    "FET": {
     "name": "Artificial Superintelligence Alliance",
     "rank": 158
+   },
+   "PROVE": {
+    "name": "Succinct",
+    "rank": 554
    }
   },
   "unknown": [],
@@ -7909,7 +7960,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8985,7 +9036,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "0G",
@@ -10097,7 +10148,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11181,7 +11232,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "0G",
@@ -15292,7 +15343,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "0G",
@@ -19811,7 +19862,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798682654,
+   "at": 1798683533,
    "source": "own",
    "known": [
     "0G",
@@ -24003,7 +24054,7 @@
   }
  },
  "emotion": {
-  "at": 1798679550,
+  "at": 1798683533,
   "days": [
    [
     1795737600,

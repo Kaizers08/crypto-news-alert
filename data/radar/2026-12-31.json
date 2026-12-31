@@ -347,5 +347,30 @@
   "due": 1798769054,
   "entry": 0.01316,
   "result": null
+ },
+ {
+  "id": "1798683533-PROVE",
+  "symbol": "PROVE",
+  "class": "crypto",
+  "pair": "PROVEUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798683533,
+  "due": 1798769933,
+  "entry": 0.1413,
+  "result": null
+ },
+ {
+  "id": "1798683533-PROVE-big",
+  "symbol": "PROVE",
+  "class": "crypto",
+  "pair": "PROVEUSDT",
+  "kind": "big",
+  "p": 0.806,
+  "created": 1798683533,
+  "due": 1798769933,
+  "entry": 0.1413,
+  "result": null
  }
 ]
