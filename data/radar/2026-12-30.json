@@ -312,7 +312,11 @@
   "created": 1798617959,
   "due": 1798704359,
   "entry": 0.1193,
-  "result": null
+  "result": {
+   "move": -0.01928,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798621160-SAGA",
@@ -325,7 +329,11 @@
   "created": 1798621160,
   "due": 1798707560,
   "entry": 0.0113,
-  "result": null
+  "result": {
+   "move": -0.03186,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798621997-BANANA",

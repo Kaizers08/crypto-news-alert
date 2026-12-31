@@ -2574,6 +2574,26 @@
   "story": "566e44d818a5"
  },
  {
+  "id": "bbfc6c027f98",
+  "title": "Former Liberia vice-president ordered back to prison over drug charges",
+  "summary": "Liberia has intensified its crackdown on cocaine trafficking following major drug seizures in 2026",
+  "link": "https://www.bbc.co.uk/news/articles/crpddzjznj4yo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798699732,
+  "tags": {
+   "assets": [],
+   "event": "enforcement",
+   "strength": 0.6,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "bbfc6c027f98"
+ },
+ {
   "id": "ed3bfc5cedc3",
   "title": "Trump signs order banning money transfers to Somalia from or through US",
   "summary": "Trump bans money transfers to Somalia, where remittances account for nearly a quarter of the country’s GDP.",
@@ -2856,6 +2876,26 @@
   "story": "2038a7c99f86"
  },
  {
+  "id": "996547b3a72f",
+  "title": "European stock market open: A softer mood on the final trading day of the year",
+  "summary": "France CAC 40 -0.6% UK FTSE +0.1% Spain IBEX -0.5% It's a slightly more downbeat start to the final trading day of the year in Europe. With German markets closed today and shortened trading sessions elsewhere in the region, there isn't much reason to expect a whole lot of action. There might still…",
+  "link": "https://investinglive.com/stocks/european-stock-market-open-a-softer-mood-on-the-final-trading-day-of-the-year/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798705819,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "377660e85643"
+ },
+ {
   "id": "62dd831f8b3a",
   "title": "Exhausted Cubans want lives to improve but question whether US strikes will help",
   "summary": "Following the US airstrikes on Cuba, people on the island worry about what may lie in store.",
@@ -2964,5 +3004,27 @@
    "origin": "BBC"
   },
   "story": "6dcd387ea713"
+ },
+ {
+  "id": "0f84f2d281dc",
+  "title": "Chart of the day: EUR/USD just can't catch a break as 1.0500 looms",
+  "summary": "To say that the euro is in wretched form against the dollar at the moment would be an understatement. Looking at the weekly chart, there's something quite damning about how EUR/USD is shaping up to be. The currency pair is falling again this week and is now poised to register losses in 15 out of th…",
+  "link": "https://investinglive.com/technical-analysis/chart-of-the-day-eur-usd-just-can-t-catch-a-break-as-1-0500-looms/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798707401,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "0f84f2d281dc"
  }
 ]

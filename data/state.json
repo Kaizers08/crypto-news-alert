@@ -2757,6 +2757,21 @@
    ],
    "engine": "local",
    "time": 1798707264
+  },
+  "0f84f2d281dc": {
+   "what_happened": "A chart analysis notes EUR/USD is falling toward 1.0500.",
+   "already_known": "The pair is already down 0.2% in the last 24 hours.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden surge in the euro would invalidate the bearish chart analysis.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "0f84f2d281dc"
+   ],
+   "engine": "local",
+   "time": 1798708190
   }
  },
  "alerts": [
@@ -2926,6 +2941,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798693798
+  },
+  {
+   "symbol": "BANANA",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798708212
   }
  ],
  "gemini": {
@@ -3751,7 +3778,7 @@
   "at": {
    "ai": 1798695435,
    "agents": 1798696215,
-   "meme": 1798663474,
+   "meme": 1798708212,
    "l1": 1798700220,
    "l2": 1798700993,
    "smart": 1798704916,
@@ -3765,7 +3792,7 @@
    "perp": 1798705694,
    "lend": 1798705694,
    "stake": 1798706463,
-   "restake": 1798663474,
+   "restake": 1798708212,
    "rwa": 1798667463,
    "token": 1798668381,
    "stock": 1798664247,
@@ -6809,7 +6836,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798704127,
+   "at": 1798708212,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7587,7 +7614,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798704127
+   "tried": 1798708212
   },
   "okx|spot": {
    "coins": [
@@ -8099,7 +8126,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9175,7 +9202,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "0G",
@@ -10180,6 +10207,7 @@
     "NVDAON",
     "NVDAX",
     "O",
+    "OCN",
     "OKB",
     "OMI",
     "ON",
@@ -10287,7 +10315,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10615,6 +10643,7 @@
     "NVDAX",
     "NXPC",
     "O",
+    "OCN",
     "OG",
     "OKB",
     "OMI",
@@ -10831,7 +10860,9 @@
     "ZRO",
     "ZYLO"
    ],
-   "new": {}
+   "new": {
+    "OCN": 1798708212
+   }
   },
   "bingx|perp": {
    "coins": [
@@ -11371,7 +11402,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "0G",
@@ -15482,7 +15513,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "0G",
@@ -20001,7 +20032,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798707351,
+   "at": 1798708212,
    "source": "own",
    "known": [
     "0G",
@@ -24174,15 +24205,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798696800,
+   "3h": 1798707600,
    "4h": 1798704000
   },
   "looks": {
    "3h": {
-    "at": 1798696800,
+    "at": 1798707600,
     "coins": 61,
-    "setups": 36,
-    "pick": "TRX"
+    "setups": 35,
+    "pick": "币安人生"
    },
    "4h": {
     "at": 1798704000,

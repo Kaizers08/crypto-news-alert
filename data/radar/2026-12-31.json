@@ -513,5 +513,18 @@
   "due": 1798791316,
   "entry": 0.1171,
   "result": null
+ },
+ {
+  "id": "1798708212-BANANA-trade",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798708212,
+  "due": 1798794612,
+  "entry": 3.739,
+  "result": null
  }
 ]

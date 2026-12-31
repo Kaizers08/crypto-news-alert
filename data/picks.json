@@ -681,5 +681,28 @@
   "target": 0.2903857142857143,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798707600-3h-币安人生",
+  "s": "币安人生",
+  "frame": "3h",
+  "way": 1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.5196,
+  "facts": {
+   "above": 0.869,
+   "btc": 1,
+   "rank": 0.77,
+   "volume": 0.35
+  },
+  "at": 1798708220,
+  "due": 1799226000,
+  "entry": 0.5824,
+  "stop": 0.5432428571428571,
+  "target": 0.6607142857142857,
+  "proven": false,
+  "result": null
  }
 ]
