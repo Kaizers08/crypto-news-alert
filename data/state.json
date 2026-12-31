@@ -2581,6 +2581,26 @@
    ],
    "engine": "local",
    "time": 1798745544
+  },
+  "befb03812e36": {
+   "what_happened": "Analysts predict a strong 2027 comeback for Nvidia despite current struggles.",
+   "already_known": "Nvidia's stock has already dropped 3.7% in the last 24 hours.",
+   "next_effects": "This story is likely priced in. It focuses on a distant 2027 timeline rather than immediate catalysts.",
+   "case_up": "No immediate reason for a price surge in the next 24 hours.",
+   "case_down": "No new negative data to trigger a sell-off.",
+   "would_prove_wrong": "A sudden announcement of a major 2027 partnership or product launch today.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "NVDA",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "befb03812e36"
+   ],
+   "engine": "local",
+   "time": 1798749523
   }
  },
  "alerts": [
@@ -3626,8 +3646,8 @@
    "usa": 1798709873,
    "defi": 1798713243,
    "dex": 1798710649,
-   "perp": 1798705694,
-   "lend": 1798705694,
+   "perp": 1798749568,
+   "lend": 1798749568,
    "stake": 1798706463,
    "restake": 1798708212,
    "rwa": 1798711513,
@@ -7964,7 +7984,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9040,7 +9060,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "0G",
@@ -10153,7 +10173,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11240,7 +11260,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "0G",
@@ -15348,7 +15368,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "0G",
@@ -19867,7 +19887,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798748721,
+   "at": 1798749568,
    "source": "own",
    "known": [
     "0G",
