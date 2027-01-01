@@ -44,8 +44,14 @@ function tradeShapes(d, g) {
   const { x, y, L, X1 } = g, names = [], clampX = (v) => Math.max(L, Math.min(X1, v));
   for (const l of [...d.levels].sort((a, b) => y(a.v) - y(b.v))) if (l.text && (l.kind !== "look" || g.W >= 500)) names.push([l, Math.max(y(l.v) + (l.under ? 15 : -5), names.length ? names.at(-1)[1] + 14 : 0)]);
   const put = [];
-  const badge = (n) => { let X = x(n.t), Y = n.top ? g.T + 12 : y(n.v) + (n.side || 0) * 16; if (X < L - 10 || X > X1 + 10) return null; X = Math.max(L + 10, Math.min(X1 - 10, X)); for (let i = 0; i < 8 && put.some(([a, b]) => Math.hypot(a - X, b - Y) < 21); i++) X += X > X1 - 40 ? -22 : 22; put.push([X, Y]); return [h("g", { class: "step-dot" }, h("circle", { cx: X, cy: Y, r: 9.5 }), h("text", { x: X, y: Y + 4, "text-anchor": "middle" }, n.n)), n.tag && g.W >= 500 && h("text", { class: "setup-name", x: X + (X > X1 - 130 ? -14 : 14), y: Y + 4, "text-anchor": X > X1 - 130 ? "end" : "start" }, n.tag)]; };
-  const dots = d.notes.flatMap(badge);
+  const tags = [], badge = (n) => { let X = x(n.t), Y = n.top ? g.T + 12 : y(n.v) + (n.side || 0) * 16; if (X < L - 10 || X > X1 + 10) return null; X = Math.max(L + 10, Math.min(X1 - 10, X)); for (let i = 0; i < 8 && put.some(([a, b]) => Math.hypot(a - X, b - Y) < 21); i++) X += X > X1 - 40 ? -22 : 22; put.push([X, Y]); if (n.tag && g.W >= 500) tags.push([n.tag, X, Y]); return [h("g", { class: "step-dot" }, h("circle", { cx: X, cy: Y, r: 9.5 }), h("text", { x: X, y: Y + 4, "text-anchor": "middle" }, n.n))]; };
+  const dots = d.notes.flatMap(badge), named = [];
+  /* The name of a step stands beside its number, where it covers no other number or name. */
+  for (const [tag, X, Y] of tags) {
+    const wide = tag.length * 7 + 4, spots = [0, -15, 15].flatMap((dy) => (X > X1 - 130 ? [-1, 1] : [1, -1]).map((way) => ({ way, y: Y + dy, a: way > 0 ? X + 13 : X - 13 - wide, b: way > 0 ? X + 13 + wide : X - 13 })));
+    const spot = spots.find((q) => q.a > L && q.b < X1 && !put.some(([x0, y0]) => x0 + 10 > q.a && x0 - 10 < q.b && Math.abs(y0 - q.y) < 17) && !named.some((o) => o.a < q.b && o.b > q.a && Math.abs(o.y - q.y) < 14));
+    if (spot) { named.push(spot); dots.push(h("text", { class: "setup-name", x: X + spot.way * 14, y: spot.y + 4, "text-anchor": spot.way > 0 ? "start" : "end" }, tag)); }
+  }
   /* The name of a box, in its middle, or beside the number that stands there. */
   const boxName = (q) => {
     const a = clampX(x(q.from)), b = clampX(x(q.to)), mid = (a + b) / 2, Y = y(q.lo) - y(q.hi) > 40 ? y(q.hi) + 16 : (y(q.lo) + y(q.hi)) / 2 + 4, half = q.name.length * 3.6, hit = put.find(([X, V]) => Math.abs(X - mid) < half + 11 && Math.abs(V + 4 - Y) < 16), left = hit && hit[0] - a > b - hit[0];

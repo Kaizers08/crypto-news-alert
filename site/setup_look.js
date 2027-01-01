@@ -27,8 +27,12 @@ function lookOf(s, frame, b) {
 }
 /* The small chart in the list: the candles, the setup and the bid. Everything on it is also in words beside it. */
 function bidChart(b) {
-  const look = lookOf(b.s, b.frame, b.bid), all = barsNow(b.s, b.frame), W = 380, H = 190, R = Math.max(94, 12 + (5 + price(b.entry).length) * 6.7), T = 16, B = 16, size = KIT_FRAMES[b.frame];
-  if (!look) return null;
+  const look = lookOf(b.s, b.frame, b.bid);
+  return look && miniChart(b, look);
+}
+/* notes: numbers on it, { n, t, v, side }. */
+function miniChart(b, look, notes = []) {
+  const all = barsNow(b.s, b.frame), W = 380, H = 190, R = Math.max(94, 12 + (5 + price(b.entry).length) * 6.7), T = 16, B = 16, size = KIT_FRAMES[b.frame];
   const over = b.bid.endT, bars = all.filter((q) => q[0] >= Math.max(look.from - 3 * size, look.t - 100 * size) && (!over || q[0] <= over + 5 * size)).slice(over ? 0 : -130), t0 = bars[0][0] - size, t1 = Math.max(bars.at(-1)[0], look.t + 8 * size) + size;
   const half = b.half && !b.halved && b.half, seen = [b.entry, b.target, b.stop, ...bars.flatMap((q) => [q[1], q[2]])], lo = Math.min(...seen), hi = Math.max(...seen), f1 = (v) => v.toFixed(1), x = (t) => ((t - t0) / (t1 - t0)) * (W - R), y = (v) => T + ((hi - v) / (hi - lo || 1)) * (H - T - B);
   const w = Math.max(1, ((W - R) / ((t1 - t0) / size)) * 0.65), draw = (up) => bars.filter((q) => (q[3] >= (q[4] ?? q[3])) === up).map((q) => { const X = x(q[0]), a = y(Math.max(q[3], q[4])), c = Math.max(a + 1, y(Math.min(q[3], q[4]))); return `M${f1(X)},${f1(y(q[1]))}V${f1(y(q[2]))}M${f1(X - w / 2)},${f1(a)}h${f1(w)}V${f1(c)}h${f1(-w)}z`; }).join("");
@@ -42,5 +46,6 @@ function bidChart(b) {
     look.lines.map((l) => h("path", { class: "setup-line", d: `M${l.map(([t, v]) => `${f1(x(t))},${f1(y(v))}`).join("L")}` })),
     b.exit && h("circle", { class: `mini-end ${b.made > 0 ? "good" : "bad"}`, cx: f1(x(over)), cy: f1(y(b.exit)), r: 4 }),
     h("text", { class: "setup-name", x: f1(Math.max(4 + look.name.length * 3.3, Math.min(W - R - look.name.length * 3.3, X))), y: f1(Math.max(11, Math.min(H - 4, spot))), "text-anchor": "middle" }, look.name),
-    names.map(([text, Y, tone]) => h("text", { class: `mini-name ${tone}`, x: W - R + 8, y: f1(Math.min(H - 3, Y)) }, text)));
+    names.map(([text, Y, tone]) => h("text", { class: `mini-name ${tone}`, x: W - R + 8, y: f1(Math.min(H - 3, Y)) }, text)),
+    notes.map((q) => { const cx = Math.max(7, Math.min(W - R - 7, x(q.t))), cy = Math.max(7, Math.min(H - 7, y(q.v) + (q.side || 0) * 12)); return h("g", { class: "step-dot" }, h("circle", { cx: f1(cx), cy: f1(cy), r: 6.5 }), h("text", { x: f1(cx), y: f1(cy + 3), "text-anchor": "middle" }, q.n)); }));
 }

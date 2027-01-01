@@ -273,12 +273,13 @@ function paintPlan(el, b, more) {
   if (act) (el.querySelector(`[data-act="${act}"]:not(:disabled)`) || el.querySelector(".plan-acts button:not(:disabled)"))?.focus({ preventScroll: true });
 }
 /* A new language: the plan and the manual are written again. */
-function refreshAll() { if (tvLook()) { const el = kit.root?.querySelector(".tv-plan"); if (el) el.tell(); } else if (kit.chart?.box.isConnected) refreshChart(); if (kit.el.manual) kit.el.manual.sign = ""; paintManual(); }
+function refreshAll() { if (tvLook()) { const el = kit.root?.querySelector(".tv-plan"); if (el) el.tell(); } else if (kit.chart?.box.isConnected) refreshChart(); for (const m of [kit.el.manual, kit.el.setupManual]) if (m) m.sign = ""; paintManual(); paintSetupManual(); }
 /* Under a TradingView chart the app cannot draw, but the plan and the steps to plot it can still be read. */
 function tvPlan(s) {
-  if (kit.view !== "rektproof") return "";
+  const f = learned(s);
+  if (kit.view !== "rektproof" && !f) return "";
   const el = h("div", { class: "reads tv-plan" });
-  el.tell = () => { const b = shownPlay(s); if (b) { plays.lesson = null; paintPlan(el, b, []); el.querySelector('[data-act="start"]')?.remove(); } };
+  el.tell = f ? () => { const now = learned(s); learn.n = 0; if (now) paintSetupPlan(el, setupParts(s, now)); } : () => { const b = shownPlay(s); if (b) { plays.lesson = null; paintPlan(el, b, []); el.querySelector('[data-act="start"]')?.remove(); } };
   el.tell();
   return el;
 }
@@ -292,39 +293,45 @@ function plainSvg(svg) {
   copy.setAttribute("xmlns", "http://www.w3.org/2000/svg"); copy.setAttribute("width", W); copy.setAttribute("height", H);
   return { copy, W, H };
 }
-async function planPicture(b) {
+/* title and words under the chart that is open now. fill(put, head) gives the words, and returns the last line. */
+async function drawPicture(title, fill) {
   await document.fonts.ready;
   const { copy, W, H } = plainSvg(kit.chart.box.querySelector("svg")), wide = 1200, pad = 36, inner = wide - 2 * pad, tall = Math.round((H / W) * inner), css = getComputedStyle(document.documentElement), color = (k) => css.getPropertyValue(k).trim(), font = getComputedStyle(document.body).fontFamily;
   const img = new Image();
   img.src = `data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`; await img.decode(); // The page allows only pictures of its own or written out like this.
-  const p = planWords(b), steps = lessonSteps(b, false), rows = [], put = (text, o = {}) => rows.push({ text, size: 19, weight: 400, color: "--ink", gap: 6, left: 0, ...o }), head = (text) => put(text, { size: 22, weight: 700, before: 20 });
-  head(T("Why this coin", "Bakit itong coin")); put(p.why); p.when.forEach((x) => put(x, { left: 20 })); if (p.against) put(p.against);
-  head(T("Numbers on the chart", "Mga numero sa chart")); steps.forEach((s, i) => put(`${i + 1}. ${s.text}`));
-  put(p.ratio); put(p.leave);
-  head(T("Criteria: why it entered", "Criteria: bakit pumasok"));
-  for (const x of [...matesOf(b), b]) { if (b.others) put(playTab().setups[x.id].name, { weight: 700, before: 6 }); for (const [ok, rule, value] of criteriaOf(readBid(x))) put(`${ok === null ? "…" : ok ? "✓" : "✗"} ${rule}${value ? `: ${value}` : ""}`); }
-  head(T("How good is it", "Gaano ito kaganda")); put(p.test);
-  head(T("What happened", "Ano ang nangyari")); put(endWords(b));
-  put(`${p.note} ${feedName()}, ${when(Date.now() / 1000, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`, { color: "--ink-2", size: 16, before: 18 });
+  const rows = [], put = (text, o = {}) => rows.push({ text, size: 19, weight: 400, color: "--ink", gap: 6, left: 0, ...o }), head = (text) => put(text, { size: 22, weight: 700, before: 20 });
+  const note = fill(put, head);
+  put(`${note} ${feedName()}, ${when(Date.now() / 1000, { year: "numeric", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}.`, { color: "--ink-2", size: 16, before: 18 });
   const canvas = document.createElement("canvas"), c = canvas.getContext("2d"), use = (r) => { c.font = `${r.weight} ${r.size}px ${font}`; };
   for (const r of rows) { use(r); r.lines = [""]; for (const word of r.text.split(" ")) { const next = r.lines.at(-1) ? `${r.lines.at(-1)} ${word}` : word; if (c.measureText(next).width > inner - r.left) r.lines.push(word); else r.lines[r.lines.length - 1] = next; } }
   let y = pad + 44 + tall + 10;
   for (const r of rows) { y += r.before || 0; r.y = y; y += r.lines.length * r.size * 1.4 + r.gap; }
   const k = 1.5; canvas.width = wide * k; canvas.height = Math.ceil((y + pad) * k); c.scale(k, k);
   c.fillStyle = color("--surface"); c.fillRect(0, 0, wide, y + pad); c.textBaseline = "top";
-  c.fillStyle = color("--ink"); c.font = `700 28px ${font}`; c.fillText(p.title, pad, pad); c.drawImage(img, pad, pad + 44, inner, tall);
+  c.fillStyle = color("--ink"); c.font = `700 28px ${font}`; c.fillText(title, pad, pad); c.drawImage(img, pad, pad + 44, inner, tall);
   for (const r of rows) { use(r); c.fillStyle = color(r.color); r.lines.forEach((t, i) => c.fillText(t, pad + r.left, r.y + i * r.size * 1.4)); }
   return new Promise((done, fail) => canvas.toBlob((x) => (x ? done(x) : fail(new Error("no picture"))), "image/png"));
 }
-async function savePlan(b, press) {
+const planPicture = (b) => { const p = planWords(b), steps = lessonSteps(b, false); return drawPicture(p.title, (put, head) => {
+    head(T("Why this coin", "Bakit itong coin")); put(p.why); p.when.forEach((x) => put(x, { left: 20 })); if (p.against) put(p.against);
+    head(T("Numbers on the chart", "Mga numero sa chart")); steps.forEach((s, i) => put(`${i + 1}. ${s.text}`));
+    put(p.ratio); put(p.leave);
+    head(T("Criteria: why it entered", "Criteria: bakit pumasok"));
+    for (const x of [...matesOf(b), b]) { if (b.others) put(playTab().setups[x.id].name, { weight: 700, before: 6 }); for (const [ok, rule, value] of criteriaOf(readBid(x))) put(`${ok === null ? "…" : ok ? "✓" : "✗"} ${rule}${value ? `: ${value}` : ""}`); }
+    head(T("How good is it", "Gaano ito kaganda")); put(p.test);
+    head(T("What happened", "Ano ang nangyari")); put(endWords(b));
+    return p.note;
+  }); };
+async function savePicture(press, name, make) {
   const text = press.textContent;
   press.disabled = true;
   try {
-    const url = URL.createObjectURL(await planPicture(b)), a = h("a", { href: url, download: `RektProof-${b.s}-${wayName(b.way)}-${frameName(kit.frame)}.png` });
+    const url = URL.createObjectURL(await make()), a = h("a", { href: url, download: `${name}.png` });
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
   } catch { press.textContent = T("Could not make the picture. Try again.", "Hindi nagawa ang picture. Subukan ulit."); setTimeout(() => { press.textContent = text; }, 4000); }
   press.disabled = false;
 }
+const savePlan = (b, press) => savePicture(press, `RektProof-${b.s}-${wayName(b.way)}-${frameName(kit.frame)}`, () => planPicture(b));
 
 /* ---- The manual ---- */
 const COLORS_OF = () => [["Blue box", T("The zone of the setup: an order block, a gap, a range or a Monday.", "Ang zone ng setup: order block, gap, range o Lunes.")], ["Thick line", T("A swing or a line that the price broke or swept.", "Swing o linyang binasag o nilampasan ng presyo.")], ["Blue line", T("The entry: the price where the app buys or sells.", "Ang entry: presyo kung saan bibili o magbebenta ang app.")], ["Green", T("Take profit, and the part where the bid wins.", "Take profit, at ang bahaging panalo ang bid.")], ["Red", T("Give up, and the part where the bid loses.", "Give up, at ang bahaging talo ang bid.")], ["Numbers", T("The order in which things happened. Each number has a sentence under the chart.", "Ang pagkakasunod ng mga nangyari. May paliwanag ang bawat numero sa ilalim ng chart.")], ["Dotted lines", T("Places to watch: Monday high and low, and yesterday's POC and value area. They are not bids.", "Mga presyong babantayan: high at low ng Lunes, at POC at value area kahapon. Hindi ito mga bid.")]];
