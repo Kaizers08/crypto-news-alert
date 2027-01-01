@@ -686,5 +686,25 @@
    "origin": "Al Jazeera"
   },
   "story": "28a3a01f9a3a"
+ },
+ {
+  "id": "88208edf8c45",
+  "title": "Several injured after truck explodes in New York",
+  "summary": "At least eight people have been injured, two seriously, after a box truck exploded in Manhattan on New Year’s Day.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/several-injured-after-truck-explodes-in-new-york?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798840192,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "88208edf8c45"
  }
 ]
