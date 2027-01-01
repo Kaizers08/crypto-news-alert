@@ -2583,6 +2583,28 @@
   "story": "8bad817ce59c"
  },
  {
+  "id": "c330f6f8da10",
+  "title": "The US dollar was the runaway winner in the FX market in 2026",
+  "summary": "What a difference a year makes. At this time last year, the US dollar was wrapping up its worst year in nearly a decade and one of the consensus trades for 2026 was to sell the US dollar, particularly against the euro. So much for that. The US dollar index finished the year at 107.00, up 8.9% on th…",
+  "link": "https://investinglive.com/forex/the-us-dollar-was-the-runaway-winner-in-the-fx-market-in-2026/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798812624,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "c330f6f8da10"
+ },
+ {
   "id": "7f248817a3dd",
   "title": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war",
   "summary": "Parts once shielded by a trade deal will now be taxed, adding to the strain on Canada's struggling car plants.",
@@ -2667,6 +2689,26 @@
    "origin": "Al Jazeera"
   },
   "story": "6175a6ec4eee"
+ },
+ {
+  "id": "69b15e5b1371",
+  "title": "Doctors Without Borders calls out Israel’s UNICEF board appointment",
+  "summary": "Doctors Without Borders President Isabelle Defourny has criticised Israel's appointment to UNICEF's executive board.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/doctors-without-borders-calls-out-israels-unicef-board-appointment?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798815096,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "69b15e5b1371"
  },
  {
   "id": "063e6a56c08d",

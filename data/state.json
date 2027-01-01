@@ -2791,6 +2791,21 @@
    ],
    "engine": "local",
    "time": 1798811742
+  },
+  "c330f6f8da10": {
+   "what_happened": "The US dollar index rose 8.9% in 2026, beating the consensus trade to sell it.",
+   "already_known": "The price data shows the dollar has already moved against the euro (-0.4% for EURUSD).",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "None. The news describes a full year's performance, not a sudden shock.",
+   "case_down": "None. The market has already reacted to the dollar's strength.",
+   "would_prove_wrong": "A sudden, massive shift in dollar sentiment tomorrow would contradict this.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "c330f6f8da10"
+   ],
+   "engine": "local",
+   "time": 1798816213
   }
  },
  "alerts": [
@@ -7002,7 +7017,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798812548,
+   "at": 1798816252,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7780,7 +7795,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798812548
+   "tried": 1798816252
   },
   "okx|spot": {
    "coins": [
