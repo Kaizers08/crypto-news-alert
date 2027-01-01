@@ -594,5 +594,86 @@
   "due": 1798897336,
   "entry": 49543.66,
   "result": null
+ },
+ {
+  "id": "3a3b24408e1c-BTC",
+  "story": "3a3b24408e1c",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "tariff",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "tariff|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798811764,
+  "news_time": 1798809734,
+  "due": 1798898164,
+  "entry": 49537.86,
+  "result": null
+ },
+ {
+  "id": "3a3b24408e1c-SP500",
+  "story": "3a3b24408e1c",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "tariff",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "tariff|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798811764,
+  "news_time": 1798809734,
+  "due": 1798898164,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "3a3b24408e1c-GOLD",
+  "story": "3a3b24408e1c",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 2,
+  "event": "tariff",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.3,
+  "group": "tariff|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798811764,
+  "news_time": 1798809734,
+  "due": 1798898164,
+  "entry": 3588.89990234375,
+  "result": null
  }
 ]

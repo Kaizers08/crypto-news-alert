@@ -2776,6 +2776,21 @@
    ],
    "engine": "local",
    "time": 1798810898
+  },
+  "3a3b24408e1c": {
+   "what_happened": "Al Jazeera reported on US wage increases, tax relief, healthcare cuts, and tariffs.",
+   "already_known": "The news is old. It describes a new year situation, not a breaking event.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "No.",
+   "case_down": "No.",
+   "would_prove_wrong": "A sudden market crash or a major policy reversal would prove this analysis wrong.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "3a3b24408e1c"
+   ],
+   "engine": "local",
+   "time": 1798811742
   }
  },
  "alerts": [
@@ -8226,7 +8241,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9302,7 +9317,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "0G",
@@ -10415,7 +10430,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11502,7 +11517,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "0G",
@@ -15610,7 +15625,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "0G",
@@ -20127,7 +20142,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798810936,
+   "at": 1798811764,
    "source": "own",
    "known": [
     "0G",

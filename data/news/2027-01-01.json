@@ -2411,6 +2411,70 @@
   "story": "da1fe77223fe"
  },
  {
+  "id": "a89bfcf72230",
+  "title": "2026: Al Jazeera’s year in numbers",
+  "summary": "Al Jazeera published over 19,000 articles and recorded tens of billions of views.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/2026-al-jazeeras-year-in-numbers?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798809649,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a89bfcf72230"
+ },
+ {
+  "id": "3a3b24408e1c",
+  "title": "New year, new wages, healthcare cuts and tariffs in the US",
+  "summary": "Millions of Americans are in line for higher wages and tax relief, while others face new healthcare restrictions.",
+  "link": "https://www.aljazeera.com/economy/2027/1/1/new-year-new-wages-healthcare-cuts-and-tariffs-in-the-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798809734,
+  "tags": {
+   "assets": [],
+   "event": "tariff",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "3a3b24408e1c"
+ },
+ {
+  "id": "f335fbd90fa3",
+  "title": "Pope Leo warns against ‘worship of power’ in New Year address",
+  "summary": "Celebrating Mass at St Peter’s Basilica, Pope Leo warned against the ‘worship of power’ in his New Year’s Day address.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/pope-leo-warns-against-worship-of-power-in-new-year-address?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798809957,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f335fbd90fa3"
+ },
+ {
   "id": "3d8a5dcd3e7e",
   "title": "US Bitcoin ETFs post first annual net outflows as investors pull $7.3B",
   "summary": "US spot Bitcoin ETFs attracted $155.9 million in the final trading week of 2026, ending a year in which Bitcoin’s price fell more than 43%.",
