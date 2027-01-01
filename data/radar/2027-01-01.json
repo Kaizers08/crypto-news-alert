@@ -306,5 +306,18 @@
   "due": 1798894927,
   "entry": 0.000467,
   "result": null
+ },
+ {
+  "id": "1798812548-HYPE",
+  "symbol": "HYPE",
+  "class": "crypto",
+  "pair": "HYPEUSDT",
+  "kind": "call",
+  "pattern": "breakout",
+  "direction": -1,
+  "created": 1798812548,
+  "due": 1798898948,
+  "entry": 72.5,
+  "result": null
  }
 ]

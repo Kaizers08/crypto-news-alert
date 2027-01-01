@@ -2497,5 +2497,69 @@
    "origin": "Cointelegraph"
   },
   "story": "3d8a5dcd3e7e"
+ },
+ {
+  "id": "26bde654c287",
+  "title": "UK labour law reforms go ahead, but hated ‘zero-hours’ contracts remain",
+  "summary": "UK’s Labour government continues to implement sweeping employment law reforms, but stalls on flagship zero-hours reform.",
+  "link": "https://www.aljazeera.com/economy/2027/1/1/uk-labour-law-reforms-go-ahead-but-hated-zero-hours-contracts-remain?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798811204,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "26bde654c287"
+ },
+ {
+  "id": "13a46b6795df",
+  "title": "Silver is gaining ground on gold. Is it time to consider a pair trade?",
+  "summary": "Silver futures outperformed gold on nine of the 10 days gold rose in December 2026. On the 12 days gold fell, silver did better just three times. I see early signs of relative strength in silver, mostly on days when both metals rally. Here’s how often silver gained more or lost less than gold, base…",
+  "link": "https://investinglive.com/commodities/silver-is-gaining-ground-on-gold-is-it-time-to-consider-a-pair-trade/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798811238,
+  "tags": {
+   "assets": [
+    "SILVER"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "13a46b6795df"
+ },
+ {
+  "id": "8bad817ce59c",
+  "title": "Crypto Crystal Ball 2027: Can Crypto Make a Comeback?",
+  "summary": "After a brutal 2026, experts say a Bitcoin recovery is possible, but it hinges on the Fed, quantum fears, and how you define a comeback.",
+  "link": "https://decrypt.co/385226/crypto-crystal-ball-2027-can-crypto-make-comeback",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798812063,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "8bad817ce59c"
  }
 ]

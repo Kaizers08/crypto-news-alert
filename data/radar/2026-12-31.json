@@ -820,7 +820,11 @@
   "created": 1798724326,
   "due": 1798810726,
   "entry": 0.1368,
-  "result": null
+  "result": {
+   "move": 0.01974,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798725876-ENA",
@@ -845,7 +849,11 @@
   "created": 1798725876,
   "due": 1798812276,
   "entry": 4.28,
-  "result": null
+  "result": {
+   "move": 0.28271,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798725876-COW-big",
@@ -857,7 +865,11 @@
   "created": 1798725876,
   "due": 1798812276,
   "entry": 0.1381,
-  "result": null
+  "result": {
+   "move": 0.06155,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798729902-WLD",
