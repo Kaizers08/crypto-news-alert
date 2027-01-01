@@ -2120,5 +2120,25 @@
    "origin": "BBC"
   },
   "story": "008b09ad77f1"
+ },
+ {
+  "id": "711e80224d88",
+  "title": "Stolen cars, lost livelihoods: Sudanese pledge to recover losses from war",
+  "summary": "War-displaced owners face fraud and extortion while trying to recover stolen vehicles in Sudan.",
+  "link": "https://www.aljazeera.com/features/2027/1/1/stolen-cars-lost-livelihoods-sudanese-pledge-to-recover-losses-from-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798802134,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "711e80224d88"
  }
 ]
