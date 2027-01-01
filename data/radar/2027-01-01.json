@@ -146,7 +146,11 @@
   "created": 1798748721,
   "due": 1798835121,
   "entry": 0.01941,
-  "result": null
+  "result": {
+   "move": -0.02885,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798758252-C98",
