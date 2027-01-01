@@ -651,7 +651,11 @@
   "created": 1798704127,
   "due": 1798790527,
   "entry": 36.52,
-  "result": null
+  "result": {
+   "move": -0.07202,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798704916-ALGO",
@@ -664,7 +668,11 @@
   "created": 1798704916,
   "due": 1798791316,
   "entry": 0.1171,
-  "result": null
+  "result": {
+   "move": -0.05978,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798708212-BANANA-trade",

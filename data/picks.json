@@ -986,5 +986,29 @@
   "target": 0.5054285714285714,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798794000-3h-RENDER",
+  "s": "RENDER",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.4537,
+  "facts": {
+   "above": 0.393,
+   "btc": 1,
+   "rank": 0.361,
+   "volume": 0.43
+  },
+  "at": 1798794157,
+  "due": 1799312400,
+  "entry": 0.985,
+  "stop": 1.03,
+  "target": 0.8949999999999999,
+  "proven": false,
+  "result": null
  }
 ]

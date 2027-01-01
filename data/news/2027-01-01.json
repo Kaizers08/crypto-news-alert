@@ -1912,5 +1912,25 @@
    "origin": "Al Jazeera"
   },
   "story": "206f8bdab2fb"
+ },
+ {
+  "id": "0cfd9736b36b",
+  "title": "Israeli attacks in Gaza kill 13, including two children",
+  "summary": "The dead include seven members of the same family, who were cousins of a Gaza-based Al Jazeera correspondent.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798792589,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0cfd9736b36b"
  }
 ]
