@@ -289,7 +289,11 @@
   "created": 1798675561,
   "due": 1798761961,
   "entry": 0.02111,
-  "result": null
+  "result": {
+   "move": 0.29796,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798679550-ETH",

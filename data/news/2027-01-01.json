@@ -1068,5 +1068,25 @@
    "origin": "BBC"
   },
   "story": "8aa5f76a473b"
+ },
+ {
+  "id": "c3cb57e53bd8",
+  "title": "Energy bills rise for millions as new price cap kicks in",
+  "summary": "Costs are going up by 26% but more than 20 million households will receive a one-off £100 payment.",
+  "link": "https://www.bbc.co.uk/news/articles/cmlyy8yv9z7yo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798761815,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "c3cb57e53bd8"
  }
 ]
