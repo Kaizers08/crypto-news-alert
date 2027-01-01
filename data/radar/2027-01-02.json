@@ -1,0 +1,28 @@
+[
+ {
+  "id": "1798819244-TRX",
+  "symbol": "TRX",
+  "class": "crypto",
+  "pair": "TRXUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798819244,
+  "due": 1798905644,
+  "entry": 0.2866,
+  "result": null
+ },
+ {
+  "id": "1798819244-PEPE",
+  "symbol": "PEPE",
+  "class": "crypto",
+  "pair": "PEPEUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798819244,
+  "due": 1798905644,
+  "entry": 3.66e-06,
+  "result": null
+ }
+]

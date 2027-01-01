@@ -886,7 +886,11 @@
   "created": 1798729902,
   "due": 1798816302,
   "entry": 0.2352,
-  "result": null
+  "result": {
+   "move": -0.00808,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798729902-TRUMP",
@@ -899,7 +903,11 @@
   "created": 1798729902,
   "due": 1798816302,
   "entry": 0.728,
-  "result": null
+  "result": {
+   "move": 0.02198,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798729902-AVAX",
@@ -912,7 +920,11 @@
   "created": 1798729902,
   "due": 1798816302,
   "entry": 5.593,
-  "result": null
+  "result": {
+   "move": 0.01144,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798729902-ONDO",
@@ -925,7 +937,11 @@
   "created": 1798729902,
   "due": 1798816302,
   "entry": 0.1388,
-  "result": null
+  "result": {
+   "move": 0.00576,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798730697-NVDAB",
@@ -938,6 +954,10 @@
   "created": 1798730697,
   "due": 1798817097,
   "entry": 135.66,
-  "result": null
+  "result": {
+   "move": -0.00125,
+   "vs_market": null,
+   "hit": true
+  }
  }
 ]

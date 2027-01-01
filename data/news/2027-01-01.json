@@ -2791,6 +2791,26 @@
   "story": "27992194b688"
  },
  {
+  "id": "d7fbbb9d5218",
+  "title": "Cuba’s Castro makes first address since US attack",
+  "summary": "Castro stepped down as Communist Party leader in 2021 but remains influential in Cuba's political sphere.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/cubas-castro-makes-first-address-since-us-attack?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798817423,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d7fbbb9d5218"
+ },
+ {
   "id": "649149912335",
   "title": "My brother took in our father — but now he’s evicting my two sisters from our family home. What can I do?",
   "summary": "“He has given them until March 2027 to move out.”",
@@ -2809,5 +2829,67 @@
    "origin": "MarketWatch"
   },
   "story": "649149912335"
+ },
+ {
+  "id": "076a836bcb4e",
+  "title": "Kashmiri man mourns 28 family members killed in avalanche",
+  "summary": "At least 73 people are feared dead after avalanches hit Indian-administered Kashmir’s Gurez Valley.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/1-1-sv-gurez-avalanche-family-loss?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798818133,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "076a836bcb4e"
+ },
+ {
+  "id": "e63e671bf327",
+  "title": "Retirees fear their 401(k)s will run dry. So why do the rest of us treat our paychecks as infinite?",
+  "summary": "“It’s far easier to live off a pile of money than to wonder if you will even earn that pile.”",
+  "link": "https://www.marketwatch.com/story/we-fear-our-401-k-will-run-out-so-why-do-we-treat-our-paychecks-as-infinite-77c7751f?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798818300,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "e63e671bf327"
+ },
+ {
+  "id": "0dbd33a0aea8",
+  "title": "Lame-duck Trump and a Democrat Congress: What to watch in 2027 US politics",
+  "summary": "Al Jazeera examines what to expect in the year ahead as the US girds for a new era in politics and looks ahead to 2028.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/lame-duck-trump-and-a-democrat-congress-what-to-watch-in-2027-us-politics?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798818511,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0dbd33a0aea8"
  }
 ]

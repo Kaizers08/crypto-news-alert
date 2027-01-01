@@ -15,41 +15,6 @@
    "engine": "local",
    "time": 1798425084
   },
-  "1de42843071f": {
-   "what_happened": "FX option expiries are scheduled for tomorrow, not today. The headline mentions a specific USD/JPY expiry at 163.00 with a volume of $503m.",
-   "already_known": "The market has already priced in this event. The news states there are no major expiries to note on the current day.",
-   "next_effects": "The USD/JPY pair may see increased volatility tomorrow morning due to the $503m expiry.",
-   "case_up": "If the expiry volume is higher than expected or the price moves significantly against the current trend.",
-   "case_down": "If the market remains indifferent to the expiry as the headline suggests.",
-   "would_prove_wrong": "A sudden spike in trading volume or price movement in USD/JPY today unrelated to the expiry.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "USDJPY",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "1de42843071f"
-   ],
-   "engine": "local",
-   "time": 1798438508
-  },
-  "902fb92d59cc": {
-   "what_happened": "Al Jazeera released a historical timeline about US-Cuba tensions from the 1950s.",
-   "already_known": "The market has no reaction to this specific news.",
-   "next_effects": "No price movement is expected over the next 24 hours.",
-   "case_up": "This is historical context, not a breaking event.",
-   "case_down": "No new threats or confirmed strikes are mentioned.",
-   "would_prove_wrong": "A sudden escalation of tensions would cause a move.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "902fb92d59cc"
-   ],
-   "engine": "local",
-   "time": 1798457044
-  },
   "78579329143e": {
    "what_happened": "A generic daily crypto summary was published.",
    "already_known": "Yes, this is a routine recap of past events.",
@@ -64,437 +29,6 @@
    ],
    "engine": "local",
    "time": 1798473804
-  },
-  "00b8c380e0f8": {
-   "what_happened": "Coinbase admitted a bug allowed attackers to withdraw $86 million from corporate cash on Christmas Day.",
-   "already_known": "The company has already confirmed the exploit and the amount lost.",
-   "next_effects": "Market participants likely already priced in this loss.",
-   "case_up": "The news is negative for Coinbase stock, but the stock is currently rising.",
-   "case_down": "The loss is small relative to the company's total assets and does not threaten solvency.",
-   "would_prove_wrong": "If the bug allows future large-scale theft or if regulators impose heavy fines.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "00b8c380e0f8"
-   ],
-   "engine": "local",
-   "time": 1798474681
-  },
-  "e445bd808567": {
-   "what_happened": "Michael Saylor raised $300 million and bought no Bitcoin.",
-   "already_known": "The event occurred last week.",
-   "next_effects": "None.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "No new buying or selling of Bitcoin by Saylor.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "e445bd808567"
-   ],
-   "engine": "local",
-   "time": 1798475181
-  },
-  "cc0d25bea358": {
-   "what_happened": "A Bitcoin Magazine article discusses a trust network in Kibera, Kenya, that uses Bitcoin to survive.",
-   "already_known": "This topic is already priced in. The article is a long-form feature, not a breaking development.",
-   "next_effects": "No significant price movement is expected over the next 24 hours.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A sudden, massive adoption of this specific trust protocol by global institutions.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "cc0d25bea358"
-   ],
-   "engine": "local",
-   "time": 1798477120
-  },
-  "507a585b1e3c": {
-   "what_happened": "Mt. Gox wallets moved $1.66 billion in Bitcoin.",
-   "already_known": "The move was confirmed by Arkham data.",
-   "next_effects": "Prices may drop due to supply shock.",
-   "case_up": "Market could ignore the news if it is already priced in.",
-   "case_down": "Large sell-off could trigger panic if buyers are exhausted.",
-   "would_prove_wrong": "If Bitcoin price rises despite the news.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "507a585b1e3c"
-   ],
-   "engine": "local",
-   "time": 1798477968
-  },
-  "d4a63178f15d": {
-   "what_happened": "Bitcoin mining difficulty dropped 5.94%.",
-   "already_known": "The drop is confirmed by the source.",
-   "next_effects": "This is a routine adjustment before the year-end reset.",
-   "case_up": "Lower difficulty usually means more miners are leaving.",
-   "case_down": "The market has already seen a 2.5% drop today.",
-   "would_prove_wrong": "If miners return quickly after the reset.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "d4a63178f15d"
-   ],
-   "engine": "local",
-   "time": 1798479776
-  },
-  "20285a9e1120": {
-   "what_happened": "Trump announced airstrikes on Cuba and new AI chip export restrictions. Bitcoin fell below $48,000.",
-   "already_known": "Bitcoin dropped 2.5% in the last 24 hours. ETH dropped 3.0%. SP500 rose 1.0%. GOLD and OIL fell.",
-   "next_effects": "The news may cause more selling in risky assets today. Bitcoin and ETH are likely to drop further. SP500 could fall if investors flee equities.",
-   "case_up": "If the US market opens strong and the news is seen as old, prices may recover. If the market is already weak, prices could fall more.",
-   "case_down": "If the market is already weak, prices could fall more.",
-   "would_prove_wrong": "If Bitcoin and ETH rise despite the news, the market is ignoring it. If the market is already weak, prices could fall more.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    },
-    {
-     "symbol": "GOLD",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "20285a9e1120"
-   ],
-   "engine": "local",
-   "time": 1798480658
-  },
-  "ba4280aa40fb": {
-   "what_happened": "Bitcoin dropped below its 100-hour moving average but remains above the 200-hour moving average.",
-   "already_known": "The price drop is already reflected in the -3.1% change over the last 24 hours.",
-   "next_effects": "No specific events are scheduled for the next 24 hours.",
-   "case_up": "Buyers are holding the 200-hour moving average, which could support prices if selling pressure stops.",
-   "case_down": "The price is trading near the lower end of the recent range, suggesting weak momentum.",
-   "would_prove_wrong": "A sudden surge in selling volume or a major negative announcement would invalidate the support at the 200-hour MA.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "ba4280aa40fb"
-   ],
-   "engine": "local",
-   "time": 1798481492
-  },
-  "7c4d7cc4cf20": {
-   "what_happened": "Todd Ault claims the quantum scare is a government attempt to discredit Bitcoin.",
-   "already_known": "The headline is from Bitcoin Magazine. It is an opinion piece, not a confirmed event.",
-   "next_effects": "This opinion piece is unlikely to move prices significantly.",
-   "case_up": "No new data or confirmed threat exists.",
-   "case_down": "No credible evidence supports the claim.",
-   "would_prove_wrong": "A government announcement confirming quantum threats would change the narrative.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "7c4d7cc4cf20"
-   ],
-   "engine": "local",
-   "time": 1798482392
-  },
-  "3f49e20b62d7": {
-   "what_happened": "A map shows Cuba's location relative to Gulf of Mexico gas shipments.",
-   "already_known": "The text states the map shows why strikes rattle the market. It does not confirm a new strike.",
-   "next_effects": "No new events are scheduled for the next 24 hours.",
-   "case_up": "No new events are scheduled for the next 24 hours.",
-   "case_down": "No new events are scheduled for the next 24 hours.",
-   "would_prove_wrong": "A confirmed strike would move prices.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "3f49e20b62d7"
-   ],
-   "engine": "local",
-   "time": 1798485627
-  },
-  "ac5b63f24657": {
-   "what_happened": "MarketWatch published an article about dividend stocks.",
-   "already_known": "The S&P 500 is already up 1.0% today.",
-   "next_effects": "No price movement is expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "No specific event is listed to disprove this.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "ac5b63f24657"
-   ],
-   "engine": "local",
-   "time": 1798486465
-  },
-  "b9b7ff08ffc9": {
-   "what_happened": "Gold and Bitcoin are losing value. Gold is down 1.5% in 24 hours. Bitcoin is down 3.5% in 24 hours. Ethereum is down 4.1% in 24 hours.",
-   "already_known": "The news states that US spot Bitcoin ETFs are experiencing net outflows for the first time this year. This is a confirmed fact in the headline and summary.",
-   "next_effects": "Bitcoin and Ethereum may drop further if outflows continue. Gold might hold steady due to central bank buying mentioned in the text.",
-   "case_up": "If ETF outflows stop or reverse, Bitcoin could recover quickly.",
-   "case_down": "If outflows increase, Bitcoin and Ethereum could fall more than 5% today.",
-   "would_prove_wrong": "If Bitcoin ETF inflows start immediately, the price drop could reverse.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "GOLD",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "b9b7ff08ffc9"
-   ],
-   "engine": "local",
-   "time": 1798486465
-  },
-  "b3f7e996197a": {
-   "what_happened": "A project called Ethereum L2 HPP is shutting down its mainnet and moving to Base.",
-   "already_known": "This is a planned migration happening in February.",
-   "next_effects": "No price movement is expected in the next 24 hours.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden, massive sell-off of ETH or BTC unrelated to this news.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "b3f7e996197a"
-   ],
-   "engine": "local",
-   "time": 1798487321
-  },
-  "1be9c5b5f681": {
-   "what_happened": "Aave approved funding to settle a Kelp exploit debt on Ethereum.",
-   "already_known": "This event is confirmed by the news source.",
-   "next_effects": "The news involves a DeFi protocol and Ethereum. It does not directly impact BTC, SP500, GOLD, or OIL.",
-   "case_up": "The news mentions funding for future growth and token buybacks. This could be positive for Aave's token, but Aave is not in the allowed asset list.",
-   "case_down": "Past data shows crypto hacks often cause a small drop. However, this news is about settling debt, not a new hack.",
-   "would_prove_wrong": "If the settlement is seen as a sign of financial weakness, prices could drop. If it is seen as a positive step, prices could rise.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "1be9c5b5f681"
-   ],
-   "engine": "local",
-   "time": 1798492107
-  },
-  "348926563d68": {
-   "what_happened": "China threatens chip retaliation. SK Hynix and Samsung fell. Shanghai Composite dipped slightly.",
-   "already_known": "The headline states January 10 is the first real test. This implies the event is scheduled, not a surprise.",
-   "next_effects": "A sudden Beijing announcement on January 10 could cause a spike. The current text is just a warning.",
-   "case_up": "If Beijing acts aggressively, Asian tech stocks and crypto could drop. This is a known risk.",
-   "case_down": "If Beijing stays quiet, prices will likely remain flat. The market is already pricing in the threat.",
-   "would_prove_wrong": "If Beijing announces nothing on January 10, the market reaction will be zero.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "348926563d68"
-   ],
-   "engine": "local",
-   "time": 1798496091
-  },
-  "8459c4f6c478": {
-   "what_happened": "US stocks fell due to chip concerns.",
-   "already_known": "The market has already reacted to this news.",
-   "next_effects": "Prices are likely to remain stable.",
-   "case_up": "No clear reason for a price increase.",
-   "case_down": "No clear reason for a price decrease.",
-   "would_prove_wrong": "A sudden new chip shortage announcement.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "8459c4f6c478"
-   ],
-   "engine": "local",
-   "time": 1798496091
-  },
-  "dafad71eb831": {
-   "what_happened": "Google states it will stop Gemini from assisting users in breaking encryption.",
-   "already_known": "The news is already priced in. Google stock rose 0.6% today. Crypto assets fell slightly earlier today.",
-   "next_effects": "No immediate market reaction is expected. The event list for the next 24 hours is empty.",
-   "case_up": "No. This is a regulatory or policy update that does not directly impact supply, demand, or earnings.",
-   "case_down": "No. The lack of test results mentioned is a minor detail that does not change the core business model.",
-   "would_prove_wrong": "A sudden regulatory ban on all AI encryption tools or a major Google earnings miss.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "dafad71eb831"
-   ],
-   "engine": "local",
-   "time": 1798496950
-  },
-  "0698e02fff2b": {
-   "what_happened": "Five companies are driving 55% of America's investment surge.",
-   "already_known": "The market has already priced in this trend, as indicated by the 1.7% rise in the SP500 over the last 24 hours.",
-   "next_effects": "A cut in spending by these few companies could ripple through chip suppliers and data centre equipment makers.",
-   "case_up": "If major tech firms announce significant spending cuts, it could negatively impact chip and data centre stocks.",
-   "case_down": "If these companies maintain their investment plans, the market may remain stable.",
-   "would_prove_wrong": "If the broader economy remains resilient despite the concentration of spending, the market could ignore the specific news.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "0698e02fff2b"
-   ],
-   "engine": "local",
-   "time": 1798499328
-  },
-  "d80211df0a44": {
-   "what_happened": "Two tankers were hit near the Strait of Hormuz.",
-   "already_known": "The news is confirmed by the headline.",
-   "next_effects": "Prices may rise due to higher shipping costs and war-risk insurance.",
-   "case_up": "If supply is lost or shipping delays occur.",
-   "case_down": "If no oil is spilled and ships are quickly repaired.",
-   "would_prove_wrong": "Reports confirming zero supply disruption.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": 1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "d80211df0a44"
-   ],
-   "engine": "local",
-   "time": 1798503338
-  },
-  "3562f3e58ca5": {
-   "what_happened": "A proposal aims to unwind $477 million in leveraged ETH loans.",
-   "already_known": "The proposal is a known event, not new information.",
-   "next_effects": "The unwind could increase ETH supply and lower prices.",
-   "case_up": "Market makers might absorb the sell pressure.",
-   "case_down": "The proposal could fail or be delayed.",
-   "would_prove_wrong": "A successful unwind would confirm the negative impact.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "3562f3e58ca5"
-   ],
-   "engine": "local",
-   "time": 1798504177
-  },
-  "b98c6b42e3c7": {
-   "what_happened": "Oil prices rose slightly due to fears of attacks on the Hormuz Strait.",
-   "already_known": "The price increase is already reflected in the current market data.",
-   "next_effects": "Prices may remain stable or drop if the attack threat is not confirmed.",
-   "case_up": "A confirmed attack could push oil higher.",
-   "case_down": "No further action would likely cause prices to fall.",
-   "would_prove_wrong": "Confirmation of a major attack would disprove the neutral outlook.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "b98c6b42e3c7"
-   ],
-   "engine": "local",
-   "time": 1798511240
-  },
-  "bf4a3c9eabb2": {
-   "what_happened": "A report states Ethereum plans a 2027 security upgrade.",
-   "already_known": "Yes, the market backdrop is already soft with Bitcoin ETF outflows.",
-   "next_effects": "No clear price reaction is expected.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A sudden announcement of the upgrade timeline or a technical failure.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "bf4a3c9eabb2"
-   ],
-   "engine": "local",
-   "time": 1798511240
-  },
-  "a51be6f77249": {
-   "what_happened": "A mystery buyer purchased $4.2 million in gold tokens over three days.",
-   "already_known": "The market already knows about this purchase.",
-   "next_effects": "This news will not move prices.",
-   "case_up": "The purchase is too small to impact gold prices.",
-   "case_down": "The purchase is too small to impact gold prices.",
-   "would_prove_wrong": "A massive market crash or a surprise Fed rate hike.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "a51be6f77249"
-   ],
-   "engine": "local",
-   "time": 1798513714
-  },
-  "b32f52f85747": {
-   "what_happened": "Russia passed a law criminalizing illegal crypto mining.",
-   "already_known": "Yes, the law was signed and is now active.",
-   "next_effects": "The law targets unregistered miners. It does not ban legal mining or major exchanges.",
-   "case_up": "Most mining is already legal and regulated. The law mainly affects small, unregistered operations.",
-   "case_down": "No immediate ban on major players. No direct impact on Bitcoin's supply or demand.",
-   "would_prove_wrong": "If major miners shut down or if the law targets known entities.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "b32f52f85747"
-   ],
-   "engine": "local",
-   "time": 1798519208
   },
   "1d5d7fafe9a6": {
    "what_happened": "A hacker stole $87.6 million from Coinbase over 19 months.",
@@ -528,57 +62,6 @@
    "engine": "local",
    "time": 1798520852
   },
-  "e5eab7d00f15": {
-   "what_happened": "Asian stocks rose while oil prices fell slightly. This happened after US strikes on Cuba.",
-   "already_known": "The market reaction is already visible in the 24-hour price changes.",
-   "next_effects": "No major events are scheduled for the next 24 hours.",
-   "case_up": "Asian markets are rising, but this is a broad trend not specific to any single asset.",
-   "case_down": "Oil prices dropped slightly, but the drop is small and already reflected in current prices.",
-   "would_prove_wrong": "If US strikes escalate to a wider conflict, prices could move significantly later.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "c617ab5d1d56",
-    "e5eab7d00f15"
-   ],
-   "engine": "local",
-   "time": 1798520852
-  },
-  "d48efa4123bd": {
-   "what_happened": "Bitcoin ETFs received $449 million in inflows over three days.",
-   "already_known": "The inflow data is confirmed by CoinShares.",
-   "next_effects": "The news contradicts the historical hit rate of -1.71% for similar events.",
-   "case_up": "This specific news has a 0% hit rate in past similar cases.",
-   "case_down": "The 24-hour price change is already positive at +1.0%.",
-   "would_prove_wrong": "A sudden market crash or regulatory announcement would invalidate the inflow impact.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 1
-    }
-   ],
-   "source_ids": [
-    "d48efa4123bd"
-   ],
-   "engine": "local",
-   "time": 1798534834
-  },
-  "60fd86a9764b": {
-   "what_happened": "Analysts note USD/JPY is being watched due to lingering intervention risks.",
-   "already_known": "The market is already pricing in the lack of appetite for major currency moves.",
-   "next_effects": "No specific price moves are expected in the next 24 hours.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden, unannounced intervention by Japanese authorities.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "60fd86a9764b"
-   ],
-   "engine": "local",
-   "time": 1798535689
-  },
   "377660e85643": {
    "what_happened": "European stocks opened with mild gains and US futures are slightly higher.",
    "already_known": "This is a daily market open report, not new information.",
@@ -594,101 +77,6 @@
    "engine": "local",
    "time": 1798535689
   },
-  "ad8a6b8bbedc": {
-   "what_happened": "Bitcoin investors sold coins at lower prices, causing capital outflows.",
-   "already_known": "The headline states capital outflows hit a record pace. This is a confirmed event.",
-   "next_effects": "The summary notes Bitcoin rebounded 25% from its December low. This suggests the selling pressure is being absorbed by a recovering market.",
-   "case_up": "The 25% rebound from the low contradicts the idea that selling will crash prices further.",
-   "case_down": "Record outflows indicate strong selling pressure, but the price data shows resilience.",
-   "would_prove_wrong": "If capital outflows were truly record-breaking, the price would likely drop significantly, not rebound 25%.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "ad8a6b8bbedc"
-   ],
-   "engine": "local",
-   "time": 1798542872
-  },
-  "4576a3e7dc5c": {
-   "what_happened": "A report lists 2026 market winners and losers.",
-   "already_known": "The data covers the full year of 2026.",
-   "next_effects": "No price movement expected in the next 24 hours.",
-   "case_up": "The news is a historical summary.",
-   "case_down": "It does not contain new events or rumors.",
-   "would_prove_wrong": "Prices would only move if a new event occurred today.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4576a3e7dc5c"
-   ],
-   "engine": "local",
-   "time": 1798542872
-  },
-  "f98053117907": {
-   "what_happened": "Kazakhstan is adding mined Bitcoin to its national crypto reserve.",
-   "already_known": "The news is confirmed by the source. It is not a rumor.",
-   "next_effects": "This is a minor policy update. It does not change global supply or demand significantly. Markets likely already know about Kazakhstan's mining projects.",
-   "case_up": "No. A national reserve addition is too small to move global prices.",
-   "case_down": "No. There is no reason for prices to drop.",
-   "would_prove_wrong": "If BTC or ETH prices drop sharply within 24 hours, it would prove this news has negative impact. If they rise, it proves the news is irrelevant.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "f98053117907"
-   ],
-   "engine": "local",
-   "time": 1798546858
-  },
-  "83c6f172ef49": {
-   "what_happened": "Nomura is selling its stake in Laser Digital to Marex.",
-   "already_known": "The deal is confirmed and expected to close in 2027.",
-   "next_effects": "No immediate price impact expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden market crash unrelated to this news.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "83c6f172ef49"
-   ],
-   "engine": "local",
-   "time": 1798548515
-  },
-  "1e6697697fb2": {
-   "what_happened": "South Korean intelligence claims North Korea stole $6.96 billion in crypto.",
-   "already_known": "The headline states the event happened in 2026. This implies the theft is already in the past.",
-   "next_effects": "No immediate market reaction is expected because the event is historical.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A new report confirming the theft is still ongoing or a fresh wave of theft.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "1e6697697fb2"
-   ],
-   "engine": "local",
-   "time": 1798549354
-  },
-  "7d5736fdcb38": {
-   "what_happened": "Kazakhstan announced a new Bitcoin mining project to fund a state crypto reserve.",
-   "already_known": "The government approved electricity rules five months ago. The project launch is a formal announcement.",
-   "next_effects": "This story is unlikely to move prices significantly. It is a government infrastructure project with no immediate market impact.",
-   "case_up": "No reason to expect a price spike. The news is not a sudden discovery or a regulatory change.",
-   "case_down": "No reason to expect a price drop. The project does not threaten existing miners or supply.",
-   "would_prove_wrong": "A price move would require a massive, unexpected market reaction to this announcement.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "7d5736fdcb38"
-   ],
-   "engine": "local",
-   "time": 1798550197
-  },
   "7c9df3937ec2": {
    "what_happened": "Russia attacked Ukraine killing three people before a prisoner swap.",
    "already_known": "The attack is confirmed by Al Jazeera.",
@@ -703,53 +91,6 @@
    ],
    "engine": "local",
    "time": 1798551045
-  },
-  "3192622c52f3": {
-   "what_happened": "Metaplanet is investing in a fintech company and planning a Bitcoin rewards card.",
-   "already_known": "The news is confirmed by the source.",
-   "next_effects": "This story is unlikely to move prices significantly.",
-   "case_up": "A Bitcoin rewards card is a common product and does not imply new mining or large capital inflows.",
-   "case_down": "The card is yen-pegged and uses a stablecoin, which limits direct exposure to Bitcoin price volatility.",
-   "would_prove_wrong": "If the card launches with massive marketing or unexpected regulatory hurdles, it could create a small move.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "3192622c52f3"
-   ],
-   "engine": "local",
-   "time": 1798552654
-  },
-  "dab8ed40d93d": {
-   "what_happened": "Vietnam granted its first crypto exchange license to SCEX.",
-   "already_known": "The license was issued and the exchange is now operational.",
-   "next_effects": "No immediate price movement is expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden surge in unlicensed trading volumes or a regulatory crackdown.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4756caa907d1",
-    "dab8ed40d93d",
-    "e7749b40bf0a"
-   ],
-   "engine": "local",
-   "time": 1798554255
-  },
-  "745ec939072a": {
-   "what_happened": "Finland intercepted a Russian missile and upgraded its radar systems.",
-   "already_known": "The event is confirmed by Al Jazeera. It is not a rumor.",
-   "next_effects": "This is a geopolitical escalation but lacks direct market impact.",
-   "case_up": "NATO members are not directly affected by this specific news.",
-   "case_down": "Historical data shows war news rarely moves crypto or stocks significantly.",
-   "would_prove_wrong": "A major conflict starting in Europe would prove this news moves prices.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "745ec939072a"
-   ],
-   "engine": "local",
-   "time": 1798560832
   },
   "ad903be913f7": {
    "what_happened": "Initia blockchain is shutting down after losing $6.8 million to exploits.",
@@ -3062,7 +2403,7 @@
   }
  ],
  "gemini": {
-  "day": "2027-01-01",
+  "day": "2027-01-02",
   "count": 0
  },
  "tried": {},
@@ -8307,7 +7648,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9383,7 +8724,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "0G",
@@ -10496,7 +9837,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11583,7 +10924,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "0G",
@@ -12242,7 +11583,6 @@
     "HYPER",
     "ICP",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -12502,6 +11842,7 @@
     "IDOL",
     "ILY",
     "IN",
+    "INIT",
     "IRYS",
     "JCT",
     "KAIO",
@@ -15691,7 +15032,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "0G",
@@ -20208,7 +19549,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798818455,
+   "at": 1798819244,
    "source": "own",
    "known": [
     "0G",
@@ -24380,7 +23721,7 @@
  "monitor": {
   "seen": {
    "3h": 1798815600,
-   "4h": 1798804800
+   "4h": 1798819200
   },
   "looks": {
    "3h": {
@@ -24390,15 +23731,15 @@
     "pick": "APT"
    },
    "4h": {
-    "at": 1798804800,
+    "at": 1798819200,
     "coins": 61,
-    "setups": 35,
-    "pick": "AVAX"
+    "setups": 34,
+    "pick": "TRUMP"
    }
   }
  },
  "emotion": {
-  "at": 1798814912,
+  "at": 1798819244,
   "days": [
    [
     1795824000,

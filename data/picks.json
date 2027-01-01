@@ -1097,5 +1097,28 @@
   "target": 0.2968,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798819200-4h-TRUMP",
+  "s": "TRUMP",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pulse"
+  ],
+  "chance": 0.6291,
+  "facts": {
+   "above": 0.59,
+   "btc": 1,
+   "rank": 0.492,
+   "volume": 0.45
+  },
+  "at": 1798819251,
+  "due": 1799164800,
+  "entry": 0.743,
+  "stop": 0.7855714285714285,
+  "target": 0.7004285714285715,
+  "proven": false,
+  "result": null
  }
 ]
