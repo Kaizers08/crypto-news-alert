@@ -646,5 +646,45 @@
    "origin": "Al Jazeera"
   },
   "story": "ef601071f8dc"
+ },
+ {
+  "id": "5ea6d5d743dd",
+  "title": "French police investigate new year explosion that injured dozens",
+  "summary": "French police are examining the wreckage after a New Year’s Eve explosion in northern France left 36 people injured",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/french-police-investigate-new-year-explosion-that-injured-dozens?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798838874,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5ea6d5d743dd"
+ },
+ {
+  "id": "2c27fa5da20e",
+  "title": "New year storm hits California",
+  "summary": "Flood alerts remain in place across southern California due to a winter storm that has lasted several days",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-storm-hits-california?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798839966,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "28a3a01f9a3a"
  }
 ]
