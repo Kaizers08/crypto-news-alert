@@ -20,6 +20,26 @@
   "story": "c828e8b6cc43"
  },
  {
+  "id": "a610eed6af5a",
+  "title": "Franklin expedition wreck dives paused: What it means for the mystery",
+  "summary": "Canada has paused dives on the lost Arctic ships as storms and thinning ice threaten the wrecks.",
+  "link": "https://www.aljazeera.com/features/longform/2027/1/1/franklin-expedition-wreck-dives-paused-what-it-means-for-the-mystery?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798819213,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a610eed6af5a"
+ },
+ {
   "id": "6b148e771c51",
   "title": "My friend of 35 years is obsessed with other people’s money. Should I end our friendship in the New Year?",
   "summary": "“We’re both married, and over the decades we’ve raised children.”",
@@ -82,5 +102,25 @@
    "origin": "Cointelegraph"
   },
   "story": "504fd6038e9a"
+ },
+ {
+  "id": "c86422609513",
+  "title": "Chinese astronauts ring in 2027 from orbit",
+  "summary": "China’s three astronauts aboard the Tiangong Space Station welcomed 2027 from 400km above Earth.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/chinese-astronauts-ring-in-2027-from-orbit?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798821047,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c86422609513"
  }
 ]
