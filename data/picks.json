@@ -939,5 +939,29 @@
   "target": 108.15714285714283,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798783200-3h-SUI",
+  "s": "SUI",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.4687,
+  "facts": {
+   "above": 0.246,
+   "btc": 1,
+   "rank": 0.41,
+   "volume": 0.22
+  },
+  "at": 1798783664,
+  "due": 1799301600,
+  "entry": 0.5508,
+  "stop": 0.5779142857142857,
+  "target": 0.4965714285714285,
+  "proven": false,
+  "result": null
  }
 ]

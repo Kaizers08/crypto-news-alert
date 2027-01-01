@@ -551,7 +551,11 @@
   "created": 1798693798,
   "due": 1798780198,
   "entry": 0.01447,
-  "result": null
+  "result": {
+   "move": 0.0774,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798693798-CETUS-trade",
@@ -564,7 +568,11 @@
   "created": 1798693798,
   "due": 1798780198,
   "entry": 0.01447,
-  "result": null
+  "result": {
+   "move": 0.0774,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798696992-ZEC",
@@ -589,7 +597,11 @@
   "created": 1798696992,
   "due": 1798783392,
   "entry": 0.04197,
-  "result": null
+  "result": {
+   "move": -0.10984,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798702553-MINA",

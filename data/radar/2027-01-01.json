@@ -216,5 +216,18 @@
   "due": 1798866061,
   "entry": 0.08017,
   "result": null
+ },
+ {
+  "id": "1798783653-ENJ-trade",
+  "symbol": "ENJ",
+  "class": "crypto",
+  "pair": "ENJUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798783653,
+  "due": 1798870053,
+  "entry": 0.01883,
+  "result": null
  }
 ]
