@@ -1932,5 +1932,47 @@
    "origin": "Al Jazeera"
   },
   "story": "0cfd9736b36b"
+ },
+ {
+  "id": "6712b0672af3",
+  "title": "‘Snow graves’: Families mourn relatives killed in deadly Kashmir avalanche",
+  "summary": "As rescue efforts continue, residents accuse the government of a slow response and abandoning people in remote areas.",
+  "link": "https://www.aljazeera.com/features/2027/1/1/snow-graves-families-mourn-relatives-killed-in-deadly-kashmir-avalanche?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798793019,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6712b0672af3"
+ },
+ {
+  "id": "d040f41c9e87",
+  "title": "S&P 500 futures are up just under 6% for the year and enter 2027 after a 2.35% decline. Will support hold?",
+  "summary": "What I find particularly interesting about the recent decline in S&P 500 futures (ES) is where buyers are stepping back in. Following a three-day decline of 2.35%, ES reached a low of 7,272 before recovering 34 points to finish the final trading session of 2026 at 7,306. My tradeCompass score is -1…",
+  "link": "https://investinglive.com/stocks/s-p-500-futures-are-up-just-under-6-for-the-year-and-enter-2027-after-a-2-35-decline-will-support-hold/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798793534,
+  "tags": {
+   "assets": [
+    "SP500"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d040f41c9e87"
  }
 ]
