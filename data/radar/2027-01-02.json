@@ -36,5 +36,18 @@
   "due": 1798913039,
   "entry": 4.749,
   "result": null
+ },
+ {
+  "id": "1798830648-ENA",
+  "symbol": "ENA",
+  "class": "crypto",
+  "pair": "ENAUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798830648,
+  "due": 1798917048,
+  "entry": 0.1312,
+  "result": null
  }
 ]
