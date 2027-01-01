@@ -2714,6 +2714,21 @@
    ],
    "engine": "local",
    "time": 1798802074
+  },
+  "2bde1514cc34": {
+   "what_happened": "Bitcoin closed 2026 below $50,000 after a significant drop.",
+   "already_known": "The price action occurred in the past (end of 2026).",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden market crash unrelated to this news.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "2bde1514cc34"
+   ],
+   "engine": "local",
+   "time": 1798806869
   }
  },
  "alerts": [
@@ -8150,7 +8165,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9226,7 +9241,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "0G",
@@ -10339,7 +10354,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11426,7 +11441,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "0G",
@@ -15534,7 +15549,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "0G",
@@ -20051,7 +20066,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798806058,
+   "at": 1798806897,
    "source": "own",
    "known": [
     "0G",
@@ -24241,7 +24256,7 @@
   }
  },
  "emotion": {
-  "at": 1798802900,
+  "at": 1798806897,
   "days": [
    [
     1795824000,
