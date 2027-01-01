@@ -319,5 +319,30 @@
   "due": 1798898948,
   "entry": 72.5,
   "result": null
+ },
+ {
+  "id": "1798815691-TURBO",
+  "symbol": "TURBO",
+  "class": "crypto",
+  "pair": "TURBOUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798815691,
+  "due": 1798902091,
+  "entry": 0.000579,
+  "result": null
+ },
+ {
+  "id": "1798815691-TURBO-big",
+  "symbol": "TURBO",
+  "class": "crypto",
+  "pair": "TURBOUSDT",
+  "kind": "big",
+  "p": 0.83,
+  "created": 1798815691,
+  "due": 1798902091,
+  "entry": 0.000579,
+  "result": null
  }
 ]

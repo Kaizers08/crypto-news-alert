@@ -2647,5 +2647,45 @@
    "origin": "BBC"
   },
   "story": "fe5d6154d3d1"
+ },
+ {
+  "id": "6175a6ec4eee",
+  "title": "Lebanon says 24 soldiers, security personnel, wounded by protesters",
+  "summary": "Lebanese army says two people were arrested in connection with Thursday's Hezbollah protests in Beirut.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/lebanon-says-24-soldiers-security-personnel-wounded-by-protesters?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798814855,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6175a6ec4eee"
+ },
+ {
+  "id": "063e6a56c08d",
+  "title": "Prediction market mania: Where do they go from here?",
+  "summary": "Prediction markets drew record trading activity and investor backing in 2026, but regulatory disputes and liquidity gaps linger into 2027.",
+  "link": "https://www.theblock.co/news/regulation/2027-01-01-prediction-market-mania-where-do-they-go-from-here-455911",
+  "source": "The Block",
+  "official": false,
+  "time": 1798815662,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "063e6a56c08d"
  }
 ]

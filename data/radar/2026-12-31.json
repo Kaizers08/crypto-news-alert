@@ -837,7 +837,11 @@
   "created": 1798725876,
   "due": 1798812276,
   "entry": 0.1291,
-  "result": null
+  "result": {
+   "move": -0.02634,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798725876-BANANA-big",

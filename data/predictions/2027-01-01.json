@@ -257,7 +257,7 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.3,
+  "score": 0.36,
   "group": "tariff|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"
@@ -556,7 +556,7 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.484,
+  "score": 0.515,
   "group": "ai|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"

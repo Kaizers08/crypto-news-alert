@@ -1066,5 +1066,31 @@
   "target": 5.376571428571428,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798815600-3h-APT",
+  "s": "APT",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "pullback",
+   "ema50",
+   "tline",
+   "level"
+  ],
+  "chance": 0.4625,
+  "facts": {
+   "above": 0.475,
+   "btc": 1,
+   "rank": 0.344,
+   "volume": 1.59
+  },
+  "at": 1798815698,
+  "due": 1799334000,
+  "entry": 0.3274,
+  "stop": 0.34270000000000006,
+  "target": 0.2968,
+  "proven": false,
+  "result": null
  }
 ]
