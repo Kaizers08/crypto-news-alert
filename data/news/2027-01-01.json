@@ -1870,5 +1870,25 @@
    "origin": "Al Jazeera"
   },
   "story": "2b4d46e007f2"
+ },
+ {
+  "id": "206f8bdab2fb",
+  "title": "From Havana: Cuba on edge amid fears of another US attack",
+  "summary": "Cubans face uncertainty after a US strike on Havana, amid unconfirmed reports of possible further attacks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-reported-galiano-in-havana?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798791165,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "206f8bdab2fb"
  }
 ]
