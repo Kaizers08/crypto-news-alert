@@ -1728,5 +1728,107 @@
    "origin": "Al Jazeera"
   },
   "story": "a06e2d1f33b2"
+ },
+ {
+  "id": "0fbb3d432f54",
+  "title": "Iraqi PM’s rift with key Shia alliance deepens amid disarmament push",
+  "summary": "Ali al-Zaidi's efforts to curb Iranian influence are straining relations with the parties that backed his appointment.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/disarmament-drive-deepens-rift-between-iraqi-pm-and-dominant-shia-alliance?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798787056,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0fbb3d432f54"
+ },
+ {
+  "id": "6b5342c8828b",
+  "title": "Latin America’s failure to stand together on Cuba emboldens Trump",
+  "summary": "By acquiescing to US military interventionism, Latin American governments are putting their own sovereignty at risk.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/1/latin-americas-failure-to-stand-together-on-cuba-emboldens-trump?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798787198,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b5342c8828b"
+ },
+ {
+  "id": "86fb6bf5f594",
+  "title": "Nigerian capital welcomes 2027 with first New Year fireworks",
+  "summary": "Nigeria’s capital Abuja welcomed 2027 with its first ever official New Year fireworks show.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/nigerian-capital-welcomes-2027-with-first-new-year-fireworks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798787304,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "86fb6bf5f594"
+ },
+ {
+  "id": "6fe5059b756b",
+  "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
+  "summary": "Sudan said it has evidence of the RSF launching drone attacks from Ethiopia, raising fears of a larger conflict.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798787427,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6fe5059b756b"
+ },
+ {
+  "id": "47d0aea5f1a7",
+  "title": "Eisenkot is carrying on Netanyahu’s settlement project",
+  "summary": "Israel’s allies are rewarding a change in leadership without demanding a change in policy towards Palestinians.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/1/eisenkot-is-carrying-on-netanyahus-settlement-project?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798787441,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "47d0aea5f1a7"
  }
 ]
