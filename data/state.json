@@ -7685,6 +7685,7 @@
     "CITY",
     "COMP",
     "CRV",
+    "CVC",
     "CVX",
     "DASH",
     "DGB",
@@ -7863,7 +7864,6 @@
     "CSPR",
     "CT",
     "CTC",
-    "CVC",
     "DATA",
     "DEGEN",
     "DOOD",
@@ -8135,7 +8135,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9211,7 +9211,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "0G",
@@ -10324,7 +10324,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11411,7 +11411,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "0G",
@@ -15519,7 +15519,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "0G",
@@ -20036,7 +20036,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798798897,
+   "at": 1798799672,
    "source": "own",
    "known": [
     "0G",
@@ -22937,7 +22937,6 @@
     "CLEAR",
     "CLOUD",
     "COINX",
-    "COOK",
     "CORE",
     "CORN",
     "CRCLX",
@@ -23043,7 +23042,7 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798774948,
+   "at": 1798799672,
    "source": "coingecko",
    "known": [
     "0G",
@@ -23424,7 +23423,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798777501
+   "tried": 1798799672
   }
  },
  "dominance": {

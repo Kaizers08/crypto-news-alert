@@ -1994,5 +1994,25 @@
    "origin": "Al Jazeera"
   },
   "story": "f873b0f1ee0c"
+ },
+ {
+  "id": "880d5e120e1b",
+  "title": "New Year protests erupt in Berlin over house evictions",
+  "summary": "Protests erupted in Berlin, Germany on New Year's Eve over the eviction of people from a long-running squatter site.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-protests-erupt-in-berlin-over-house-evictions?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798797476,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "880d5e120e1b"
  }
 ]
