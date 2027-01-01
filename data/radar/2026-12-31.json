@@ -500,7 +500,11 @@
   "created": 1798686767,
   "due": 1798773167,
   "entry": 0.003805,
-  "result": null
+  "result": {
+   "move": -0.06491,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798689899-HYPE",

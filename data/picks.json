@@ -915,5 +915,29 @@
   "target": 1.279,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798776000-4h-QNT",
+  "s": "QNT",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.6308,
+  "facts": {
+   "above": 0.279,
+   "btc": 1,
+   "rank": 0.426,
+   "volume": 0.32
+  },
+  "at": 1798776531,
+  "due": 1799121600,
+  "entry": 113.66,
+  "stop": 119.16285714285716,
+  "target": 108.15714285714283,
+  "proven": false,
+  "result": null
  }
 ]
