@@ -364,5 +364,25 @@
    "origin": "MarketWatch"
   },
   "story": "364a8e47ba65"
+ },
+ {
+  "id": "bc29dafbd76a",
+  "title": "Government accuses Houthis of shelling mosque in Yemen’s Taiz",
+  "summary": "Yemen’s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798827544,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bc29dafbd76a"
  }
 ]
