@@ -314,7 +314,11 @@
   "created": 1798679550,
   "due": 1798765950,
   "entry": 1648.79,
-  "result": null
+  "result": {
+   "move": -0.03665,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798679550-XLM",
@@ -327,7 +331,11 @@
   "created": 1798679550,
   "due": 1798765950,
   "entry": 0.1114,
-  "result": null
+  "result": {
+   "move": -0.04758,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798679550-INJ",
@@ -340,7 +348,11 @@
   "created": 1798679550,
   "due": 1798765950,
   "entry": 5.271,
-  "result": null
+  "result": {
+   "move": -0.06033,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798679550-PUMP",
@@ -353,7 +365,11 @@
   "created": 1798679550,
   "due": 1798765950,
   "entry": 0.0037,
-  "result": null
+  "result": {
+   "move": -0.02351,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798682654-XRP",
