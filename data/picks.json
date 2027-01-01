@@ -845,5 +845,51 @@
   "target": 0.1527285714285714,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798761600-3h-XLM",
+  "s": "XLM",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "momentum"
+  ],
+  "chance": 0.4691,
+  "facts": {
+   "above": 0.262,
+   "btc": 1,
+   "rank": 0.115,
+   "volume": 0.81
+  },
+  "at": 1798761655,
+  "due": 1799280000,
+  "entry": 0.1064,
+  "stop": 0.11054285714285714,
+  "target": 0.0981142857142857,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798761600-4h-ZRO",
+  "s": "ZRO",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "hue"
+  ],
+  "chance": 0.6252,
+  "facts": {
+   "above": 0.295,
+   "btc": 1,
+   "rank": 0.197,
+   "volume": 0.5
+  },
+  "at": 1798761655,
+  "due": 1799107200,
+  "entry": 0.566,
+  "stop": 0.6148571428571428,
+  "target": 0.5171428571428571,
+  "proven": false,
+  "result": null
  }
 ]

@@ -247,7 +247,11 @@
   "created": 1798672430,
   "due": 1798758830,
   "entry": 0.02506,
-  "result": null
+  "result": {
+   "move": -0.03831,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798675561-BNB",

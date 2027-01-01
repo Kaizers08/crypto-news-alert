@@ -12,7 +12,7 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.23,
+  "score": 0.3,
   "group": "inflation_hot|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"
@@ -257,7 +257,7 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.23,
+  "score": 0.3,
   "group": "tariff|crypto|DOWN",
   "notes": [
    "Goes against the 7-day trend"
