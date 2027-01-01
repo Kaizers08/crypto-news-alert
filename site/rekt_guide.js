@@ -212,6 +212,7 @@ function endWords(b) {
   if (b.state === "Ended") return `${b.made > 0 ? T("It worked.", "Panalo.") : T("It did not work.", "Talo.")} ${END_WORDS[b.how]()} ${T("on", "noong")} ${when(b.endT + KIT_FRAMES[kit.frame])}: ${share(b.made)} ${T("after fees", "bawas ang fees")}. ${b.made > 0 ? T("One win does not prove the setup. The test over many bids counts more.", "Hindi patunay ang isang panalo. Mas mahalaga ang test sa maraming bid.") : T("All criteria passed and it still lost. That is normal, and it is why give up is set before the entry.", "Pasado ang lahat ng criteria pero natalo pa rin. Normal iyon, kaya nakatakda ang give up bago pumasok.")}`;
   return b.state === "Working" ? T("The bid is still open. It ends at give up, at take profit, or when its time is over.", "Bukas pa ang bid. Matatapos ito sa give up, sa take profit, o kapag naubos ang oras.") : T("The bid still waits. The price has not reached it.", "Naghihintay pa ang bid. Hindi pa ito naaabot ng presyo.");
 }
+const lossOf = (b) => (b.state === "Ended" ? lossWords(b, b.s, kit.frame) : []);
 /* The step that is open in the lesson, from 1. 0: everything is shown. */
 const lessonAt = (b) => (plays.lesson?.key === playKey(b) ? plays.lesson.n : 0);
 /* What the chart shows for it. The numbers are those of the steps. */
@@ -266,7 +267,7 @@ function paintPlan(el, b, more) {
       part(T("The plan", "Ang plano"), h("div", { class: "plan-prices" }, prices.map((s, i) => h("div", {}, num(own.length + i + 1), h("span", { class: "plan-name" }, names[s.part], h("strong", { class: `num ${s.part === "stop" ? "down" : s.part === "target" ? "up" : ""}` }, price(value[s.part])), s.part !== "entry" && h("span", { class: "small muted" }, `${farOf(value[s.part], b.entry)} ${T("away", "ang layo")}`)), h("span", {}, why[s.part][0], why[s.part][1] && h("span", { class: "num plan-value" }, why[s.part][1]))))), h("p", {}, p.ratio), h("p", {}, p.leave)),
       part(T("Criteria: why it entered", "Criteria: bakit pumasok"), [...matesOf(b), b].map((x) => [b.others && h("h4", {}, playTab().setups[x.id].name), criteriaList(readBid(x))])),
       part(T("How good is it", "Gaano ito kaganda"), h("p", {}, p.test)),
-      part(T("What happened", "Ano ang nangyari"), h("p", {}, endWords(b)))],
+      part(T("What happened", "Ano ang nangyari"), [endWords(b), ...lossOf(b)].map((x) => h("p", {}, x)))],
     tuck("plan-plot", T("Plot it yourself", "Ikaw mismo ang mag-plot"), [...matesOf(b), b].map((x) => [b.others && h("h4", {}, playTab().setups[x.id].name), h("ol", { class: "plan-plot" }, plotSteps(readBid(x)).map((s) => h("li", {}, s)))]), h("p", { class: "small muted" }, T("Your prices can differ a little from ours when your chart is from another exchange.", "Puwedeng magkaiba nang kaunti ang presyo mo kung ibang exchange ang chart mo."))),
     more.length > 0 && tuck("chart-more", T("Earlier results and places to watch", "Mga naunang resulta at presyong babantayan"), more.map((x) => h("p", {}, x))),
     h("p", { class: "small muted" }, p.note)));
@@ -319,7 +320,7 @@ const planPicture = (b) => { const p = planWords(b), steps = lessonSteps(b, fals
     head(T("Criteria: why it entered", "Criteria: bakit pumasok"));
     for (const x of [...matesOf(b), b]) { if (b.others) put(playTab().setups[x.id].name, { weight: 700, before: 6 }); for (const [ok, rule, value] of criteriaOf(readBid(x))) put(`${ok === null ? "…" : ok ? "✓" : "✗"} ${rule}${value ? `: ${value}` : ""}`); }
     head(T("How good is it", "Gaano ito kaganda")); put(p.test);
-    head(T("What happened", "Ano ang nangyari")); put(endWords(b));
+    head(T("What happened", "Ano ang nangyari")); [endWords(b), ...lossOf(b)].forEach((x) => put(x));
     return p.note;
   }); };
 async function savePicture(press, name, make) {

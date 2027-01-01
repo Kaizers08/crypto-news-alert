@@ -5,6 +5,7 @@
    - Every signal of the 61 large coins counts by itself, with the four checks, the bid and the exits of the app, after 0.2% fees. Funding is not counted.
    - Something found here passes only with 100 trades or more, over 60 days or more, a profit, and t of 3.9 or more, because hundreds of things are tried at once. The setups in NAMED were chosen before, so for them t of 2 is enough.
    - Nothing becomes a signal by itself.
+   For the rules in NAMED it also keeps why the losses lost (site/losses.js). That describes them. It changes no rule.
    Candles come from Binance's public archive. It is not the API, so there is no request limit, and a day is there around noon UTC of the next day.
    The hours after that come from Binance spot, which GitHub may read. When the futures day arrives, it replaces them, and the results are worked out again.
    Run: node tools/nightly.mjs. It writes data/training.json. */
@@ -105,7 +106,9 @@ const hours = new Map((await each([...new Set(["BTC", ...COINS])], 6, async (s) 
 const last = Math.max(...[...hours.values()].map((b) => b.at(-1)[0] + 3600)), first = Math.max(START, Math.floor((last - AGAIN) / DAY) * DAY);
 log("coins with candles", hours.size, "of", COINS.length, "| candles until", iso(last), "| up to date", [...hours.values()].filter((b) => b.at(-1)[0] + HOUR === last).length);
 if (hours.size < COINS.length * 0.8 || last < NOW - 4 * DAY) throw new Error("Too few candles, so nothing is counted today.");
+app(`const NAMED_IDS = new Set(${JSON.stringify(NAMED.map(([id]) => id))});`);
 app(`function train(s, frame, bars, lead, from) {
+  const why = (id, b) => { if (!NAMED_IDS.has(id)) return null; const r = readLoss(lossBid({ ...b, entry: Math.abs(b.entry), stop: Math.abs(b.stop), target: Math.abs(b.target), stop0: b.stop0 === undefined ? undefined : Math.abs(b.stop0) }), bars, s === "BTC" ? null : lead); return r && [r.kind, r.against ? 1 : 0]; };
   const out = [], x = kitLines(bars), sides = guideSides(bars, x[1], s, frame), ma = averageLine(lead.map((b) => b[3]), MA_LONG), btc = new Map(lead.map((b, i) => [b[0], b[3] > ma[i]]).slice(MA_LONG - 1));
   kit.view = "setupbids";
   for (let i = MA_LONG + 11; i < bars.length; i++) {
@@ -120,30 +123,32 @@ app(`function train(s, frame, bars, lead, from) {
         kit.exit = exit;
         const plan = exitNow(), better = frame === TRY_FRAME ? SETUP_PLAN.tryOut : SETUP_PLAN.better, entry = bars[i][3] - way * better * a;
         const b = setupEnd({ i, t, way, entry, target: entry + way * plan.reach * a, stop: entry - way * plan.risk * a, half: plan.half && entry + way * plan.half * a }, bars, frame);
-        if (b.made !== undefined) for (const id of ids) out.push([frame + "|" + id + way + "|" + exit, closeOf(frame, t), b.made]);
+        if (b.made !== undefined) for (const id of ids) { const k = frame + "|" + id + way + "|" + exit; out.push([k, closeOf(frame, t), b.made, why(k, b)]); }
       }
     }
   }
-  if (frame === "4h") for (const view of ["range", "rektproof"]) for (const b of playBids(bars, bars.length - 1, PLAY_TABS[view]().finders)) if (b.made !== undefined && b.t + 14400 >= from) out.push([frame + "|play:" + view + ":" + b.id + b.way, b.t + 14400, b.made]);
-  if (frame === "4h") for (const b of mixBids(playBids(bars, bars.length - 1, REKT_TAB.finders).map((b) => ({ ...b, endAt: b.end, entry: b.way * b.entry })), MIX_BEST, 2)) if (b.made !== undefined && b.t + 14400 >= from) out.push([frame + "|play:rektproof:best" + b.way, b.t + 14400, b.made]);
+  if (frame === "4h") for (const view of ["range", "rektproof"]) for (const b of playBids(bars, bars.length - 1, PLAY_TABS[view]().finders)) if (b.made !== undefined && b.t + 14400 >= from) { const k = frame + "|play:" + view + ":" + b.id + b.way; out.push([k, b.t + 14400, b.made, why(k, b)]); }
+  if (frame === "4h") for (const b of mixBids(playBids(bars, bars.length - 1, REKT_TAB.finders).map((b) => ({ ...b, endAt: b.end, entry: b.way * b.entry })), MIX_BEST, 2)) if (b.made !== undefined && b.t + 14400 >= from) { const k = frame + "|play:rektproof:best" + b.way; out.push([k, b.t + 14400, b.made, why(k, b)]); }
   return JSON.stringify(out);
 }`);
-const run = app("train"), fresh = {};
+const run = app("train"), fresh = {}, causes = {}, KINDS = JSON.parse(app("JSON.stringify(LOSS_KINDS)")); // causes: for each day and rule, the losses of each kind, then how many losses and wins had Bitcoin against them.
 let trades = 0;
 for (const [frame, size] of Object.entries(FRAMES)) {
   const cut = (b) => larger(b, size, 3600).slice(-(WARM + Math.ceil(AGAIN / size) + 60)), lead = cut(hours.get("BTC"));
   for (const s of COINS) {
     const bars = cut(hours.get(s) || []);
     if (bars.length <= 230) continue;
-    for (const [id, t, made] of JSON.parse(run(s, frame, bars, lead, first))) { // A day keeps, for each rule: trades, wins, and the sum of the results.
+    for (const [id, t, made, why] of JSON.parse(run(s, frame, bars, lead, first))) { // A day keeps, for each rule: trades, wins, and the sum of the results.
       const d = iso(t).slice(0, 10), x = ((fresh[d] ??= {})[id] ??= [0, 0, 0]);
       x[0]++; x[1] += made > 0 ? 1 : 0; x[2] += made; trades++;
+      if (why) { const y = ((causes[d] ??= {})[id] ??= Array(KINDS.length + 2).fill(0)); if (why[0] !== "win") y[KINDS.indexOf(why[0])]++; y[KINDS.length + (why[0] === "win" ? 1 : 0)] += why[1]; }
     }
   }
   log(frame, "done");
 }
-for (const d of Object.keys(book.days)) if (utc(d) >= first) delete book.days[d]; // These days are worked out again, because their open trades may have ended.
+for (const d of Object.keys(book.days)) if (utc(d) >= first) { delete book.days[d]; delete book.causes?.[d]; } // These days are worked out again, because their open trades may have ended.
 for (const [d, rules] of Object.entries(fresh)) if (utc(d) >= first) { for (const x of Object.values(rules)) x[2] = +x[2].toFixed(5); book.days[d] = rules; }
+book.causes = { ...book.causes, ...Object.fromEntries(Object.entries(causes).filter(([d]) => utc(d) >= first)) };
 
 /* ---- 2. New coins: short about a day after the listing, from the study of 2026-12-28 ---- */
 /* The first candle from 12 to 28 hours where sellers are ahead since the listing. Take profit 20%, stop 20% or 10%, at most 14 days. The page leaves out stocks, because only it can ask Binance what kind each one is. */
@@ -175,7 +180,8 @@ log("new coins looked at", looked, "| in the test", Object.values(book.coins).fi
 const sums = new Map();
 for (const [d, rules] of Object.entries(book.days)) for (const [id, [n, won, made]] of Object.entries(rules)) { const x = sums.get(id) || sums.set(id, { n: 0, won: 0, made: 0, groups: new Map() }).get(id), g = Math.floor(utc(d) / DAY / 4), y = x.groups.get(g) || [0, 0]; x.n += n; x.won += won; x.made += made; x.groups.set(g, [y[0] + n, y[1] + made]); }
 const told = (id, name) => { const x = sums.get(id); if (!x) return { id, name, n: 0 }; const avg = x.made / x.n; let e = 0; for (const [n, m] of x.groups.values()) e += (m - avg * n) ** 2; return { id, name, n: x.n, groups: x.groups.size, won: +(x.won / x.n).toFixed(4), each: +avg.toFixed(5), t: x.groups.size > 3 && e > 0 ? +(x.made / Math.sqrt(e)).toFixed(2) : 0 }; };
-const others = [...sums.keys()].filter((id) => !NAMED.some(([n]) => n === id)).map((id) => told(id)), named = NAMED.map(([id, name]) => ({ ...told(id, name), ok: 0 })).map((x) => ({ ...x, ok: x.n >= LEAST && x.groups >= GROUPS && x.each > 0 && x.t >= 2 ? 1 : 0 }));
+const whyOf = (id) => { const l = Object.values(book.causes).map((x) => x[id]).filter(Boolean); return l.length ? { why: l.reduce((a, x) => a.map((v, i) => v + x[i])) } : {}; };
+const others = [...sums.keys()].filter((id) => !NAMED.some(([n]) => n === id)).map((id) => told(id)), named = NAMED.map(([id, name]) => ({ ...told(id, name), ...whyOf(id), ok: 0 })).map((x) => ({ ...x, ok: x.n >= LEAST && x.groups >= GROUPS && x.each > 0 && x.t >= 2 ? 1 : 0 }));
 book.shown = { at: Math.floor(NOW), through: last, start: book.start, newStart: book.newStart, days: Object.keys(book.days).length, coins: hours.size, tried: sums.size, trades: [...sums.values()].reduce((a, x) => a + x.n, 0), least: LEAST, named,
   best: others.filter((x) => x.n >= 30 && x.each > 0).sort((a, b) => b.t - a.t || b.each - a.each).slice(0, 5), passed: others.filter((x) => x.n >= LEAST && x.groups >= GROUPS && x.each > 0 && x.t >= SURE), fresh: Object.entries(book.coins).filter(([, c]) => c.at).map(([s, c]) => [s.replace(/USDT$/, ""), c.at, c.entry, c.made[20] ?? null, c.made[10] ?? null]).sort((a, b) => b[1] - a[1]) };
 fs.writeFileSync(OUT, `${JSON.stringify(book)}\n`);

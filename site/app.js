@@ -292,6 +292,11 @@ async function coinsOnly(names) {
   }
   return names.filter((s) => kinds[s] === "COIN");
 }
+/* Why the losses of the followed setups lost, from the training. why: losses of each kind, then the losses and wins with Bitcoin against them. */
+function lossesOf(named) {
+  const n = LOSS_KINDS.length, rows = named.filter((x) => x.why).map((x) => { const l = x.why.slice(0, n), lost = l.reduce((a, v) => a + v, 0), top = Math.max(...l); return { name: x.name, lost, won: x.n - lost, top, main: LOSS_KINDS.filter((_, i) => l[i] === top).map((k) => LOSS_NAMES[k]).join("; "), lostBtc: x.why[n], wonBtc: x.why[n + 1] }; }).filter((x) => x.lost);
+  return tuck("training-losses", "Why their losses lost", rows.length ? h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Setup", "Main reason", "Losses", "Losses with Bitcoin against", "Wins with Bitcoin against"].map((x) => h("th", { scope: "col" }, x)))), h("tbody", {}, rows.map((x) => h("tr", {}, h("td", {}, x.name), h("td", {}, `${x.main} (${x.top})`), h("td", {}, x.lost), h("td", {}, `${x.lostBtc} of ${x.lost}`), h("td", {}, x.won ? `${x.wonBtc} of ${x.won}` : "–")))))) : h("p", {}, "No loss has been read yet."), h("p", { class: "small muted" }, "In our long tests of the 4h signal with the Small stop, a turn of Bitcoin was the main reason in 67% of the losses in the older period and 50% in the later one. Nobody knows that turn before the entry. We tested six warning signs, and none was clear in both periods, so the robot keeps counting but changes no rule by itself."));
+}
 function trainingPanel() {
   const box = h("section", { class: "panel training" }, h("p", { class: "muted" }, "Loading…"));
   const table = (rows) => h("div", { class: "scroll" }, h("table", {}, h("thead", {}, h("tr", {}, ["Setup", "Trades", "Won", "Each, after fees"].map((x) => h("th", { scope: "col" }, x)))),
@@ -301,7 +306,7 @@ function trainingPanel() {
     const day = (s) => when(Date.parse(`${s}T00:00:00Z`) / 1000, { month: "short", day: "numeric", year: "numeric" }), good = [...t.named.filter((x) => x.ok), ...t.passed], fresh = h("div", {}, h("p", { class: "muted" }, "Loading…"));
     box.replaceChildren(...[h("p", { class: "leader" }, good.length ? `${good.length} setup${good.length === 1 ? "" : "s"} passed on new candles` : t.trades ? "Nothing has passed on new candles yet" : "The test has started"),
       h("p", {}, t.trades ? `${t.trades.toLocaleString("en-US")} pretend trades of ${t.tried} setups and exits since ${day(t.start)}, on ${t.coins} large coins.` : `It counts signals from ${day(t.start)}. The first results come when those pretend trades end.`), h("p", { class: "small muted" }, `Last training ${when(t.at)}, with candles until ${when(t.through)}. It runs on GitHub every hour, also when your laptop and phone are off.`),
-      good.length > 0 && table(good), h("h3", {}, "The setups we follow"), table(t.named), h("h3", {}, "New coin short"), fresh,
+      good.length > 0 && table(good), h("h3", {}, "The setups we follow"), table(t.named), lossesOf(t.named), h("h3", {}, "New coin short"), fresh,
       t.best.length > 0 && [h("h3", {}, "Doing best now"), h("p", { class: "small muted" }, `The best 5 of ${t.tried}. With so many, some look good by luck, so do not follow them yet.`), table(t.best)],
       tuck("training-help", "How this test works", h("p", {}, "Our earlier tests used old candles, and those have been studied many times. This test uses only candles that came after the rules were made, so it cannot be fitted to the past."), h("p", {}, `To pass, a setup needs ${t.least} trades or more over at least 60 days, and a profit that is very unlikely to be luck. A setup that passes does not become a signal by itself.`), h("p", { class: "small muted" }, "Every signal counts by itself, also when the coin already has a bid, so the numbers differ a little from History. The newest hours use Binance spot prices. About a day later the futures prices replace them, so a result can still change a little. Results are after 0.2% fees, without funding. All trades are pretend."))].flat().filter(Boolean));
     try {
