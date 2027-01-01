@@ -1708,5 +1708,25 @@
    "origin": "BBC"
   },
   "story": "829dc14c6a26"
+ },
+ {
+  "id": "a06e2d1f33b2",
+  "title": "Hezbollah supporters protest disarmament on New Year’s Eve in Beirut",
+  "summary": "Hezbollah supporters blocked major roads across Beirut and its southern suburbs.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/hezbollah-supporters-protest-disarmament-on-new-years-eve-in-beirut?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798786102,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a06e2d1f33b2"
  }
 ]
