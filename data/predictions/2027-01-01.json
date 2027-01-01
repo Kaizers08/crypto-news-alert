@@ -265,8 +265,9 @@
   "people": [
    "Donald Trump"
   ],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Al Jazeera",
    "BBC"
   ],
   "created": 1798760031,
@@ -291,14 +292,15 @@
    "local": -1
   },
   "agreement": "agree",
-  "score": 0.68,
+  "score": 0.74,
   "group": "tariff|stock|DOWN",
   "notes": [],
   "people": [
    "Donald Trump"
   ],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Al Jazeera",
    "BBC"
   ],
   "created": 1798760031,
@@ -323,14 +325,15 @@
    "local": 0
   },
   "agreement": "conflict",
-  "score": 0.3,
+  "score": 0.36,
   "group": "tariff|commodity|UP",
   "notes": [],
   "people": [
    "Donald Trump"
   ],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Al Jazeera",
    "BBC"
   ],
   "created": 1798760031,
@@ -355,14 +358,15 @@
    "local": 1
   },
   "agreement": "ai_only",
-  "score": 0.55,
+  "score": 0.61,
   "group": "ai|commodity|UP",
   "notes": [],
   "people": [
    "Donald Trump"
   ],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "Al Jazeera",
    "BBC"
   ],
   "created": 1798760031,

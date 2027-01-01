@@ -2581,5 +2581,71 @@
    "origin": "Decrypt"
   },
   "story": "8bad817ce59c"
+ },
+ {
+  "id": "7f248817a3dd",
+  "title": "Trump raises Canada car tariffs: Why it’s a major escalation of trade war",
+  "summary": "Parts once shielded by a trade deal will now be taxed, adding to the strain on Canada's struggling car plants.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/trump-raises-canada-car-tariffs-why-its-a-major-escalation-of-trade-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798813007,
+  "tags": {
+   "assets": [],
+   "event": "tariff",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "8aa5f76a473b"
+ },
+ {
+  "id": "f26f4ee26015",
+  "title": "Family rush to rescue coffin as floods sweep away funeral vehicle in Peru",
+  "summary": "Relatives and neighbours waded through waist-deep floodwaters in Tambogrande, northern Peru, to retrieve a coffin",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/family-rush-to-rescue-coffin-as-floods-sweep-away-funeral-vehicle-in-peru?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798814131,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f26f4ee26015"
+ },
+ {
+  "id": "fe5d6154d3d1",
+  "title": "As war drags on, what are Russians' hopes and fears for 2027?",
+  "summary": "The BBC's Steve Rosenberg speaks to people in Moscow to get their thoughts on the year ahead.",
+  "link": "https://www.bbc.co.uk/news/videos/cwj0092nq370o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798814395,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "fe5d6154d3d1"
  }
 ]
