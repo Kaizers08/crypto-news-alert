@@ -1280,6 +1280,26 @@
   "story": "4767e58479bd"
  },
  {
+  "id": "f55f4328bbe9",
+  "title": "European leaders address war, economic challenges in New Year messages",
+  "summary": "From Ukraine to Italy, leaders call for greater security and reflect on the financial pressures facing households.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/european-leaders-address-war-economic-challenges-in-new-year-messages?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798765539,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f55f4328bbe9"
+ },
+ {
   "id": "29d087cae2a1",
   "title": "Actor Kiefer Sutherland facing charges in alleged assault on Uber driver",
   "summary": "Sutherland has previously denied the allegations, arguing he was acting in self-defence in the Hollywood incident.",
@@ -1298,5 +1318,65 @@
    "origin": "BBC"
   },
   "story": "29d087cae2a1"
+ },
+ {
+  "id": "6b89ad9b62f0",
+  "title": "Nigeria recalls UN ambassador over Cuba remarks",
+  "summary": "Abuja distances itself from comments attributed to Jimoh Ibrahim condemning US attacks on Cuba.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/nigeria-recalls-un-ambassador-over-cuba-remarks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798767258,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b89ad9b62f0"
+ },
+ {
+  "id": "5920ce6580f1",
+  "title": "Four things to consider as energy prices soar",
+  "summary": "Household energy bills are about to increase but there are ways to keep a lid on your expenditure.",
+  "link": "https://www.bbc.co.uk/news/articles/crm4rygl4m3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798767277,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "5920ce6580f1"
+ },
+ {
+  "id": "10792f97703e",
+  "title": "Will I get the £100 energy payment and when will I receive it?",
+  "summary": "Here is what you need to know about the payment that millions will receive from January.",
+  "link": "https://www.bbc.co.uk/news/articles/c35yn8x748e9o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798767379,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "10792f97703e"
  }
 ]
