@@ -618,7 +618,11 @@
   "created": 1798702553,
   "due": 1798788953,
   "entry": 0.05,
-  "result": null
+  "result": {
+   "move": -0.1818,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798702553-MINA-big",

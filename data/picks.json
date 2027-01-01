@@ -963,5 +963,28 @@
   "target": 0.4965714285714285,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798790400-4h-DOT",
+  "s": "DOT",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.635,
+  "facts": {
+   "above": 0.41,
+   "btc": 1,
+   "rank": 0.656,
+   "volume": 0.76
+  },
+  "at": 1798791023,
+  "due": 1799136000,
+  "entry": 0.533,
+  "stop": 0.5605714285714286,
+  "target": 0.5054285714285714,
+  "proven": false,
+  "result": null
  }
 ]

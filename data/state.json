@@ -2928,6 +2928,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798783653
+  },
+  {
+   "symbol": "MINA",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798791016
   }
  ],
  "gemini": {
@@ -3778,8 +3790,8 @@
    "l2": 1798788418,
    "smart": 1798748721,
    "gaming": 1798789204,
-   "nft": 1798747138,
-   "meta": 1798747138,
+   "nft": 1798791016,
+   "meta": 1798791016,
    "privacy": 1798755091,
    "usa": 1798753517,
    "defi": 1798756690,
@@ -8119,7 +8131,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9195,7 +9207,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "0G",
@@ -10308,7 +10320,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11395,7 +11407,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "0G",
@@ -15503,7 +15515,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "0G",
@@ -20020,7 +20032,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798790233,
+   "at": 1798791016,
    "source": "own",
    "known": [
     "0G",
@@ -24193,7 +24205,7 @@
  "monitor": {
   "seen": {
    "3h": 1798783200,
-   "4h": 1798776000
+   "4h": 1798790400
   },
   "looks": {
    "3h": {
@@ -24203,15 +24215,15 @@
     "pick": "SUI"
    },
    "4h": {
-    "at": 1798776000,
+    "at": 1798790400,
     "coins": 61,
-    "setups": 30,
-    "pick": "QNT"
+    "setups": 34,
+    "pick": "DOT"
    }
   }
  },
  "emotion": {
-  "at": 1798786830,
+  "at": 1798791016,
   "days": [
    [
     1795824000,

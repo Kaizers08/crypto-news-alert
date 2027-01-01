@@ -229,5 +229,31 @@
   "due": 1798870053,
   "entry": 0.01883,
   "result": null
+ },
+ {
+  "id": "1798791016-MINA",
+  "symbol": "MINA",
+  "class": "crypto",
+  "pair": "MINAUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798791016,
+  "due": 1798877416,
+  "entry": 0.04106,
+  "result": null
+ },
+ {
+  "id": "1798791016-MINA-trade",
+  "symbol": "MINA",
+  "class": "crypto",
+  "pair": "MINAUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798791016,
+  "due": 1798877416,
+  "entry": 0.04106,
+  "result": null
  }
 ]
