@@ -9,7 +9,7 @@ from .categories import live_prices
 from .util import ROOT, HttpError, http_json, load, save
 
 FILE = ROOT / "exchanges.json"
-NAMES = {"binance": "Binance", "okx": "OKX", "bybit": "Bybit", "bingx": "BingX", "bitget": "Bitget"}
+NAMES = {"binance": "Binance", "okx": "OKX", "bybit": "Bybit", "bingx": "BingX", "bitget": "Bitget", "ourbit": "Ourbit"}
 # Own list: (address, where the rows are, ticker field, price field). Binance spot needs none: the app reads it live.
 OWN = {
     "binance|perp": ("https://fapi.binance.com/fapi/v1/ticker/price", [], "symbol", "price"),
@@ -21,9 +21,11 @@ OWN = {
     "bingx|perp": ("https://open-api.bingx.com/openApi/swap/v2/quote/ticker", ["data"], "symbol", "lastPrice"),
     "bitget|spot": ("https://api.bitget.com/api/v2/spot/market/tickers", ["data"], "symbol", "lastPr"),
     "bitget|perp": ("https://api.bitget.com/api/v2/mix/market/tickers?productType=USDT-FUTURES", ["data"], "symbol", "lastPr"),
+    "ourbit|spot": ("https://api.ourbit.com/api/v3/ticker/price", [], "symbol", "price"),
+    "ourbit|perp": ("https://futures.ourbit.com/api/v1/contract/ticker", ["data"], "symbol", "lastPrice"),
 }
-GECKO = {"binance|perp": "binance_futures", "okx|perp": "okex_swap", "bybit|perp": "bybit", "bingx|perp": "bingx_futures", "bitget|perp": "bitget_futures",
-         "okx|spot": "okex", "bybit|spot": "bybit_spot", "bingx|spot": "bingx", "bitget|spot": "bitget"}
+GECKO = {"binance|perp": "binance_futures", "okx|perp": "okex_swap", "bybit|perp": "bybit", "bingx|perp": "bingx_futures", "bitget|perp": "bitget_futures", "ourbit|perp": "ourbit-futures",
+         "okx|spot": "okex", "bybit|spot": "bybit_spot", "bingx|spot": "bingx", "bitget|spot": "bitget", "ourbit|spot": "ourbit"}
 API = "https://api.coingecko.com/api/v3"
 PACK = re.compile(r"^(1000000|100000|10000|1000|100|1M)(?=[A-Z])|(?<=[A-Z])(10000|1000)$")
 SIZES = {"1M": 1e6}

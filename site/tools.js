@@ -648,7 +648,7 @@ function coinDetail(s, frame) {
   guides.coin = s; setTimeout(paintGuideRows);
   const ema = kit.emaRows = h("ul", { class: "lines checks" });
   ema.coin = s; paintEmaRows();
-  return h("div", { class: "coin-detail" }, kit.stage = h("div", { class: tvLook() ? "kit-stage tv-on" : "kit-stage" }, h("div", { class: "kit-bar picks" }, frames, dropdown([["candles", "Candles"], ["line", "Line"], ...(kit.view === "coin" ? [] : [["tv", "TradingView"]])], kit.view === "coin" && kit.look === "tv" ? "candles" : kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker(), plotPicker(redraw)), setupChooser(s, redraw), holder),
+  return h("div", { class: "coin-detail" }, ourbitLine(s), kit.stage = h("div", { class: tvLook() ? "kit-stage tv-on" : "kit-stage" }, h("div", { class: "kit-bar picks" }, frames, dropdown([["candles", "Candles"], ["line", "Line"], ...(kit.view === "coin" ? [] : [["tv", "TradingView"]])], kit.view === "coin" && kit.look === "tv" ? "candles" : kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker(), plotPicker(redraw)), setupChooser(s, redraw), holder),
     sect("coin-more", "Indicators, setups and EMA 36", h("div", { class: "coin-parts" }, guides, h("section", {},
       r ? [h("h3", {}, `${s} on ${name}`), r.found.some(added) ? h("ul", { class: "lines checks" }, r.found.filter(added).map((f) => h("li", {}, h("span", {}, h("strong", {}, setupName(f.id, f.way)), h("span", { class: "small" }, SETUPS[f.id][f.way > 0 ? 1 : 2]), timeOf(f), h("span", { class: "small muted" }, testText(f, frame))), wayWord(f.way)))) : h("p", { class: "muted" }, "No setup on this timeframe now."),
       h("p", { class: "small" }, `RSI is ${r.rsi.toFixed(0)}. ${r.rsi >= 70 ? "Above 70 means it has risen fast." : r.rsi <= 30 ? "Below 30 means it has fallen fast." : "Between 30 and 70 is normal."}`)] : h("p", { class: "muted" }, `Setups need ${MA_LONG} candles. ${s} is too new for that on ${name}, or still loading.`)),
@@ -712,7 +712,7 @@ async function loadOpen(s, fresh = false) {
   await Promise.all(Object.keys(KIT_FRAMES).map((f) => readKit(f, [s], 99)));
   if (here()) { paintEmaRows(); paintGuideRows(); }
 }
-const nameCell = (s, p) => h("span", { class: "coin-name" }, h("span", { class: "sym" }, s), h("span", { class: "small num muted", "data-kp": s }, price(p)));
+const nameCell = (s, p) => h("span", { class: "coin-name" }, h("span", { class: "sym" }, s), h("span", { class: "small num muted", "data-kp": s }, price(p)), ourbitTag(s));
 const finder = () => h("label", { class: "search" }, h("span", { class: "sr" }, "Find a coin"), h("input", { type: "search", placeholder: "Find a coin", autocomplete: "off", value: kit.query, oninput: (e) => { kit.query = e.target.value; paintKit(true); } }));
 const sought = (s) => s.includes(kit.query.trim().toUpperCase());
 const loadingText = () => (kit.problem ? "" : !kit.waiting ? "No coin here has enough candles on this timeframe yet." : `Loading the coins…${kit.waiting > 1 ? ` ${kit.waiting} left.` : ""}`);
@@ -1185,6 +1185,7 @@ function moveKit() {
   if (!kit.root || !kit.root.isConnected) return;
   paintKit();
   for (const el of kit.root.querySelectorAll("[data-kp]")) { const p = kitPrice(el.dataset.kp); if (p) el.textContent = price(p); }
+  paintOurbit();
   if (kit.open) { paintTimes(); paintGuideRows(); }
   if (kit.open && kit.emaRows?.isConnected) paintEmaRows();
   if (kit.chart?.box.isConnected) refreshChart();

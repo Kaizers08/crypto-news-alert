@@ -85,7 +85,7 @@ All coins in one chart, live from Binance. Choose the timeframe, the number of c
 
 ## Exchange and category (Spaghetti Chart)
 
-- **Exchange:** Binance Perpetual (futures) is the default. You can also choose OKX, Bybit, BingX or Bitget, and Perpetual or Spot. Only coins on the chosen platform are shown.
+- **Exchange:** Binance Perpetual (futures) is the default. You can also choose OKX, Bybit, BingX, Bitget or Ourbit, and Perpetual or Spot. Only coins on the chosen platform are shown.
 - **Price:** always from Binance spot, so it can differ slightly from the price on other exchanges. Coins that are not on Binance spot are listed below the chart, but have no line.
 - **New coins:** on Binance spot they appear at once. For the Perpetual markets of all exchanges, the app checks every 10 minutes while the Spaghetti Chart is open. The Spot lists of other exchanges are updated with each GitHub run.
 - **Category:** AI, Meme, DeFi, ecosystems and more, from CoinGecko.
@@ -119,7 +119,8 @@ The ideas are based on tools by KreiosLabs and Laevitas. The code and data are o
 
 ### Data
 
-- **Platform and market:** Binance, OKX, Bybit, Bitget, Gate, HTX or BingX; Perpetual or Spot (futures with an end date are hidden for now, because there is too little data); the Top 100 or every coin listed there (`site/feed.js`). If a platform cannot be read (blocked on the network, or BingX, which does not let websites read it), the app still shows the coins of that platform, but with prices and candles from Binance futures. The app waits only 2 seconds, remembers a blocked platform for one day ("Binance prices" in the dropdown), and switches to the platform's own data by itself once it answers. It also says how far apart the two prices are (CoinGecko). Coins without candles are listed on the page.
+- **Ourbit (`site/ourbit.js`):** Ourbit does not let websites read its candles, but it does send its live futures prices. So on Ourbit Perpetual the coins and the prices marked “Ourbit” are its own, and the charts and bids use Binance futures. Above each chart you see how far apart the two prices are, and a link to the coin on Ourbit. Ourbit Spot has the coins of Ourbit with Binance spot prices. TradingView has no Ourbit charts, so it shows Binance.
+- **Platform and market:** Binance, OKX, Bybit, Bitget, Gate, HTX, BingX or Ourbit; Perpetual or Spot (futures with an end date are hidden for now, because there is too little data); the Top 100 or every coin listed there (`site/feed.js`). If a platform cannot be read (blocked on the network, or BingX, which does not let websites read it), the app still shows the coins of that platform, but with prices and candles from Binance futures. The app waits only 2 seconds, remembers a blocked platform for one day ("Binance prices" in the dropdown), and switches to the platform's own data by itself once it answers. It also says how far apart the two prices are (CoinGecko). Coins without candles are listed on the page.
 - **When Binance does not answer:** the app first waits for the next minute, when Binance starts counting again, and then continues by itself. Prices stay live, because they come from the Binance futures WebSocket stream, which does not count toward the limit (`runTape` in `site/feed.js`). If there is still no list of coins after 2.5 minutes (5 minutes if a list is saved), it uses Binance spot. Gate or HTX is used only if Binance spot does not answer either.
 - **Speed:** candles are saved in the browser (`site/saved.js`), so the second visit is fast and only new candles are loaded. Requests are counted even after a refresh or in another tab, to stay under the Binance limit.
 

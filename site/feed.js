@@ -84,6 +84,7 @@ const PLATFORMS = {
     list: async (kind) => rowsOf(ok2(await getFrom(limits.htx, "https://api.hbdm.com/linear-swap-ex/market/detail/batch_merged?business_type=swap")).ticks, kind, "contract_code", "close", "trade_turnover"),
     candles: async (id, kind, f, n, end) => { const step = { "60min": 3600, "4hour": 14400 }[f] || parseInt(f, 10) * 60; return ok2(await getFrom(limits.htx, `https://api.hbdm.com/linear-swap-ex/market/history/kline?contract_code=${encodeURIComponent(id)}&period=${f}${end ? `&from=${end - n * step}&to=${end - 1}` : `&size=${n}`}`)).data.map((r) => [r.id, +r.high, +r.low, +r.close, +r.open]); } },
   bingx: { name: "BingX", kinds: ["perp", "spot"], max: 0 }, // BingX does not let websites read its data, on any network.
+  ourbit: { name: "Ourbit", kinds: ["perp", "spot"], max: 0 }, // Only its live futures prices can be read (ourbit.js).
 };
 /* Seconds between two price updates. Some platforms send a large answer each time, so they are asked less often. */
 const EVERY = { binance: 3, okx: 5, bybit: 10, bitget: 10, gate: 10, htx: 10 };
@@ -150,7 +151,7 @@ function openFeed() {
       const through = await throughBinance(ex, kind).catch(() => null), spare = through ? null : await backup(kind);
       if (!through && !spare) throw new Error("no list");
       if (spare) [src, rows] = spare; else { [rows, missing, srcKind, off] = through; src = "binance"; }
-      note = spare ? `${own.name} and Binance are not answering, so the coins, prices and candles here come from ${PLATFORMS[src].name}.` : `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` The TradingView chart of each coin shows the price of ${own.name} itself.` : ""}`;
+      note = !spare && ourbitOn() && obit.full ? `Ourbit sends its live prices to this app, but not its candles. So the coins and the prices marked “Ourbit” are its own, and the charts and bids use ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the two prices are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart.` : ""} Small coins can differ more, so check the price on Ourbit before you trade.` : spare ? `${own.name} and Binance are not answering, so the coins, prices and candles here come from ${PLATFORMS[src].name}.` : `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` The TradingView chart of each coin shows the price of ${own.name} itself.` : ""}`;
     }
     if (run !== feed.run) return;
     if (!rows) throw new Error("no list");
@@ -164,7 +165,7 @@ function openFeed() {
 }
 /* Coins with the same name can be different coins, so the price has to agree within 10%. */
 async function throughBinance(ex, kind) {
-  const asked = kind === "perp" && GECKO[ex] ? within(3000, get(`https://api.coingecko.com/api/v3/derivatives/exchanges/${GECKO[ex]}?include_tickers=unexpired`)).catch(() => null) : null;
+  const sent = ex === "ourbit" && kind === "perp" ? await ourbitList().catch(() => null) : null, asked = !sent && kind === "perp" && GECKO[ex] ? within(3000, get(`https://api.coingecko.com/api/v3/derivatives/exchanges/${GECKO[ex]}?include_tickers=unexpired`)).catch(() => null) : null;
   let kindHere = "perp", here = null, off = null;
   if (kind === "spot") { here = await twice(() => PLATFORMS.binance.list("spot")).catch(() => null); if (here) kindHere = "spot"; } // Spot is compared with spot.
   const perp = here ? null : twice(() => PLATFORMS.binance.list("perp")).catch(() => null);
@@ -178,10 +179,10 @@ async function throughBinance(ex, kind) {
   const by = new Map(), put = (k, r, p) => by.set(k, [...(by.get(k) || []), [r, p]]);
   for (const r of here) { const [coin, size] = bare(r.s); put(coin, r, r.p / size); if (size > 1) put(r.s, r, r.p); }
   const m = (app.live.markets || []).find((x) => x.id === ex) || {}, rows = new Map(), missing = [];
-  let found = null;
+  let found = sent;
   if (asked) try { found = new Map((await asked).tickers.filter((r) => r.contract_type === "perpetual" && r.target === "USDT" && +(r.converted_last?.usd || 0)).map((r) => [r.base.toUpperCase(), +r.last >= 1 ? +r.last : +r.converted_last.usd])); } catch { /* The tracker's list below. */ }
   if (kind === "futures") return [[], [], kindHere, null];
-  if (found && found.size > 50) { const gaps = []; for (const [s, p] of found) { const [coin, size] = bare(s), hit = [[coin, p / size], [s, p]].flatMap(([k, q]) => (by.get(k) || []).filter(([, b]) => q / b > 0.9 && q / b < 1.1))[0]; if (hit) { rows.set(hit[0].s, hit[0]); if (p >= 1) gaps.push(Math.min(...[p / size, p].map((q) => Math.abs(q / hit[1] - 1)))); } else missing.push(s); } gaps.sort((a, b) => a - b); if (gaps.length > 50) off = gaps[gaps.length >> 1]; }
+  if (found && found.size > 50) { const gaps = []; for (const [s, p] of found) { const [coin, size] = bare(s), hit = [[coin, p / size], [s, p]].flatMap(([k, q]) => (by.get(k) || []).filter(([, b]) => q / b > 0.9 && q / b < 1.1))[0]; if (hit) { rows.set(hit[0].s, hit[0]); if (sent) ourbitPair(hit[0].s, s, hit[0].p, p); if (p >= 1) gaps.push(Math.min(...[p / size, p].map((q) => Math.abs(q / hit[1] - 1)))); } else missing.push(s); } gaps.sort((a, b) => a - b); if (gaps.length > 50) off = gaps[gaps.length >> 1]; }
   else { for (const s of m[kind] || []) { const hit = (by.get(bare(s)[0]) || [])[0]; if (hit) rows.set(hit[0].s, hit[0]); else missing.push(s); } missing.push(...(m[`${kind}Rest`] || [])); }
   return [[...rows.values()], [...new Set(missing)].sort(), kindHere, off];
 }
@@ -238,7 +239,7 @@ const sect = (key, title, ...kids) => h("details", { class: "sect", open: folds.
 function feedPicker(changed) {
   const keep = () => { try { localStorage.setItem("toolsMarket", `${feed.ex}|${feed.kind}|${feed.top}`); } catch { /* Lasts until the app is closed. */ } };
   const box = h("div", { class: "picks" }), set = (o, name) => { const list = o.ex || o.kind; Object.assign(feed, o); if (list) { feed.run++; feed.opening = null; feed.list = new Map(); feed.prices = new Map(); feed.missing = []; feed.note = ""; feed.at = 0; } keep(); draw(); box.querySelector(`[aria-label="${name}"]`).focus(); changed(Boolean(list)); };
-  const draw = () => box.replaceChildren(dropdown(Object.entries(PLATFORMS).map(([id, p]) => [id, !p.list || blockedHere().includes(id) ? `${p.name} (Binance prices)` : p.name]), feed.ex, (ex) => set({ ex, kind: PLATFORMS[ex].kinds.includes(feed.kind) ? feed.kind : "perp" }, "Platform"), "Platform"),
+  const draw = () => box.replaceChildren(dropdown(Object.entries(PLATFORMS).map(([id, p]) => [id, !p.list || blockedHere().includes(id) ? `${p.name} (Binance ${id === "ourbit" ? "candles" : "prices"})` : p.name]), feed.ex, (ex) => set({ ex, kind: PLATFORMS[ex].kinds.includes(feed.kind) ? feed.kind : "perp" }, "Platform"), "Platform"),
     dropdown(PLATFORMS[feed.ex].kinds.map((k) => [k, FEED_KINDS[k]]), feed.kind, (kind) => set({ kind }, "Market"), "Market"), dropdown([["100", "Top 100"], ["all", "All coins"]], feed.top, (top) => set({ top }, "Coins"), "Coins"));
   draw();
   feed.redraw = () => { if (box.isConnected && !box.contains(document.activeElement)) draw(); };

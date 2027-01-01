@@ -169,7 +169,7 @@ const marketName = () => `${exchange().name} ${KINDS[market.kind]}`;
 const venues = (s) => markets().map((m) => [m.name, Object.keys(KINDS).filter((k) => (m.id === "binance" && k === "spot") || onKind(m, k).includes(s)).map((k) => KINDS[k])]).filter(([, k]) => k.length).map(([n, k]) => `${n} (${k.join(", ")})`).join(", ");
 /* While the page is open the app reads the exchange's perpetual list itself, so a new coin is added without waiting for the next news update.
    Spot lists take too many requests for the free limit, so those come with the news update. Binance spot is always live. */
-const GECKO = { binance: "binance_futures", okx: "okex_swap", bybit: "bybit", bingx: "bingx_futures", bitget: "bitget_futures" };
+const GECKO = { binance: "binance_futures", okx: "okex_swap", bybit: "bybit", bingx: "bingx_futures", bitget: "bitget_futures", ourbit: "ourbit-futures" };
 const RELIST = 600000, NEW_FOR = 3 * 86400000, listed = new Map();
 const PACK = /^(1000000|100000|10000|1000|100|1M)(?=[A-Z])|(?<=[A-Z])(10000|1000)$/;
 function bare(s) { const m = PACK.exec(s); return m ? [s.slice(0, m.index) + s.slice(m.index + m[0].length), m[0] === "1M" ? 1e6 : +m[0]] : [s, 1]; }

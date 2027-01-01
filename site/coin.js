@@ -6,7 +6,9 @@ const chartLink = (s, text = s) => h("a", { class: "chart-link", href: chartHref
 /* The same coin can have another name here, such as 1000PEPE for PEPE. */
 const coinHere = (s) => (feed.list.has(s) ? s : [...feed.list.keys()].find((k) => bare(k)[0] === bare(s)[0]) || "");
 /* The name of a coin on TradingView. Most exchanges count a pack such as 1000PEPE as PEPE. */
-function tvName(s, from = feed.ex, spot = feed.kind === "spot") {
+/* TradingView has no charts of Ourbit, so those show Binance. */
+const tvHome = () => (TV_FROM[feed.ex] ? feed.ex : "binance");
+function tvName(s, from = tvHome(), spot = feed.kind === "spot") {
   if (s === TOTAL) return TOTAL_TV;
   const [coin, size] = bare(s);
   return `${TV_FROM[from][1]}:${size > 1 && (spot || !["binance", "bybit", "bingx"].includes(from)) ? coin : s}USDT${spot ? "" : ".P"}`;
@@ -39,7 +41,7 @@ function tvFrame(name, title, frame) {
   const set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: name !== TOTAL_TV, allow_symbol_change: false, save_image: false };
   return h("iframe", { title: `${title}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" });
 }
-const tvFrom = () => (TV_FROM[kit.tv] ? kit.tv : feed.ex), tvPick = (change) => dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), tvFrom(), (id) => { kit.tv = id; keepKit(); change(); }, "Exchange");
+const tvFrom = () => (TV_FROM[kit.tv] ? kit.tv : tvHome()), tvPick = (change) => dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), tvFrom(), (id) => { kit.tv = id; keepKit(); change(); }, "Exchange");
 /* The large chart of a coin, from TradingView in place of ours. The page of a coin has one already, so it always shows ours below it. */
 const tvLook = () => kit.look === "tv" && kit.view !== "coin";
 function tvChart(s, frame) {
