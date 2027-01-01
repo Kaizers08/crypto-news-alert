@@ -1566,5 +1566,27 @@
    "origin": "Al Jazeera"
   },
   "story": "2a9a9947e710"
+ },
+ {
+  "id": "8d00a4e3a7aa",
+  "title": "Tesla showcases humanoids amid growing fears over AI-related job losseds",
+  "summary": "Tesla showcases humanoid robots amid growing fears over AI-related job losses.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/tesla-showcases-humanoids-amid-growing-fears-over-ai-related-job-losseds?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798780632,
+  "tags": {
+   "assets": [
+    "TSLA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "8d00a4e3a7aa"
  }
 ]
