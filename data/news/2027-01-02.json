@@ -60,5 +60,27 @@
    "origin": "Decrypt"
   },
   "story": "eecf84ef1976"
+ },
+ {
+  "id": "504fd6038e9a",
+  "title": "Bitcoin mining difficulty posts first annual decline as AI reshapes the industry",
+  "summary": "Lower mining difficulty offers relief to remaining Bitcoin miners, but long-term AI contracts could make a recovery in hashrate more challenging.",
+  "link": "https://cointelegraph.com/magazine/bitcoin-mining-difficulty-posts-first-annual-decline-ai-reshapes-industry?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798820053,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "504fd6038e9a"
  }
 ]

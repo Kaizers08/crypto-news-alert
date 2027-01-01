@@ -2162,6 +2162,26 @@
    ],
    "engine": "local",
    "time": 1798819762
+  },
+  "504fd6038e9a": {
+   "what_happened": "Bitcoin mining difficulty dropped for the first time this year due to AI reshaping the industry.",
+   "already_known": "The price data shows Bitcoin is already down 1.1% in the last 24 hours.",
+   "next_effects": "Lower difficulty might offer short-term relief to miners, but it does not guarantee a price increase.",
+   "case_up": "If AI contracts significantly reduce hashrate, long-term recovery could be harder.",
+   "case_down": "If the difficulty drop is temporary, prices could remain flat or drop further.",
+   "would_prove_wrong": "If Bitcoin price rises significantly within 24 hours, the news would be a major catalyst.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "504fd6038e9a"
+   ],
+   "engine": "local",
+   "time": 1798820623
   }
  },
  "alerts": [
@@ -3340,8 +3360,8 @@
    "oracle": 1798810936,
    "zk": 1798810936,
    "interop": 1798780453,
-   "modular": 1798776525,
-   "pay": 1798776525,
+   "modular": 1798820663,
+   "pay": 1798820663,
    "pow": 1798781224,
    "social": 1798778098,
    "fan": 1798782079,
@@ -6373,7 +6393,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798816252,
+   "at": 1798820663,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7151,7 +7171,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798816252
+   "tried": 1798820663
   },
   "okx|spot": {
    "coins": [
@@ -7663,7 +7683,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8739,7 +8759,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "0G",
@@ -9852,7 +9872,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10939,7 +10959,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "0G",
@@ -15047,7 +15067,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "0G",
@@ -19564,7 +19584,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798819244,
+   "at": 1798820663,
    "source": "own",
    "known": [
     "0G",
