@@ -1444,5 +1444,27 @@
    "origin": "BBC"
   },
   "story": "6dcd387ea713"
+ },
+ {
+  "id": "6c4ab035dbc9",
+  "title": "Trump triggers Cold War-era anti-communist law to target ties to Cuba",
+  "summary": "Presidential memo says US attorney general will determine how to apply the 1954 Communist Control Act.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/trump-triggers-cold-war-era-anti-communist-law-to-target-ties-to-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798769905,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6c4ab035dbc9"
  }
 ]
