@@ -486,5 +486,45 @@
    "origin": "BBC"
   },
   "story": "c714a218f4f7"
+ },
+ {
+  "id": "87c0732b2316",
+  "title": "Venezuelan opposition leader Machado calls for protests demanding elections",
+  "summary": "Maria Corina Machado is seeking to pressure the country's interim government to commit to a presidential vote.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/venezuelan-opposition-leader-machado-calls-for-protests-demanding-elections?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798830902,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "87c0732b2316"
+ },
+ {
+  "id": "e8acc0a64313",
+  "title": "Jerusalem Daily: Israeli army vehicle tries to run over journalists",
+  "summary": "Jerusalem Daily: Israeli army vehicle tries to run over journalists",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/jerusalem-daily-israeli-army-vehicle-tries-to-run-over-journalists?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798831424,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e8acc0a64313"
  }
 ]
