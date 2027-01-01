@@ -2640,6 +2640,21 @@
    ],
    "engine": "local",
    "time": 1798759998
+  },
+  "20e4e4109ada": {
+   "what_happened": "The US raised tariffs on Canadian autos from 25 to 35 percent.",
+   "already_known": "The price change in OIL is +4.1% over 24 hours. This news is not new.",
+   "next_effects": "This news does not affect BTC, ETH, SP500, or GOLD directly.",
+   "case_up": "No clear reason to move prices.",
+   "case_down": "No clear reason to move prices.",
+   "would_prove_wrong": "A sudden market crash unrelated to trade tensions.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "20e4e4109ada"
+   ],
+   "engine": "local",
+   "time": 1798764558
   }
  },
  "alerts": [
@@ -21702,7 +21717,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798760832,
+   "at": 1798764597,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22554,7 +22569,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798760832
+   "tried": 1798764597
   },
   "bybit|spot": {
    "coins": [

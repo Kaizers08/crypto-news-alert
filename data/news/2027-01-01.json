@@ -1192,5 +1192,71 @@
    "origin": "BBC"
   },
   "story": "8501196641c0"
+ },
+ {
+  "id": "62fd4a8a670a",
+  "title": "Iranian foreign minister says Tehran ‘ready for war’ as US mulls next steps",
+  "summary": "Regional diplomatic efforts are intensifying amid fears of renewed hostilities between the US and Iran.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/iranian-foreign-minister-says-tehran-ready-for-war-as-us-mulls-next-steps?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798762577,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "62fd4a8a670a"
+ },
+ {
+  "id": "20e4e4109ada",
+  "title": "US raises tariffs on Canadian autos from 25 to 35 percent",
+  "summary": "Trump says Canada has been 'ripping us off for years' as he escalates tensions with the US's neighbour.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/us-raises-tariffs-on-canadian-autos-from-25-to-35-percent?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798762635,
+  "tags": {
+   "assets": [],
+   "event": "tariff",
+   "strength": 0.6,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "20e4e4109ada"
+ },
+ {
+  "id": "7fd35def76e8",
+  "title": "Kenya aid cuts deepen refugee hunger",
+  "summary": "More than 625,000 refugees risk losing food assistance as funding runs short.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/kenya-aid-cuts-deepen-refugee-hunger?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798763557,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7fd35def76e8"
  }
 ]
