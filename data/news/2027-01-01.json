@@ -2367,5 +2367,47 @@
    "origin": "Al Jazeera"
   },
   "story": "d98f682d24c4"
+ },
+ {
+  "id": "68fa9500c084",
+  "title": "News of Kashmir avalanche did not reach outside world for days, locals tell BBC",
+  "summary": "Villagers say they were left to search for survivors on their own as mobile networks were down and roads blocked.",
+  "link": "https://www.bbc.co.uk/news/articles/cmx22q790zl6o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798809009,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "68fa9500c084"
+ },
+ {
+  "id": "da1fe77223fe",
+  "title": "Iran to host meeting with five regional countries: Why it matters",
+  "summary": "Qatar’s Emir spoke with Trump on Thursday as Washington sent mixed messages about renewed strikes on Iran.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-meeting-with-five-regional-countries-why-it-matters?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798809602,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "da1fe77223fe"
  }
 ]
