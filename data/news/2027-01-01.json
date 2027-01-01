@@ -1526,5 +1526,45 @@
    "origin": "BBC"
   },
   "story": "28a3a01f9a3a"
+ },
+ {
+  "id": "ea8557c25179",
+  "title": "California Supreme Court blocks Newsom’s bid to commute all death sentences",
+  "summary": "Outgoing governor sought to commute the sentences of all 548 prisoners.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/california-supreme-court-blocks-newsoms-bid-to-commute-all-death-sentences?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798778877,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ea8557c25179"
+ },
+ {
+  "id": "2a9a9947e710",
+  "title": "Biggest sporting events of 2027: AFCON, Cricket World Cup and more",
+  "summary": "From the FIFA Women's World Cup to the World Athletics Championships, Al Jazeera picks the key tournaments to watch.",
+  "link": "https://www.aljazeera.com/sports/2027/1/1/biggest-sporting-events-of-2027-afcon-cricket-world-cup-and-more?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798779635,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2a9a9947e710"
  }
 ]
