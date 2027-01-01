@@ -134,7 +134,13 @@
   "news_time": 1798754537,
   "due": 1798845544,
   "entry": 0.647794246673584,
-  "result": null
+  "result": {
+   "time": 1798845944,
+   "price": 0.6477522850036621,
+   "move": -6e-05,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "9e80c096d59c-USDJPY",
