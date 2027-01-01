@@ -2197,6 +2197,38 @@
    ],
    "engine": "local",
    "time": 1798827460
+  },
+  "3abaf0097f1c": {
+   "what_happened": "Ceasefire ended and missile alerts issued in Ukraine.",
+   "already_known": "Prices have already dropped on war news.",
+   "next_effects": "Prices may dip further due to conflict escalation.",
+   "case_up": "Oil prices could rise if supply fears grow.",
+   "case_down": "Crypto and stocks might fall on risk-off sentiment.",
+   "would_prove_wrong": "A new ceasefire deal is signed immediately.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "OIL",
+     "direction": 1
+    }
+   ],
+   "source_ids": [
+    "3abaf0097f1c"
+   ],
+   "engine": "local",
+   "time": 1798847605
   }
  },
  "alerts": [
@@ -7701,7 +7733,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8777,7 +8809,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -9890,7 +9922,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10977,7 +11009,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -15085,7 +15117,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -19602,7 +19634,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -23716,7 +23748,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -25187,7 +25219,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798846775,
+   "at": 1798847633,
    "source": "own",
    "known": [
     "0G",
@@ -26734,7 +26766,7 @@
   }
  },
  "emotion": {
-  "at": 1798843610,
+  "at": 1798847633,
   "days": [
    [
     1795824000,

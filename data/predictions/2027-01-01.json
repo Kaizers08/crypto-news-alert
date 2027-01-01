@@ -466,7 +466,10 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 49425.1,
-  "result": null
+  "result": null,
+  "also": [
+   "3abaf0097f1c"
+  ]
  },
  {
   "id": "6b0025c367db-SP500",
@@ -493,7 +496,10 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 7265.60986328125,
-  "result": null
+  "result": null,
+  "also": [
+   "3abaf0097f1c"
+  ]
  },
  {
   "id": "6b0025c367db-OIL",
@@ -520,7 +526,10 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 80.63999938964844,
-  "result": null
+  "result": null,
+  "also": [
+   "3abaf0097f1c"
+  ]
  },
  {
   "id": "6b0025c367db-GOLD",
@@ -547,7 +556,10 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 3588.89990234375,
-  "result": null
+  "result": null,
+  "also": [
+   "3abaf0097f1c"
+  ]
  },
  {
   "id": "6b0025c367db-ETH",
@@ -576,7 +588,10 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 1617.47,
-  "result": null
+  "result": null,
+  "also": [
+   "3abaf0097f1c"
+  ]
  },
  {
   "id": "3d8a5dcd3e7e-BTC",

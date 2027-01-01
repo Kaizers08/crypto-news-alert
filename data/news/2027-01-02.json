@@ -808,5 +808,50 @@
    "origin": "Al Jazeera"
   },
   "story": "2da82dacaacb"
+ },
+ {
+  "id": "4b7f8409e59b",
+  "title": "Celebration and fear collide on Cuba’s revolutionary anniversary",
+  "summary": "Cubans mark the anniversary of the 1959 revolution amid economic hardship, US sanctions and fears of further attacks.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/celebration-and-fear-collide-on-cubas-revolutionary-anniversary?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798846377,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4b7f8409e59b"
+ },
+ {
+  "id": "3abaf0097f1c",
+  "title": "Missile alerts issued across Ukraine after New Year ceasefire ends",
+  "summary": "Both Russia and Ukraine have accused each other of thousands of violations of the US-brokered ceasefire.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/missile-alerts-issued-across-ukraine-after-new-year-ceasefire-ends?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798846645,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "3abaf0097f1c"
  }
 ]
