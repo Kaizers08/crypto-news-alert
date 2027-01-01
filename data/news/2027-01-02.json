@@ -1,0 +1,64 @@
+[
+ {
+  "id": "c828e8b6cc43",
+  "title": "‘I’m no Warren Buffett’: I just sold a property for $2.5 million. How do I replace the $150,000-a-year rental income?",
+  "summary": "“I have no other income beyond Social Security, which I started receiving at 62.”",
+  "link": "https://www.marketwatch.com/story/im-no-warren-buffett-i-just-sold-a-property-for-2-5-million-how-do-i-replace-the-150-000-a-year-rental-income-490148c3?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798819200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "c828e8b6cc43"
+ },
+ {
+  "id": "6b148e771c51",
+  "title": "My friend of 35 years is obsessed with other people’s money. Should I end our friendship in the New Year?",
+  "summary": "“We’re both married, and over the decades we’ve raised children.”",
+  "link": "https://www.marketwatch.com/story/my-friend-of-35-years-is-obsessed-with-other-peoples-mortgages-and-house-values-is-it-time-to-end-the-friendship-403157cf?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798819260,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "6b148e771c51"
+ },
+ {
+  "id": "eecf84ef1976",
+  "title": "Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check",
+  "summary": "Bitcoin's quantum scare cost holders dearly in December. Learn what's at risk, what isn't, and how to check your own wallet for free.",
+  "link": "https://decrypt.co/385787/is-your-bitcoin-exposed-quantum-computers-how-to-check",
+  "source": "Decrypt",
+  "official": false,
+  "time": 1798819264,
+  "tags": {
+   "assets": [
+    "BTC"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Decrypt"
+  },
+  "story": "eecf84ef1976"
+ }
+]

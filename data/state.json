@@ -2147,6 +2147,21 @@
    ],
    "engine": "local",
    "time": 1798816213
+  },
+  "eecf84ef1976": {
+   "what_happened": "A Decrypt article discusses Bitcoin's exposure to quantum computers.",
+   "already_known": "The article states the quantum scare already caused losses in December.",
+   "next_effects": "No price movement is expected in the next 24 hours.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden market crash unrelated to quantum computing.",
+   "status": "rumour",
+   "affected": [],
+   "source_ids": [
+    "eecf84ef1976"
+   ],
+   "engine": "local",
+   "time": 1798819762
   }
  },
  "alerts": [
@@ -3330,7 +3345,7 @@
    "pow": 1798781224,
    "social": 1798778098,
    "fan": 1798782079,
-   "eth": 1798776091,
+   "eth": 1798780190,
    "sol": 1798801264,
    "bsc": 1798813338,
    "base": 1798783653,
