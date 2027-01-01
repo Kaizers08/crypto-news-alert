@@ -1688,5 +1688,25 @@
    "origin": "BBC"
   },
   "story": "9b9d86b9ecf1"
+ },
+ {
+  "id": "829dc14c6a26",
+  "title": "Why it's getting easier to end your subscriptions",
+  "summary": "Why it's getting easier to end your subscriptions",
+  "link": "https://www.bbc.co.uk/news/videos/cw5y1y0lg1gmo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798785707,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "829dc14c6a26"
  }
 ]
