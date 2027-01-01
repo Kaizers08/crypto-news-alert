@@ -706,5 +706,25 @@
    "origin": "Al Jazeera"
   },
   "story": "88208edf8c45"
+ },
+ {
+  "id": "83bd026252cb",
+  "title": "Did Iran supply Cuba with drones? What we know about US claims",
+  "summary": "The claims linking Iran to a Cuban drone programme date back to a July 2025 State Department report.",
+  "link": "https://www.aljazeera.com/news-analysis/2027/1/1/did-iran-supply-cuba-with-drones-what-we-know-about-us-claims?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798842770,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4767e58479bd"
  }
 ]
