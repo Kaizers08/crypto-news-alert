@@ -1850,5 +1850,25 @@
    "origin": "Al Jazeera"
   },
   "story": "946f2c69d082"
+ },
+ {
+  "id": "2b4d46e007f2",
+  "title": "Iran to host foreign ministers of five nations for regional security talks",
+  "summary": "The move comes as tensions between Washington and Tehran mount amid fears of renewed US military action against Iran.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/iran-to-host-foreign-ministers-of-five-nations-for-regional-security-talks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798790839,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2b4d46e007f2"
  }
 ]
