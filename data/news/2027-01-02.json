@@ -464,5 +464,27 @@
    "origin": "Al Jazeera"
   },
   "story": "8a6577be7014"
+ },
+ {
+  "id": "c714a218f4f7",
+  "title": "Staff temporarily pulled out of UK embassy in Iran, says Foreign Office",
+  "summary": "US President Donald Trump has said there was \"nothing imminent\" planned against Iran following reports he was considering renewed strikes against the country.",
+  "link": "https://www.bbc.co.uk/news/articles/cv4gg681zw37o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798830611,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "c714a218f4f7"
  }
 ]
