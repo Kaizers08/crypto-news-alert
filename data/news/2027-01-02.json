@@ -788,5 +788,25 @@
    "origin": "The Block"
   },
   "story": "ab0920beab79"
+ },
+ {
+  "id": "2da82dacaacb",
+  "title": "Blasts heard in Tehran, Mashhad and other Iranian cities",
+  "summary": "Dozens of Israeli warplanes have taken off from their bases in northern Israel, Al Jazeera correspondents say.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/explosions-heard-in-tehran-mashhad-and-other-iranian-cities?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798845296,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2da82dacaacb"
  }
 ]
