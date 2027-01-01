@@ -95,7 +95,11 @@
   "created": 1798743923,
   "due": 1798830323,
   "entry": 151.07,
-  "result": null
+  "result": {
+   "move": 0.01853,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798743923-ADA",
@@ -108,7 +112,11 @@
   "created": 1798743923,
   "due": 1798830323,
   "entry": 0.1231,
-  "result": null
+  "result": {
+   "move": 0.03656,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798743923-LINK",
@@ -121,7 +129,11 @@
   "created": 1798743923,
   "due": 1798830323,
   "entry": 7.37,
-  "result": null
+  "result": {
+   "move": 0.02171,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798748721-ENJ",
