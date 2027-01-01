@@ -127,5 +127,18 @@
   "due": 1798930807,
   "entry": 0.2159,
   "result": null
+ },
+ {
+  "id": "1798845201-ZRO",
+  "symbol": "ZRO",
+  "class": "crypto",
+  "pair": "ZROUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798845201,
+  "due": 1798931601,
+  "entry": 0.547,
+  "result": null
  }
 ]

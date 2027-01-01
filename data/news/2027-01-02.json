@@ -726,5 +726,47 @@
    "origin": "Al Jazeera"
   },
   "story": "4767e58479bd"
+ },
+ {
+  "id": "c4cdb75fdff8",
+  "title": "Trump expected to authorize more strikes on Iran - report",
+  "summary": "The New York Post writes that Trump has made up his mind to punish Iran and \"is expected to authorize aggressive new airstrikes\" according to three sources cited. The report does note that he has changed his mind previously at the last second. Adding creedence to this report is news that the UK has…",
+  "link": "https://investinglive.com/news/trump-expected-to-authorize-more-strikes-on-iran-report/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798843016,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "investingLive"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "ab0920beab79",
+  "title": "South Korea’s landmark crypto bill stuck in limbo over two major sticking points",
+  "summary": "One analyst told The Block she is \"cautiously pessimistic\" on the bill's future, viewing it as unlikely to become operational in 2027.",
+  "link": "https://www.theblock.co/news/regulation/2027-01-01-south-koreas-landmark-crypto-bill-stuck-in-limbo-456105",
+  "source": "The Block",
+  "official": false,
+  "time": 1798844462,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "ab0920beab79"
  }
 ]
