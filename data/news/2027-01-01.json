@@ -2769,5 +2769,25 @@
    "origin": "Al Jazeera"
   },
   "story": "ae03590501d9"
+ },
+ {
+  "id": "3bf38ac48ceb",
+  "title": "'Every step we take is a victory': One year on from deadly Swiss ski resort fire",
+  "summary": "As Crans-Montana remembers the 41 people killed, those left with life-changing injuries are still rebuilding their lives.",
+  "link": "https://www.bbc.co.uk/news/articles/cmy44k8v3pk1o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798816906,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "27992194b688"
  }
 ]
