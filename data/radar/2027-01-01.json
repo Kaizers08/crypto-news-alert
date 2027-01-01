@@ -293,5 +293,18 @@
   "due": 1798891658,
   "entry": 2.678,
   "result": null
+ },
+ {
+  "id": "1798808527-AMP-trade",
+  "symbol": "AMP",
+  "class": "crypto",
+  "pair": "AMPUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798808527,
+  "due": 1798894927,
+  "entry": 0.000467,
+  "result": null
  }
 ]

@@ -2729,6 +2729,38 @@
    ],
    "engine": "local",
    "time": 1798806869
+  },
+  "6b0025c367db": {
+   "what_happened": "Russia intensified attacks on Ukraine despite recent ceasefire talks.",
+   "already_known": "The market has seen similar war-related news before.",
+   "next_effects": "Prices are likely to remain stable or move slightly against risk assets.",
+   "case_up": "Oil prices may rise if geopolitical tension increases supply fears.",
+   "case_down": "Stocks and crypto could dip if investors fear further conflict.",
+   "would_prove_wrong": "A sudden de-escalation or diplomatic breakthrough would reverse this trend.",
+   "status": "rumour",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "6b0025c367db"
+   ],
+   "engine": "local",
+   "time": 1798808488
   }
  },
  "alerts": [
@@ -2970,6 +3002,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798791016
+  },
+  {
+   "symbol": "AMP",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798808527
   }
  ],
  "gemini": {
@@ -6877,7 +6921,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798804474,
+   "at": 1798808527,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7655,7 +7699,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798804474
+   "tried": 1798808527
   },
   "okx|spot": {
    "coins": [
@@ -8167,7 +8211,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9243,7 +9287,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "0G",
@@ -10356,7 +10400,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11443,7 +11487,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "0G",
@@ -15551,7 +15595,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "0G",
@@ -20068,7 +20112,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798807684,
+   "at": 1798808527,
    "source": "own",
    "known": [
     "0G",

@@ -2322,5 +2322,50 @@
    "origin": "Cointelegraph"
   },
   "story": "2bde1514cc34"
+ },
+ {
+  "id": "6b0025c367db",
+  "title": "Russia bookends ceasefires with attacks so Ukraine gets no respite",
+  "summary": "Russia chooses its targets strategically to ensure that civilians and soldiers get no relief, Ukrainian authorities say.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/russia-bookends-ceasefires-with-attacks-so-ukraine-gets-no-respite?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798807979,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b0025c367db"
+ },
+ {
+  "id": "d98f682d24c4",
+  "title": "New Year attacks kill seven relatives of Al Jazeera reporter in Gaza",
+  "summary": "Israel killed at least 17 people in Gaza as 2027 began, including 7 relatives of Al Jazeera reporter Ibrahim al-Khalili.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/new-year-attacks-kill-seven-relatives-of-al-jazeera-reporter-in-gaza?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798808042,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d98f682d24c4"
  }
 ]

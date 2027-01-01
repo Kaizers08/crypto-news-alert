@@ -430,5 +430,142 @@
   "due": 1798855015,
   "entry": 7265.60986328125,
   "result": null
+ },
+ {
+  "id": "6b0025c367db-BTC",
+  "story": "6b0025c367db",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.73,
+  "group": "war|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798808527,
+  "news_time": 1798807979,
+  "due": 1798894927,
+  "entry": 49425.1,
+  "result": null
+ },
+ {
+  "id": "6b0025c367db-SP500",
+  "story": "6b0025c367db",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.73,
+  "group": "war|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798808527,
+  "news_time": 1798807979,
+  "due": 1798894927,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "6b0025c367db-OIL",
+  "story": "6b0025c367db",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.68,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798808527,
+  "news_time": 1798807979,
+  "due": 1798894927,
+  "entry": 80.63999938964844,
+  "result": null
+ },
+ {
+  "id": "6b0025c367db-GOLD",
+  "story": "6b0025c367db",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.383,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798808527,
+  "news_time": 1798807979,
+  "due": 1798894927,
+  "entry": 3588.89990234375,
+  "result": null
+ },
+ {
+  "id": "6b0025c367db-ETH",
+  "story": "6b0025c367db",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 4,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.484,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798808527,
+  "news_time": 1798807979,
+  "due": 1798894927,
+  "entry": 1617.47,
+  "result": null
  }
 ]
