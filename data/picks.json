@@ -1125,5 +1125,28 @@
   "target": 0.7004285714285715,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798826400-3h-HBAR",
+  "s": "HBAR",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.4525,
+  "facts": {
+   "above": 0.639,
+   "btc": 1,
+   "rank": 0.148,
+   "volume": 0.61
+  },
+  "at": 1798826643,
+  "due": 1799344800,
+  "entry": 0.04408,
+  "stop": 0.045854285714285715,
+  "target": 0.04053142857142858,
+  "proven": false,
+  "result": null
  }
 ]

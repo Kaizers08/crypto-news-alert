@@ -78,7 +78,11 @@
   "created": 1798737876,
   "due": 1798824276,
   "entry": 0.000496,
-  "result": null
+  "result": {
+   "move": -0.07056,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798743923-SPCXB",

@@ -242,5 +242,85 @@
    "origin": "MarketWatch"
   },
   "story": "a4f733e86c61"
+ },
+ {
+  "id": "2eafa813280d",
+  "title": "Rescues continue as 72 die in two avalanches in Indian-administered Kashmir",
+  "summary": "Many people remain missing after avalanches left Gund Gul Sheikh and Abdulahan villages cut off.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/rescues-continue-as-72-die-in-two-avalanches-in-indian-administered-kashmir?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798824831,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "585ee4586047"
+ },
+ {
+  "id": "4066e2cee432",
+  "title": "Cuba relying on China to develop drones, US intel assessment claims",
+  "summary": "The new report reveals Havana's growing military ties with Beijing amid growing questions over the US attack.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/cuba-relying-on-china-to-develop-drones-us-intel-assessment-claims-report?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798825333,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4066e2cee432"
+ },
+ {
+  "id": "50c1c3bf0bc6",
+  "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
+  "summary": "“She had unmonitored access to their entire estate but denied taking anything.”",
+  "link": "https://www.marketwatch.com/story/we-lawyered-up-my-sister-emptied-my-parents-1-8-million-estate-heres-how-she-did-it-de404ef5?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798826400,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "50c1c3bf0bc6"
+ },
+ {
+  "id": "61b3623bbc47",
+  "title": "New year, new Congress poised to crash crypto’s party as Warren, Waters and Brown take charge",
+  "summary": "The arrival of more than 100 new lawmakers in the new year is poised to reshape Congress’s approach to digital assets and prediction markets.",
+  "link": "https://www.theblock.co/news/regulation/2027-01-01-new-year-new-congress-crash-cryptos-party-warren-waters-brown-take-charge-455986",
+  "source": "The Block",
+  "official": false,
+  "time": 1798826462,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "61b3623bbc47"
  }
 ]
