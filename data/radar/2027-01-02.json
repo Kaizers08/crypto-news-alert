@@ -75,5 +75,57 @@
   "due": 1798924168,
   "entry": 5.51,
   "result": null
+ },
+ {
+  "id": "1798844407-INJ",
+  "symbol": "INJ",
+  "class": "crypto",
+  "pair": "INJUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798844407,
+  "due": 1798930807,
+  "entry": 4.855,
+  "result": null
+ },
+ {
+  "id": "1798844407-DOGE",
+  "symbol": "DOGE",
+  "class": "crypto",
+  "pair": "DOGEUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798844407,
+  "due": 1798930807,
+  "entry": 0.04382,
+  "result": null
+ },
+ {
+  "id": "1798844407-ARB",
+  "symbol": "ARB",
+  "class": "crypto",
+  "pair": "ARBUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798844407,
+  "due": 1798930807,
+  "entry": 0.0905,
+  "result": null
+ },
+ {
+  "id": "1798844407-WLD",
+  "symbol": "WLD",
+  "class": "crypto",
+  "pair": "WLDUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798844407,
+  "due": 1798930807,
+  "entry": 0.2159,
+  "result": null
  }
 ]
