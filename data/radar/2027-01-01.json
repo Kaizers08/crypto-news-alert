@@ -280,5 +280,18 @@
   "due": 1798885297,
   "entry": 0.01172,
   "result": null
+ },
+ {
+  "id": "1798805258-NEAR",
+  "symbol": "NEAR",
+  "class": "crypto",
+  "pair": "NEARUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798805258,
+  "due": 1798891658,
+  "entry": 2.678,
+  "result": null
  }
 ]

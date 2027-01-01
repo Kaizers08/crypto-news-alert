@@ -1015,5 +1015,51 @@
   "target": 0.8949999999999999,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798804800-3h-PEPE",
+  "s": "PEPE",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "retest"
+  ],
+  "chance": 0.451,
+  "facts": {
+   "above": 0.557,
+   "btc": 1,
+   "rank": 0.23,
+   "volume": 1.88
+  },
+  "at": 1798805265,
+  "due": 1799323200,
+  "entry": 3.71e-06,
+  "stop": 3.882857142857143e-06,
+  "target": 3.3642857142857146e-06,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798804800-4h-AVAX",
+  "s": "AVAX",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pullback"
+  ],
+  "chance": 0.6202,
+  "facts": {
+   "above": 0.574,
+   "btc": 1,
+   "rank": 0.377,
+   "volume": 0.6
+  },
+  "at": 1798805265,
+  "due": 1799150400,
+  "entry": 5.622,
+  "stop": 5.867428571428571,
+  "target": 5.376571428571428,
+  "proven": false,
+  "result": null
  }
 ]

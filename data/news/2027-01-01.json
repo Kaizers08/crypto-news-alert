@@ -2142,6 +2142,26 @@
   "story": "711e80224d88"
  },
  {
+  "id": "21c13e7e7e03",
+  "title": "Who did New Year best? The world welcomes 2027",
+  "summary": "From spectacular fireworks and drone shows to dancing in the streets, here’s how the world welcomed 2027.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/who-did-new-year-best-the-world-welcomes-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798803439,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "21c13e7e7e03"
+ },
+ {
   "id": "6defed79e201",
   "title": "Relay halts services as 2027 kicks off with suspected $11M exploit",
   "summary": "Relay said no user funds were at risk and that it was working on a fix after identifying the source of the incident.",
@@ -2160,5 +2180,65 @@
    "origin": "Cointelegraph"
   },
   "story": "6defed79e201"
+ },
+ {
+  "id": "8be4078a8398",
+  "title": "In pictures: World rings in new year with spectacular celebrations",
+  "summary": "People around the world ushered in 2027 with a riot of colour - see some of the best pictures.",
+  "link": "https://www.bbc.co.uk/news/articles/crgjj845g0ewo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798804027,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "8be4078a8398"
+ },
+ {
+  "id": "952e116c89c3",
+  "title": "Mandarin-first in Xinjiang: What China’s new rules mean for Uighur language",
+  "summary": "Latest such step by Beijing ends the Uighur language's equal status with Mandarin in Xinjiang.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/mandarin-first-in-xinjiang-what-chinas-new-rules-mean-for-uighur-language?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798804140,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "952e116c89c3"
+ },
+ {
+  "id": "a467a393f37e",
+  "title": "At least 4 killed in flash flooding on Indonesia’s Sulawesi",
+  "summary": "Search and rescue teams continue looking for 13 missing residents, official says.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/at-least-4-killed-in-flash-flooding-on-indonesias-sulawesi?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798804258,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a467a393f37e"
  }
 ]

@@ -803,7 +803,11 @@
   "created": 1798716362,
   "due": 1798802762,
   "entry": 0.4505,
-  "result": null
+  "result": {
+   "move": -0.09034,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798724326-COW",
