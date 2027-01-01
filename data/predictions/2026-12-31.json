@@ -340,7 +340,13 @@
   "news_time": 1798681648,
   "due": 1798769933,
   "entry": 0.6479621529579163,
-  "result": null
+  "result": {
+   "time": 1798770102,
+   "price": 0.647794246673584,
+   "move": -0.00026,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "a223092baa7d-OIL",

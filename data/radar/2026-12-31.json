@@ -459,7 +459,11 @@
   "created": 1798683533,
   "due": 1798769933,
   "entry": 0.1413,
-  "result": null
+  "result": {
+   "move": -0.27672,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798686767-PENGU",

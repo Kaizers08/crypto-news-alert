@@ -179,5 +179,18 @@
   "due": 1798855803,
   "entry": 0.00965,
   "result": null
+ },
+ {
+  "id": "1798770200-PROVE",
+  "symbol": "PROVE",
+  "class": "crypto",
+  "pair": "PROVEUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798770200,
+  "due": 1798856600,
+  "entry": 0.1074,
+  "result": null
  }
 ]
