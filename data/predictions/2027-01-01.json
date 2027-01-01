@@ -370,5 +370,65 @@
   "due": 1798846431,
   "entry": 80.63999938964844,
   "result": null
+ },
+ {
+  "id": "c9b93607575a-COPPER",
+  "story": "c9b93607575a",
+  "symbol": "COPPER",
+  "class": "commodity",
+  "rank": 0,
+  "event": "tariff",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 1
+  },
+  "agreement": "conflict",
+  "score": 0.23,
+  "group": "tariff|commodity|DOWN",
+  "notes": [
+   "Goes against the 7-day trend"
+  ],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798768615,
+  "news_time": 1798767686,
+  "due": 1798855015,
+  "entry": 6.026000022888184,
+  "result": null
+ },
+ {
+  "id": "c9b93607575a-SP500",
+  "story": "c9b93607575a",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.631,
+  "group": "ai|stock|DOWN",
+  "notes": [],
+  "people": [
+   "Donald Trump"
+  ],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798768615,
+  "news_time": 1798767686,
+  "due": 1798855015,
+  "entry": 7265.60986328125,
+  "result": null
  }
 ]

@@ -1260,6 +1260,26 @@
   "story": "7fd35def76e8"
  },
  {
+  "id": "d6f5fb0ebbbb",
+  "title": "South Africans turn to drones to help tackle sky-high crime rate",
+  "summary": "South Africa has one of the world's crime rates - now security firms are taking to the skies to try and curb it.",
+  "link": "https://www.bbc.co.uk/news/articles/cwj33n44y14zo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798763924,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "d6f5fb0ebbbb"
+ },
+ {
   "id": "4767e58479bd",
   "title": "Betting on the Cuba strike: What we know",
   "summary": "US enacts new law banning bets on wars as Polymarket traders again reap profits minutes after Cuba attack.",
@@ -1378,5 +1398,51 @@
    "origin": "BBC"
   },
   "story": "10792f97703e"
+ },
+ {
+  "id": "c9b93607575a",
+  "title": "Trump announces 15 percent tariff on copper imports to US",
+  "summary": "White House says tariff will take effect from Friday and double to 30 percent in January 2028.",
+  "link": "https://www.aljazeera.com/economy/2027/1/1/trump-announces-15-percent-tariff-on-copper-imports-to-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798767686,
+  "tags": {
+   "assets": [
+    "COPPER"
+   ],
+   "event": "tariff",
+   "strength": 0.6,
+   "effects": {
+    "COPPER": -1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c9b93607575a"
+ },
+ {
+  "id": "68da0fd1ee96",
+  "title": "At least 60 dead after avalanche buries Kashmir village",
+  "summary": "The recovery of bodies \"is proving difficult\" because of extreme weather conditions, a minister has said.",
+  "link": "https://www.bbc.co.uk/news/articles/cw0778394981o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798767798,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6dcd387ea713"
  }
 ]

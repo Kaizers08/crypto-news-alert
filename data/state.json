@@ -2655,6 +2655,30 @@
    ],
    "engine": "local",
    "time": 1798764558
+  },
+  "c9b93607575a": {
+   "what_happened": "Trump announced a 15 percent tariff on copper imports.",
+   "already_known": "Copper prices rose 9.4% in the last 24 hours.",
+   "next_effects": "Prices may rise further if the tariff is confirmed.",
+   "case_up": "Higher tariffs reduce supply and increase costs.",
+   "case_down": "Market may already price in the tariff.",
+   "would_prove_wrong": "Trump reverses the tariff or delays it.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "COPPER",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "c9b93607575a"
+   ],
+   "engine": "local",
+   "time": 1798768574
   }
  },
  "alerts": [
@@ -8051,7 +8075,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9127,7 +9151,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "0G",
@@ -10240,7 +10264,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11327,7 +11351,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "0G",
@@ -15435,7 +15459,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "0G",
@@ -19954,7 +19978,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798767762,
+   "at": 1798768615,
    "source": "own",
    "known": [
     "0G",
@@ -21729,7 +21753,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798764597,
+   "at": 1798768615,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22581,7 +22605,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798764597
+   "tried": 1798768615
   },
   "bybit|spot": {
    "coins": [
