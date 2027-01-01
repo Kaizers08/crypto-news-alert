@@ -344,5 +344,18 @@
   "due": 1798902091,
   "entry": 0.000579,
   "result": null
+ },
+ {
+  "id": "1798816874-AVAX",
+  "symbol": "AVAX",
+  "class": "crypto",
+  "pair": "AVAXUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798816874,
+  "due": 1798903274,
+  "entry": 5.652,
+  "result": null
  }
 ]

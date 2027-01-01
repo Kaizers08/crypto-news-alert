@@ -2711,6 +2711,26 @@
   "story": "69b15e5b1371"
  },
  {
+  "id": "1e643f854368",
+  "title": "Chaos erupts during Netherlands’ first NYE under fireworks ban",
+  "summary": "Dozens were arrested in Rotterdam on NYE as people attacked police with fireworks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/chaos-erupts-during-netherlands-first-nye-under-fireworks-ban?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798815445,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1e643f854368"
+ },
+ {
   "id": "063e6a56c08d",
   "title": "Prediction market mania: Where do they go from here?",
   "summary": "Prediction markets drew record trading activity and investor backing in 2026, but regulatory disputes and liquidity gaps linger into 2027.",
@@ -2729,5 +2749,25 @@
    "origin": "The Block"
   },
   "story": "063e6a56c08d"
+ },
+ {
+  "id": "ae03590501d9",
+  "title": "Tens of thousands rally in Istanbul in support of Palestine",
+  "summary": "Fourth New Year's Day rally in Turkiye calls for end to Israel's genocidal war in Gaza.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/tens-of-thousands-rally-in-istanbul-in-support-of-palestine?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798816464,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ae03590501d9"
  }
 ]
