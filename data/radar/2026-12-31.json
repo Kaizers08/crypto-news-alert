@@ -736,7 +736,11 @@
   "created": 1798711513,
   "due": 1798797913,
   "entry": 0.04155,
-  "result": null
+  "result": {
+   "move": -0.05872,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798711513-RED",
@@ -749,7 +753,11 @@
   "created": 1798711513,
   "due": 1798797913,
   "entry": 0.10186,
-  "result": null
+  "result": {
+   "move": -0.0376,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798711513-TURBO-big",
@@ -778,7 +786,11 @@
   "created": 1798711513,
   "due": 1798797913,
   "entry": 0.10186,
-  "result": null
+  "result": {
+   "move": -0.0376,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798716362-AERO",
