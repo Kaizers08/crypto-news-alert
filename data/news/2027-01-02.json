@@ -526,5 +526,65 @@
    "origin": "Al Jazeera"
   },
   "story": "e8acc0a64313"
+ },
+ {
+  "id": "4fd51f256c01",
+  "title": "Ethiopia’s PM accuses unnamed ‘external parties’ of exploiting Sudan war",
+  "summary": "Khartoum has accused Ethiopia of attacking Sudan through the paramilitary RSF - an accusation Addis Ababa rejects.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/ethiopias-pm-accuses-unnamed-external-parties-of-exploiting-sudan-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798833545,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "4fd51f256c01"
+ },
+ {
+  "id": "b5eb39224844",
+  "title": "Thousands take part in Dutch new year dive into sea",
+  "summary": "More than 10,000 people have welcomed the new year by diving into the North Sea as part of an annual tradition.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/thousands-take-part-in-dutch-new-year-dive-into-sea?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798833643,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b5eb39224844"
+ },
+ {
+  "id": "b0169d1fa276",
+  "title": "How crypto VC changed in 2026 and how liquid funds traded in a bear market",
+  "summary": "A look back at the year in crypto VC, liquid funds, and more, through 25 editions of The Funding newsletter.",
+  "link": "https://www.theblock.co/news/deals/2027-01-01-how-crypto-vc-changed-in-2026-and-how-liquid-funds-traded-in-a-bear-market-458126",
+  "source": "The Block",
+  "official": false,
+  "time": 1798833842,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "The Block"
+  },
+  "story": "b0169d1fa276"
  }
 ]
