@@ -507,7 +507,13 @@
   "news_time": 1798708415,
   "due": 1798795481,
   "entry": 50834.63,
-  "result": null
+  "result": {
+   "time": 1798797600,
+   "price": 49508.88,
+   "move": -0.02608,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "2774b96c2f3f-COPPER",

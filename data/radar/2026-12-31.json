@@ -685,7 +685,11 @@
   "created": 1798708212,
   "due": 1798794612,
   "entry": 3.739,
-  "result": null
+  "result": {
+   "move": 0.36614,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798709081-BANANA",
@@ -698,7 +702,11 @@
   "created": 1798709081,
   "due": 1798795481,
   "entry": 3.759,
-  "result": null
+  "result": {
+   "move": 0.35887,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798709873-TURBO",
@@ -711,7 +719,11 @@
   "created": 1798709873,
   "due": 1798796273,
   "entry": 0.000568,
-  "result": null
+  "result": {
+   "move": -0.05458,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798711513-ZAMA",
@@ -749,7 +761,11 @@
   "created": 1798711513,
   "due": 1798797913,
   "entry": 0.000616,
-  "result": null
+  "result": {
+   "move": -0.18831,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798711513-RED-trade",
