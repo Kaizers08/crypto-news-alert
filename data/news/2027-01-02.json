@@ -184,6 +184,26 @@
   "story": "99bc778b8d33"
  },
  {
+  "id": "6a1124f607de",
+  "title": "Inside Havana shipyard targeted by US strikes",
+  "summary": "BBC correspondent Will Grant sees inside the destroyed Cuban military facility and naval shipyard, days after a US strike.",
+  "link": "https://www.bbc.co.uk/news/videos/c6pww7z5782ko?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798823558,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "6a1124f607de"
+ },
+ {
   "id": "8508e75e945f",
   "title": "Where crypto’s biggest predictions went wrong in 2026",
   "summary": "Rising interest rates, political setbacks and emerging security threats upended some of the industry’s most optimistic forecasts.",
@@ -284,6 +304,26 @@
   "story": "4066e2cee432"
  },
  {
+  "id": "f418c9738ed3",
+  "title": "Truck explosion in New York City injures at least three",
+  "summary": "The blast happened in the East Village nighbourhood at midday and could be heard blocks away.",
+  "link": "https://www.bbc.co.uk/news/articles/ck3008qlzrg3o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798825939,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "f418c9738ed3"
+ },
+ {
   "id": "50c1c3bf0bc6",
   "title": "‘It was 8 years of torture’: My sister emptied my parents’ $1.8 million estate. She did it so easily.",
   "summary": "“She had unmonitored access to their entire estate but denied taking anything.”",
@@ -366,6 +406,26 @@
   "story": "364a8e47ba65"
  },
  {
+  "id": "e6295d82f809",
+  "title": "Cuba says drones targeted in US strikes were for 'defensive' use",
+  "summary": "The head of the military complex said it housed up to 30 aerial and 50 naval drones, none of which were intended for offensive use.",
+  "link": "https://www.bbc.co.uk/news/articles/c94ggked2rzjo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798827482,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "e6295d82f809"
+ },
+ {
   "id": "bc29dafbd76a",
   "title": "Government accuses Houthis of shelling mosque in Yemen’s Taiz",
   "summary": "Yemen’s army says it has launched a counterattack in Mashraa and Hadnan, in the mountains overlooking Taiz.",
@@ -384,5 +444,25 @@
    "origin": "Al Jazeera"
   },
   "story": "bc29dafbd76a"
+ },
+ {
+  "id": "8a6577be7014",
+  "title": "What might happen if the global cost of living crisis continues?",
+  "summary": "Governments grapple with domestic impact of international crises.",
+  "link": "https://www.aljazeera.com/video/inside-story/2027/1/1/what-might-happen-if-the-global-cost-of-living-crisis-continues?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798828622,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "8a6577be7014"
  }
 ]
