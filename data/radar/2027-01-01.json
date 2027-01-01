@@ -204,5 +204,17 @@
   "due": 1798862925,
   "entry": 0.01075,
   "result": null
+ },
+ {
+  "id": "1798779661-STRK-big",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "big",
+  "p": 0.765,
+  "created": 1798779661,
+  "due": 1798866061,
+  "entry": 0.08017,
+  "result": null
  }
 ]
