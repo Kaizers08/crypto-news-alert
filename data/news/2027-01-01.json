@@ -2240,5 +2240,65 @@
    "origin": "Al Jazeera"
   },
   "story": "a467a393f37e"
+ },
+ {
+  "id": "a54b22bfb7b7",
+  "title": "Ethiopia’s elusive quest for regional hegemony",
+  "summary": "In aligning itself with the UAE against Sudan, Ethiopia is betraying a proud history of resistance to imperialism.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/1/ethiopias-elusive-quest-for-regional-hegemony?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798804781,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "a54b22bfb7b7"
+ },
+ {
+  "id": "585ee4586047",
+  "title": "Indian-administered Kashmir mourns avalanche victims",
+  "summary": "People in Indian-administered Kashmir have offered funeral prayers for victims of a devastating avalanche that killed at",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/01-01-msv-gurez-avalanche-kashmir-rescue?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798804882,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "585ee4586047"
+ },
+ {
+  "id": "27992194b688",
+  "title": "'A flood of emotions' - One year on from deadly Swiss ski resort fire",
+  "summary": "Survivors and bereaved families gather in Crans-Montana, a year after a blaze which killed 41 people during new year celebrations.",
+  "link": "https://www.bbc.co.uk/news/videos/cmlyygv2xp23o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798805813,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "27992194b688"
  }
 ]
