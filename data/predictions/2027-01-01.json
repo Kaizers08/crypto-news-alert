@@ -567,5 +567,32 @@
   "due": 1798894927,
   "entry": 1617.47,
   "result": null
+ },
+ {
+  "id": "3d8a5dcd3e7e-BTC",
+  "story": "3d8a5dcd3e7e",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "etf_out",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "etf_out|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798810936,
+  "news_time": 1798810383,
+  "due": 1798897336,
+  "entry": 49543.66,
+  "result": null
  }
 ]

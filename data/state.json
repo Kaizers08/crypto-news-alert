@@ -2761,6 +2761,21 @@
    ],
    "engine": "local",
    "time": 1798808488
+  },
+  "3d8a5dcd3e7e": {
+   "what_happened": "US Bitcoin ETFs had net outflows of $7.3B in 2026.",
+   "already_known": "The year 2026 has already passed. The ETFs posted outflows in the final trading week of that year.",
+   "next_effects": "No immediate price movement is expected.",
+   "case_up": "None.",
+   "case_down": "None.",
+   "would_prove_wrong": "A sudden reversal in sentiment or a major regulatory announcement.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "3d8a5dcd3e7e"
+   ],
+   "engine": "local",
+   "time": 1798810898
   }
  },
  "alerts": [
@@ -3885,8 +3900,8 @@
    "infra": 1798798101,
    "depin": 1798800473,
    "storage": 1798801264,
-   "oracle": 1798766984,
-   "zk": 1798766984,
+   "oracle": 1798810936,
+   "zk": 1798810936,
    "interop": 1798780453,
    "modular": 1798776525,
    "pay": 1798776525,
@@ -8211,7 +8226,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9287,7 +9302,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "0G",
@@ -10400,7 +10415,7 @@
     "ZKP",
     "ZYLO"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11487,7 +11502,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "0G",
@@ -15595,7 +15610,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "0G",
@@ -20112,7 +20127,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798810090,
+   "at": 1798810936,
    "source": "own",
    "known": [
     "0G",
@@ -24302,7 +24317,7 @@
   }
  },
  "emotion": {
-  "at": 1798806897,
+  "at": 1798810936,
   "days": [
    [
     1795824000,
