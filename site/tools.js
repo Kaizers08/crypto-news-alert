@@ -1,8 +1,8 @@
 "use strict";
 /* The Tools page: setups, indicators, EMA 36, market pulse and volatility. tools/study_setups.py tests the same rules on past candles. */
-const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["watch", "Watchlist"], ["tryout", "Try-out"], ["range", "Range play"], ["rektproof", "RektProof"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["emotions", "Market emotions"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
+const KIT_TOOLS = [["setupbids", "Setup bids"], ["setups", "Setups"], ["watch", "Watchlist"], ["tryout", "Try-out"], ["range", "Range play"], ["rektproof", "RektProof"], ["guides", "Indicators"], ["ema", "EMA 36"], ["pulse", "Pulse"], ["total3", "TOTAL3"], ["emotions", "Market emotions"], ["volatility", "Volatility"]], KIT_STRATEGIES = [["bids", "Strategy bids"], ["crash", "Crash buy"], ["panic", "Panic buy"], ["picks", "Monitor picks"]];
 /* What each page is for, in one line. */
-const KIT_ABOUT = { range: "A range is swept, fails to break, and comes back. For practice and learning.", rektproof: "The setups of the RektProof course, tested and drawn. For practice and learning.", tryout: "Setups with a high win rate in our training that are not proven yet.", setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", watch: "The coins you starred, with your notes. They stay here until you remove the star.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", emotions: "Which coins are greedy and which are fearful now.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
+const KIT_ABOUT = { range: "A range is swept, fails to break, and comes back. For practice and learning.", rektproof: "The setups of the RektProof course, tested and drawn. For practice and learning.", tryout: "Setups with a high win rate in our training that are not proven yet.", setupbids: "Where to bid now, and the setup behind each bid.", setups: "Which coins have a setup now, long or short.", watch: "The coins you starred, with your notes. They stay here until you remove the star.", guides: "Do the indicators of a coin point up or down?", ema: "Is each coin above or below its EMA 36?", pulse: "How the whole market is doing.", total3: "All coins except Bitcoin and Ethereum in one chart, in billions of dollars. Draw on it, and see what each strategy says.", emotions: "Which coins are greedy and which are fearful now.", volatility: "How far each coin can swing in 24 hours.", coin: "The live chart, setups and indicators of this coin.",
   bids: "Every bid of the strategies, and how the finished ones ended.", crash: "Buy the bounce after a sudden crash in a strong coin.", panic: "Buy far below the price when the market panics.", picks: "The setups that the app chose by itself. They are still being tested." };
 const KIT_TIMES = { crash: [["crashAll", "All"], ["dips1", "1h, intraday"], ["dips", "4h, day trade"]], panic: [["panicAll", "All"], ["panic15", "15m, scalp"], ["panic2h", "2h, intraday"], ["panic4h", "4h, day trade"]] }; // One tab, with a page for each timeframe.
 const KIT_VIEWS = [...KIT_TOOLS, ...KIT_STRATEGIES].flatMap(([k]) => KIT_TIMES[k]?.map(([v]) => v) || k), tabOf = (v) => Object.keys(KIT_TIMES).find((k) => KIT_TIMES[k].some(([x]) => x === v)) || v;
@@ -268,7 +268,7 @@ async function readJobs(jobs, step = () => {}, rush = false, go = () => true) {
   return failed;
 }
 const readKit = (frame, names, n) => readJobs(names.map((s) => [frame, s, n]), undefined, true);
-const kitPrice = (s) => (Date.now() - feed.priced < 60000 && feed.prices.get(s)) || null;
+const kitPrice = (s) => (s === TOTAL ? totalPrice() : Date.now() - feed.priced < 60000 && feed.prices.get(s)) || null;
 /* The candles of a coin with the live price as its last close. */
 function barsNow(s, frame) {
   const d = kit.data.get(`${frame}|${s}`), p = kitPrice(s), b = d && d.bars.at(-1);
@@ -704,6 +704,7 @@ function seeChart() {
 }
 /* The chart, the 24-hour swing and the EMA 36 rows of the open coin need more candles than the list. */
 async function loadOpen(s, fresh = false) {
+  if (s === TOTAL) return loadTotal();
   const own = kit.chartFrame, here = () => kit.open === s && kit.root?.isConnected;
   await Promise.all([readChart(own, s), readKit("4h", [s], KIT_BARS)]);
   if (here() && (fresh || !kit.chart) && kit.chartFrame === own && kitFull()) { kit.holder.replaceChildren(kitChart(s, own)); paintGuideRows(); }
@@ -1136,9 +1137,9 @@ function paintOptions(o) {
 }
 
 /* ---- The page ---- */
-const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, watch: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), tryout: (force) => paintBids(force), range: (force) => paintPlays(force), rektproof: (force) => paintPlays(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, emotions: (force) => paintEmotions(force), volatility: paintVolatility };
+const PAINTERS = { coin: (force) => paintCoin(force), setups: paintSetups, watch: paintSetups, crashAll: paintDips, panicAll: paintDips, dips1: paintDips, dips: paintDips, panic15: paintDips, panic2h: paintDips, panic4h: paintDips, picks: (force) => paintPicks(force), bids: (force) => paintBids(force), setupbids: (force) => paintBids(force), tryout: (force) => paintBids(force), range: (force) => paintPlays(force), rektproof: (force) => paintPlays(force), total3: (force) => paintTotal(force), guides: paintGuides, ema: paintEma, pulse: paintPulse, emotions: (force) => paintEmotions(force), volatility: paintVolatility };
 function frameButtons() {
-  return framePicker(playing() ? PLAY_FRAMES : Object.keys(KIT_FRAMES).filter((f) => f !== "1M" && f !== TRY_FRAME), () => kit.frame, pickFrame, playing() || bidDesk() ? "Bids on" : kit.view === "setups" || kit.view === "watch" ? "Setups on" : "Timeframe");
+  return framePicker(playing() ? PLAY_FRAMES : Object.keys(KIT_FRAMES).filter((f) => f !== "1M" && f !== TRY_FRAME), () => kit.frame, pickFrame, kit.view === "total3" ? "Timeframe" : playing() || bidDesk() ? "Bids on" : kit.view === "setups" || kit.view === "watch" ? "Setups on" : "Timeframe");
 }
 function pickFrame(f) {
   if (playing()) { kit.playFrame = f; kit.open = plays.open = ""; }
@@ -1164,6 +1165,7 @@ function paintKit(force = false) {
 }
 function fillKit(force) {
   kit.painted = Date.now();
+  if (kit.view === "total3") { kit.el.problem.hidden = !kit.problem; kit.el.problem.textContent = kit.problem; paintTotal(force); return; } // It always uses Binance, not the chosen platform.
   kit.el.problem.hidden = !kit.problem || ownPrices(); kit.el.problem.textContent = kit.problem;
   const n = kitCoins().length, every = EVERY[feed.src] || 3;
   kit.el.status.textContent = !n ? "Loading the coins…" : `${Date.now() - feed.priced < 20000 + every * 1000 ? "● Live" : "Prices are late"} from ${feed.src === feed.ex && feed.srcKind === feed.kind ? feedName() : sourceOf(feed.src, feed.srcKind)}, ${n.toLocaleString("en-US")} coin${n === 1 ? "" : "s"}${kit.waiting > 1 ? `. Loading ${kit.waiting.toLocaleString("en-US")} more…` : ""}`;
@@ -1192,6 +1194,7 @@ function refreshChart() {
   if (p && p.map(([id]) => id).join() === c.lines) c.box.control.update(p.map(([, v]) => v)); else if (p) c.box.control.draw();
 }
 async function loadKit() {
+  if (kit.view === "total3") return loadTotal();
   if (ownPrices()) return dipKeys().length ? loadDips() : undefined;
   const view = kit.view, need = playing() ? CHART_BARS : framed() || view === "coin" ? barsNeeded() : KIT_BARS, sign = [view, kit.coinAt, kit.frame, feed.run, feed.top, need, framed() && kit.on.includes("hull") && hullFrame(kit.frame), bidDesk() && kit.placed === "Ended"].join();
   if (kit.busy === sign) return; // Already on its way. A long list takes more than a minute.
@@ -1234,11 +1237,12 @@ function showView(v) { history.replaceState(null, "", `#/tools/${v}`); openView(
 function openView(v) {
   if (KIT_TIMES[tabOf(v)] && kit.lastTime[tabOf(v)] !== v) { kit.lastTime[tabOf(v)] = v; keepKit(); }
   tryChoices(v);
-  kit.view = v; kit.favTab = playing() ? `-${v}` : ""; favs = readFavs(); favNotes = readNotes(); kit.onlyFavs = v === "watch" || (playing() && plays.mine[v]); kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
+  if (mixPicks[v]) mixPick = mixPicks[v];
+  kit.view = v; kit.el.status.closest("details").hidden = v === "total3"; kit.el.feedNote.hidden = v === "total3"; kit.favTab = playing() ? `-${v}` : ""; favs = readFavs(); favNotes = readNotes(); kit.onlyFavs = v === "watch" || (playing() && plays.mine[v]); kit.waiting = 1; kit.key = ""; kit.open = ""; kit.detail = kit.chart = null; kit.problem = "";
   const { problem, status, body, feedNote, title, about, find } = kit.el, tab = tabOf(v);
   title.textContent = v === "coin" ? kit.coinAt : [...KIT_TOOLS, ...KIT_STRATEGIES].find(([k]) => k === tab)[1]; about.textContent = KIT_ABOUT[tab];
   kit.el = { problem, status, body, feedNote, title, about, find }; kit.limit = pageSize();
-  body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, tryout: bidsView, range: playsView, rektproof: playsView, guides: guidesView, ema: emaView, pulse: pulseView, emotions: emotionsView, volatility: volatilityView }[v]());
+  body.replaceChildren(...{ coin: coinView, setups: setupsView, watch: setupsView, crashAll: dipsView, panicAll: dipsView, dips1: dipsView, dips: dipsView, panic15: dipsView, panic2h: dipsView, panic4h: dipsView, picks: picksView, bids: bidsView, setupbids: bidsView, tryout: bidsView, range: playsView, rektproof: playsView, total3: totalView, guides: guidesView, ema: emaView, pulse: pulseView, emotions: emotionsView, volatility: volatilityView }[v]());
   const search = !["volatility", "emotions"].includes(v) && body.querySelector(".picks > .search"); // Those two have it beside their own list.
   find.replaceChildren(...(search ? [search] : []));
 }

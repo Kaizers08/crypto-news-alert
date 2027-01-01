@@ -14,7 +14,7 @@ function chartBars(s, frame) {
 }
 async function loadOlder(s, frame, done) {
   const key = pastKey(s, frame), bars = chartBars(s, frame), old = past.get(key) || { bars, end: false, busy: false, wait: 0 };
-  if (old.busy || old.end || !bars.length || Date.now() < old.wait) return;
+  if (s === TOTAL || old.busy || old.end || !bars.length || Date.now() < old.wait) return;
   past.set(key, old); old.busy = true;
   try {
     const first = bars[0][0], more = (await feedCandles(s, frame, 1000, first, true)).filter((b) => b[0] < first);

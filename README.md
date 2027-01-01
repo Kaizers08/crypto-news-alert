@@ -1,3 +1,12 @@
+## TOTAL3 (`site/total3.js`)
+
+The Market menu has a TOTAL3 tab between BTC.D and Volatility. TOTAL3 is the value of all coins except Bitcoin and Ethereum, in billions of dollars.
+
+- **Chart:** candles from 1m to 1W with your own drawings (trend lines and the other tools), indicators, automatic trendlines, and support and resistance. Your drawings are saved in the browser. “TradingView” shows the original chart.
+- **Strategies:** Trendlines, Support and resistance, Moving averages, Breakout and momentum, Chart patterns, Range play and RektProof. Use one, some or all of them, one by one or combined. Combined says long or short only when enough strategies agree (2, 3 or 4) and fewer are against it. Every signal is drawn on the chart with its reason, entry, take profit and give up.
+- **How it is made:** TradingView does not let apps read its chart. The app adds up the live Binance prices of the 25 largest altcoins times their coin counts, and adds the stablecoins (history from DefiLlama). Daily moves matched the real TOTAL3 of CoinMarketCap with a correlation of 0.993 over one year. The level was set to TradingView on January 2, 2027. Going back, it was within about 2% to April 2025 and up to 18% off in 2022 to 2024.
+- **Test results on 4h (January 2022 to August 2024 | after it, after a 0.2% fee):** all combined, 2 or more: 36% won and −0.07% each | 35% and −0.12%. No strategy made a clear profit on any timeframe, so this page is for reading the altcoin market and for practice. TOTAL3 cannot be bought.
+
 # News Signals
 
 A free phone app that reads crypto and forex news, predicts UP or DOWN for the next 24 hours, and records whether each prediction was right. It also covers a few stocks and commodities.
@@ -101,7 +110,7 @@ The ideas are based on tools by KreiosLabs and Laevitas. The code and data are o
 
 ### The pages
 
-- **Menu:** at the top only, with 4 buttons: **Today** (Overview, Calendar, Record), **Scanner** (Setup bids, Setups, Watchlist, Try-out, Range play, RektProof, Indicators, EMA 36, Radar), **Strategies** (Strategy bids, Crash buy, Panic buy, Monitor picks) and **Market** (Pulse, BTC.D, Volatility, Correlation, Spaghetti, Market emotions). The line under the menu is the market: green is the share of coins that rose in 24 hours, red the share that fell. The menu hides when you scroll down and comes back when you scroll up.
+- **Menu:** at the top only, with 4 buttons: **Today** (Overview, Calendar, Record), **Scanner** (Setup bids, Setups, Watchlist, Try-out, Range play, RektProof, Indicators, EMA 36, Radar), **Strategies** (Strategy bids, Crash buy, Panic buy, Monitor picks) and **Market** (Pulse, BTC.D, TOTAL3, Volatility, Correlation, Spaghetti, Market emotions). The line under the menu is the market: green is the share of coins that rose in 24 hours, red the share that fell. The menu hides when you scroll down and comes back when you scroll up.
 - **Page layout:** the name and **Find a coin** at the top, one row with the main choices, then a short answer and the list. Choices that are not needed every day (such as Strategy, Signals only and Exit in Setup bids) are under **Filters**, which says how many are on. The platform and coins are under **Change**. Long explanations are folded into one line that you can open. In Setups, each coin shows 3 setups at first.
 - **Real price of each exchange:** in the large chart of a coin, choose **TradingView** under **Chart**, then the exchange: Binance, OKX, Bybit, BingX, Bitget, Gate, HTX, KuCoin, MEXC or Phemex. The live chart of that exchange opens inside the app, also when your network blocks the exchange itself. The app cannot read that price, so its setups and bids are not drawn there.
 - **Page of each coin:** press any coin to see its chart (`#/coin/LINK`), as Candles or a Line, with an explanation, the EMA 36 and its normal move. It also has a TradingView chart for the exchange you choose: Binance, OKX, Bybit, BingX, Bitget, Gate, HTX, KuCoin, MEXC or Phemex. The app can only display that chart; it cannot read its numbers.
