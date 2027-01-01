@@ -606,5 +606,45 @@
    "origin": "The Block"
   },
   "story": "b0169d1fa276"
+ },
+ {
+  "id": "1a45428d694e",
+  "title": "UN peacekeepers begin withdrawal from Lebanon after mandate ends",
+  "summary": "Since 1978, UNIFIL peacekeepers have acted as a buffer between Israel and Lebanon.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/un-peacekeepers-begin-phased-withdrawal-from-lebanon-after-mandate-ends?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798834714,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1a45428d694e"
+ },
+ {
+  "id": "ef601071f8dc",
+  "title": "Goma residents cling to hope for 2027 amid persistent insecurity",
+  "summary": "Goma residents welcomed 2027 with hope for peace despite ongoing conflict and a deepening humanitarian crisis.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/goma-residents-cling-to-hope-for-2027-amid-persistent-insecurity?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798836070,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ef601071f8dc"
  }
 ]
