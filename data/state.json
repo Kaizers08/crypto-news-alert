@@ -2848,6 +2848,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798711513
+  },
+  {
+   "symbol": "PROVE",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798765384
   }
  ],
  "gemini": {
@@ -6749,7 +6761,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798761649,
+   "at": 1798765384,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7527,7 +7539,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798761649
+   "tried": 1798765384
   },
   "okx|spot": {
    "coins": [
@@ -8039,7 +8051,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9115,7 +9127,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "0G",
@@ -10228,7 +10240,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11315,7 +11327,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "0G",
@@ -15423,7 +15435,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "0G",
@@ -19942,7 +19954,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798764083,
+   "at": 1798765384,
    "source": "own",
    "known": [
     "0G",

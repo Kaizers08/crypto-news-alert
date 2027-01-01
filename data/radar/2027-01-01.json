@@ -140,5 +140,18 @@
   "due": 1798848049,
   "entry": 0.00855,
   "result": null
+ },
+ {
+  "id": "1798765384-PROVE-trade",
+  "symbol": "PROVE",
+  "class": "crypto",
+  "pair": "PROVEUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798765384,
+  "due": 1798851784,
+  "entry": 0.1029,
+  "result": null
  }
 ]

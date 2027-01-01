@@ -1258,5 +1258,25 @@
    "origin": "Al Jazeera"
   },
   "story": "7fd35def76e8"
+ },
+ {
+  "id": "4767e58479bd",
+  "title": "Betting on the Cuba strike: What we know",
+  "summary": "US enacts new law banning bets on wars as Polymarket traders again reap profits minutes after Cuba attack.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/betting-on-the-cuba-strike-what-we-know?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798765086,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "4767e58479bd"
  }
 ]

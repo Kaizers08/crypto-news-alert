@@ -264,7 +264,11 @@
   "created": 1798675561,
   "due": 1798761961,
   "entry": 463.8,
-  "result": null
+  "result": {
+   "move": -0.00065,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798675561-BTC",
@@ -277,7 +281,11 @@
   "created": 1798675561,
   "due": 1798761961,
   "entry": 49984.92,
-  "result": null
+  "result": {
+   "move": -0.01411,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798675561-ENJ-big",
