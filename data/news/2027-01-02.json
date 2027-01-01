@@ -122,5 +122,25 @@
    "origin": "Al Jazeera"
   },
   "story": "c86422609513"
+ },
+ {
+  "id": "02954fbecba2",
+  "title": "Israeli tanks advance in southern Syria on first day of 2027",
+  "summary": "Israeli tanks advanced into the Wadi al-Raqad area of Daraa on the first day of 2027",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/israeli-tanks-advance-in-southern-syria-on-first-day-of-2027?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798822065,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "02954fbecba2"
  }
 ]

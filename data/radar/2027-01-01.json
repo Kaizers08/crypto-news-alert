@@ -10,7 +10,11 @@
   "created": 1798733034,
   "due": 1798819434,
   "entry": 41.76,
-  "result": null
+  "result": {
+   "move": 0.00623,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798733034-MON",
@@ -23,7 +27,11 @@
   "created": 1798733034,
   "due": 1798819434,
   "entry": 0.008526,
-  "result": null
+  "result": {
+   "move": 0.05595,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798733831-ANTB",
@@ -36,7 +44,11 @@
   "created": 1798733831,
   "due": 1798820231,
   "entry": 144.19,
-  "result": null
+  "result": {
+   "move": -0.00957,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798733831-SNDKB",
@@ -49,7 +61,11 @@
   "created": 1798733831,
   "due": 1798820231,
   "entry": 84.82,
-  "result": null
+  "result": {
+   "move": -0.01014,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798737876-AMP",
