@@ -2014,5 +2014,111 @@
    "origin": "Al Jazeera"
   },
   "story": "880d5e120e1b"
+ },
+ {
+  "id": "d8b3fc5f81bd",
+  "title": "This chart shows Europe is (still) in trouble",
+  "summary": "In my opinion, this is one of the most telling charts illustrating why Europe is still in trouble as we enter 2027. What concerns me most is the persistence of the euro's decline and the remarkable inability of buyers to stage a meaningful recovery, reflecting growing concerns about Europe's econom…",
+  "link": "https://investinglive.com/forex/this-chart-shows-europe-is-still-in-trouble/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798799117,
+  "tags": {
+   "assets": [
+    "EURUSD"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "d8b3fc5f81bd"
+ },
+ {
+  "id": "b7154fced5ad",
+  "title": "Why is Trump invoking a Cold War-era anti-communist law after Cuba attack?",
+  "summary": "The Communist Control Act has rarely been used. Critics fear Trump might use it to target opponents on the left.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/why-is-trump-invoking-a-cold-war-era-anti-communist-law-after-cuba-attack?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798799460,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6c4ab035dbc9"
+ },
+ {
+  "id": "b7b481ba58d0",
+  "title": "Cuba ready for ‘serious’ US talks after attack: What do Havana, Trump want?",
+  "summary": "Cuba has stressed that the US should respect Havana's sovereignty and international law.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/cuba-ready-for-serious-us-talks-after-attack-what-do-havana-trump-want?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798799821,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b7b481ba58d0"
+ },
+ {
+  "id": "d4c024bb0235",
+  "title": "Ukraine reports six civilians killed during new year truce with Russia",
+  "summary": "Fighting continued on parts of the front line, but the truce largely held for civilians in Ukrainian and Russian cities.",
+  "link": "https://www.aljazeera.com/news/2027/1/1/ukraine-reports-six-civilians-killed-during-new-year-truce-with-russia?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798800239,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d4c024bb0235"
+ },
+ {
+  "id": "008b09ad77f1",
+  "title": "Israeli strikes kill 13 Palestinians in Gaza, rescuers say",
+  "summary": "There have been near daily attacks since Israeli Prime Minister Gadi Eisenkot took office vowing to end Hamas rule.",
+  "link": "https://www.bbc.co.uk/news/articles/cmzxx0gyj8k0o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798801409,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "008b09ad77f1"
  }
 ]
