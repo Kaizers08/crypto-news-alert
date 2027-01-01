@@ -891,5 +891,29 @@
   "target": 0.5171428571428571,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798772400-3h-ICP",
+  "s": "ICP",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.4761,
+  "facts": {
+   "above": 0.311,
+   "btc": 1,
+   "rank": 0.426,
+   "volume": 0.56
+  },
+  "at": 1798772589,
+  "due": 1799290800,
+  "entry": 1.397,
+  "stop": 1.456,
+  "target": 1.279,
+  "proven": false,
+  "result": null
  }
 ]

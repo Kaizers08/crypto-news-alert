@@ -382,7 +382,11 @@
   "created": 1798682654,
   "due": 1798769054,
   "entry": 0.7647,
-  "result": null
+  "result": {
+   "move": -0.02968,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798682654-ZRO",
@@ -395,7 +399,11 @@
   "created": 1798682654,
   "due": 1798769054,
   "entry": 0.587,
-  "result": null
+  "result": {
+   "move": -0.03066,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798682654-SOL",
@@ -408,7 +416,11 @@
   "created": 1798682654,
   "due": 1798769054,
   "entry": 60.84,
-  "result": null
+  "result": {
+   "move": -0.01101,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798682654-HOME",
@@ -421,7 +433,11 @@
   "created": 1798682654,
   "due": 1798769054,
   "entry": 0.01316,
-  "result": null
+  "result": {
+   "move": -0.22948,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798682654-HOME-trade",
@@ -434,7 +450,11 @@
   "created": 1798682654,
   "due": 1798769054,
   "entry": 0.01316,
-  "result": null
+  "result": {
+   "move": -0.22948,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798683533-PROVE",
@@ -447,7 +467,11 @@
   "created": 1798683533,
   "due": 1798769933,
   "entry": 0.1413,
-  "result": null
+  "result": {
+   "move": -0.22576,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798683533-PROVE-big",

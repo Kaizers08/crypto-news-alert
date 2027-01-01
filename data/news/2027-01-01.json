@@ -1466,5 +1466,25 @@
    "origin": "Al Jazeera"
   },
   "story": "6c4ab035dbc9"
+ },
+ {
+  "id": "28a3a01f9a3a",
+  "title": "Tornado hits LA as powerful storm upends California New Year celebrations",
+  "summary": "Southern California is bracing for continued excessive rainfall, high winds, and potential flooding.",
+  "link": "https://www.bbc.co.uk/news/articles/cw622g1xkmn2o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798771931,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "28a3a01f9a3a"
  }
 ]
