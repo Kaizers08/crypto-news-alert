@@ -1200,7 +1200,12 @@
   "stop": 0.013258571428571429,
   "target": 0.01292142857142857,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.01292142857142857,
+   "made": 0.01088,
+   "time": 1798868700
+  }
  },
  {
   "id": "1798848000-3h-ATOM",
@@ -1299,6 +1304,31 @@
   "entry": 4.682,
   "stop": 4.974142857142858,
   "target": 4.389857142857143,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798869600-3h-STX",
+  "s": "STX",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "breakout",
+   "triangle",
+   "pulse"
+  ],
+  "chance": 0.5607,
+  "facts": {
+   "above": 0.033,
+   "btc": -1,
+   "rank": 0.443,
+   "volume": 0.72
+  },
+  "at": 1798870228,
+  "due": 1799388000,
+  "entry": 0.1655,
+  "stop": 0.17500000000000002,
+  "target": 0.14650000000000002,
   "proven": false,
   "result": null
  }

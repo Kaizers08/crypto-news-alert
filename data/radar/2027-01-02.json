@@ -153,5 +153,30 @@
   "due": 1798938150,
   "entry": 132.54,
   "result": null
+ },
+ {
+  "id": "1798870224-ZEC",
+  "symbol": "ZEC",
+  "class": "crypto",
+  "pair": "ZECUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798870224,
+  "due": 1798956624,
+  "entry": 906.6,
+  "result": null
+ },
+ {
+  "id": "1798870224-STRK-big",
+  "symbol": "STRK",
+  "class": "crypto",
+  "pair": "STRKUSDT",
+  "kind": "big",
+  "p": 0.772,
+  "created": 1798870224,
+  "due": 1798956624,
+  "entry": 0.07483,
+  "result": null
  }
 ]

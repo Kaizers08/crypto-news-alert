@@ -1230,5 +1230,27 @@
    "origin": "Al Jazeera"
   },
   "story": "bd935460da5c"
+ },
+ {
+  "id": "795457d4637c",
+  "title": "Why did Trump attack Iran now?",
+  "summary": "Al Jazeera’s John Holman examines the possible reasons behind the timing of Trump’s latest strikes on Iran",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/why-did-trump-attack-iran-now?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798868856,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "795457d4637c"
  }
 ]
