@@ -2785,5 +2785,30 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "a797a2b0dc70",
+  "title": "Rubio says US resumed strikes after Iran rejected diplomacy",
+  "summary": "US Secretary of State Marco Rubio says the US launched strikes after Iran rejected repeated diplomatic efforts.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/rubio-says-us-resumed-strikes-after-iran-rejected-diplomacy?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798905202,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
