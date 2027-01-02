@@ -279,7 +279,11 @@
   "created": 1798779661,
   "due": 1798866061,
   "entry": 0.08017,
-  "result": null
+  "result": {
+   "move": -0.1185,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798783653-ENJ-trade",

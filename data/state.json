@@ -5920,7 +5920,6 @@
     "ID",
     "ILV",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -6312,6 +6311,7 @@
     "IDOL",
     "IGV",
     "IN",
+    "INIT",
     "INTC",
     "INTW",
     "INX",
@@ -6537,7 +6537,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798862347,
+   "at": 1798866300,
    "source": "coingecko",
    "known": [
     "0G",
@@ -7315,7 +7315,7 @@
     "牛来"
    ],
    "new": {},
-   "tried": 1798862347
+   "tried": 1798866300
   },
   "okx|spot": {
    "coins": [
@@ -7827,7 +7827,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8903,7 +8903,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",
@@ -10016,7 +10016,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10906,7 +10906,6 @@
     "4",
     "ACU",
     "AEONBSC",
-    "AGENC",
     "AGT",
     "AIA",
     "AIN",
@@ -10942,7 +10941,6 @@
     "BRETT",
     "BROCCOLI",
     "BROCCOLIF3B",
-    "BROK",
     "BSB",
     "BSV",
     "BTR",
@@ -10955,7 +10953,6 @@
     "CHILLGUY",
     "CITREA",
     "CLANKER",
-    "CLAWDE",
     "CLO",
     "CNPY",
     "COAI",
@@ -11024,7 +11021,6 @@
     "MONAD",
     "MOODENG",
     "MYX",
-    "NAIWA",
     "NAORIS",
     "NEIROCTO",
     "NES",
@@ -11081,7 +11077,6 @@
     "TRUMPSOL",
     "TRUST",
     "TRUTH",
-    "TWO",
     "UAI",
     "UB",
     "US",
@@ -11103,7 +11098,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",
@@ -15211,7 +15206,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",
@@ -18943,7 +18938,6 @@
     "ID",
     "ILV",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "IOST",
@@ -19391,6 +19385,7 @@
     "INDA",
     "INFQ",
     "INFY",
+    "INIT",
     "INTC",
     "INTW",
     "INX",
@@ -19728,7 +19723,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",
@@ -23842,7 +23837,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",
@@ -25313,7 +25308,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798865503,
+   "at": 1798866300,
    "source": "own",
    "known": [
     "0G",

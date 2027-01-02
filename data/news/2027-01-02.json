@@ -1190,5 +1190,25 @@
    "origin": "Al Jazeera"
   },
   "story": "98e6f650aa36"
+ },
+ {
+  "id": "938bdaee06b4",
+  "title": "US and Israel attack Iran again: What we know so far",
+  "summary": "Israel reportedly tried to kill Iran's supreme leader as Tehran fires missiles and Gulf states brace for attacks.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/us-and-israel-attack-iran-again-what-we-know-so-far?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798864553,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "938bdaee06b4"
  }
 ]
