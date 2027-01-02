@@ -1742,5 +1742,54 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "1ed3e0e5ea5d",
+  "title": "Three reasons the US used the ‘Mother of All Bombs’ on Iran",
+  "summary": "The US used its largest non-nuclear bomb against an Iranian island in the Strait of Hormuz.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/three-reasons-the-us-used-the-mother-of-all-bombs-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798879727,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "1ed3e0e5ea5d"
+ },
+ {
+  "id": "5b229ab8eac4",
+  "title": "December crypto hack losses fall 25% to $206M, PeckShield says",
+  "summary": "Security firm said Coinbase’s Christmas Day hack was December’s biggest case at about $80 million, though the company put the loss higher.",
+  "link": "https://cointelegraph.com/news/december-crypto-hack-losses-fall-25-to-206m-peckshield-says?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798879860,
+  "tags": {
+   "assets": [
+    "COIN"
+   ],
+   "event": "hack",
+   "strength": 0.8,
+   "effects": {
+    "COIN": -1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "5b229ab8eac4"
  }
 ]

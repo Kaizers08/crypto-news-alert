@@ -2373,6 +2373,53 @@
    ],
    "engine": "local",
    "time": 1798873527
+  },
+  "5b229ab8eac4": {
+   "what_happened": "A security firm reports crypto hack losses dropped 25% to $206M.",
+   "already_known": "The headline states losses fell, but the company previously claimed higher losses.",
+   "next_effects": "This is a minor update on a recent event.",
+   "case_up": "No clear reason to move prices significantly.",
+   "case_down": "No clear reason to move prices significantly.",
+   "would_prove_wrong": "If losses actually increased despite the report.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "5b229ab8eac4"
+   ],
+   "engine": "local",
+   "time": 1798880705
+  },
+  "1ed3e0e5ea5d": {
+   "what_happened": "The US dropped a large non-nuclear bomb on an Iranian island in the Strait of Hormuz.",
+   "already_known": "This event is confirmed by Al Jazeera. It is not a rumor.",
+   "next_effects": "Oil prices are already up 4.6% in 24 hours. Crypto and stocks are down. This suggests the market has priced in the supply risk.",
+   "case_up": "If the attack disrupts the Strait of Hormuz, OIL could rise further. The historical hit rate for war affecting commodities is 50%.",
+   "case_down": "If the US response is limited or the Strait remains open, OIL could fall back. The current price action shows the market is already reacting.",
+   "would_prove_wrong": "A rapid de-escalation or a US statement confirming no further disruption would likely cause OIL to drop.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "1ed3e0e5ea5d"
+   ],
+   "engine": "local",
+   "time": 1798880705
   }
  },
  "alerts": [
@@ -3559,8 +3606,8 @@
    "usa": 1798841722,
    "defi": 1798844407,
    "dex": 1798842034,
-   "perp": 1798836987,
-   "lend": 1798836987,
+   "perp": 1798880757,
+   "lend": 1798880757,
    "stake": 1798837768,
    "restake": 1798839350,
    "rwa": 1798846775,
@@ -7894,7 +7941,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8970,7 +9017,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -10083,7 +10130,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11165,7 +11212,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -15273,7 +15320,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -19790,7 +19837,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -23905,7 +23952,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -25376,7 +25423,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798879886,
+   "at": 1798880757,
    "source": "own",
    "known": [
     "0G",
@@ -26904,15 +26951,15 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798869600,
+   "3h": 1798880400,
    "4h": 1798876800
   },
   "looks": {
    "3h": {
-    "at": 1798869600,
+    "at": 1798880400,
     "coins": 61,
-    "setups": 24,
-    "pick": "STX"
+    "setups": 20,
+    "pick": null
    },
    "4h": {
     "at": 1798876800,

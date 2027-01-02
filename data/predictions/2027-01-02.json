@@ -29,7 +29,8 @@
   "result": null,
   "also": [
    "1da176dd5526",
-   "b2e4b0ddf83a"
+   "b2e4b0ddf83a",
+   "1ed3e0e5ea5d"
   ]
  },
  {
@@ -60,7 +61,8 @@
   "result": null,
   "also": [
    "1da176dd5526",
-   "b2e4b0ddf83a"
+   "b2e4b0ddf83a",
+   "1ed3e0e5ea5d"
   ]
  },
  {
@@ -93,7 +95,8 @@
   "result": null,
   "also": [
    "f5e8a84783ae",
-   "b2e4b0ddf83a"
+   "b2e4b0ddf83a",
+   "1ed3e0e5ea5d"
   ]
  },
  {
@@ -233,7 +236,8 @@
   "entry": 7265.60986328125,
   "result": null,
   "also": [
-   "b2e4b0ddf83a"
+   "b2e4b0ddf83a",
+   "1ed3e0e5ea5d"
   ]
  },
  {
@@ -263,7 +267,35 @@
   "entry": 3588.89990234375,
   "result": null,
   "also": [
-   "b2e4b0ddf83a"
+   "b2e4b0ddf83a",
+   "1ed3e0e5ea5d"
   ]
+ },
+ {
+  "id": "5b229ab8eac4-COIN",
+  "story": "5b229ab8eac4",
+  "symbol": "COIN",
+  "class": "stock",
+  "rank": 0,
+  "event": "hack",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.5,
+  "group": "hack|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Cointelegraph"
+  ],
+  "created": 1798880757,
+  "news_time": 1798879860,
+  "due": 1798967157,
+  "entry": 94.45999908447266,
+  "result": null
  }
 ]

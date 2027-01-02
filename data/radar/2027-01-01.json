@@ -313,7 +313,11 @@
   "created": 1798791016,
   "due": 1798877416,
   "entry": 0.04106,
-  "result": null
+  "result": {
+   "move": -0.07769,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798791016-MINA-trade",
@@ -326,7 +330,11 @@
   "created": 1798791016,
   "due": 1798877416,
   "entry": 0.04106,
-  "result": null
+  "result": {
+   "move": -0.07769,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798798897-BICO",
