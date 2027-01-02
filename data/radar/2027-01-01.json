@@ -380,7 +380,11 @@
   "created": 1798805258,
   "due": 1798891658,
   "entry": 2.678,
-  "result": null
+  "result": {
+   "move": -0.08439,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798808527-AMP-trade",
