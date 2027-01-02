@@ -880,5 +880,30 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "5e5d9f5aeee9",
+  "title": "Iran war live: US, Israel launch fresh air strikes as blasts rock Iran",
+  "summary": "The US and Israel launch fresh air strikes on Iran as explosions rock cities across the country, including Tehran.",
+  "link": "https://www.aljazeera.com/news/liveblog/2027/1/2/iran-war-live-us-israel-launch-fresh-air-strikes-as-blasts-rock-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798848000,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
