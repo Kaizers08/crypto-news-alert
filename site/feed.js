@@ -151,7 +151,7 @@ function openFeed() {
       const through = await throughBinance(ex, kind).catch(() => null), spare = through ? null : await backup(kind);
       if (!through && !spare) throw new Error("no list");
       if (spare) [src, rows] = spare; else { [rows, missing, srcKind, off] = through; src = "binance"; }
-      note = !spare && ourbitOn() && obit.full ? `Ourbit sends its live prices to this app, but not its candles. So the coins and the prices marked “Ourbit” are its own, and the charts and bids use ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the two prices are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart.` : ""} Small coins can differ more, so check the price on Ourbit before you trade.` : spare ? `${own.name} and Binance are not answering, so the coins, prices and candles here come from ${PLATFORMS[src].name}.` : `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` The TradingView chart of each coin shows the price of ${own.name} itself.` : ""}`;
+      note = !spare && ourbitOn() && obit.full ? `The large coins marked “Ourbit candles” use the candles and live prices of Ourbit, from 1h to 1W. Other coins and smaller timeframes use ${sourceOf(src, srcKind)}, because Ourbit does not let apps read those.${off !== null ? ` For half of the coins, the two prices are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart.` : ""} Small coins can differ more, so check the price on Ourbit before you trade.` : spare ? `${own.name} and Binance are not answering, so the coins, prices and candles here come from ${PLATFORMS[src].name}.` : `${own.list ? `This network does not let ${own.name} through` : `${own.name} does not let websites read its data`}, so you see the coins of ${own.name} with the prices and candles of ${sourceOf(src, srcKind)}.${off !== null ? ` For half of the coins, the prices of the two are less than ${off < 0.0005 ? "0.05" : (off * 100).toFixed(2)}% apart, by CoinGecko.` : ""} Check the price on ${own.name} before you trade.${own.list ? ` The TradingView chart of each coin shows the price of ${own.name} itself.` : ""}`;
     }
     if (run !== feed.run) return;
     if (!rows) throw new Error("no list");
@@ -205,6 +205,10 @@ function startOf(frame, t) {
 const JOIN = { "3m": ["1m", 3], "45m": ["15m", 3], "2h": ["1h", 2], "3h": ["1h", 3], "8h": ["4h", 2], "1w": ["1d", 7], "1M": ["1d", 31] };
 /* The last n candles of a coin, or the last n before end. */
 async function feedCandles(s, frame, n, end = 0, rush = false) {
+  const own = !end && ourbitOn() && await ourbitCandles(s, frame, n, (k, to) => plainCandles(s, frame, k, to, rush));
+  return own || plainCandles(s, frame, n, end, rush);
+}
+async function plainCandles(s, frame, n, end = 0, rush = false) {
   const row = feed.list.get(s), p = PLATFORMS[feed.src], own = p.native(frame, feed.srcKind);
   if (!row) return [];
   const read = (f, k) => { feed.rush = rush; try { return p.candles(row.id, feed.srcKind, p.native(f, feed.srcKind), Math.min(k, p.max), end); } finally { feed.rush = false; } };

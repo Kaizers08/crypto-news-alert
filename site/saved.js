@@ -1,12 +1,13 @@
 /* Candles are kept in the browser, so a second visit shows the list at once and reads only the newest candles. */
 const saved = { base: new Map(), read: new Set(), wrote: new Map(), db: null };
-const savedKey = (frame) => `${feed.src}|${feed.srcKind}|${frame}`;
+const savedKey = (frame) => `${feed.src}|${feed.srcKind}|${frame}${ourbitOn() && obit.files.get(frame)?.coins ? "|ourbit" : ""}`;
 function openSaved() {
   return (saved.db ||= new Promise((done, no) => { const q = indexedDB.open("candles", 1); q.onupgradeneeded = () => q.result.createObjectStore("frames"); q.onsuccess = () => done(q.result); q.onerror = () => no(q.error); q.onblocked = () => no(new Error("blocked")); }));
 }
 const answer = (q) => new Promise((done, no) => { q.onsuccess = () => done(q.result); q.onerror = () => no(q.error); });
 /* A coin whose last candle is still open is shown right away, and read again when it is older than 3 minutes. The others only save work: just their missing candles are read. */
 async function useSaved(frames) {
+  if (ourbitOn()) await Promise.all([...new Set(frames)].map(ourbitFile));
   const run = feed.run, now = Date.now() / 1000;
   await Promise.all([...new Set(frames)].map(async (f) => {
     const key = savedKey(f), mark = `${run}|${key}`;

@@ -268,10 +268,11 @@ async function readJobs(jobs, step = () => {}, rush = false, go = () => true) {
   return failed;
 }
 const readKit = (frame, names, n) => readJobs(names.map((s) => [frame, s, n]), undefined, true);
-const kitPrice = (s) => (s === TOTAL ? totalPrice() : Date.now() - feed.priced < 60000 && feed.prices.get(s)) || null;
+/* On Ourbit, the price is from the same place as the candles of the timeframe. */
+const kitPrice = (s, frame = kit.frame) => (s === TOTAL ? totalPrice() : (ourbitOwn(s, frame) && ourbitPrice(s)) || Date.now() - feed.priced < 60000 && feed.prices.get(s)) || null;
 /* The candles of a coin with the live price as its last close. */
 function barsNow(s, frame) {
-  const d = kit.data.get(`${frame}|${s}`), p = kitPrice(s), b = d && d.bars.at(-1);
+  const d = kit.data.get(`${frame}|${s}`), p = kitPrice(s, frame), b = d && d.bars.at(-1);
   if (!b) return [];
   const now = Date.now() / 1000, end = closeOf(frame, b[0]);
   if (p && now >= end && now < closeOf(frame, end)) { d.bars.push([end, p, p, p, p]); d.rolled = true; } // The next candle starts here, and is read from the exchange soon after.
@@ -1168,7 +1169,7 @@ function fillKit(force) {
   if (kit.view === "total3") { kit.el.problem.hidden = !kit.problem; kit.el.problem.textContent = kit.problem; paintTotal(force); return; } // It always uses Binance, not the chosen platform.
   kit.el.problem.hidden = !kit.problem || ownPrices(); kit.el.problem.textContent = kit.problem;
   const n = kitCoins().length, every = EVERY[feed.src] || 3;
-  kit.el.status.textContent = !n ? "Loading the coins…" : `${Date.now() - feed.priced < 20000 + every * 1000 ? "● Live" : "Prices are late"} from ${feed.src === feed.ex && feed.srcKind === feed.kind ? feedName() : sourceOf(feed.src, feed.srcKind)}${kit.view === "btc" ? "" : `, ${n.toLocaleString("en-US")} coin${n === 1 ? "" : "s"}`}${kit.waiting > 1 ? `. Loading ${kit.waiting.toLocaleString("en-US")} more…` : ""}`;
+  kit.el.status.textContent = !n ? "Loading the coins…" : `${Date.now() - feed.priced < 20000 + every * 1000 ? "● Live" : "Prices are late"} from ${feed.src === feed.ex && feed.srcKind === feed.kind ? feedName() : `${ourbitOn() && obit.full ? "Ourbit and " : ""}${sourceOf(feed.src, feed.srcKind)}`}${kit.view === "btc" ? "" : `, ${n.toLocaleString("en-US")} coin${n === 1 ? "" : "s"}`}${kit.waiting > 1 ? `. Loading ${kit.waiting.toLocaleString("en-US")} more…` : ""}`;
   if (kit.noted !== feed.at) { kit.noted = feed.at; kit.el.feedNote.replaceChildren(...feedNotes()); }
   if (!n && kit.view !== "volatility" && kit.view !== "btc" && !ownPrices()) { kit.key = ""; for (const k of ["top", "lines", "feel", "movers", "btc", "sectors"]) if (kit.el[k]) kit.el[k].replaceChildren(); kit.el.box = null; (kit.el.list || kit.el.top).replaceChildren(h(kit.el.list ? "li" : "p", { class: "empty" }, kit.problem ? "" : feed.at ? `${PLATFORMS[feed.ex].name} has no ${FEED_KINDS[feed.kind].toLowerCase()} that can be shown here.` : `Loading the coins of ${feedName()}…`)); return; }
   PAINTERS[kit.view](force);

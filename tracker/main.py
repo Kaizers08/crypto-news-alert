@@ -11,7 +11,7 @@ import os
 import sys
 import time
 
-from . import alerts, analyst, calendar_events, categories, dips, dominance, emotions, exchanges, feeds, market, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
+from . import alerts, analyst, calendar_events, categories, dips, dominance, emotions, exchanges, feeds, market, ourbit, predictor, prices, publish, pump_radar, scorer, tagger, trade, watcher
 from .util import ROOT, config, day, load, save
 
 DATA, CACHE = ROOT / "data", ROOT / ".cache"
@@ -190,6 +190,10 @@ def finish(cfg, now):
     gauges = market.refresh(state, now)
     cats = categories.refresh(state, now)
     markets = exchanges.refresh(state, now)
+    try:
+        ourbit.refresh(time.time())
+    except Exception as e:  # Only the Ourbit charts need it.
+        print(f"Ourbit problem: {type(e).__name__}: {e}")
     keep = set(stories)
     state["analyses"] = {k: v for k, v in state["analyses"].items() if k in keep}
     state["tried"] = {k: v for k, v in state["tried"].items() if k in keep}

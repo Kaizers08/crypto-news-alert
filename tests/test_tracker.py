@@ -1,9 +1,14 @@
+import contextlib
+import io
 import json
 import random
 import math
+import tempfile
+import time
 import unittest
+from pathlib import Path
 
-from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dips, dominance, emotions, exchanges, feeds, market as gauges, predictor, prices, pump_radar, scorer, tagger, trade, watcher
+from tracker import alerts, analyst, big_move, calendar_events, categories, correlation, dips, dominance, emotions, exchanges, feeds, market as gauges, ourbit, predictor, prices, pump_radar, scorer, tagger, trade, watcher
 from tracker.util import HttpError, config
 from tools import study_dominance as study
 
@@ -568,6 +573,46 @@ class Exchanges(unittest.TestCase):
         self.assertEqual((rows["okx"]["spotNew"], "JUSTLISTED" in rows["okx"]["spot"], len(asked)), (["JUSTLISTED"], True, 2))
         rows = {r["id"]: r for r in exchanges.refresh(state, NOW + 5 * 86400, get)}
         self.assertEqual(rows["okx"]["spotNew"], [])
+
+
+class Ourbit(unittest.TestCase):
+    START = 1798761600 - 20 * 86400  # Midnight.
+
+    def hours(self, n, start=None):
+        r = random.Random(3)
+        return [[(start or self.START) + i * 3600, 110 + r.random(), 90 - r.random(), 100 + r.random(), 100 + r.random()] for i in range(n)]
+
+    def test_join(self):
+        rows = self.hours(9)
+        out = ourbit.join(rows[1:], 4 * 3600)
+        self.assertEqual([b[0] for b in out], [rows[4][0], rows[8][0]])  # The cut first candle is left out.
+        self.assertEqual(out[0], [rows[4][0], max(r[1] for r in rows[4:8]), min(r[2] for r in rows[4:8]), rows[7][3], rows[4][4]])
+        self.assertEqual(time.gmtime(ourbit.start_of(self.START, ourbit.WEEK)).tm_wday, 0)
+
+    def test_gaps_and_packing(self):
+        rows = self.hours(5)
+        full = ourbit.whole(rows[:2] + rows[3:], 3600)
+        self.assertEqual(full[2], [rows[2][0], *[rows[1][3]] * 4])
+        self.assertEqual(ourbit.unpack(ourbit.pack(full, 1), 3600), full)
+
+    def test_growing_gives_the_same_as_reading_all(self):
+        rows = self.hours(19 * 24 + 7)
+        def made(part):
+            out = {f: ourbit.join(part, step) for f, step in ourbit.FRAMES.items() if f != "1w"}
+            return {**out, "1w": ourbit.join(out["1d"], ourbit.WEEK)}
+        for cut in (17 * 24, 17 * 24 + 1, 18 * 24 + 5):  # The last copy ended inside a day, or exactly with it.
+            part = rows[:cut]
+            part[-1] = [part[-1][0], 100, 99, 99.5, 100]  # It was still open.
+            day = part[-1][0] // 86400 * 86400
+            self.assertEqual(ourbit.grow(made(part), [r for r in rows if r[0] >= day]), {f: v[-ourbit.KEEP:] for f, v in made(rows).items()})
+
+    def test_a_failure_keeps_the_last_copy(self):
+        def fail(url, **kw):
+            raise HttpError(0, "down")
+        old = {f: {"BTC_USDT": ourbit.pack([[self.START, 2, 1, 1.5, 1.2]], 5)} for f in ourbit.FRAMES}
+        with tempfile.TemporaryDirectory() as d, contextlib.redirect_stdout(io.StringIO()):
+            ourbit.refresh(self.START + 7200, old, fail, Path(d))
+            self.assertEqual(json.loads((Path(d) / "1h.json").read_text("utf-8"))["coins"], old["1h"])
 
 
 class Confluence(unittest.TestCase):
