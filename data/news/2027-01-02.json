@@ -2459,6 +2459,26 @@
   "story": "681fd1ce5308"
  },
  {
+  "id": "4aa5d60f1d07",
+  "title": "Iraq’s US embassy targeted in Iranian drone attacks",
+  "summary": "Smoke and flames rose from the US embassy in Baghdad after it was targeted in five Iranian drone attacks.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iraqs-us-embassy-targeted-in-iranian-drone-attacks?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798900518,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "faf66d68ad22"
+ },
+ {
   "id": "0f6a197ac483",
   "title": "Surge in heating oil prices after strikes on Iran",
   "summary": "Some suppliers have been quoting around £330 for 300 litres, which had an average price of £275 on New Year's Eve.",
@@ -2481,5 +2501,67 @@
    "origin": "BBC"
   },
   "story": "3ae06925c34f"
+ },
+ {
+  "id": "d9b094b884b3",
+  "title": "Trump touts scale of Iran strikes during Mar-a-Lago press conference",
+  "summary": "Trump said the renewed strikes \"dwarfed\" the strikes on Iran that began the conflict in February.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/trump-touts-scale-of-iran-strikes-during-mar-a-lago-press-conference?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798901020,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d9b094b884b3"
+ },
+ {
+  "id": "7a4e130e8d8e",
+  "title": "Israeli strike on vehicle in Gaza City kills two Palestinian",
+  "summary": "An Israeli strike targeted a vehicle at the al-Sina'a intersection in western Gaza City. Palestinian media reported.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-01-clip-palestinians-killed-in-gazacity?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798901291,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "7a4e130e8d8e"
+ },
+ {
+  "id": "835d700bf7f2",
+  "title": "Eisenkot says joint US-Israel campaign against Iran was long planned",
+  "summary": "Israeli Prime Minister Gadi Eisenkot says the joint US-Israeli military campaign against Iran was planned.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-clip-eisenkot-us-israel-joint-campaign-iran-planned?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798901299,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "835d700bf7f2"
  }
 ]
