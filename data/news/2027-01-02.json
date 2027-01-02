@@ -1085,5 +1085,25 @@
    "origin": "Bitcoin Magazine"
   },
   "story": "f5e8a84783ae"
+ },
+ {
+  "id": "fa4463d1cbec",
+  "title": "France reels as ‘unprecedented’ Storm Eric leaves 550,000 without power",
+  "summary": "Three people injured, two of them seriously, as strong winds, heavy rain and snow lash the country.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/france-reels-as-unprecedented-storm-eric-leaves-550000-without-power?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798855560,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "fa4463d1cbec"
  }
 ]
