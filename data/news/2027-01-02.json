@@ -2257,5 +2257,25 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "80e6fe246a25",
+  "title": "Washington judge holds Kalshi in contempt, levies fines for breaching betting injunction",
+  "summary": "Washington’s attorney general said the ruling shows that Kalshi must take Washington’s laws seriously.",
+  "link": "https://cointelegraph.com/news/washington-judge-holds-kalshi-in-contempt-levies-fines-for-breaching-betting-injunction?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798897080,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "80e6fe246a25"
  }
 ]
