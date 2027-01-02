@@ -60,7 +60,11 @@
   "created": 1798830648,
   "due": 1798917048,
   "entry": 0.1312,
-  "result": null
+  "result": {
+   "move": -0.13643,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798833034-QNT",
@@ -73,7 +77,11 @@
   "created": 1798833034,
   "due": 1798919434,
   "entry": 127.68,
-  "result": null
+  "result": {
+   "move": -0.06837,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798837768-BANANA",

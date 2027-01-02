@@ -1442,5 +1442,28 @@
   "target": 0.4870000000000001,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798920000-4h-PYTH",
+  "s": "PYTH",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pulse"
+  ],
+  "chance": 0.5989,
+  "facts": {
+   "above": 0.115,
+   "btc": -1,
+   "rank": 0.639,
+   "volume": 1.14
+  },
+  "at": 1798920255,
+  "due": 1799265600,
+  "entry": 0.03673,
+  "stop": 0.03909,
+  "target": 0.03437,
+  "proven": false,
+  "result": null
  }
 ]
