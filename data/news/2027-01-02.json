@@ -1020,6 +1020,26 @@
   "story": "f0172e9f2e19"
  },
  {
+  "id": "dbb650f08e63",
+  "title": "How Pepsi lost its fizz in the soda wars",
+  "summary": "The brand faces the loss of major contracts, a shift in consumer habits and household cost of living pressures.",
+  "link": "https://www.bbc.co.uk/news/articles/cwzr5gk76vj6o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798852072,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "dbb650f08e63"
+ },
+ {
   "id": "409bfe79bd49",
   "title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
   "summary": "Iran has fired missiles towards Israel as US-Israeli strikes resume on Iran.",
@@ -1744,6 +1764,26 @@
   "story": "c4cdb75fdff8"
  },
  {
+  "id": "cebbe5271c0f",
+  "title": "Smokejumping and other unusual career paths to new US Congress",
+  "summary": "New members to be sworn in on Sunday include a firefighter, a musician and a sticker boss.",
+  "link": "https://www.bbc.co.uk/news/articles/c6g77g90g8r5o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798879558,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "cebbe5271c0f"
+ },
+ {
   "id": "1ed3e0e5ea5d",
   "title": "Three reasons the US used the ‘Mother of All Bombs’ on Iran",
   "summary": "The US used its largest non-nuclear bomb against an Iranian island in the Strait of Hormuz.",
@@ -1791,5 +1831,45 @@
    "origin": "Cointelegraph"
   },
   "story": "5b229ab8eac4"
+ },
+ {
+  "id": "0319b435dd4f",
+  "title": "Photos: Iranians rally against new wave of US and Israeli strikes",
+  "summary": "Demonstrations erupt across Tehran as citizens accuse US and Israel of violating Iran's sovereignty with recent attacks.",
+  "link": "https://www.aljazeera.com/gallery/2027/1/2/photos-tehran-protests-erupt-against-us-and-israeli-strikes-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798880270,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0319b435dd4f"
+ },
+ {
+  "id": "af13bd7c9f50",
+  "title": "Iran pledges military response after new US-Israel attacks on key officials",
+  "summary": "Senior officials, facilities and civilian infrastructure are being attacked again as the internet is cut off in Iran.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/iran-pledges-military-response-after-new-us-israel-attacks-on-key-officials?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798880592,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "af13bd7c9f50"
  }
 ]
