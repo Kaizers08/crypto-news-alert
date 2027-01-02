@@ -355,5 +355,25 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "d9ea47c9c66f",
+  "title": "Why Iran is targeting Gulf economies and civilians",
+  "summary": "Regional analyst Rashid Al-Mohannadi speaks to Al Jazeera on Iran’s attacks on Gulf states.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-why-iran-is-targeting-gulf-countries?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798915302,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d9ea47c9c66f"
  }
 ]
