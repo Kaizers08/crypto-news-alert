@@ -165,5 +165,89 @@
    "origin": "MarketWatch"
   },
   "story": "b94b1dba9cd4"
+ },
+ {
+  "id": "1d7d0d9d0f44",
+  "title": "US embassy in Cyprus orders staff to shelter amid ‘regional hostilities’",
+  "summary": "The US embassy in Cyprus has asked its staff to shelter in place, citing 'escalating regional hostilities'.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-embassy-in-cyprus-orders-staff-to-shelter-amid-regional?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798910460,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1d7d0d9d0f44"
+ },
+ {
+  "id": "2ace35eb5763",
+  "title": "Six killed as Bangladesh forces accused of firing on Hasina supporters",
+  "summary": "At least six people were killed and dozens injured after security forces allegedly opened fire.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-sv-bangladesh-six-killed-hasina-gopalganj-clashes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798910480,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "2ace35eb5763"
+ },
+ {
+  "id": "76283419c64a",
+  "title": "White House dismisses claims Cuba poses a ‘small’ threat to US",
+  "summary": "White House spokesperson Mike Waltz said President Donald Trump acted against Cuba due to ‘drone and maritime threats’.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/white-house-dismisses-claims-cuba-poses-a-small-threat-to-us?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798910686,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "76283419c64a"
+ },
+ {
+  "id": "373f1cebe844",
+  "title": "Trump’s strategy for the third phase of the Iran war",
+  "summary": "The US president knows he has to finish the job in Iran, and Democrats may find it hard to stop him.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/2/trumps-strategy-for-the-third-phase-of-the-iran-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798910928,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "373f1cebe844"
  }
 ]
