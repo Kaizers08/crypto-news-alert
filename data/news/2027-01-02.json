@@ -998,5 +998,25 @@
    "origin": "MarketWatch"
   },
   "story": "3ae06925c34f"
+ },
+ {
+  "id": "f0172e9f2e19",
+  "title": "California hit by flash floods on New Year’s Day",
+  "summary": "A powerful winter storm is wreaking havoc across California, flooding streets in Los Angeles and triggering mudslides.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/california-hit-by-flash-floods-on-new-years-day?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798852029,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f0172e9f2e19"
  }
 ]
