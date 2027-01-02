@@ -1,0 +1,114 @@
+[
+ {
+  "id": "3ae06925c34f-BTC",
+  "story": "3ae06925c34f",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.58,
+  "group": "war|crypto|DOWN",
+  "notes": [
+   "The price had already moved a lot before this call"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798851750,
+  "news_time": 1798851420,
+  "due": 1798938150,
+  "entry": 46858.21,
+  "result": null
+ },
+ {
+  "id": "3ae06925c34f-OIL",
+  "story": "3ae06925c34f",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 1,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.68,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798851750,
+  "news_time": 1798851420,
+  "due": 1798938150,
+  "entry": 80.63999938964844,
+  "result": null
+ },
+ {
+  "id": "3ae06925c34f-ETH",
+  "story": "3ae06925c34f",
+  "symbol": "ETH",
+  "class": "crypto",
+  "rank": 2,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.455,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "The price had already moved a lot before this call"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798851750,
+  "news_time": 1798851420,
+  "due": 1798938150,
+  "entry": 1537.5,
+  "result": null
+ },
+ {
+  "id": "3ae06925c34f-SP500",
+  "story": "3ae06925c34f",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 3,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.631,
+  "group": "ai|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798851750,
+  "news_time": 1798851420,
+  "due": 1798938150,
+  "entry": 7265.60986328125,
+  "result": null
+ }
+]

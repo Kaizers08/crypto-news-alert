@@ -2262,6 +2262,38 @@
    ],
    "engine": "local",
    "time": 1798848441
+  },
+  "3ae06925c34f": {
+   "what_happened": "Oil prices rose 4.6% in 24 hours while Bitcoin fell 5.0% after US and Israel launched strikes on Iran.",
+   "already_known": "The strike event is confirmed by the headline. The price moves are already reflected in the 24-hour data.",
+   "next_effects": "Oil may continue to rise if the conflict escalates. Bitcoin could fall further if risk aversion increases.",
+   "case_up": "Historical data shows war news often lowers commodities by 0.52% on average.",
+   "case_down": "Historical data shows war news rarely lowers crypto; it usually drops them.",
+   "would_prove_wrong": "A sudden de-escalation or a major US market reopening could reverse the trend.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "3ae06925c34f"
+   ],
+   "engine": "local",
+   "time": 1798851707
   }
  },
  "alerts": [
@@ -7764,7 +7796,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8840,7 +8872,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -9953,7 +9985,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11040,7 +11072,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -15148,7 +15180,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -19665,7 +19697,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -23779,7 +23811,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -25250,7 +25282,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798850903,
+   "at": 1798851750,
    "source": "own",
    "known": [
     "0G",
@@ -26797,12 +26829,8 @@
   }
  },
  "emotion": {
-  "at": 1798847633,
+  "at": 1798851750,
   "days": [
-   [
-    1795824000,
-    10
-   ],
    [
     1795910400,
     11
@@ -26938,6 +26966,10 @@
    [
     1798761600,
     19
+   ],
+   [
+    1798848000,
+    12
    ]
   ]
  }

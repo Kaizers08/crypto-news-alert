@@ -905,5 +905,51 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "29b2e1ac47b4",
+  "title": "Explosions reported in Tel Aviv and Jerusalem",
+  "summary": "Loud explosions have been heard in Tel Aviv, Jerusalem after the US and Israel resumed strikes on Iran.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-reported-in-tel-aviv-and-jerusalem?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798849483,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "29b2e1ac47b4"
+ },
+ {
+  "id": "3ae06925c34f",
+  "title": "Oil prices climb, bitcoin slides as U.S. and Israel launch new strikes on Iran",
+  "summary": "Crude prices spiked on offshore platforms like Hyperliquid, even though U.S. markets were closed for the New Year’s Day holiday.",
+  "link": "https://www.marketwatch.com/story/oil-prices-climb-bitcoin-slides-as-u-s-and-israel-launch-new-strikes-on-iran-21184e67?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798851420,
+  "tags": {
+   "assets": [
+    "BTC",
+    "OIL"
+   ],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "OIL": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "3ae06925c34f"
  }
 ]
