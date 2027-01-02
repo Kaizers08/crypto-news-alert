@@ -1891,5 +1891,45 @@
    "origin": "Al Jazeera"
   },
   "story": "6b53d00b7aca"
+ },
+ {
+  "id": "e12096555107",
+  "title": "Lebanon president warns country cannot be drawn into new ‘confrontation’",
+  "summary": "President Joseph Aoun urges people 'not to embroil Lebanon' into other peoples' wars as US and Israel attack Iran again.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/lebanon-president-warns-country-cannot-be-drawn-into-new?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798883028,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e12096555107"
+ },
+ {
+  "id": "1d373720db82",
+  "title": "Colombia’s president says strike on drug trafficking group kills 31",
+  "summary": "President Abelardo De la Espriella says a drug trafficking group in the northern La Guajira department was targeted.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/colombias-president-says-strike-on-drug-trafficking-group-kills-31?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798883293,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "1d373720db82"
  }
 ]
