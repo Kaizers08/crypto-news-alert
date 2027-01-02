@@ -36,5 +36,17 @@
   "due": 1798996246,
   "entry": 0.00925,
   "result": null
+ },
+ {
+  "id": "1798913797-BANANA-big",
+  "symbol": "BANANA",
+  "class": "crypto",
+  "pair": "BANANAUSDT",
+  "kind": "big",
+  "p": 0.817,
+  "created": 1798913797,
+  "due": 1799000197,
+  "entry": 5.139,
+  "result": null
  }
 ]

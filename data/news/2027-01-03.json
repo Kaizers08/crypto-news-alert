@@ -249,5 +249,111 @@
    "origin": "Al Jazeera"
   },
   "story": "373f1cebe844"
+ },
+ {
+  "id": "c9c781822421",
+  "title": "What the new Congress means for Donald Trump",
+  "summary": "Al Jazeera’s Ahmed Ghoneim explains how the new US Congress could reshape Donald Trump’s final two years in office.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/what-the-new-congress-means-for-donald-trump?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798912142,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c9c781822421"
+ },
+ {
+  "id": "e7e3ff4e0dbf",
+  "title": "Trump claims Iran’s supreme leader Mojtaba Khamenei killed in strikes",
+  "summary": "Iran has not confirmed the death.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/trump-claims-irans-supreme-leader-mojtaba-khamenei-killed-in-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798912542,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "6dc98f5d3f66",
+  "title": "AI meets crypto in 2027: Beyond the hype, where is the demand?",
+  "summary": "Trading and stablecoin payments are emerging as practical uses for AI and crypto, but wider adoption will depend on demand, security and accountability.",
+  "link": "https://cointelegraph.com/magazine/ai-crypto-2027-what-works-beyond-hype?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798912800,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "Cointelegraph"
+  },
+  "story": "6dc98f5d3f66"
+ },
+ {
+  "id": "a2624d06ab35",
+  "title": "Want to work less but not ready to retire? Here’s how to make the shift.",
+  "summary": "Author of “The Shift Playbook” and others who have made the switch share their advice on this big move.",
+  "link": "https://www.marketwatch.com/story/want-to-work-less-but-not-ready-to-retire-heres-how-to-make-the-shift-0001cdf7?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798912920,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "a2624d06ab35"
+ },
+ {
+  "id": "973cd2cd347b",
+  "title": "Mojtaba Khamenei: Iran’s supreme leader Trump claims ‘killed’ by US, Israel",
+  "summary": "Iran has yet to confirm the death of Iran's supreme leader after US President Donald Trump said he was killed in strike.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/mojtaba-khamenei-irans-supreme-leader-trump-claims-killed-by-us-israel?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798913107,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]

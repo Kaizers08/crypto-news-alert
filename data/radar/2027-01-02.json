@@ -43,7 +43,11 @@
   "created": 1798826639,
   "due": 1798913039,
   "entry": 4.749,
-  "result": null
+  "result": {
+   "move": 0.2529,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798830648-ENA",
