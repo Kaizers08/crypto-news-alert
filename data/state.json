@@ -1378,6 +1378,26 @@
    ],
    "engine": "local",
    "time": 1798916988
+  },
+  "763e5ab55863": {
+   "what_happened": "Tesla reported strong vehicle deliveries but noted battery availability limits production.",
+   "already_known": "Tesla stock rose 1.5% in the last 24 hours.",
+   "next_effects": "No specific events are scheduled for the next 24 hours.",
+   "case_up": "Strong delivery numbers might support the stock.",
+   "case_down": "Battery constraints could limit future growth.",
+   "would_prove_wrong": "If battery issues worsen or demand drops.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "TSLA",
+     "direction": 0
+    }
+   ],
+   "source_ids": [
+    "763e5ab55863"
+   ],
+   "engine": "local",
+   "time": 1798921104
   }
  },
  "alerts": [
@@ -2537,7 +2557,7 @@
  },
  "categories": {
   "at": {
-   "ai": 1798877512,
+   "ai": 1798921141,
    "agents": 1798913797,
    "meme": 1798883140,
    "l1": 1798917834,
@@ -6886,7 +6906,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7962,7 +7982,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",
@@ -9075,7 +9095,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10157,7 +10177,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",
@@ -14265,7 +14285,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",
@@ -18782,7 +18802,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",
@@ -20557,7 +20577,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798917036,
+   "at": 1798921141,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21409,7 +21429,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798917036
+   "tried": 1798921141
   },
   "bybit|spot": {
    "coins": [
@@ -22897,7 +22917,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",
@@ -24368,7 +24388,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798920250,
+   "at": 1798921141,
    "source": "own",
    "known": [
     "0G",

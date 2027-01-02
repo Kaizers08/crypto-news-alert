@@ -487,5 +487,47 @@
    "origin": "Al Jazeera"
   },
   "story": "e1718789aa7d"
+ },
+ {
+  "id": "763e5ab55863",
+  "title": "Tesla sets new records for vehicle deliveries while overcoming a big constraint",
+  "summary": "Demand for Tesla vehicles is strong, but an analyst notes that management has found battery availability to be a “limiting factor” for production.",
+  "link": "https://www.marketwatch.com/story/tesla-sets-new-records-for-vehicle-deliveries-while-overcoming-a-big-constraint-3382802e?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798920360,
+  "tags": {
+   "assets": [
+    "TSLA"
+   ],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "763e5ab55863"
+ },
+ {
+  "id": "18b87bf48d29",
+  "title": "One dead and others injured in firework-related incidents despite Dutch ban",
+  "summary": "This week marked the first time the Netherlands celebrated New Year's since a firework ban came into effect.",
+  "link": "https://www.bbc.co.uk/news/articles/c9j33j4ejjv5o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798920433,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "18b87bf48d29"
  }
 ]
