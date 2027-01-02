@@ -1248,5 +1248,34 @@
   "target": 110.78285714285711,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798858800-3h-JUP",
+  "s": "JUP",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "momentum",
+   "breakout",
+   "double",
+   "box",
+   "hull",
+   "agree",
+   "pulse"
+  ],
+  "chance": 0.5251,
+  "facts": {
+   "above": 0.033,
+   "btc": -1,
+   "rank": 0.377,
+   "volume": 1.37
+  },
+  "at": 1798859199,
+  "due": 1799377200,
+  "entry": 0.1824,
+  "stop": 0.19384285714285715,
+  "target": 0.15951428571428572,
+  "proven": false,
+  "result": null
  }
 ]

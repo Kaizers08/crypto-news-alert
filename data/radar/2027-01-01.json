@@ -213,7 +213,11 @@
   "created": 1798769403,
   "due": 1798855803,
   "entry": 0.00965,
-  "result": null
+  "result": {
+   "move": -0.08083,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798769403-HOME-trade",
@@ -226,7 +230,11 @@
   "created": 1798769403,
   "due": 1798855803,
   "entry": 0.00965,
-  "result": null
+  "result": {
+   "move": -0.08083,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798770200-PROVE",
@@ -239,7 +247,11 @@
   "created": 1798770200,
   "due": 1798856600,
   "entry": 0.1074,
-  "result": null
+  "result": {
+   "move": -0.11453,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798776525-HOME-big",
