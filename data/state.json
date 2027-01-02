@@ -2294,6 +2294,38 @@
    ],
    "engine": "local",
    "time": 1798851707
+  },
+  "f5e8a84783ae": {
+   "what_happened": "Bitcoin dropped 4% after news of strikes on Iran.",
+   "already_known": "The price drop is already reflected in the current data.",
+   "next_effects": "Prices may remain volatile for 24 hours.",
+   "case_up": "Oil prices rose 4.6% due to the same event.",
+   "case_down": "Gold rose 1.6% while stocks fell 2.1%.",
+   "would_prove_wrong": "If markets stabilize quickly, the impact fades.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "GOLD",
+     "direction": 1
+    }
+   ],
+   "source_ids": [
+    "f5e8a84783ae"
+   ],
+   "engine": "local",
+   "time": 1798855340
   }
  },
  "alerts": [
@@ -7795,7 +7827,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8871,7 +8903,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -9984,7 +10016,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11071,7 +11103,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -15179,7 +15211,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -19696,7 +19728,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -23810,7 +23842,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -25281,7 +25313,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798854113,
+   "at": 1798855393,
    "source": "own",
    "known": [
     "0G",
@@ -26828,7 +26860,7 @@
   }
  },
  "emotion": {
-  "at": 1798851750,
+  "at": 1798855393,
   "days": [
    [
     1795910400,

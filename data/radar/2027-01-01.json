@@ -196,7 +196,11 @@
   "created": 1798765384,
   "due": 1798851784,
   "entry": 0.1029,
-  "result": null
+  "result": {
+   "move": -0.07191,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798769403-HOME",

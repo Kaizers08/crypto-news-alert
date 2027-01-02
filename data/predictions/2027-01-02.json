@@ -82,7 +82,10 @@
   "news_time": 1798851420,
   "due": 1798938150,
   "entry": 1537.5,
-  "result": null
+  "result": null,
+  "also": [
+   "f5e8a84783ae"
+  ]
  },
  {
   "id": "3ae06925c34f-SP500",
@@ -109,6 +112,89 @@
   "news_time": 1798851420,
   "due": 1798938150,
   "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "f5e8a84783ae-BTC",
+  "story": "f5e8a84783ae",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": null,
+  "direction": -1,
+  "calls": {
+   "rules": 0,
+   "local": -1
+  },
+  "agreement": "ai_only",
+  "score": 0.455,
+  "group": "ai|crypto|DOWN",
+  "notes": [
+   "The price had already moved a lot before this call"
+  ],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798855393,
+  "news_time": 1798855011,
+  "due": 1798941793,
+  "entry": 47232.04,
+  "result": null
+ },
+ {
+  "id": "f5e8a84783ae-OIL",
+  "story": "f5e8a84783ae",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798855393,
+  "news_time": 1798855011,
+  "due": 1798941793,
+  "entry": 80.63999938964844,
+  "result": null
+ },
+ {
+  "id": "f5e8a84783ae-GOLD",
+  "story": "f5e8a84783ae",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": null,
+  "direction": 1,
+  "calls": {
+   "rules": 0,
+   "local": 1
+  },
+  "agreement": "ai_only",
+  "score": 0.55,
+  "group": "ai|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Bitcoin Magazine"
+  ],
+  "created": 1798855393,
+  "news_time": 1798855011,
+  "due": 1798941793,
+  "entry": 3588.89990234375,
   "result": null
  }
 ]
