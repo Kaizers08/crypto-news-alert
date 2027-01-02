@@ -478,7 +478,13 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 49425.1,
-  "result": null,
+  "result": {
+   "time": 1798898400,
+   "price": 46898.19,
+   "move": -0.05113,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "3abaf0097f1c",
    "c4cdb75fdff8"
@@ -604,7 +610,13 @@
   "news_time": 1798807979,
   "due": 1798894927,
   "entry": 1617.47,
-  "result": null,
+  "result": {
+   "time": 1798898400,
+   "price": 1524.24,
+   "move": -0.05764,
+   "vs_market": -0.00441,
+   "hit": true
+  },
   "also": [
    "3abaf0097f1c",
    "c4cdb75fdff8"
@@ -635,7 +647,13 @@
   "news_time": 1798810383,
   "due": 1798897336,
   "entry": 49543.66,
-  "result": null
+  "result": {
+   "time": 1798898400,
+   "price": 46898.19,
+   "move": -0.0534,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "3a3b24408e1c-BTC",
@@ -662,7 +680,13 @@
   "news_time": 1798809734,
   "due": 1798898164,
   "entry": 49537.86,
-  "result": null
+  "result": {
+   "time": 1798898400,
+   "price": 46898.19,
+   "move": -0.05329,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "3a3b24408e1c-SP500",
