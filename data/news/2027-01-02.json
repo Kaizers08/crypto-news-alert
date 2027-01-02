@@ -2033,5 +2033,25 @@
    "origin": "BBC"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "0a6f0b7d4a4f",
+  "title": "America’s military supremacy is exposing the limits of its power",
+  "summary": "From Cuba to Iran, Washington is demonstrating its capacity to destroy, but not to secure the political outcomes it wants.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/2/americas-military-supremacy-is-exposing-the-limits-of-its-power?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798887746,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "0a6f0b7d4a4f"
  }
 ]
