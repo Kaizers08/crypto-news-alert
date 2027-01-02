@@ -771,7 +771,12 @@
   "stop": 0.3475285714285714,
   "target": 0.29374285714285714,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.29374285714285714,
+   "made": 0.10679,
+   "time": 1798875900
+  }
  },
  {
   "id": "1798732800-4h-JUP",
@@ -1334,6 +1339,29 @@
   "entry": 0.1655,
   "stop": 0.17500000000000002,
   "target": 0.14650000000000002,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798876800-4h-SUN",
+  "s": "SUN",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "pulse"
+  ],
+  "chance": 0.6163,
+  "facts": {
+   "above": 0.066,
+   "btc": -1,
+   "rank": 0.852,
+   "volume": 0.67
+  },
+  "at": 1798877521,
+  "due": 1799222400,
+  "entry": 0.01294,
+  "stop": 0.013128571428571429,
+  "target": 0.012751428571428572,
   "proven": false,
   "result": null
  }

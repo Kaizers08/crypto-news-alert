@@ -178,5 +178,43 @@
   "due": 1798956624,
   "entry": 0.07483,
   "result": null
+ },
+ {
+  "id": "1798877512-AVNT",
+  "symbol": "AVNT",
+  "class": "crypto",
+  "pair": "AVNTUSDT",
+  "kind": "call",
+  "pattern": "surge_volume",
+  "direction": -1,
+  "created": 1798877512,
+  "due": 1798963912,
+  "entry": 0.0541,
+  "result": null
+ },
+ {
+  "id": "1798877512-SUI",
+  "symbol": "SUI",
+  "class": "crypto",
+  "pair": "SUIUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798877512,
+  "due": 1798963912,
+  "entry": 0.5184,
+  "result": null
+ },
+ {
+  "id": "1798877512-AVNT-big",
+  "symbol": "AVNT",
+  "class": "crypto",
+  "pair": "AVNTUSDT",
+  "kind": "big",
+  "p": 0.817,
+  "created": 1798877512,
+  "due": 1798963912,
+  "entry": 0.0541,
+  "result": null
  }
 ]
