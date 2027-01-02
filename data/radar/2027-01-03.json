@@ -48,5 +48,18 @@
   "due": 1799000197,
   "entry": 5.139,
   "result": null
+ },
+ {
+  "id": "1798919462-QNT",
+  "symbol": "QNT",
+  "class": "crypto",
+  "pair": "QNTUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798919462,
+  "due": 1799005862,
+  "entry": 118.91,
+  "result": null
  }
 ]

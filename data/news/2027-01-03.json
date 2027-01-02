@@ -420,5 +420,72 @@
    "origin": "Al Jazeera"
   },
   "story": "5eb7f5790206"
+ },
+ {
+  "id": "04efbb2c9d91",
+  "title": "Eisenkot ‘does not seek war’, Israeli FM says after renewed strikes on Iran",
+  "summary": "Israeli FM Yair Lapid said Eisenkot ‘does not seek war’ but had to act on ‘unequivocal’ intelligence of Iran threat.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eisenkot-does-not-seek-war-israeli-fm-says-after-renewed-strikes-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798917448,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "f1c8fcd1a25a",
+  "title": "Qatar condemns Iranian drone attack on Doha school",
+  "summary": "Qatar’s Foreign Ministry has condemned an Iranian drone attack that targeted Awsaj Academy",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/qatar-condemns-iranian-drone-attack-on-doha-school?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798918443,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "75469e7be66e"
+ },
+ {
+  "id": "e1718789aa7d",
+  "title": "Iranians take to streets after Trump says Mojtaba Khamenei is dead",
+  "summary": "Iranians took to the streets of Tehran on Saturday after US President Donald Trump said Mojtaba Khamenei is dead.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/2-1-clip-iranians-rally-tehran-trump-mojtaba-khamenei-death?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798918890,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "e1718789aa7d"
  }
 ]
