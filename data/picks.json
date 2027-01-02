@@ -964,7 +964,12 @@
   "stop": 1.456,
   "target": 1.279,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 1.279,
+   "made": 0.08247,
+   "time": 1798903800
+  }
  },
  {
   "id": "1798776000-4h-QNT",

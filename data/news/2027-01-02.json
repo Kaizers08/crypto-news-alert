@@ -2653,5 +2653,72 @@
    "origin": "Al Jazeera"
   },
   "story": "75469e7be66e"
+ },
+ {
+  "id": "674e791cd38e",
+  "title": "Brighton beat Manchester United 4-2 to move second in Premier League",
+  "summary": "Brighton overcome an improved United, but defensive woes haunt relegation-threatened giants once again.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/brighton-beat-manchester-united-4-2-to-move-second-in-premier-league?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798903786,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b53d00b7aca"
+ },
+ {
+  "id": "97a1265bb94d",
+  "title": "Manchester City vs Tottenham: Premier League – teams, prediction, lineups",
+  "summary": "Premier League title challengers Man City face midtable Tottenham in Sunday's fixture. Here's what to know.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/manchester-city-tottenham-hotspur-premier-league-predictions-teams?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798903913,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b53d00b7aca"
+ },
+ {
+  "id": "98451f0a8a8d",
+  "title": "Trump says massive US strikes on Iran aim to ‘demolish’ its threat",
+  "summary": "Trump has announced an expanded US offensive against Iran, involving an unprecedented concentration of military assets",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/trump-says-massive-us-strikes-on-iran-aim-to-demolish-its-threat?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798903931,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]

@@ -3308,7 +3308,7 @@
    },
    "DASH": {
     "name": "Dash",
-    "rank": 103
+    "rank": 101
    },
    "NVDAB": {
     "name": "NVIDIA (bStocks Tokenized Stock)",
@@ -3592,7 +3592,6 @@
    "CKB",
    "COW",
    "CRCLB",
-   "DASH",
    "DIA",
    "DYM",
    "EDEN",
@@ -7976,7 +7975,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8502,7 +8501,6 @@
     "AERO",
     "AEVO",
     "AGLD",
-    "AI",
     "AIXBT",
     "ALGO",
     "ALLO",
@@ -8708,6 +8706,7 @@
     "AEHR",
     "AEON",
     "AGPU",
+    "AI",
     "AKE",
     "ALAB",
     "AMAT",
@@ -9052,7 +9051,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
@@ -10165,7 +10164,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11247,7 +11246,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
@@ -11807,6 +11806,7 @@
     "AERO",
     "AEVO",
     "AGLD",
+    "AI",
     "ALGO",
     "ALICE",
     "ALLO",
@@ -12082,7 +12082,6 @@
     "AB",
     "ACN",
     "AEON",
-    "AI",
     "AIA",
     "AIN",
     "AIO",
@@ -15355,7 +15354,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
@@ -19872,7 +19871,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
@@ -20891,7 +20890,6 @@
     "CVC",
     "CVX",
     "CYBER",
-    "DASH",
     "DEXE",
     "DIA",
     "DOGE",
@@ -21267,6 +21265,7 @@
     "CYS",
     "DAMD",
     "DANGOTE",
+    "DASH",
     "DATA",
     "DBR",
     "DDOG",
@@ -21647,7 +21646,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798901166,
+   "at": 1798905238,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22499,7 +22498,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798901166
+   "tried": 1798905238
   },
   "bybit|spot": {
    "coins": [
@@ -23987,7 +23986,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
@@ -25458,7 +25457,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798904392,
+   "at": 1798905238,
    "source": "own",
    "known": [
     "0G",
