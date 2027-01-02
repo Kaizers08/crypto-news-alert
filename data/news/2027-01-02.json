@@ -907,6 +907,33 @@
   "story": "c4cdb75fdff8"
  },
  {
+  "id": "738dea243520",
+  "title": "US and Israel launch fresh strikes on Iran, reportedly target Supreme Leader Khamenei",
+  "summary": "So much for nothing imminent. Less than 24 hours after Trump said there was nothing imminent on Iran, the US and Israel have resumed large-scale strikes on the country. The most-notable development so far is that those explosions in Mashhad that I highlighted in my earlier post were reportedly an I…",
+  "link": "https://investinglive.com/news/us-and-israel-launch-fresh-strikes-on-iran-reportedly-target-supreme-leader-khamenei/",
+  "source": "investingLive",
+  "official": false,
+  "time": 1798849026,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "investingLive"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
   "id": "29b2e1ac47b4",
   "title": "Explosions reported in Tel Aviv and Jerusalem",
   "summary": "Loud explosions have been heard in Tel Aviv, Jerusalem after the US and Israel resumed strikes on Iran.",
@@ -925,6 +952,26 @@
    "origin": "Al Jazeera"
   },
   "story": "29b2e1ac47b4"
+ },
+ {
+  "id": "d120247d377c",
+  "title": "Uganda’s Mount Elgon families fight to keep their land",
+  "summary": "Residents facing eviction over landslide risks say government payouts are too little to start anew.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/ugandas-mount-elgon-families-fight-to-keep-their-land?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798851324,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d120247d377c"
  },
  {
   "id": "3ae06925c34f",
