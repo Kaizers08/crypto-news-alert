@@ -529,5 +529,50 @@
    "origin": "BBC"
   },
   "story": "18b87bf48d29"
+ },
+ {
+  "id": "bbfb85c9cea3",
+  "title": "Iran hit with new strikes as Israel PM says wants ‘better regime’ in Tehran",
+  "summary": "Iran’s health ministry says so far 216 people have been killed and 1,029 injured in a day of US-Israeli attacks.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/iran-hit-with-new-strikes-as-israel-pm-says-wants-better-regime-in-tehran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798922362,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "dcea7eac96a2",
+  "title": "Cyprus says ‘not involved’ in war on Iran as UK bases face threats",
+  "summary": "Cypriot President said his country is ‘not involved’ in the US-Israel war on Iran as UK bases face threats.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/cyprus-says-not-involved-in-war-on-iran-as-uk-bases-face-threats?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798923003,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "dcea7eac96a2"
  }
 ]
