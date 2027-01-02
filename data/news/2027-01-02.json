@@ -1448,5 +1448,27 @@
    "origin": "Al Jazeera"
   },
   "story": "252f8e7b070a"
+ },
+ {
+  "id": "c9639fc41b78",
+  "title": "Condemn loudly, act never: Why the US gets away with striking Cuba",
+  "summary": "China and Russia's reluctance to challenge Washington is giving Trump a free hand in Latin America.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/2/condemn-loudly-act-never-why-the-us-gets-away-with-striking-cuba?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798873206,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c9639fc41b78"
  }
 ]
