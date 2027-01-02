@@ -263,7 +263,11 @@
   "created": 1798776525,
   "due": 1798862925,
   "entry": 0.01075,
-  "result": null
+  "result": {
+   "move": -0.19163,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798779661-STRK-big",

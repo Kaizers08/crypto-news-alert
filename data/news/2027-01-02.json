@@ -1145,5 +1145,50 @@
    "origin": "Al Jazeera"
   },
   "story": "52d702dfd9b8"
+ },
+ {
+  "id": "43f64437bf6c",
+  "title": "US-Israel strikes target Iran’s supreme leader and other officials: Reports",
+  "summary": "Iran’s former chief nuclear negotiator Saeed Jalili is killed in renewed US-Israeli attack.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/us-israel-strikes-target-irans-supreme-leader-and-other-officials-reports?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798861927,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "98e6f650aa36",
+  "title": "Eyewitness captures moment US-Israel strike hits Iran",
+  "summary": "Eyewitness footage from Iran’s northeastern city of Mashhad captures the moment US-Israeli strike hits Iran.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/eyewitness-captures-moment-us-israel-strike-hits-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798862592,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "98e6f650aa36"
  }
 ]

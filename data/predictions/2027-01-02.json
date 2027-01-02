@@ -12,7 +12,7 @@
    "local": -1
   },
   "agreement": "agree",
-  "score": 0.58,
+  "score": 0.73,
   "group": "war|crypto|DOWN",
   "notes": [
    "The price had already moved a lot before this call"
@@ -68,7 +68,7 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.455,
+  "score": 0.568,
   "group": "ai|crypto|DOWN",
   "notes": [
    "The price had already moved a lot before this call"
@@ -127,7 +127,7 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.455,
+  "score": 0.568,
   "group": "ai|crypto|DOWN",
   "notes": [
    "The price had already moved a lot before this call"
