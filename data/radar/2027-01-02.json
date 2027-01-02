@@ -216,5 +216,18 @@
   "due": 1798963912,
   "entry": 0.0541,
   "result": null
+ },
+ {
+  "id": "1798884617-BICO-trade",
+  "symbol": "BICO",
+  "class": "crypto",
+  "pair": "BICOUSDT",
+  "kind": "trade",
+  "pattern": "pattern",
+  "direction": 1,
+  "created": 1798884617,
+  "due": 1798971017,
+  "entry": 0.00886,
+  "result": null
  }
 ]

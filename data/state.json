@@ -2673,6 +2673,18 @@
    "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
    "class": "crypto",
    "time": 1798808527
+  },
+  {
+   "symbol": "BICO",
+   "direction": 1,
+   "action": "LONG",
+   "story": null,
+   "score": 1,
+   "pred": null,
+   "confidence": 61,
+   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
+   "class": "crypto",
+   "time": 1798884617
   }
  ],
  "gemini": {
@@ -3612,8 +3624,8 @@
    "restake": 1798883140,
    "rwa": 1798846775,
    "token": 1798850903,
-   "stock": 1798840932,
-   "exchange": 1798840932,
+   "stock": 1798884617,
+   "exchange": 1798884617,
    "infra": 1798842034,
    "depin": 1798848503,
    "storage": 1798845981,
@@ -7446,6 +7458,7 @@
     "AERO",
     "AEVO",
     "AGLD",
+    "AI",
     "AIXBT",
     "ALGO",
     "ALLO",
@@ -7655,7 +7668,6 @@
    ],
    "rest": [
     "AEON",
-    "AI",
     "ARG",
     "ASP",
     "ATH",
@@ -7941,7 +7953,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8467,6 +8479,7 @@
     "AERO",
     "AEVO",
     "AGLD",
+    "AI",
     "AIXBT",
     "ALGO",
     "ALLO",
@@ -8672,7 +8685,6 @@
     "AEHR",
     "AEON",
     "AGPU",
-    "AI",
     "AKE",
     "ALAB",
     "AMAT",
@@ -9017,7 +9029,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
@@ -10130,7 +10142,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11212,7 +11224,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
@@ -11772,6 +11784,7 @@
     "AERO",
     "AEVO",
     "AGLD",
+    "AI",
     "ALGO",
     "ALICE",
     "ALLO",
@@ -12047,7 +12060,6 @@
     "AB",
     "ACN",
     "AEON",
-    "AI",
     "AIA",
     "AIN",
     "AIO",
@@ -15320,7 +15332,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
@@ -19837,7 +19849,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
@@ -23952,7 +23964,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
@@ -25423,7 +25435,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798883929,
+   "at": 1798884617,
    "source": "own",
    "known": [
     "0G",
