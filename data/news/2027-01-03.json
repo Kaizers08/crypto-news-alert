@@ -634,5 +634,25 @@
    "origin": "Al Jazeera"
   },
   "story": "d75d5227b662"
+ },
+ {
+  "id": "15daed355e35",
+  "title": "War on Iran: US and Israel resume war on Iran",
+  "summary": "The US and Israel have launched a new wave of attacks on Iran, with Washington deploying its ‘Mother of All Bombs’.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/war-on-iran-us-and-israel-resume-war-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798925484,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5624f064b0bf"
  }
 ]
