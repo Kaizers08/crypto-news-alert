@@ -1570,5 +1570,110 @@
    "origin": "Al Jazeera"
   },
   "story": "624da2aa618d"
+ },
+ {
+  "id": "95e23b795baa",
+  "title": "Who was Saeed Jalili, top Iranian official confirmed dead in strikes?",
+  "summary": "Jalili was considered one of the most rigid representatives of conservative politics in Iran.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/who-was-saeed-jalili-top-iranian-official-confirmed-dead-in-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798876871,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "95e23b795baa"
+ },
+ {
+  "id": "38bd80a07489",
+  "title": "Sabalenka aims for ‘more control’ of emotions with Federer’s ex-coach",
+  "summary": "Belarusian world number three Sabalenka is preparing to defend her title at the WTA 500 Brisbane International.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/sabalenka-brisbane-international-federer-former-coach?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798877000,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "38bd80a07489"
+ },
+ {
+  "id": "bad9000171a6",
+  "title": "Iraq and Lebanon: Is Iran’s regional influence at a turning point?",
+  "summary": "As Baghdad and Beirut try to bring weapons under state control, how much can Tehran still ask of its armed allies?",
+  "link": "https://www.aljazeera.com/news/2027/1/2/iraq-and-lebanon-is-irans-regional-influence-at-a-turning-point?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798877345,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "bad9000171a6"
+ },
+ {
+  "id": "350692fe8c32",
+  "title": "January transfer window 2027: Targets, clubs, dates and more",
+  "summary": "Al Jazeera Sport breaks down the key details of the winter transfer window in the 2026–27 football season.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/january-transfer-window-football-player-target-signing-dates?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798877413,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "350692fe8c32"
+ },
+ {
+  "id": "c6f0d7df9f0d",
+  "title": "US-Israeli strikes hit cities across Iran as casualties mount",
+  "summary": "US-Israeli strikes hit Iranian cities, including residential areas, triggering explosions and air defence activity.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-cities-across-iran-as-casualties-mount?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798877586,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
