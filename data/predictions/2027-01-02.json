@@ -245,7 +245,8 @@
   "also": [
    "b2e4b0ddf83a",
    "1ed3e0e5ea5d",
-   "e9b85df644f0"
+   "e9b85df644f0",
+   "258a765e307a"
   ]
  },
  {
@@ -277,7 +278,8 @@
   "also": [
    "b2e4b0ddf83a",
    "1ed3e0e5ea5d",
-   "e9b85df644f0"
+   "e9b85df644f0",
+   "258a765e307a"
   ]
  },
  {
@@ -305,6 +307,60 @@
   "news_time": 1798879860,
   "due": 1798967157,
   "entry": 94.45999908447266,
+  "result": null
+ },
+ {
+  "id": "258a765e307a-BTC",
+  "story": "258a765e307a",
+  "symbol": "BTC",
+  "class": "crypto",
+  "rank": 0,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "war|crypto|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798904392,
+  "news_time": 1798902534,
+  "due": 1798990792,
+  "entry": 46194.55,
+  "result": null
+ },
+ {
+  "id": "258a765e307a-OIL",
+  "story": "258a765e307a",
+  "symbol": "OIL",
+  "class": "commodity",
+  "rank": 2,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.383,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798904392,
+  "news_time": 1798902534,
+  "due": 1798990792,
+  "entry": 80.63999938964844,
   "result": null
  }
 ]

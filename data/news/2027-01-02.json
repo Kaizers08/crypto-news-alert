@@ -2583,5 +2583,75 @@
    "origin": "Al Jazeera"
   },
   "story": "dcc362fd4bc9"
+ },
+ {
+  "id": "395bcb1a3478",
+  "title": "Tehran retaliates after new US-Israeli strikes on Iran",
+  "summary": "Iran says more than 90 people have been killed as the US and Israel hit nuclear sites",
+  "link": "https://www.bbc.co.uk/sounds/play/p0px27bn?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798902360,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "258a765e307a",
+  "title": "Falling Iranian missile debris kills several across the Middle East",
+  "summary": "Missile wreckage has been found from Syria to the occupied West Bank as Iran retaliates against US-Israeli strikes.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/falling-iranian-missile-debris-kills-several-across-the-middle-east?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798902534,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "258a765e307a"
+ },
+ {
+  "id": "75469e7be66e",
+  "title": "Qatar condemns Iranian drone attack on learning disabilities school in Doha",
+  "summary": "Qatar’s foreign ministry says attack on school for students with learning difficulties 'violation of international law'.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/qatar-condemns-iranian-drone-attack-on-learning-disabilities-school-in-doha?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798902865,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "75469e7be66e"
  }
 ]

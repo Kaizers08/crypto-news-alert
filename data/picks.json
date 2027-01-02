@@ -935,7 +935,12 @@
   "stop": 0.6148571428571428,
   "target": 0.5171428571428571,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.5171428571428571,
+   "made": 0.08432,
+   "time": 1798902900
+  }
  },
  {
   "id": "1798772400-3h-ICP",
@@ -1146,7 +1151,12 @@
   "stop": 0.34270000000000006,
   "target": 0.2968,
   "proven": false,
-  "result": null
+  "result": {
+   "how": "target",
+   "exit": 0.2968,
+   "made": 0.09146,
+   "time": 1798902900
+  }
  },
  {
   "id": "1798819200-4h-TRUMP",
