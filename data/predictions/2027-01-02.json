@@ -334,7 +334,10 @@
   "news_time": 1798902534,
   "due": 1798990792,
   "entry": 46194.55,
-  "result": null
+  "result": null,
+  "also": [
+   "0348cd0191ef"
+  ]
  },
  {
   "id": "258a765e307a-OIL",
@@ -361,6 +364,9 @@
   "news_time": 1798902534,
   "due": 1798990792,
   "entry": 80.63999938964844,
-  "result": null
+  "result": null,
+  "also": [
+   "0348cd0191ef"
+  ]
  }
 ]

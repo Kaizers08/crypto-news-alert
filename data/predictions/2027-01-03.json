@@ -1,0 +1,56 @@
+[
+ {
+  "id": "0348cd0191ef-SP500",
+  "story": "0348cd0191ef",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": -1
+  },
+  "agreement": "agree",
+  "score": 0.73,
+  "group": "war|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798917036,
+  "news_time": 1798916460,
+  "due": 1799003436,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "0348cd0191ef-GOLD",
+  "story": "0348cd0191ef",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 1
+  },
+  "agreement": "agree",
+  "score": 0.68,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "MarketWatch"
+  ],
+  "created": 1798917036,
+  "news_time": 1798916460,
+  "due": 1799003436,
+  "entry": 3588.89990234375,
+  "result": null
+ }
+]

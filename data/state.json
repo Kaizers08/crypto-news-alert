@@ -1346,6 +1346,38 @@
    ],
    "engine": "local",
    "time": 1798906060
+  },
+  "0348cd0191ef": {
+   "what_happened": "Iran strikes make energy prices higher and hurt the Fed.",
+   "already_known": "Oil prices rose 4.6% yesterday. Crypto and stocks are already down.",
+   "next_effects": "Higher oil costs could push inflation up, forcing the Fed to keep rates high.",
+   "case_up": "Gold might rise if investors fear more inflation.",
+   "case_down": "Stocks could fall if higher energy costs hurt the economy.",
+   "would_prove_wrong": "If oil prices drop quickly, the market will reverse.",
+   "status": "unconfirmed",
+   "affected": [
+    {
+     "symbol": "GOLD",
+     "direction": 1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    },
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "0348cd0191ef"
+   ],
+   "engine": "local",
+   "time": 1798916988
   }
  },
  "alerts": [
@@ -6854,7 +6886,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "1000CAT",
@@ -7930,7 +7962,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
@@ -9043,7 +9075,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "1000CAT",
@@ -10125,7 +10157,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
@@ -14233,7 +14265,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
@@ -18750,7 +18782,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
@@ -20525,7 +20557,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798913002,
+   "at": 1798917036,
    "source": "coingecko",
    "known": [
     "0G",
@@ -21377,7 +21409,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798913002
+   "tried": 1798917036
   },
   "bybit|spot": {
    "coins": [
@@ -22865,7 +22897,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
@@ -24336,7 +24368,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798916172,
+   "at": 1798917036,
    "source": "own",
    "known": [
     "0G",
