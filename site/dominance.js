@@ -294,7 +294,17 @@ async function paintDominance() {
   e.days.replaceChildren(...eachDay(d));
 }
 async function paintCrowd() { const kids = await crowdPanel(); if (dom.root.isConnected) dom.el.crowd.replaceChildren(...kids); }
+/* The tab can show Bitcoin itself instead of BTC.D: a page like TOTAL3, with its chart, your drawings and a choice of strategies (total3.js). The choice is kept in this browser, and the timeframe stays the same. */
+try { dom.show = localStorage.getItem("dominanceShow") === "btc" ? "btc" : "btcd"; } catch { dom.show = "btcd"; }
+const dominancePick = () => dropdown([["btcd", "BTC.D"], ["btc", "BTC"]], dom.show, async (k) => {
+  if (k === "btc") { if (PLAY_FRAMES.includes(dom.frame)) { kit.playFrame = dom.frame; keepKit(); } } else if (FRAMES[kit.frame]) { dom.frame = kit.frame; try { localStorage.setItem("dominance", dom.frame); } catch { /* Lasts until the app is closed. */ } }
+  dom.show = k;
+  try { localStorage.setItem("dominanceShow", k); } catch { /* Lasts until the app is closed. */ }
+  await render();
+  document.querySelector('#view select[aria-label="Show"]')?.focus({ preventScroll: true });
+}, "Show", "dominance-show");
 function dominance() {
+  if (dom.show === "btc") return tools("btc");
   const e = dom.el = { tv: h("div", { class: "tv", id: "tv", hidden: true }), tvButton: h("button", { type: "button", class: "more", "aria-expanded": "false", "aria-controls": "tv", onclick: () => {
     const open = e.tv.hidden;
     e.tv.hidden = !open;
@@ -303,7 +313,7 @@ function dominance() {
     if (open) tradingView(); else e.tv.replaceChildren();
   } }, "Show BTC.D chart from TradingView"), problem: h("div", { role: "status" }), stats: h("div", { class: "trio" }), over: h("p", { class: "small muted" }), scan: h("div", { class: "trio scan" }), verdict: h("section", { class: "panel confluence" }, h("p", { class: "muted" }, "Loading…")), sheet: h("div", {}), days: h("div", {}), tested: h("div", {}), charts: h("div", {}), status: h("p", { class: "small muted", "data-status": true }, "Connecting to live prices…"), crowd: h("section", {}, h("h2", {}, "Crowded coins"), h("p", { class: "muted" }, "Loading…")) };
   dom.drawn = dom.shown = ""; dom.box = null;
-  const pickers = h("div", { class: "picks frame-bar" }, framePicker(Object.keys(FRAMES).filter((f) => f !== "day"), () => dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }));
+  const pickers = h("div", { class: "picks frame-bar" }, dominancePick(), framePicker(Object.keys(FRAMES).filter((f) => f !== "day"), () => dom.frame, (f) => { dom.frame = f; try { localStorage.setItem("dominance", f); } catch { /* Lasts until the app is closed. */ } paintDominance(); }));
   dom.root = h("div", { class: "dominance" }, h("h1", {}, "Bitcoin dominance (BTC.D)"), h("p", { class: "about muted" }, "Is money moving to Bitcoin or to the altcoins?"), pickers, e.status, e.problem, e.verdict, h("div", { class: "pair-grid" }, h("section", {}, h("h2", {}, "Confluence on the main timeframes"), e.scan), h("section", {}, h("h2", {}, "What is moving"), e.stats, e.over)), h("h2", {}, "Cheat sheet"), e.sheet,
     e.charts, e.tvButton, e.tv, sect("btcd-crowd", "Crowded coins", e.crowd), sect("btcd-days", "Which row worked each day", e.days),
     sect("btcd-tests", "Past test results", e.tested),

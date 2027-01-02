@@ -1,12 +1,3 @@
-## TOTAL3 (`site/total3.js`)
-
-The Market menu has a TOTAL3 tab between BTC.D and Volatility. TOTAL3 is the value of all coins except Bitcoin and Ethereum, in billions of dollars.
-
-- **Chart:** candles from 1m to 1W with your own drawings (trend lines and the other tools), indicators, automatic trendlines, and support and resistance. Your drawings are saved in the browser. “TradingView” shows the original chart.
-- **Strategies:** Trendlines, Support and resistance, Moving averages, Breakout and momentum, Chart patterns, Range play and RektProof. Use one, some or all of them, one by one or combined. Combined says long or short only when enough strategies agree (2, 3 or 4) and fewer are against it. Every signal is drawn on the chart with its reason, entry, take profit and give up.
-- **How it is made:** TradingView does not let apps read its chart. The app adds up the live Binance prices of the 25 largest altcoins times their coin counts, and adds the stablecoins (history from DefiLlama). Daily moves matched the real TOTAL3 of CoinMarketCap with a correlation of 0.993 over one year. The level was set to TradingView on January 2, 2027. Going back, it was within about 2% to April 2025 and up to 18% off in 2022 to 2024.
-- **Test results on 4h (January 2022 to August 2024 | after it, after a 0.2% fee):** all combined, 2 or more: 36% won and −0.07% each | 35% and −0.12%. No strategy made a clear profit on any timeframe, so this page is for reading the altcoin market and for practice. TOTAL3 cannot be bought.
-
 # News Signals
 
 A free phone app that reads crypto and forex news, predicts UP or DOWN for the next 24 hours, and records whether each prediction was right. It also covers a few stocks and commodities.
@@ -211,6 +202,7 @@ This tab shows Bitcoin's share of the total value of crypto, from 1m to 1M. It i
 - **Timeframe:** at the top, and it stays with you while you scroll. Timeframes with a ★ are buttons, and all 13 are in the dropdown. The ★ is shared with Tools. The whole page follows it.
 - **The large answer:** whether altcoins are rising, falling or not moving now, and which is stronger, Bitcoin or altcoins. It is live and not a prediction.
 - **Blinking green:** the row of the cheat sheet that is happening and right at this moment. **Yellow:** it is happening, but altcoins are not doing what it says. **CLOSEST NOW:** the closest row, but BTC.D is hardly moving.
+- **BTC.D or BTC:** the “Show” dropdown at the top of the tab switches to a page for Bitcoin that works like TOTAL3: the live chart with your own drawings, and the same seven strategies, one by one or combined. It uses the chosen platform and has its own test results. The choice and the timeframe are kept. On 4h, all combined with 2 or more agreeing won 36% and made −0.10% each until August 2024, then 34% and −0.19%, after a 0.2% fee. No strategy made a profit in both periods, so this is for practice.
 - **BTC.D chart:** straight from TradingView. Press "Show BTC.D chart from TradingView" to open it. The app cannot read its numbers, so the calculations use Binance and CoinGecko.
 - **Past test results:** results on past data. The edges are small, so they can be chance.
 - **BTC dominance agrees or disagrees:** beside the LONG or SHORT of an altcoin, based on 4h.
@@ -219,3 +211,12 @@ This tab shows Bitcoin's share of the total value of crypto, from 1m to 1M. It i
 - The number comes from CoinGecko and then follows the live prices. The past is estimated from Binance prices and today's supply, so it can differ slightly from TradingView.
 
 To repeat the test: `python -m tools.study_dominance` (about 4 minutes).
+
+## TOTAL3 (`site/total3.js`)
+
+The Market menu has a TOTAL3 tab between BTC.D and Volatility. TOTAL3 is the value of all coins except Bitcoin and Ethereum, in billions of dollars.
+
+- **Chart:** candles from 1m to 1W with your own drawings (trend lines and the other tools), indicators, automatic trendlines, and support and resistance. Your drawings are saved in the browser. “TradingView” shows the original chart.
+- **Strategies:** Trendlines, Support and resistance, Moving averages, Breakout and momentum, Chart patterns, Range play and RektProof. Use one, some or all of them, one by one or combined. Combined says long or short only when enough strategies agree (2, 3 or 4) and fewer are against it. Every signal is drawn on the chart with its reason, entry, take profit and give up.
+- **How it is made:** TradingView does not let apps read its chart. The app adds up the live Binance prices of the 25 largest altcoins times their coin counts, and adds the stablecoins (history from DefiLlama). Daily moves matched the real TOTAL3 of CoinMarketCap with a correlation of 0.993 over one year. The level was set to TradingView on January 2, 2027. Going back, it was within about 2% to April 2025 and up to 18% off in 2022 to 2024.
+- **Test results on 4h (January 2022 to August 2024 | after it, after a 0.2% fee):** all combined, 2 or more: 36% won and −0.07% each | 35% and −0.12%. No strategy made a clear profit on any timeframe, so this page is for reading the altcoin market and for practice. TOTAL3 cannot be bought.

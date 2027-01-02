@@ -61,14 +61,14 @@ function mixBids(list, ids, need) {
 
 /* ---- The two tabs ---- */
 /* pick: the chosen setup of each tab. open: the row whose large chart is open. */
-const plays = { pick: { range: "all", rektproof: "all", total3: "all" }, placed: "all", result: "all", open: "", back: 0, made: new Map(), mine: { range: false, rektproof: false }, scan: new Map(), scanning: false, scanAt: 0 };
-const PLAY_TABS = { range: () => RANGE_TAB, rektproof: () => REKT_TAB, total3: () => TOTAL_TAB }, playing = () => Boolean(PLAY_TABS[kit.view]), playTab = (view = kit.view) => PLAY_TABS[view](), playTitle = () => KIT_TOOLS.find(([k]) => k === kit.view)[1];
+const plays = { pick: { range: "all", rektproof: "all", total3: "all", btc: "all" }, placed: "all", result: "all", open: "", back: 0, made: new Map(), mine: { range: false, rektproof: false }, scan: new Map(), scanning: false, scanAt: 0 };
+const PLAY_TABS = { range: () => RANGE_TAB, rektproof: () => REKT_TAB, total3: () => TOTAL_TAB, btc: () => TOTAL_TAB }, playing = () => Boolean(PLAY_TABS[kit.view]), playTab = (view = kit.view) => PLAY_TABS[view](), playTitle = () => KIT_TOOLS.find(([k]) => k === kit.view)[1];
 const playPrice = (b, v) => b.way * v, playKey = (b) => [b.s, b.id, b.way, b.t, b.at].join("|");
-const playTests = (id, frame = kit.frame) => (kit.view === "total3" ? TOTAL_TESTS : PLAY_TESTS)[frame]?.[id], playFew = (t) => !t || t.some(([n]) => n < 30), playGood = (t) => !playFew(t) && t.every(([, , avg]) => avg > 0);
+const playTests = (id, frame = kit.frame) => (deskOn() ? deskTests() : PLAY_TESTS)[frame]?.[id], playFew = (t) => !t || t.some(([n]) => n < 30), playGood = (t) => !playFew(t) && t.every(([, , avg]) => avg > 0);
 const playBadge = (id) => { const t = playTests(id); return h("span", { class: "badge practice" }, playFew(t) ? "Too few tests" : t.every(([, , avg]) => avg < 0) ? "Lost in tests" : "Not proven"); };
 const playIds = () => { const all = Object.keys(playTab().setups), id = plays.pick[kit.view]; return mixes() ? all.filter((k) => !mixPick.ids.length || mixPick.ids.includes(k)) : id === "all" ? all : [id]; };
-/* RektProof and TOTAL3 can combine their strategies, and each keeps its own choice. ids: the chosen ones, or none for all. need: how many must agree. */
-const mixPicks = { rektproof: { on: true, ids: [], need: 2 }, total3: { on: true, ids: [], need: 2 } }, MIX_KEYS = { rektproof: "rektMix", total3: "totalMix" }, mixes = () => Boolean(mixPicks[kit.view]);
+/* RektProof, TOTAL3 and BTC can combine their strategies, and each keeps its own choice. ids: the chosen ones, or none for all. need: how many must agree. */
+const mixPicks = { rektproof: { on: true, ids: [], need: 2 }, total3: { on: true, ids: [], need: 2 }, btc: { on: true, ids: [], need: 2 } }, MIX_KEYS = { rektproof: "rektMix", total3: "totalMix", btc: "btcMix" }, mixes = () => Boolean(mixPicks[kit.view]);
 for (const [view, key] of Object.entries(MIX_KEYS)) try { const s = JSON.parse(localStorage.getItem(key) || "{}"), m = mixPicks[view]; if (s.on === false) m.on = false; if (Array.isArray(s.ids)) m.ids = s.ids; if ([3, 4].includes(s.need)) m.need = s.need; } catch { /* Starts with all of them. */ }
 let mixPick = mixPicks.rektproof; // The one of the open page.
 const mixing = () => mixes() && mixPick.on && playIds().length > 1, mixNeed = () => Math.min(mixPick.need, playIds().length);
@@ -88,7 +88,7 @@ function listOf(list) {
 function chosenTest(frame = kit.frame) {
   const ids = playIds(), n = Object.keys(playTab().setups).length;
   if (ids.length === 1) return playTests(ids[0], frame);
-  return mixing() ? (kit.view === "total3" ? TOTAL_TESTS : PLAY_MIX)[frame]?.[ids.length === n ? `all${mixNeed()}` : ids.join("+")] : undefined;
+  return mixing() ? (deskOn() ? deskTests() : PLAY_MIX)[frame]?.[ids.length === n ? `all${mixNeed()}` : ids.join("+")] : undefined;
 }
 const mixTested = () => playIds().length === 2 || playIds().length === Object.keys(playTab().setups).length;
 /* The buttons above the list. */
@@ -267,18 +267,18 @@ function playDetail(b) {
   if (!kit.detail || kit.detailKey !== playKey(b)) { kit.detail = coinDetail(b.s, kit.frame); kit.detailKey = playKey(b); }
   return kit.detail;
 }
-/* On TOTAL3 you can also open what one strategy says while they are combined. */
-const shownPlay = (s) => [...listOf(playsOf(s)), ...(s === TOTAL ? playsOf(s) : [])].find((b) => playKey(b) === plays.open);
+/* On TOTAL3 and BTC you can also open what one strategy says while they are combined. */
+const shownPlay = (s) => [...listOf(playsOf(s)), ...(deskOn() ? playsOf(s) : [])].find((b) => playKey(b) === plays.open);
 function refreshPlay(s) { if (kit.open === s && kit.chart?.box.isConnected) refreshChart(); }
 /* What the live chart draws for the open bid. Everything is a time and a price, so it stays in place on every timeframe. */
 function playDrawing(s, frame) {
   const ended = listOf(playsOf(s)).filter((x) => x.state === "Ended"), opened = shownPlay(s), list = ended.filter((x) => x !== opened).sort((x, y) => x.t - y.t), back = list.find((x) => playKey(x) === plays.back), b = back || opened, bars = kit.data.get(`${kit.frame}|${s}`)?.bars || [], step = KIT_FRAMES[frame], own = KIT_FRAMES[kit.frame];
-  const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${mixing() ? "This mix" : playIds().length > 1 && s === TOTAL ? "The chosen strategies" : playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} ha${s === TOTAL && !mixing() && playIds().length > 1 ? "ve" : "s"} ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
+  const drawnPast = (l) => l.map((x) => ({ ...x, t: x.at })), count = sumTrades(list), tally = list.length ? [`${mixing() ? "This mix" : playIds().length > 1 && deskOn() ? "The chosen strategies" : playIds().length > 1 ? playTitle() : playTab().setups[playIds()[0]].name} ha${deskOn() && !mixing() && playIds().length > 1 ? "ve" : "s"} ${count.n} earlier finished bid${count.n === 1 ? "" : "s"} on ${s}, ${frameName(kit.frame)}: ${count.won} worked, ${count.n - count.won} did not, ${share(count.made / count.n)} each after fees.`] : [];
   if (!b) return { list, words: [!plays.open ? "Nothing to enter now." : plays.open.includes("|none|") ? `${s} has no bid of ${playTitle()} on ${frameName(kit.frame)} now.` : "This bid is not on the list any more. Choose another one.", ...tally], draw: list.length ? tradeDrawing({ plan: null, past: drawnPast(pastShown(list)), now: { t: barsNow(s, frame).at(-1)?.[0], p: kitPrice(s) || bars.at(-1)[3] }, step }) : null, from: 0 };
   const lesson = kit.view === "rektproof" && lessonLook(b), look = lesson || playLook(b), at = (i) => bars[Math.min(i, bars.length - 1)][0] + Math.max(0, i - bars.length + 1) * own, over = b.state === "Ended", p = kitPrice(s) || bars.at(-1)[3], now = over ? { t: b.endT, p: b.exit } : { t: barsNow(s, frame).at(-1)?.[0] || bars.at(-1)[0], p };
   const seen = [b.entry, b.stop, b.target, ...look.boxes.flatMap((q) => [q.lo, q.hi])], lo = Math.min(...seen), hi = Math.max(...seen), room = (hi - lo) * 0.25, map = playTab().map?.(s) || [];
   const words = [...(look.intro ? [look.intro] : []), ...(b.others ? [mixWords(b)] : []), ...(lesson ? [] : look.steps.map((x, i) => [i + 1, x.text]))];
-  if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`, ...(lesson || s === TOTAL ? [] : lossWords(b, s, frame)));
+  if (over) words.push(`${b.made > 0 ? "It worked" : "It did not work"}. ${endName[b.how]} on ${when(b.endT + own)}: ${share(b.made)} after fees.`, ...(lesson || deskOn() ? [] : lossWords(b, s, frame)));
   else if (b.state === "Working") words.push(`${share(b.way * (p / b.entry - 1) - TRADE_FEE)} if closed now, after fees.`);
   words.push(...tally, "Practice only. This setup is not proven, so do not follow it with real money.");
   if (map.length) words.push(`Places to watch, not bids: ${map.map((m) => `${m.name} ${price(m.v)}`).join(", ")}.`);

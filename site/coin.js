@@ -38,7 +38,7 @@ function paintCoin(force) {
 }
 /* TradingView's own chart shows every exchange, also those this app cannot read. The app may show it, but not read its numbers. */
 function tvFrame(name, title, frame) {
-  const set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: name !== TOTAL_TV, allow_symbol_change: false, save_image: false };
+  const set = { symbol: name, interval: TV[frame], theme: document.documentElement.dataset.theme === "dark" ? "dark" : "light", style: "1", timezone: Intl.DateTimeFormat().resolvedOptions().timeZone, locale: "en", width: "100%", height: "100%", hide_side_toolbar: name !== TOTAL_TV && kit.view !== "btc", allow_symbol_change: false, save_image: false };
   return h("iframe", { title: `${title}, TradingView`, src: `https://www.tradingview-widget.com/embed-widget/advanced-chart/?locale=en#${encodeURIComponent(JSON.stringify(set))}`, referrerpolicy: "origin", loading: "lazy", sandbox: "allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" });
 }
 const tvFrom = () => (TV_FROM[kit.tv] ? kit.tv : tvHome()), tvPick = (change) => dropdown(Object.entries(TV_FROM).map(([id, [name]]) => [id, name]), tvFrom(), (id) => { kit.tv = id; keepKit(); change(); }, "Exchange");

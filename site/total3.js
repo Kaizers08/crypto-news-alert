@@ -88,6 +88,34 @@ const TOTAL_TESTS = {
   "1d": { lines: [[31, 0.258, -0.015], [21, 0.476, 0.0181]], levels: [[46, 0.304, -0.0073], [50, 0.42, -0.0008]], averages: [[33, 0.273, -0.0153], [33, 0.394, 0.0027]], momentum: [[67, 0.373, 0.0013], [77, 0.39, 0.0036]], patterns: [[17, 0.353, -0.0042], [22, 0.273, -0.0113]], range: [[2, 0, -0.1214], [2, 0.5, -0.0294]], rekt: [[69, 0.304, -0.0045], [75, 0.307, -0.0066]], all2: [[76, 0.329, -0.011], [79, 0.405, 0.0061]], all3: [[56, 0.357, 0.003], [56, 0.375, -0.0011]], all4: [[27, 0.259, -0.0134], [37, 0.297, -0.0097]] },
 };
 
+/* ---- Bitcoin ---- The BTC.D tab has the same page for Bitcoin. Only the candles, the texts and the tests are different. */
+/* Made like TOTAL_TESTS, from the 15m candles of BTC on Binance. */
+const BTC_TESTS = {
+  "15m": { lines: [[3429, 0.323, -0.0021], [2766, 0.326, -0.002]], levels: [[6691, 0.324, -0.0021], [5562, 0.318, -0.0022]], averages: [[4111, 0.329, -0.0021], [3716, 0.336, -0.002]], momentum: [[8877, 0.334, -0.0019], [7943, 0.328, -0.0021]], patterns: [[1993, 0.315, -0.0022], [1705, 0.325, -0.0021]], range: [[129, 0.558, -0.0018], [145, 0.414, -0.003]], rekt: [[3797, 0.288, -0.0026], [3505, 0.297, -0.0023]], all2: [[8367, 0.329, -0.0021], [7410, 0.329, -0.0021]], all3: [[5916, 0.329, -0.002], [5004, 0.327, -0.0022]], all4: [[3370, 0.325, -0.0021], [2774, 0.323, -0.0021]] },
+  "30m": { lines: [[1682, 0.337, -0.0019], [1400, 0.347, -0.0019]], levels: [[3181, 0.323, -0.0024], [2718, 0.334, -0.0022]], averages: [[2029, 0.349, -0.0016], [1814, 0.346, -0.0019]], momentum: [[4382, 0.336, -0.0021], [4004, 0.333, -0.0021]], patterns: [[1041, 0.338, -0.0021], [850, 0.338, -0.0021]], range: [[59, 0.492, -0.002], [77, 0.442, -0.0032]], rekt: [[2108, 0.274, -0.003], [1931, 0.287, -0.0026]], all2: [[4142, 0.34, -0.0019], [3718, 0.343, -0.0021]], all3: [[2995, 0.323, -0.0024], [2616, 0.33, -0.0022]], all4: [[1704, 0.319, -0.0024], [1442, 0.334, -0.002]] },
+  "45m": { lines: [[1138, 0.338, -0.0021], [987, 0.339, -0.0021]], levels: [[2075, 0.329, -0.0026], [1869, 0.35, -0.0018]], averages: [[1344, 0.336, -0.0022], [1224, 0.353, -0.0017]], momentum: [[3013, 0.34, -0.002], [2680, 0.344, -0.002]], patterns: [[706, 0.351, -0.0017], [586, 0.334, -0.0019]], range: [[50, 0.48, -0.0024], [48, 0.396, -0.0039]], rekt: [[1470, 0.284, -0.0026], [1390, 0.287, -0.0024]], all2: [[2810, 0.343, -0.002], [2544, 0.344, -0.0018]], all3: [[2023, 0.333, -0.0025], [1790, 0.336, -0.0019]], all4: [[1118, 0.332, -0.0023], [1005, 0.355, -0.0018]] },
+  "1h": { lines: [[821, 0.336, -0.0022], [720, 0.356, -0.0019]], levels: [[1599, 0.341, -0.0022], [1426, 0.341, -0.0023]], averages: [[1036, 0.333, -0.002], [928, 0.353, -0.0019]], momentum: [[2199, 0.352, -0.0019], [2015, 0.344, -0.002]], patterns: [[522, 0.337, -0.0022], [422, 0.339, -0.0022]], range: [[25, 0.52, -0.0044], [35, 0.629, 0.0021]], rekt: [[1116, 0.275, -0.0034], [1041, 0.284, -0.0028]], all2: [[2087, 0.341, -0.0018], [1955, 0.347, -0.0019]], all3: [[1488, 0.333, -0.0026], [1356, 0.339, -0.0024]], all4: [[896, 0.329, -0.0027], [758, 0.354, -0.0021]] },
+  "2h": { lines: [[444, 0.345, -0.002], [340, 0.35, -0.0013]], levels: [[804, 0.345, -0.0026], [744, 0.325, -0.0025]], averages: [[485, 0.377, -0.0015], [445, 0.391, -0.0002]], momentum: [[1080, 0.364, -0.0014], [1003, 0.351, -0.0019]], patterns: [[231, 0.355, -0.0019], [199, 0.347, -0.0019]], range: [[11, 0.545, 0.0015], [12, 0.25, -0.0139]], rekt: [[598, 0.294, -0.0031], [541, 0.309, -0.0019]], all2: [[1055, 0.36, -0.0013], [972, 0.344, -0.0016]], all3: [[774, 0.332, -0.0035], [695, 0.355, -0.0013]], all4: [[446, 0.339, -0.0026], [396, 0.343, -0.0021]] },
+  "3h": { lines: [[286, 0.301, -0.0049], [242, 0.318, -0.0027]], levels: [[528, 0.348, -0.0022], [497, 0.334, -0.0024]], averages: [[306, 0.366, -0.0006], [295, 0.329, -0.0032]], momentum: [[738, 0.359, -0.0017], [671, 0.356, -0.0017]], patterns: [[160, 0.35, -0.0012], [156, 0.346, -0.0031]], range: [[13, 0.462, -0.0049], [12, 0.417, -0.0088]], rekt: [[412, 0.291, -0.002], [413, 0.332, -0.0012]], all2: [[683, 0.346, -0.0018], [642, 0.333, -0.0022]], all3: [[513, 0.32, -0.0035], [477, 0.352, -0.0019]], all4: [[282, 0.34, -0.0025], [286, 0.332, -0.003]] },
+  "4h": { lines: [[212, 0.377, 0.0001], [181, 0.315, -0.0042]], levels: [[385, 0.332, -0.0028], [376, 0.332, -0.0029]], averages: [[233, 0.386, 0.0007], [223, 0.332, -0.0025]], momentum: [[511, 0.384, -0.0005], [504, 0.335, -0.0028]], patterns: [[129, 0.357, -0.0031], [112, 0.393, 0.0006]], range: [[9, 0.556, 0.0093], [8, 0.5, -0.0082]], rekt: [[318, 0.289, -0.0032], [329, 0.319, -0.001]], all2: [[541, 0.357, -0.001], [504, 0.341, -0.0019]], all3: [[383, 0.342, -0.0028], [344, 0.317, -0.0042]], all4: [[219, 0.365, -0.0014], [207, 0.362, -0.0012]] },
+  "8h": { lines: [[84, 0.369, -0.0019], [93, 0.323, -0.0029]], levels: [[170, 0.347, -0.0034], [163, 0.294, -0.0062]], averages: [[105, 0.362, -0.0033], [99, 0.354, -0.0017]], momentum: [[256, 0.363, -0.0012], [253, 0.34, -0.0017]], patterns: [[58, 0.397, 0.004], [53, 0.283, -0.0098]], range: [[4, 0.25, -0.0074], [9, 0.333, -0.0196]], rekt: [[165, 0.315, -0.005], [156, 0.282, -0.0029]], all2: [[259, 0.367, -0.0014], [245, 0.306, -0.0049]], all3: [[176, 0.369, -0.0014], [161, 0.317, -0.0034]], all4: [[103, 0.34, -0.0024], [107, 0.327, -0.0041]] },
+  "1d": { lines: [[32, 0.313, -0.0126], [21, 0.238, -0.0111]], levels: [[41, 0.317, -0.004], [52, 0.327, -0.0008]], averages: [[24, 0.292, -0.0152], [36, 0.306, -0.0124]], momentum: [[79, 0.329, -0.0067], [74, 0.351, 0.0012]], patterns: [[11, 0.182, -0.0377], [20, 0.35, -0.0005]], range: [[2, 0.5, -0.0059], [0, 0, 0]], rekt: [[61, 0.361, 0.0065], [73, 0.247, -0.0131]], all2: [[76, 0.355, 0.0019], [78, 0.321, -0.0042]], all3: [[55, 0.291, -0.0107], [64, 0.313, -0.0054]], all4: [[27, 0.37, -0.0062], [33, 0.273, -0.0084]] },
+};
+const deskOn = () => kit.view === "total3" || kit.view === "btc", deskCoin = () => (kit.view === "btc" ? coinHere("BTC") || "BTC" : TOTAL), deskTests = () => (kit.view === "btc" ? BTC_TESTS : TOTAL_TESTS);
+/* Some platforms give few candles at a time, and 45m and 3h are joined from smaller ones. So older ones are added until the strategies have enough. */
+async function moreBars(s, frame) {
+  const run = feed.run, key = `${frame}|${s}`, d = kit.data.get(key);
+  if (!d || d.deep) return;
+  d.deep = true;
+  try {
+    for (let n = 0; n < 4 && d.bars.length && d.bars.length < TOTAL_BARS * 0.7; n++) {
+      const first = d.bars[0][0], more = (await feedCandles(s, frame, TOTAL_BARS, first, true)).filter((b) => b[0] < first);
+      if (!more.length || run !== feed.run) break;
+      d.bars = [...more, ...d.bars].slice(-TOTAL_BARS);
+    }
+  } catch { d.deep = false; } // Tried again with the next candles.
+}
+
 /* ---- The candles ---- */
 /* saved: the candles of each coin by timeframe. k: how many dollars of TOTAL3 stand behind one dollar of our coins. auto: the page picks which signal is on the chart. */
 const total = { saved: new Map(), prices: new Map(), day: new Map(), k: 0, now: 0, at: 0, polling: false, dayAt: 0, months: null, auto: true, busy: "", tests: "" };
@@ -161,13 +189,13 @@ setInterval(async () => {
 
 /* ---- The page ---- */
 function totalView() {
-  const e = kit.el, redraw = () => kit.holder.replaceChildren(kitChart(TOTAL, kit.frame)), again = () => { total.auto = true; plays.back = 0; paintKit(true); if (kit.chart?.box.isConnected && !tvLook()) redraw(); };
-  Object.assign(total, { auto: true, tests: "" }); kit.open = TOTAL; kit.chartFrame = kit.frame; plays.open = ""; plays.back = 0;
+  const e = kit.el, btc = kit.view === "btc", redraw = () => kit.holder.replaceChildren(kitChart(deskCoin(), kit.frame)), again = () => { total.auto = true; plays.back = 0; paintKit(true); if (kit.chart?.box.isConnected && !tvLook()) redraw(); };
+  Object.assign(total, { auto: true, tests: "" }); kit.open = deskCoin(); kit.chartFrame = kit.frame; plays.open = ""; plays.back = 0;
   e.now = h("div", { class: "metrics strip" }); e.said = h("section", { class: "panel" }); e.says = h("div", { class: "score-list" }); e.ended = h("div", {}); e.scores = h("div", {});
   kit.holder = h("div", {}, h("p", { class: "empty" }, "Loading the chart…"));
   kit.stage = h("div", { class: tvLook() ? "kit-stage tv-on" : "kit-stage" }, h("div", { class: "kit-bar picks" }, frameButtons(), dropdown([["candles", "Candles"], ["line", "Line"], ["tv", "TradingView"]], kit.look, (k) => { kit.look = k; keepKit(); redraw(); }, "Chart"), guidePicker(), plotPicker(redraw)), kit.holder);
-  return [e.now, h("h2", {}, "Strategy"), mixButtons(again), h("div", { class: "coin-detail total-stage" }, kit.stage), e.said, h("h2", {}, "What each strategy says now"), e.says, e.ended, e.scores,
-    sect("total-source", "How this TOTAL3 is made", h("p", {}, "TOTAL3 is the value of all coins except Bitcoin and Ethereum, here in billions of dollars. TradingView does not let apps read its chart. So the app adds up the live prices of the 25 largest altcoins on Binance, times the number of coins, and adds the stablecoins."), h("p", {}, "We compared it with the real daily TOTAL3. It went the same way on 98% of the days in the last 90 days. The level was within about 2% back to April 2025, and up to 18% off in 2022 to 2024, because it uses the number of coins of today."), h("p", {}, "The level was set to that of TradingView on January 2, 2027. In the month before that, the candles we looked at were within about 1% of theirs. The price can still differ a little, and so can the thin lines of the candles. Choose TradingView above the chart to see theirs."))];
+  return [btc && h("div", { class: "picks" }, dominancePick()), e.now, btc && (e.gap = h("div", {})), h("h2", {}, "Strategy"), mixButtons(again), h("div", { class: "coin-detail total-stage" }, kit.stage), e.said, h("h2", {}, "What each strategy says now"), e.says, e.ended, e.scores,
+    !btc && sect("total-source", "How this TOTAL3 is made", h("p", {}, "TOTAL3 is the value of all coins except Bitcoin and Ethereum, here in billions of dollars. TradingView does not let apps read its chart. So the app adds up the live prices of the 25 largest altcoins on Binance, times the number of coins, and adds the stablecoins."), h("p", {}, "We compared it with the real daily TOTAL3. It went the same way on 98% of the days in the last 90 days. The level was within about 2% back to April 2025, and up to 18% off in 2022 to 2024, because it uses the number of coins of today."), h("p", {}, "The level was set to that of TradingView on January 2, 2027. In the month before that, the candles we looked at were within about 1% of theirs. The price can still differ a little, and so can the thin lines of the candles. Choose TradingView above the chart to see theirs."))].filter(Boolean);
 }
 /* One line for each signal: its strategy, its prices, and how it is doing. */
 function totalRow(b, p) {
@@ -178,16 +206,17 @@ function totalRow(b, p) {
 }
 function openTotal(b) {
   total.auto = false; plays.open = playKey(b); plays.back = 0;
-  if (tvLook()) { kit.look = "candles"; keepKit(); openView("total3"); total.auto = false; plays.open = playKey(b); } // TradingView cannot show our drawing.
+  if (tvLook()) { kit.look = "candles"; keepKit(); openView(kit.view); total.auto = false; plays.open = playKey(b); } // TradingView cannot show our drawing.
   kit.chart = null; paintKit(true);
   const at = kit.stage.getBoundingClientRect().top; if (at < 0 || at > innerHeight * 0.6) scrollBy({ top: at - document.querySelector("header").offsetHeight - 12, behavior: "instant" });
 }
 function paintTotal(force) {
-  const e = kit.el, bars = barsNow(TOTAL, kit.frame), ids = playIds(), frame = frameName(kit.frame);
+  const e = kit.el, s = deskCoin(), btc = kit.view === "btc", bars = barsNow(s, kit.frame), ids = playIds(), frame = frameName(kit.frame);
   if (!e.says) return;
-  kit.open = TOTAL;
-  if (!bars.length) { kit.holder.replaceChildren(tvLook() ? kitChart(TOTAL, kit.frame) : h("p", { class: "empty" }, kit.problem ? "The chart is not available now." : "Loading the chart…")); for (const k of ["now", "said", "says", "ended"]) e[k].replaceChildren(); return; }
-  const p = totalPrice() || bars.at(-1)[3], all = playsOf(TOTAL), list = listOf(all), mix = mixing(), live = (b) => b.state === "Working" || b.state === "Waiting" || b.state === "Forming", rank = { Working: 0, Waiting: 1, Forming: 2 }, sorted = (l) => l.filter(live).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at), past = list.filter((b) => b.state === "Ended").sort((a, b) => b.endT - a.endT);
+  if (e.gap && !e.gap.firstChild) { const line = ourbitLine(s); if (line) e.gap.append(line); } // The coins of Ourbit can come later.
+  kit.open = s;
+  if (!bars.length) { kit.holder.replaceChildren(tvLook() ? kitChart(s, kit.frame) : h("p", { class: "empty" }, kit.problem ? "The chart is not available now." : "Loading the chart…")); for (const k of ["now", "said", "says", "ended"]) e[k].replaceChildren(); return; }
+  const p = kitPrice(s) || bars.at(-1)[3], all = playsOf(s), list = listOf(all), mix = mixing(), live = (b) => b.state === "Working" || b.state === "Waiting" || b.state === "Forming", rank = { Working: 0, Waiting: 1, Forming: 2 }, sorted = (l) => l.filter(live).sort((a, b) => rank[a.state] - rank[b.state] || b.at - a.at), past = list.filter((b) => b.state === "Ended").sort((a, b) => b.endT - a.endT);
   const working = (way) => ids.filter((id) => all.some((b) => b.id === id && b.way === way && b.state === "Working")), every = { 1: working(1), "-1": working(-1) }, both = every[1].filter((id) => every[-1].includes(id)), up = every[1].filter((id) => !both.includes(id)), down = every[-1].filter((id) => !both.includes(id));
   /* The combined direction: enough must agree, and more than those on the other side. */
   const side = up.length >= mixNeed() && up.length > down.length ? 1 : down.length >= mixNeed() && down.length > up.length ? -1 : 0;
@@ -195,19 +224,19 @@ function paintTotal(force) {
   if (total.auto || (plays.open && !known)) { total.auto = true; plays.open = lead ? playKey(lead) : ""; }
   /* The chart is made again when something else has to be drawn. New prices only move it. */
   const sign = [kit.frame, kit.look, plays.open, kit.chart?.box.isConnected].join();
-  if (!kit.chart?.box.isConnected || (!tvLook() && e.shown !== sign)) { if (!ink.draft) { kit.holder.replaceChildren(kitChart(TOTAL, kit.frame)); e.shown = [kit.frame, kit.look, plays.open, true].join(); } }
-  const key = [p, kit.frame, ids, mix && mixNeed(), plays.open, total.day.size, total.months?.length, all.length, list.length, now.map(playKey)].join();
+  if (!kit.chart?.box.isConnected || (!tvLook() && e.shown !== sign)) { if (!ink.draft) { kit.holder.replaceChildren(kitChart(s, kit.frame)); e.shown = [kit.frame, kit.look, plays.open, true].join(); } }
+  const key = [p, kit.frame, ids, mix && mixNeed(), plays.open, total.day.size, total.months?.length, btc && ["1h", "1d"].map((f) => kit.data.get(`${f}|${s}`)?.bars.length), all.length, list.length, now.map(playKey)].join();
   if (!force && e.key === key) return;
   e.key = key;
-  const before = (n) => total.months?.at(-1 - n)?.[3], open = total.day.size > TOTAL_COINS - 3 && (app.dominance.stable + total.k * totalSum(total.day)) / 1e9, moved = (name, from) => h("div", {}, h("span", { class: "small muted" }, name), h("strong", { class: `num metric ${!from ? "" : p >= from ? "up" : "down"}` }, from ? pct(p / from - 1, 2) : "–"));
-  e.now.replaceChildren(h("div", {}, h("span", { class: "small muted" }, "TOTAL3 now"), h("strong", { class: "num metric" }, `$${p.toFixed(1)}B`)), moved("24 hours", open), moved("7 days", before(7)), moved("30 days", before(30)));
+  const months = btc ? kit.data.get(`1d|${s}`)?.bars : total.months, before = (n) => months?.at(-1 - n)?.[3], open = btc ? kit.data.get(`1h|${s}`)?.bars.find((b) => b[0] >= Date.now() / 1000 - 86400)?.[4] : total.day.size > TOTAL_COINS - 3 && (app.dominance.stable + total.k * totalSum(total.day)) / 1e9, moved = (name, from) => h("div", {}, h("span", { class: "small muted" }, name), h("strong", { class: `num metric ${!from ? "" : p >= from ? "up" : "down"}` }, from ? pct(p / from - 1, 2) : "–"));
+  e.now.replaceChildren(h("div", {}, h("span", { class: "small muted" }, btc ? "Bitcoin now" : "TOTAL3 now"), h("strong", { class: "num metric" }, btc ? price(p) : `$${p.toFixed(1)}B`)), moved("24 hours", open), moved("7 days", before(7)), moved("30 days", before(30)));
   const main = now.find((b) => b.state === "Working"), sum = sumTrades(past), test = ids.length === 1 || mix ? chosenTest() : undefined;
   const says = `${up.length} of ${ids.length} ${ids.length === 1 ? "strategy says" : "strategies say"} long and ${down.length} say${down.length === 1 ? "s" : ""} short on ${frame}.${both.length ? ` ${nameList(both).replaceAll(" + ", " and ")} ${both.length > 1 ? "have" : "has"} both.` : ""}`;
-  e.said.replaceChildren(h("p", { class: "leader" }, ids.length === 1 ? (both.length ? `${nameList(ids)} has both a long and a short` : main ? `${nameList(ids)} says ${main.way > 0 ? "long" : "short"}` : `${nameList(ids)} has no signal now`) : mix ? `Combined: ${side ? (side > 0 ? "long" : "short") : up.length + down.length + both.length ? "mixed, wait" : "no signal now"}` : `${up.length} long, ${down.length} short`),
+  e.said.replaceChildren(...[h("p", { class: "leader" }, ids.length === 1 ? (both.length ? `${nameList(ids)} has both a long and a short` : main ? `${nameList(ids)} says ${main.way > 0 ? "long" : "short"}` : `${nameList(ids)} has no signal now`) : mix ? `Combined: ${side ? (side > 0 ? "long" : "short") : up.length + down.length + both.length ? "mixed, wait" : "no signal now"}` : `${up.length} long, ${down.length} short`),
     ids.length > 1 && h("p", {}, says, mix && ` Combined says a direction only when ${mixNeed()} or more agree and fewer are against it.`),
     sum.n > 0 && h("p", {}, `On this chart, since ${when(Math.min(...past.map((b) => b.at)), { month: "short", day: "numeric", year: "numeric" })}: ${sum.n} finished signal${sum.n === 1 ? "" : "s"}, ${whole(sum.won / sum.n)} won, `, signedShare(sum.made / sum.n), " each after fees."),
     h("p", {}, test && !playFew(test) ? [`In our long test on ${frame}: ${whole(test[0][1])} won and `, signedShare(test[0][2]), ` each until August 2024, then ${whole(test[1][1])} and `, signedShare(test[1][2]), " each."] : ids.length === 1 || (mix && ids.length === Object.keys(TOTAL_GROUPS).length) ? `The long test has too few signals on ${frame} to judge this.` : "This choice was not in our long test."),
-    h("p", { class: "note" }, "Practice only. You cannot buy TOTAL3 itself, and no strategy here made a clear profit in our tests. Use it to read the altcoin market."));
+    h("p", { class: "note" }, btc ? "Practice only. No strategy here made a clear profit on Bitcoin in our tests, so do not follow it with real money." : "Practice only. You cannot buy TOTAL3 itself, and no strategy here made a clear profit in our tests. Use it to read the altcoin market.")].filter(Boolean));
   const one = ids.map((id) => [id, sorted(all.filter((b) => b.id === id))]), held = e.says.contains(document.activeElement) && document.activeElement.dataset.signal;
   e.says.replaceChildren(...(mix ? now.map((b) => totalRow(b, p)) : []), ...one.flatMap(([, l]) => l.map((b) => totalRow(b, p))), ...one.filter(([, l]) => !l.length).map(([id]) => h("div", { class: "score-row" }, h("span", { class: "score-name" }, h("strong", {}, TOTAL_TAB.setups[id].name), h("span", { class: "small muted" }, "No signal now")))));
   if (held) [...e.says.querySelectorAll("[data-signal]")].find((b) => b.dataset.signal === held)?.focus({ preventScroll: true });
@@ -217,9 +246,9 @@ function paintTotal(force) {
 }
 /* Every test result of this timeframe, good or bad. */
 function paintTotalTests() {
-  const frame = kit.frame, tests = TOTAL_TESTS[frame], num = (k, v, up) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), h("span", { class: up === undefined ? null : up ? "up" : "down" }, v));
-  if (total.tests === frame) return;
-  total.tests = frame;
+  const frame = kit.frame, tests = deskTests()[frame], sign = `${kit.view}|${frame}`, num = (k, v, up) => h("span", { class: "score-num num" }, h("span", { class: "small muted" }, k), h("span", { class: up === undefined ? null : up ? "up" : "down" }, v));
+  if (total.tests === sign) return;
+  total.tests = sign;
   const names = [...Object.entries(TOTAL_GROUPS).map(([id, [name, , about]]) => [id, name, about]), ...[2, 3, 4].map((n) => [`all${n}`, `All combined, ${n} or more agree`, ""])];
   kit.el.scores.replaceChildren(sect("total-tests", "The strategies and their test results", h("p", {}, tests ? `Our test on ${frameName(frame)} goes back to January 2022. Older is until August 2024, later is after it. Long and short together, after a fee of 0.2%.` : `We did not test ${frameName(frame)}. ${KIT_FRAMES[frame] < 900 ? "The fees take more on small timeframes." : "It has too few candles."}`),
     h("div", { class: "score-list" }, names.filter(([id]) => tests || TOTAL_GROUPS[id]).map(([id, name, about]) => h("div", { class: "score-row" }, h("span", { class: "score-name" }, h("strong", {}, name), about && h("span", { class: "small muted" }, about)), (tests?.[id] || []).flatMap(([n, won, avg], i) => [num(i ? "Later, won" : "Older, won", n < 30 ? "Too few" : whole(won)), num("Each", n < 30 ? "–" : share(avg), n < 30 ? undefined : avg > 0)])))),
