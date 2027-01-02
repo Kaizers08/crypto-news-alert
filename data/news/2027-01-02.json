@@ -1018,5 +1018,50 @@
    "origin": "Al Jazeera"
   },
   "story": "f0172e9f2e19"
+ },
+ {
+  "id": "409bfe79bd49",
+  "title": "Iran fires missiles at Israel in retaliation to US-Israeli strikes",
+  "summary": "Iran has fired missiles towards Israel as US-Israeli strikes resume on Iran.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/iran-fires-missiles-at-israel-in-retaliation-to-us-israeli-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798853348,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "ce11973da02a",
+  "title": "US Media reports Israel tried to assassinate Iran’s Supreme Leader",
+  "summary": "Fox News and Axios are reporting the latest attacks by Israel on Iran attempted to assassinate Iran’s Supreme Leader.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-media-reports-israel-tried-to-assassinate-irans-supreme-leader?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798853416,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
