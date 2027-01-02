@@ -1252,5 +1252,50 @@
    "origin": "Al Jazeera"
   },
   "story": "795457d4637c"
+ },
+ {
+  "id": "ba0eb248d46b",
+  "title": "Mamelodi Sundowns’ Arthur Sales dies aged 24 after training-ground injury",
+  "summary": "Sales made his last appearance for Sundowns in their 2-0 defeat by PSG last month at the Intercontinental Cup in Qatar.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/mamelodi-sundowns-arthur-sales-brazil-dead-training-ground-injury?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798869573,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ba0eb248d46b"
+ },
+ {
+  "id": "1da176dd5526",
+  "title": "Democrats pledge congressional push against new US-Israeli attacks on Iran",
+  "summary": "Representatives Khanna and Gonzales-Torres to introduce impeachment articles as Congress eyes blocking war funding.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/democrats-pledge-congressional-push-against-new-us-israeli-attacks-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798869679,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "1da176dd5526"
  }
 ]

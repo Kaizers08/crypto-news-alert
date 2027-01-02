@@ -26,7 +26,10 @@
   "news_time": 1798851420,
   "due": 1798938150,
   "entry": 46858.21,
-  "result": null
+  "result": null,
+  "also": [
+   "1da176dd5526"
+  ]
  },
  {
   "id": "3ae06925c34f-OIL",
@@ -53,7 +56,10 @@
   "news_time": 1798851420,
   "due": 1798938150,
   "entry": 80.63999938964844,
-  "result": null
+  "result": null,
+  "also": [
+   "1da176dd5526"
+  ]
  },
  {
   "id": "3ae06925c34f-ETH",
@@ -194,6 +200,60 @@
   "created": 1798855393,
   "news_time": 1798855011,
   "due": 1798941793,
+  "entry": 3588.89990234375,
+  "result": null
+ },
+ {
+  "id": "1da176dd5526-SP500",
+  "story": "1da176dd5526",
+  "symbol": "SP500",
+  "class": "stock",
+  "rank": 1,
+  "event": "war",
+  "direction": -1,
+  "calls": {
+   "rules": -1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.35,
+  "group": "war|stock|DOWN",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798871111,
+  "news_time": 1798869679,
+  "due": 1798957511,
+  "entry": 7265.60986328125,
+  "result": null
+ },
+ {
+  "id": "1da176dd5526-GOLD",
+  "story": "1da176dd5526",
+  "symbol": "GOLD",
+  "class": "commodity",
+  "rank": 3,
+  "event": "war",
+  "direction": 1,
+  "calls": {
+   "rules": 1,
+   "local": 0
+  },
+  "agreement": "conflict",
+  "score": 0.383,
+  "group": "war|commodity|UP",
+  "notes": [],
+  "people": [],
+  "confirmed": false,
+  "sources": [
+   "Al Jazeera"
+  ],
+  "created": 1798871111,
+  "news_time": 1798869679,
+  "due": 1798957511,
   "entry": 3588.89990234375,
   "result": null
  }
