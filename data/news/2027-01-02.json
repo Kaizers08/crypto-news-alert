@@ -2210,5 +2210,52 @@
    "origin": "MarketWatch"
   },
   "story": "b0ccd6ca6c5b"
+ },
+ {
+  "id": "d6774f324d07",
+  "title": "How Trump calculated it was time to launch strikes against Iran again",
+  "summary": "Trump enters 'lame duck' era of his presidency - bringing an anticlimactic end to his last two years in the White House.",
+  "link": "https://www.aljazeera.com/features/2027/1/2/how-trump-calculated-it-was-time-to-launch-strikes-against-iran-again?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798895436,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "b7e6ce47e3e0",
+  "title": "Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes",
+  "summary": "As Iran retaliates, Palestinians in the occupied West Bank face missile and debris threats with few shelters.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/missiles-over-occupied-west-bank-as-iran-retaliates-for-us-israeli-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798896272,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
