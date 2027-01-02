@@ -2148,5 +2148,47 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "943002cf2e12",
+  "title": "Trump says ‘easier to defeat Iran than do a deal’ – but what would it take?",
+  "summary": "Diplomacy has been deadlocked for months, with no breakthrough for a peace deal in sight.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/trump-says-easier-to-defeat-iran-than-do-a-deal-but-what-would-it-take?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798893403,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "943002cf2e12"
+ },
+ {
+  "id": "ea68c9c3e5bc",
+  "title": "Rafael Benitez appointed relegation-threatened Ipswich Town’s new manager",
+  "summary": "Ex-Real Madrid boss Benitez will be tasked with navigating Ipswich out of the Premier League relegation zone.",
+  "link": "https://www.aljazeera.com/sports/2027/1/2/rafael-benitez-ipswich-town-new-manager-relegation-premier-league?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798893543,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "ea68c9c3e5bc"
  }
 ]
