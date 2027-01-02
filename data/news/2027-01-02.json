@@ -1125,5 +1125,25 @@
    "origin": "Al Jazeera"
   },
   "story": "6b53d00b7aca"
+ },
+ {
+  "id": "52d702dfd9b8",
+  "title": "Explosions rock Baghdad’s Green Zone after strikes on PMF headquarters",
+  "summary": "Footage shows smoke rising over Baghdad as explosions and sirens are heard in the Iraqi capital’s Green Zone",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/explosions-rock-baghdads-green-zone-after-strikes-on-pmf-headquarters?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798858039,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "52d702dfd9b8"
  }
 ]
