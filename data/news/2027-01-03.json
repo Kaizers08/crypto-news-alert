@@ -43,5 +43,25 @@
    "origin": "Al Jazeera"
   },
   "story": "795457d4637c"
+ },
+ {
+  "id": "5624f064b0bf",
+  "title": "Attacks across Iraq kill at least 42 as US-Israeli war on Iran resumes",
+  "summary": "Civilians and security personnel were among the casualties of attacks in 10 provinces, Iraqi army said.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/attacks-across-iraq-kill-at-least-42-as-us-israeli-war-on-iran-resumes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798907294,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5624f064b0bf"
  }
 ]
