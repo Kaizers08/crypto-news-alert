@@ -386,6 +386,26 @@
   "story": "a33dedaa1078"
  },
  {
+  "id": "07330c88c6ab",
+  "title": "6 stocks that look attractive because they are beaten down by tax-loss selling",
+  "summary": "January can be a good time for investors to get healthy discounts on quality stocks",
+  "link": "https://www.marketwatch.com/story/6-stocks-that-look-attractive-because-they-are-beaten-down-by-tax-loss-selling-4012b457?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798826640,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "MarketWatch"
+  },
+  "story": "07330c88c6ab"
+ },
+ {
   "id": "364a8e47ba65",
   "title": "My husband has two kids. Should they get a share of his $650,000 401(k)?",
   "summary": "“After we married, we both started saving for retirement.”",
@@ -2234,6 +2254,26 @@
   "story": "c4cdb75fdff8"
  },
  {
+  "id": "051791c97acc",
+  "title": "My husband, 62, wants to retire and take a trip to Japan. Is it wrong to ask him to wait?",
+  "summary": "“I don’t like the idea of him being retired while I’m still working.”",
+  "link": "https://www.marketwatch.com/story/i-found-him-researching-a-trip-to-japan-my-husband-62-wants-to-retire-is-it-selfish-to-ask-him-to-wait-b707e43a?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798895700,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "051791c97acc"
+ },
+ {
   "id": "b7e6ce47e3e0",
   "title": "Missiles over occupied West Bank as Iran retaliates for US-Israeli strikes",
   "summary": "As Iran retaliates, Palestinians in the occupied West Bank face missile and debris threats with few shelters.",
@@ -2716,6 +2756,31 @@
    "people": [
     "Donald Trump"
    ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "20452b86f9b1",
+  "title": "Deadly strikes hit Iraq amid renewed US-Israeli attacks on Iran",
+  "summary": "Strikes hit PMF positions and civilian areas across 10 Iraqi provinces, killing at least 42 people and wounding 165.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/deadly-strikes-hit-iraq-amid-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798904439,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
    "relevant": true,
    "origin": "Al Jazeera"
   },

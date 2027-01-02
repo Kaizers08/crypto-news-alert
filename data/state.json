@@ -1,20 +1,5 @@
 {
  "analyses": {
-  "aa8eb3796951": {
-   "what_happened": "Ukraine claims success with new missiles against Russia.",
-   "already_known": "The market has seen no reaction to this specific claim.",
-   "next_effects": "No clear reason to move prices.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A major escalation in the war.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "aa8eb3796951"
-   ],
-   "engine": "local",
-   "time": 1798425084
-  },
   "78579329143e": {
    "what_happened": "A generic daily crypto summary was published.",
    "already_known": "Yes, this is a routine recap of past events.",
@@ -30,38 +15,6 @@
    "engine": "local",
    "time": 1798473804
   },
-  "1d5d7fafe9a6": {
-   "what_happened": "A hacker stole $87.6 million from Coinbase over 19 months.",
-   "already_known": "The attack is confirmed by BitOK analytics.",
-   "next_effects": "Market sentiment may dip slightly due to the large loss.",
-   "case_up": "Past crypto hacks have moved prices down by an average of 0.13%.",
-   "case_down": "The current 24-hour gain in COIN is 4.2%, which is high.",
-   "would_prove_wrong": "If the market ignores the hack because it is already priced in.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "1d5d7fafe9a6"
-   ],
-   "engine": "local",
-   "time": 1798520852
-  },
   "377660e85643": {
    "what_happened": "European stocks opened with mild gains and US futures are slightly higher.",
    "already_known": "This is a daily market open report, not new information.",
@@ -76,586 +29,6 @@
    ],
    "engine": "local",
    "time": 1798535689
-  },
-  "7c9df3937ec2": {
-   "what_happened": "Russia attacked Ukraine killing three people before a prisoner swap.",
-   "already_known": "The attack is confirmed by Al Jazeera.",
-   "next_effects": "The news is old. It happened before the prisoner swap plan.",
-   "case_up": "The market already knows about this conflict.",
-   "case_down": "Prices have not reacted strongly to past war news.",
-   "would_prove_wrong": "No new data suggests the attack will change today.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "7c9df3937ec2"
-   ],
-   "engine": "local",
-   "time": 1798551045
-  },
-  "ad903be913f7": {
-   "what_happened": "Initia blockchain is shutting down after losing $6.8 million to exploits.",
-   "already_known": "The shutdown and losses are confirmed facts in the report.",
-   "next_effects": "No other events are scheduled for the next 24 hours.",
-   "case_up": "No clear reason to believe prices will rise.",
-   "case_down": "No clear reason to believe prices will fall.",
-   "would_prove_wrong": "A major exchange panic or a new security breach would move prices.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "ad903be913f7"
-   ],
-   "engine": "local",
-   "time": 1798561671
-  },
-  "1f71c37dee4d": {
-   "what_happened": "Bitmine Digital Holdings ended a 76-week Ethereum buying program.",
-   "already_known": "The news is confirmed by the source Decrypt.",
-   "next_effects": "Prices are likely to remain flat.",
-   "case_up": "No clear reason to expect a price move.",
-   "case_down": "No clear reason to expect a price move.",
-   "would_prove_wrong": "A sudden surge in ETH demand or a major market crash.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "1f71c37dee4d"
-   ],
-   "engine": "local",
-   "time": 1798562586
-  },
-  "4f8e5770d2de": {
-   "what_happened": "Bitcoin faces downside risk as US Treasury yields climb.",
-   "already_known": "Yes, the headline is a standard market analysis, not a breaking event.",
-   "next_effects": "Prices may dip slightly if yields continue to rise, but the move is likely small.",
-   "case_up": "Yields keep climbing and risk aversion increases.",
-   "case_down": "Yields stabilize or Bitcoin finds support at current levels.",
-   "would_prove_wrong": "Treasury yields fall or Bitcoin rallies despite the report.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "4f8e5770d2de"
-   ],
-   "engine": "local",
-   "time": 1798564243
-  },
-  "e230a1990405": {
-   "what_happened": "Nvidia shares rose briefly at the open but quickly fell back down.",
-   "already_known": "The price action is already visible in the 24-hour data.",
-   "next_effects": "No significant price moves are expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden reversal of the current downtrend.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "e230a1990405"
-   ],
-   "engine": "local",
-   "time": 1798564243
-  },
-  "34b33f88eeac": {
-   "what_happened": "Aptiv was removed from the S&P 500 and moved to the S&P SmallCap 600.",
-   "already_known": "The price data shows the S&P 500 rose 1.2% in the last 24 hours.",
-   "next_effects": "This news is likely already priced in.",
-   "case_up": "Aptiv is a small-cap company. Its removal from the S&P 500 reduces the index's exposure to small-cap stocks.",
-   "case_down": "The S&P 500 index has already gained 1.2% today.",
-   "would_prove_wrong": "If the S&P 500 drops significantly tomorrow, it would prove this news has not been priced in.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "34b33f88eeac"
-   ],
-   "engine": "local",
-   "time": 1798565892
-  },
-  "328819a19c6a": {
-   "what_happened": "A Brazilian crypto exchange halted operations after a suspected $6.7M hack.",
-   "already_known": "The exchange published proof-of-reserves reports less than three weeks ago.",
-   "next_effects": "Prices may drop slightly due to the hack, but the event is localized to Brazil.",
-   "case_up": "The event is unconfirmed as a 'suspected' hack.",
-   "case_down": "The impact is limited to one exchange in one country.",
-   "would_prove_wrong": "If the exchange confirms the hack is false or if the exchange is not a major player.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "328819a19c6a"
-   ],
-   "engine": "local",
-   "time": 1798566750
-  },
-  "6a8b45b41fb6": {
-   "what_happened": "US regulators expanded a probe into Tesla's electronic door handles to nearly all vehicles.",
-   "already_known": "Tesla stock has already dropped 1.9% today. The market likely priced in the investigation before this specific expansion.",
-   "next_effects": "This news is unlikely to move prices significantly in the next 24 hours.",
-   "case_up": "No clear reason to expect a price increase.",
-   "case_down": "No clear reason to expect a price decrease.",
-   "would_prove_wrong": "A sudden surge in Tesla recall filings or a confirmed safety defect could trigger a sell-off.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "TSLA",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "6a8b45b41fb6"
-   ],
-   "engine": "local",
-   "time": 1798571502
-  },
-  "7c22a90f0289": {
-   "what_happened": "Kazakhstan mandates miners give 10% of mined Bitcoin to the state.",
-   "already_known": "This is a new policy, but similar state reserve programs are already priced in.",
-   "next_effects": "Prices could drop slightly due to reduced supply availability.",
-   "case_up": "No clear reason for a major price move.",
-   "case_down": "Market may ignore this as a minor regulatory detail.",
-   "would_prove_wrong": "If miners find a way to avoid the 10% rule.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "7c22a90f0289"
-   ],
-   "engine": "local",
-   "time": 1798572332
-  },
-  "604d1a38e7cb": {
-   "what_happened": "Argentina says it will not use crypto for citizenship.",
-   "already_known": "Bitcoin is already down 1.0% in the last 24 hours.",
-   "next_effects": "This news is unlikely to change prices.",
-   "case_up": "No reason for Bitcoin to rise.",
-   "case_down": "No reason for Bitcoin to fall.",
-   "would_prove_wrong": "If Bitcoin drops more than 1.0% tomorrow.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "604d1a38e7cb"
-   ],
-   "engine": "local",
-   "time": 1798572332
-  },
-  "dddf54c84c69": {
-   "what_happened": "India's Finance Committee says the country is not ready for comprehensive crypto regulation and urges a review of the 30% tax on virtual digital assets.",
-   "already_known": "The report was presented to Parliament on Tuesday. The summary confirms the committee's stance.",
-   "next_effects": "This news is likely to have a neutral or slightly negative impact on BTC and ETH prices over the next 24 hours. It suggests regulatory uncertainty in a major market, which can dampen sentiment. However, the specific request to review the tax does not confirm a tax cut or increase.",
-   "case_up": "Prices could rise if the review leads to a lower tax rate or if the market interprets the lack of comprehensive regulation as a sign of stability.",
-   "case_down": "Prices could fall if the review implies stricter future regulations or if investors fear the tax will remain high.",
-   "would_prove_wrong": "If the market reacts positively to the news, it would prove that investors view the lack of regulation as a benefit rather than a risk. Conversely, if prices remain flat, it suggests the news is already priced in.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "dddf54c84c69"
-   ],
-   "engine": "local",
-   "time": 1798574038
-  },
-  "65cc6b942c55": {
-   "what_happened": "A judge paused approvals for single-stock perpetuals at Coinbase, Kalshi, and Bitnomial.",
-   "already_known": "The news is confirmed by a court order. It is not a rumor.",
-   "next_effects": "COIN may drop further as the pause delays revenue. BTC and ETH could dip slightly due to reduced crypto derivatives liquidity.",
-   "case_up": "The FOMC minutes release tomorrow at 23:00 hours could override this news with a major rate decision.",
-   "case_down": "If the CFTC approves the contracts quickly, the market will view this as a temporary regulatory hurdle.",
-   "would_prove_wrong": "If Coinbase announces a workaround or if the CFTC grants approval within 24 hours, prices will rebound.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "65cc6b942c55"
-   ],
-   "engine": "local",
-   "time": 1798574038
-  },
-  "0a10c4529ad8": {
-   "what_happened": "Analysts say the Dow and S&P 500 are approaching a 'death cross' pattern.",
-   "already_known": "The pattern has not happened since April 2025.",
-   "next_effects": "The 'death cross' is a lagging indicator, meaning it confirms a trend rather than starting it.",
-   "case_up": "The S&P 500 is currently rising (+1.0% in 24h), which contradicts the immediate expectation of a crash.",
-   "case_down": "A confirmed death cross might eventually lower sentiment, but it is not an immediate event.",
-   "would_prove_wrong": "If the S&P 500 continues to rise or stabilizes, the fear of a crash is unfounded.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "0a10c4529ad8"
-   ],
-   "engine": "local",
-   "time": 1798574038
-  },
-  "4506fce601f2": {
-   "what_happened": "Oil prices fell for the fourth day despite ongoing supply disruptions.",
-   "already_known": "The drop is confirmed by market data showing WTI at $79.93.",
-   "next_effects": "Oil is the only asset directly mentioned in the headline.",
-   "case_up": "No clear reason to expect a reversal in the next 24 hours.",
-   "case_down": "The FOMC Minutes release at 23:00 could introduce new US economic data.",
-   "would_prove_wrong": "A surprise hawkish or dovish tone in the FOMC Minutes could shift risk sentiment.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "4506fce601f2"
-   ],
-   "engine": "local",
-   "time": 1798574954
-  },
-  "8e35cdc2aabe": {
-   "what_happened": "Protests continue over US air strikes on Cuba.",
-   "already_known": "This is a continuation of existing events, not new information.",
-   "next_effects": "The FOMC meeting minutes are released tomorrow at 23 hours.",
-   "case_up": "No clear link exists between Cuba protests and the listed assets.",
-   "case_down": "No clear link exists between Cuba protests and the listed assets.",
-   "would_prove_wrong": "A sudden geopolitical escalation involving Cuba.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "8e35cdc2aabe"
-   ],
-   "engine": "local",
-   "time": 1798575796
-  },
-  "18ae1f7dfbb1": {
-   "what_happened": "FBI is investigating a hack that stole code from Google's Gemini AI models.",
-   "already_known": "Google confirmed the theft occurred over Christmas. The FBI is now investigating.",
-   "next_effects": "The news may cause a temporary dip in Google stock due to security concerns.",
-   "case_up": "The news is unlikely to move Bitcoin or Ethereum prices significantly.",
-   "case_down": "Google stock could drop slightly if investors fear further data breaches.",
-   "would_prove_wrong": "If Google releases a strong quarterly earnings report tomorrow, the stock might rise despite the news.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "GOOGL",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "18ae1f7dfbb1"
-   ],
-   "engine": "local",
-   "time": 1798576652
-  },
-  "735b721a8ad1": {
-   "what_happened": "GBPUSD broke below key moving averages near 1.2773.",
-   "already_known": "The price drop is confirmed by current market data.",
-   "next_effects": "A break below 1.27028 could extend losses.",
-   "case_up": "The FOMC Minutes at 22:00 might reverse the trend.",
-   "case_down": "No immediate catalyst is priced in yet.",
-   "would_prove_wrong": "Strong US economic data released before the FOMC Minutes.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "735b721a8ad1"
-   ],
-   "engine": "local",
-   "time": 1798579079
-  },
-  "302de55cf3d5": {
-   "what_happened": "A Solana lending protocol called Save is shutting down after a $10,000 exploit.",
-   "already_known": "The news is confirmed. Save is winding down operations.",
-   "next_effects": "SOL may drop slightly due to the exploit and the lender's failure.",
-   "case_up": "The average move for similar crypto hacks is -0.40%. The average move for stock hacks is -2.23%.",
-   "case_down": "The average move for similar crypto hacks is -0.40%. The average move for stock hacks is -2.23%.",
-   "would_prove_wrong": "If SOL recovers quickly, the market may ignore the small exploit.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "SOL",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "302de55cf3d5"
-   ],
-   "engine": "local",
-   "time": 1798582234
-  },
-  "0cfb0e4315ec": {
-   "what_happened": "Oil inventories rose more than expected.",
-   "already_known": "The market has seen this data.",
-   "next_effects": "OIL might drop further.",
-   "case_up": "No clear reason for other assets.",
-   "case_down": "No clear reason for other assets.",
-   "would_prove_wrong": "Prices rise if traders ignore the data.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "0cfb0e4315ec"
-   ],
-   "engine": "local",
-   "time": 1798582234
-  },
-  "85db88d89e60": {
-   "what_happened": "US stocks fell and gold dropped as yields rose.",
-   "already_known": "The market has already reacted to this news.",
-   "next_effects": "Prices may continue to fall if yields stay high.",
-   "case_up": "FOMC minutes could show a dovish tone.",
-   "case_down": "Yields might rise further if data is strong.",
-   "would_prove_wrong": "If the FOMC minutes signal a rate cut.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "GOLD",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    },
-    {
-     "symbol": "OIL",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "85db88d89e60"
-   ],
-   "engine": "local",
-   "time": 1798582234
-  },
-  "35760848bcd6": {
-   "what_happened": "MicroStrategy spent $1.17 billion to buy back its own stock.",
-   "already_known": "The market has already reacted to this news.",
-   "next_effects": "Prices are likely to remain flat or drift slightly lower.",
-   "case_up": "MSTR shares rose 4.7% today, but this move is already priced in.",
-   "case_down": "Bitcoin and Ethereum fell 1.0% in the last 24 hours.",
-   "would_prove_wrong": "A sudden surge in MicroStrategy's Bitcoin holdings could push MSTR higher.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "MSTR",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "35760848bcd6"
-   ],
-   "engine": "local",
-   "time": 1798582471
-  },
-  "3e8c56a1dbcd": {
-   "what_happened": "Coinbase halted stock perps.",
-   "already_known": "The halt is confirmed.",
-   "next_effects": "Coinbase earnings may be lower.",
-   "case_up": "Competitors might gain volume.",
-   "case_down": "Coinbase revenue could drop.",
-   "would_prove_wrong": "Competitors take all the volume.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "3e8c56a1dbcd"
-   ],
-   "engine": "local",
-   "time": 1798585665
-  },
-  "272e648018a4": {
-   "what_happened": "21Shares is closing nine US crypto ETFs including Ethereum, Solana, and Dogecoin products.",
-   "already_known": "The news is confirmed. The summary states the closures are happening in January following a routine review.",
-   "next_effects": "This news is likely already priced in. The market has already reacted negatively to this event.",
-   "case_up": "Prices are already down. The 24h change for ETH is -1.3% and DOGE is -1.8%. This suggests the market anticipated the closures.",
-   "case_down": "A sudden announcement of a larger scale closure or a regulatory crackdown could cause further selling.",
-   "would_prove_wrong": "If the market reacts positively, it would mean investors believe these closures are a temporary setback or a sign of industry consolidation.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "ETH",
-     "direction": 0
-    },
-    {
-     "symbol": "SOL",
-     "direction": 0
-    },
-    {
-     "symbol": "DOGE",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "272e648018a4"
-   ],
-   "engine": "local",
-   "time": 1798586501
-  },
-  "3c994069b4ab": {
-   "what_happened": "Ukraine claims Russia is preparing 70 missiles for a New Year's Eve attack.",
-   "already_known": "The market has seen similar war news before. Historical data shows war headlines often move stocks down and commodities up.",
-   "next_effects": "If the attack happens, fear could spike. If it is a bluff, prices might correct back.",
-   "case_up": "Oil could rise if the conflict escalates. Gold might also benefit as a safe haven.",
-   "case_down": "Crypto and stocks could fall if the situation worsens. However, the current 24-hour data shows mixed signals with some assets already moving.",
-   "would_prove_wrong": "If the attack is cancelled or the missiles are not launched, prices will likely revert to their current trends.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "3c994069b4ab"
-   ],
-   "engine": "local",
-   "time": 1798587364
-  },
-  "03806fb59aad": {
-   "what_happened": "Google reports AI code was stolen in a Christmas hack.",
-   "already_known": "This event is confirmed by Google's own statement.",
-   "next_effects": "Market prices are unlikely to move significantly.",
-   "case_up": "Cyber-attacks do not directly impact Google's stock or Bitcoin.",
-   "case_down": "No evidence suggests this hack will cause a stock sell-off.",
-   "would_prove_wrong": "If Google's stock drops sharply or Bitcoin surges due to panic.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "03806fb59aad"
-   ],
-   "engine": "local",
-   "time": 1798594499
-  },
-  "5c15694a8306": {
-   "what_happened": "Microsoft's AI CEO predicts autonomous AI agents.",
-   "already_known": "The market has already priced in Microsoft's AI strategy.",
-   "next_effects": "No clear reason to expect a price move in the next 24 hours.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden regulatory ban on AI agents.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "5c15694a8306"
-   ],
-   "engine": "local",
-   "time": 1798596144
-  },
-  "3793b7fe3669": {
-   "what_happened": "Hedge funds are betting against the euro.",
-   "already_known": "The euro has already dropped 0.4% in the last 24 hours.",
-   "next_effects": "A weaker euro could raise oil costs and make the ECB's inflation job harder.",
-   "case_up": "European exporters might benefit from cheaper overseas sales.",
-   "case_down": "A stronger dollar usually weighs on gold.",
-   "would_prove_wrong": "If the ECB acts aggressively to fight inflation despite the weak euro.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "3793b7fe3669"
-   ],
-   "engine": "local",
-   "time": 1798596983
-  },
-  "79c9ce3aec27": {
-   "what_happened": "Houthis claim attacks on Saudi energy sites.",
-   "already_known": "This is a claim, not a confirmed fact.",
-   "next_effects": "Prices may drop if the attack is confirmed.",
-   "case_up": "Oil prices could rise if supply is disrupted.",
-   "case_down": "Oil prices could fall if the attack is minor.",
-   "would_prove_wrong": "Saudi Arabia denies the attack or says it was a false alarm.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": 1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "79c9ce3aec27"
-   ],
-   "engine": "local",
-   "time": 1798600463
   },
   "9fca6deef4be": {
    "what_happened": "Coinbase lost $87.5M to a fraud attack on Christmas Day.",
@@ -684,515 +57,6 @@
    ],
    "engine": "local",
    "time": 1798603637
-  },
-  "abfdacfeee75": {
-   "what_happened": "Chip shares fell in Seoul. Hedge funds are betting against the euro.",
-   "already_known": "The market has already reacted to these themes. Bitcoin and ETH are down. The Euro is down. The S&P 500 is up.",
-   "next_effects": "The FOMC minutes will be released in 15 hours. This is the only confirmed event that could move prices significantly today.",
-   "case_up": "If the minutes show the Fed is cutting rates soon, stocks and gold could rise.",
-   "case_down": "If the minutes show the Fed is keeping rates high, stocks and gold could fall.",
-   "would_prove_wrong": "If the minutes are neutral or if the market ignores them, prices will not move.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "abfdacfeee75"
-   ],
-   "engine": "local",
-   "time": 1798603637
-  },
-  "0d7c54a393ea": {
-   "what_happened": "InvestingLive reports a small AUD/USD option expiry near the spot price.",
-   "already_known": "Yes, the event is scheduled and the market has reacted slightly.",
-   "next_effects": "The expiry is too small to move major markets. The FOMC minutes later may cause more volatility.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A large hedge fund liquidating positions at that exact moment.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "AUDUSD",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "0d7c54a393ea"
-   ],
-   "engine": "local",
-   "time": 1798607655
-  },
-  "8e95e5b09734": {
-   "what_happened": "Google claims hackers stole code from its Gemini AI models.",
-   "already_known": "The breach is confirmed by Google's own announcement.",
-   "next_effects": "Market volatility may increase due to uncertainty about the breach's scope.",
-   "case_up": "Tech stocks could rally if the breach is deemed minor.",
-   "case_down": "Investors may fear deeper security issues across the industry.",
-   "would_prove_wrong": "A report showing the stolen code is useless or non-critical.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "GOOGL",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "ETH",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "8e95e5b09734"
-   ],
-   "engine": "local",
-   "time": 1798612423
-  },
-  "b3b55316d6c4": {
-   "what_happened": "Bryson DeChambeau gave up bankruptcy claims against LIV Golf.",
-   "already_known": "LIV Golf filed for bankruptcy in September.",
-   "next_effects": "No clear link to BTC, ETH, SP500, GOLD, or OIL.",
-   "case_up": "No reason for prices to rise.",
-   "case_down": "No reason for prices to fall.",
-   "would_prove_wrong": "If crypto or oil markets react to LIV Golf news.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "b3b55316d6c4"
-   ],
-   "engine": "local",
-   "time": 1798613265
-  },
-  "ee1768baeb27": {
-   "what_happened": "Turkey is moving its S-400 missile systems to make room for US F-35 jets.",
-   "already_known": "This event is confirmed by the headline and summary.",
-   "next_effects": "The news involves US defense sales and Turkey's military alignment. This usually signals a shift in geopolitical risk.",
-   "case_up": "A shift to US systems could reduce tensions in the region, potentially lowering oil prices.",
-   "case_down": "Increased US military spending or a new conflict risk could push oil prices up.",
-   "would_prove_wrong": "If the F-35 deal is delayed or if Turkey faces immediate sanctions, the market might react negatively.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "ee1768baeb27"
-   ],
-   "engine": "local",
-   "time": 1798619585
-  },
-  "f1ae6c25ef57": {
-   "what_happened": "Crypto hack losses hit a record $9 billion in 2026.",
-   "already_known": "This data is from DefiLlama and covers the year 2026.",
-   "next_effects": "The headline is about 2026 losses, not today's market.",
-   "case_up": "No immediate market action is expected.",
-   "case_down": "No immediate market action is expected.",
-   "would_prove_wrong": "If the market reacts to the headline today, it would prove wrong.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "f1ae6c25ef57"
-   ],
-   "engine": "local",
-   "time": 1798621952
-  },
-  "216d7abed718": {
-   "what_happened": "A suspected exploit stopped Bittensor block production and caused a massive price drop.",
-   "already_known": "The event is confirmed by the source. The price drop is already visible in the data.",
-   "next_effects": "Prices may drop further due to the 'hack|crypto' pattern.",
-   "case_up": "The pattern shows a 50% hit rate for crypto hacks.",
-   "case_down": "The average move for similar news is -0.40%.",
-   "would_prove_wrong": "If the exploit is false or resolved quickly, prices could rise.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "216d7abed718"
-   ],
-   "engine": "local",
-   "time": 1798625556
-  },
-  "90f11d197f19": {
-   "what_happened": "Analysts say Bitcoin buyers might push the price above $50,000.",
-   "already_known": "Bitcoin is currently flat over the last 24 hours.",
-   "next_effects": "The FOMC Minutes are scheduled for later today.",
-   "case_up": "Weak selling pressure could allow a breakout.",
-   "case_down": "No official confirmation exists for the $50K level.",
-   "would_prove_wrong": "A new FOMC announcement or strong selling could reverse the trend.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 1
-    },
-    {
-     "symbol": "COIN",
-     "direction": 1
-    }
-   ],
-   "source_ids": [
-    "90f11d197f19"
-   ],
-   "engine": "local",
-   "time": 1798627192
-  },
-  "7c76624523a4": {
-   "what_happened": "Crypto ETFs are expected to show net outflows for the first time this year.",
-   "already_known": "The article discusses the full year of 2026, so this is historical data, not a breaking event.",
-   "next_effects": "No immediate price movement is expected.",
-   "case_up": "None.",
-   "case_down": "None.",
-   "would_prove_wrong": "A sudden shift in market sentiment regarding ETF flows.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "7c76624523a4"
-   ],
-   "engine": "local",
-   "time": 1798628789
-  },
-  "0df4ef2b0ba4": {
-   "what_happened": "A Coinbase executive claims to have found another 20,800 BTC belonging to Satoshi Nakamoto.",
-   "already_known": "The market has already priced in the previous discovery of Satoshi's coins.",
-   "next_effects": "This story is likely a repeat of old analysis rather than new supply news.",
-   "case_up": "It could briefly boost sentiment if investors believe more coins are being identified.",
-   "case_down": "The market likely ignores this as it adds no new supply constraints.",
-   "would_prove_wrong": "If Bitcoin price drops immediately after this headline.",
-   "status": "rumour",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "COIN",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "0df4ef2b0ba4"
-   ],
-   "engine": "local",
-   "time": 1798631998
-  },
-  "930c7bf21ac2": {
-   "what_happened": "MarketWatch says Tesla must deliver real results in 2027 instead of relying on hype.",
-   "already_known": "This is a long-term view. It is not new information for today's market.",
-   "next_effects": "No immediate price movement is expected. The news targets 2027.",
-   "case_up": "None. The article does not mention any immediate catalyst.",
-   "case_down": "None. The article does not mention any immediate catalyst.",
-   "would_prove_wrong": "A sudden announcement of a major Tesla product launch or safety recall today.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "TSLA",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "930c7bf21ac2"
-   ],
-   "engine": "local",
-   "time": 1798632864
-  },
-  "424e731216f7": {
-   "what_happened": "A US judge stayed the CFTC's approval of stock perpetual futures, ruling the products likely overstepped their authority.",
-   "already_known": "The ruling is confirmed by a judge. The CFTC plans to appeal.",
-   "next_effects": "The immediate impact is a halt to new bets on Coinbase and Kalshi. The CFTC's appeal could lead to a reversal, but that is uncertain.",
-   "case_up": "The news is already priced in. Prices have not reacted significantly yet.",
-   "case_down": "The CFTC's appeal might succeed, restoring the products. This would be a negative outcome for the ruling.",
-   "would_prove_wrong": "A court reversal or a CFTC decision to withdraw the appeal would prove the news has no lasting effect.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "COIN",
-     "direction": 0
-    },
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "424e731216f7",
-    "568d979b4160"
-   ],
-   "engine": "local",
-   "time": 1798636862
-  },
-  "312bae1ee7f7": {
-   "what_happened": "A Cointelegraph article asks if Bitcoin can survive a zombie apocalypse.",
-   "already_known": "The network has had 100% uptime since launch.",
-   "next_effects": "No price movement expected.",
-   "case_up": "No.",
-   "case_down": "No.",
-   "would_prove_wrong": "A major hack or network failure.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "312bae1ee7f7"
-   ],
-   "engine": "local",
-   "time": 1798636862
-  },
-  "8cf7d77f2822": {
-   "what_happened": "Bitcoin is down 44.5% for 2026. Fed Minutes are released in 5 hours.",
-   "already_known": "Yes. The price drop and the upcoming event are confirmed facts.",
-   "next_effects": "The Fed Minutes could cause volatility in BTC and SP500.",
-   "case_up": "Minutes show dovish Fed policy.",
-   "case_down": "Minutes show hawkish Fed policy.",
-   "would_prove_wrong": "Minutes show neutral policy or market ignores the news.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    },
-    {
-     "symbol": "SP500",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "8cf7d77f2822"
-   ],
-   "engine": "local",
-   "time": 1798639323
-  },
-  "300d8cbfe4ed": {
-   "what_happened": "South Korea's Fair Trade Commission blocked a $11.4 billion takeover by Naver.",
-   "already_known": "The news is confirmed and specific details are provided.",
-   "next_effects": "This event is unrelated to the allowed asset classes.",
-   "case_up": "No immediate market impact is expected.",
-   "case_down": "No immediate market impact is expected.",
-   "would_prove_wrong": "A sudden surge in Korean tech stocks could indirectly affect sentiment, but this is unlikely to move the allowed assets.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "300d8cbfe4ed"
-   ],
-   "engine": "local",
-   "time": 1798641069
-  },
-  "7754b2d9a9f4": {
-   "what_happened": "A Coinbase executive claims Satoshi's Bitcoin fortune is higher than public trackers by $1 billion.",
-   "already_known": "The news is already priced in. Bitcoin and Coinbase have moved slightly positive today despite the announcement.",
-   "next_effects": "This is a data verification claim, not a new event. It does not change supply or demand.",
-   "case_up": "No. The claim is about historical data accuracy, not future price action.",
-   "case_down": "No. Even if false, it does not threaten the network or utility of Bitcoin.",
-   "would_prove_wrong": "If independent auditors confirm the $1 billion gap, the market would likely ignore it as noise.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "7754b2d9a9f4"
-   ],
-   "engine": "local",
-   "time": 1798642742
-  },
-  "331185bb6aef": {
-   "what_happened": "The CFTC Chairman plans to appeal a ruling that halted stock perpetual futures.",
-   "already_known": "The halt is already in place and the appeal is announced.",
-   "next_effects": "The appeal could delay the halt, but the Jan. 5 deadline remains.",
-   "case_up": "The appeal might fail if the court supports the agency.",
-   "case_down": "The appeal might succeed, allowing the market to resume.",
-   "would_prove_wrong": "A court ruling upholding the halt or a new regulatory action.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 0
-    }
-   ],
-   "source_ids": [
-    "331185bb6aef"
-   ],
-   "engine": "local",
-   "time": 1798643579
-  },
-  "dfc7d1eae182": {
-   "what_happened": "USDJPY fell sharply overnight before recovering. Japanese intervention is unconfirmed.",
-   "already_known": "The price drop has already occurred. No official confirmation of intervention exists.",
-   "next_effects": "The FOMC Minutes are scheduled in 4 hours. This is the only confirmed event.",
-   "case_up": "No clear reason to expect a major move in the next 24 hours.",
-   "case_down": "No clear reason to expect a major move in the next 24 hours.",
-   "would_prove_wrong": "A sudden announcement of Japanese intervention or a surprise FOMC decision.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "dfc7d1eae182"
-   ],
-   "engine": "local",
-   "time": 1798643579
-  },
-  "4a898a64e313": {
-   "what_happened": "EURUSD broke a support level and sellers took control.",
-   "already_known": "The rally stalled against a key moving average.",
-   "next_effects": "The FOMC Meeting Minutes are scheduled in 4 hours.",
-   "case_up": "No clear reason for a price move.",
-   "case_down": "No clear reason for a price move.",
-   "would_prove_wrong": "A sudden shift in sentiment from the FOMC Minutes.",
-   "status": "confirmed",
-   "affected": [],
-   "source_ids": [
-    "4a898a64e313"
-   ],
-   "engine": "local",
-   "time": 1798643579
-  },
-  "17ffd7ba8b98": {
-   "what_happened": "Meta AI boss apologized for using a slur in leaked audio.",
-   "already_known": "The apology and context claim are confirmed facts in the news.",
-   "next_effects": "Meta stock is already down 1.7% in the last 24 hours.",
-   "case_up": "No clear reason to expect a major price move in the next 24 hours.",
-   "case_down": "The event is a corporate apology, not a new product failure or regulatory ban.",
-   "would_prove_wrong": "If the slur was part of a larger pattern of hate speech or led to immediate legal action.",
-   "status": "rumour",
-   "affected": [],
-   "source_ids": [
-    "17ffd7ba8b98"
-   ],
-   "engine": "local",
-   "time": 1798645272
-  },
-  "e0b8dcedc051": {
-   "what_happened": "A researcher claims AI can crack Ethereum's P-521 curve.",
-   "already_known": "The headline is new but the details are withheld.",
-   "next_effects": "If the attack works, ETH could drop sharply. If it fails, ETH might rise.",
-   "case_up": "ETH price rises if the attack is proven safe.",
-   "case_down": "ETH price falls if the attack succeeds.",
-   "would_prove_wrong": "The team releases code showing the attack fails.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "e0b8dcedc051"
-   ],
-   "engine": "local",
-   "time": 1798646136
-  },
-  "411551713f7f": {
-   "what_happened": "Bitcoin price tests $49K as markets brace for Fed minutes",
-   "already_known": "Bitcoin is already up 1.3% in the last 24 hours.",
-   "next_effects": "The FOMC Meeting Minutes are scheduled in 3 hours.",
-   "case_up": "If the minutes show aggressive rate hikes, Bitcoin could drop.",
-   "case_down": "If the minutes show dovish signals, Bitcoin could rise further.",
-   "would_prove_wrong": "If the minutes are released and show no major changes, the market reaction will be minimal.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "BTC",
-     "direction": 1
-    },
-    {
-     "symbol": "ETH",
-     "direction": 1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    },
-    {
-     "symbol": "GOLD",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "411551713f7f"
-   ],
-   "engine": "local",
-   "time": 1798646992
-  },
-  "fae058415cb1": {
-   "what_happened": "US crude oil inventories rose significantly more than expected.",
-   "already_known": "The data was released yesterday and is now historical fact.",
-   "next_effects": "Prices are likely to drop further today due to the bad news.",
-   "case_up": "A sudden market reversal or a new positive report could stop the fall.",
-   "case_down": "No further data release or a major economic report boosting demand.",
-   "would_prove_wrong": "Oil prices rise despite the inventory report.",
-   "status": "confirmed",
-   "affected": [
-    {
-     "symbol": "OIL",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "fae058415cb1"
-   ],
-   "engine": "local",
-   "time": 1798646992
-  },
-  "cad028916862": {
-   "what_happened": "The USDCHF pair stayed above key moving averages, showing short-term bullish momentum.",
-   "already_known": "This is a technical analysis of the current chart pattern, not a new fundamental event.",
-   "next_effects": "The FOMC Meeting Minutes are scheduled in 3 hours. This is the only confirmed event that could move markets.",
-   "case_up": "If the minutes show hawkish tone, USDCHF could rise further.",
-   "case_down": "If the minutes show dovish tone, USDCHF could drop despite the current chart.",
-   "would_prove_wrong": "A sudden shift in market sentiment or a major economic release outside the minutes would invalidate the current trend.",
-   "status": "unconfirmed",
-   "affected": [],
-   "source_ids": [
-    "cad028916862"
-   ],
-   "engine": "local",
-   "time": 1798646992
-  },
-  "d816d9207477": {
-   "what_happened": "USDJPY fell sharply overnight before bouncing back.",
-   "already_known": "The drop is confirmed by price data. No official intervention has been announced.",
-   "next_effects": "If Japan confirms intervention soon, USDJPY could fall further.",
-   "case_up": "If the market views this as a false alarm, the pair may stay stable.",
-   "case_down": "Real intervention would likely push USDJPY lower and hurt risk assets.",
-   "would_prove_wrong": "Official confirmation of no intervention would confirm the bounce.",
-   "status": "unconfirmed",
-   "affected": [
-    {
-     "symbol": "USDJPY",
-     "direction": -1
-    },
-    {
-     "symbol": "SP500",
-     "direction": -1
-    },
-    {
-     "symbol": "BTC",
-     "direction": -1
-    },
-    {
-     "symbol": "ETH",
-     "direction": -1
-    }
-   ],
-   "source_ids": [
-    "d816d9207477"
-   ],
-   "engine": "local",
-   "time": 1798646992
   },
   "7f19f8f6f391": {
    "what_happened": "21Shares is closing its Dogecoin, Ethereum, and Solana ETFs due to low demand.",
@@ -2467,6 +1331,21 @@
    ],
    "engine": "local",
    "time": 1798904367
+  },
+  "8ea17a28aea5": {
+   "what_happened": "A Decrypt article discusses post-quantum cryptography risks and upcoming upgrades for Bitcoin and Ethereum.",
+   "already_known": "The news is already priced in. Both BTC and ETH have already dropped significantly over the last 24 hours.",
+   "next_effects": "No immediate price movement is expected. The article is informational and does not contain breaking news or new data.",
+   "case_up": "No reason to believe prices will rise.",
+   "case_down": "No reason to believe prices will fall.",
+   "would_prove_wrong": "A sudden announcement of a critical quantum vulnerability or a failed migration deadline.",
+   "status": "confirmed",
+   "affected": [],
+   "source_ids": [
+    "8ea17a28aea5"
+   ],
+   "engine": "local",
+   "time": 1798906060
   }
  },
  "alerts": [
@@ -2711,7 +1590,7 @@
   }
  ],
  "gemini": {
-  "day": "2027-01-02",
+  "day": "2027-01-03",
   "count": 0
  },
  "tried": {},
@@ -7975,7 +6854,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9051,7 +7930,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -10164,7 +9043,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11246,7 +10125,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -11806,7 +10685,6 @@
     "AERO",
     "AEVO",
     "AGLD",
-    "AI",
     "ALGO",
     "ALICE",
     "ALLO",
@@ -12082,6 +10960,7 @@
     "AB",
     "ACN",
     "AEON",
+    "AI",
     "AIA",
     "AIN",
     "AIO",
@@ -15354,7 +14233,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -19871,7 +18750,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -23986,7 +22865,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -25457,7 +24336,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798905238,
+   "at": 1798906102,
    "source": "own",
    "known": [
     "0G",
@@ -26986,7 +25865,7 @@
  "monitor": {
   "seen": {
    "3h": 1798902000,
-   "4h": 1798891200
+   "4h": 1798905600
   },
   "looks": {
    "3h": {
@@ -26996,10 +25875,10 @@
     "pick": null
    },
    "4h": {
-    "at": 1798891200,
+    "at": 1798905600,
     "coins": 61,
-    "setups": 32,
-    "pick": "TIA"
+    "setups": 41,
+    "pick": "ZRO"
    }
   }
  },

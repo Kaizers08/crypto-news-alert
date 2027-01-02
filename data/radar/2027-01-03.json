@@ -1,0 +1,28 @@
+[
+ {
+  "id": "1798906102-DASH",
+  "symbol": "DASH",
+  "class": "crypto",
+  "pair": "DASHUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798906102,
+  "due": 1798992502,
+  "entry": 34.96,
+  "result": null
+ },
+ {
+  "id": "1798906102-ETH",
+  "symbol": "ETH",
+  "class": "crypto",
+  "pair": "ETHUSDT",
+  "kind": "call",
+  "pattern": "drop",
+  "direction": 1,
+  "created": 1798906102,
+  "due": 1798992502,
+  "entry": 1502.23,
+  "result": null
+ }
+]

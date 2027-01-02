@@ -1418,5 +1418,29 @@
   "target": 0.21880000000000002,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798905600-4h-ZRO",
+  "s": "ZRO",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.6101,
+  "facts": {
+   "above": 0.098,
+   "btc": -1,
+   "rank": 0.852,
+   "volume": 1.37
+  },
+  "at": 1798906114,
+  "due": 1799251200,
+  "entry": 0.532,
+  "stop": 0.577,
+  "target": 0.4870000000000001,
+  "proven": false,
+  "result": null
  }
 ]

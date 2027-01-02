@@ -431,7 +431,11 @@
   "created": 1798815691,
   "due": 1798902091,
   "entry": 0.000579,
-  "result": null
+  "result": {
+   "move": -0.12263,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798815691-TURBO-big",
@@ -460,6 +464,10 @@
   "created": 1798816874,
   "due": 1798903274,
   "entry": 5.652,
-  "result": null
+  "result": {
+   "move": -0.06918,
+   "vs_market": null,
+   "hit": true
+  }
  }
 ]
