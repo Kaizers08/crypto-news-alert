@@ -254,5 +254,30 @@
   "due": 1798971824,
   "entry": 0.00901,
   "result": null
+ },
+ {
+  "id": "1798887000-ENJ",
+  "symbol": "ENJ",
+  "class": "crypto",
+  "pair": "ENJUSDT",
+  "kind": "call",
+  "pattern": "jump",
+  "direction": -1,
+  "created": 1798887000,
+  "due": 1798973400,
+  "entry": 0.02081,
+  "result": null
+ },
+ {
+  "id": "1798887000-ENJ-big",
+  "symbol": "ENJ",
+  "class": "crypto",
+  "pair": "ENJUSDT",
+  "kind": "big",
+  "p": 0.846,
+  "created": 1798887000,
+  "due": 1798973400,
+  "entry": 0.02081,
+  "result": null
  }
 ]
