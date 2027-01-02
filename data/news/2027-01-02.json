@@ -1472,6 +1472,26 @@
   "story": "c9639fc41b78"
  },
  {
+  "id": "38841fbc4365",
+  "title": "Who is Mojtaba Khamenei, Iran’s supreme leader amid US-Israeli war?",
+  "summary": "Mojtaba Khamenei succeeded his father, Ayatollah Ali Khamenei, who was assassinated in joint US-Israeli attacks.",
+  "link": "https://www.aljazeera.com/features/2027/1/2/who-is-mojtaba-khamenei-a-contender-for-irans-leadership-amid-war?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798873226,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
   "id": "26b761228945",
   "title": "Wembanyama shines as Spurs win eight straight, LeBron makes NBA history",
   "summary": "Wembanyama scores 24 points as Spurs thrash Wizards; LeBron breaks his own league record in 76ers' win over Bucks.",
@@ -1490,5 +1510,25 @@
    "origin": "Al Jazeera"
   },
   "story": "26b761228945"
+ },
+ {
+  "id": "bef3bad8ac2b",
+  "title": "China proposes AI law requiring companies to keep systems under control",
+  "summary": "The proposed framework combines safety duties with support for AI development.",
+  "link": "https://cointelegraph.com/news/china-proposes-ai-law-requiring-companies-to-keep-systems-under-control?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+  "source": "Cointelegraph",
+  "official": false,
+  "time": 1798875060,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Cointelegraph"
+  },
+  "story": "bef3bad8ac2b"
  }
 ]
