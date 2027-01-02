@@ -414,7 +414,11 @@
   "created": 1798812548,
   "due": 1798898948,
   "entry": 72.5,
-  "result": null
+  "result": {
+   "move": -0.06331,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798815691-TURBO",
@@ -439,7 +443,11 @@
   "created": 1798815691,
   "due": 1798902091,
   "entry": 0.000579,
-  "result": null
+  "result": {
+   "move": 0.15199,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798816874-AVAX",

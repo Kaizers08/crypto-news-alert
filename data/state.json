@@ -2456,18 +2456,6 @@
  },
  "alerts": [
   {
-   "symbol": "CATI",
-   "direction": 1,
-   "action": "LONG",
-   "story": null,
-   "score": 1,
-   "pred": null,
-   "confidence": 61,
-   "why": "The price fell very hard in one day. Many worried holders may have sold already, and bargain buyers…",
-   "class": "crypto",
-   "time": 1798297504
-  },
-  {
    "symbol": "MOVE",
    "direction": 1,
    "action": "LONG",
@@ -7477,7 +7465,6 @@
     "AERO",
     "AEVO",
     "AGLD",
-    "AI",
     "AIXBT",
     "ALGO",
     "ALLO",
@@ -7687,6 +7674,7 @@
    ],
    "rest": [
     "AEON",
+    "AI",
     "ARG",
     "ASP",
     "ATH",
@@ -7972,7 +7960,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9048,7 +9036,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -10161,7 +10149,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11243,7 +11231,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -11803,7 +11791,6 @@
     "AERO",
     "AEVO",
     "AGLD",
-    "AI",
     "ALGO",
     "ALICE",
     "ALLO",
@@ -12079,6 +12066,7 @@
     "AB",
     "ACN",
     "AEON",
+    "AI",
     "AIA",
     "AIN",
     "AIO",
@@ -15351,7 +15339,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -19868,7 +19856,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -23983,7 +23971,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -25454,7 +25442,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798901953,
+   "at": 1798902748,
    "source": "own",
    "known": [
     "0G",
@@ -26982,14 +26970,14 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798891200,
+   "3h": 1798902000,
    "4h": 1798891200
   },
   "looks": {
    "3h": {
-    "at": 1798891200,
+    "at": 1798902000,
     "coins": 61,
-    "setups": 15,
+    "setups": 32,
     "pick": null
    },
    "4h": {
@@ -27001,7 +26989,7 @@
   }
  },
  "emotion": {
-  "at": 1798898759,
+  "at": 1798902748,
   "days": [
    [
     1795910400,
