@@ -10,7 +10,11 @@
   "created": 1798819244,
   "due": 1798905644,
   "entry": 0.2866,
-  "result": null
+  "result": {
+   "move": -0.00977,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798819244-PEPE",
@@ -23,7 +27,11 @@
   "created": 1798819244,
   "due": 1798905644,
   "entry": 3.66e-06,
-  "result": null
+  "result": {
+   "move": -0.06831,
+   "vs_market": null,
+   "hit": false
+  }
  },
  {
   "id": "1798826639-BANANA-big",

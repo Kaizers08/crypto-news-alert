@@ -63,5 +63,47 @@
    "origin": "Al Jazeera"
   },
   "story": "5624f064b0bf"
+ },
+ {
+  "id": "70ca29554d08",
+  "title": "Republicans slow to back new Iran strikes as Democrats set to lead Congress",
+  "summary": "Trump's party increasingly divided over renewed strikes as Democrats pledge to challenge president's military campaign.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/republicans-slow-to-back-new-iran-strikes-as-democrats-set-to-lead-congress?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798908431,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "70ca29554d08"
+ },
+ {
+  "id": "b49a823df7af",
+  "title": "‘I work full time’: I have a $4,000-a-month income and $146,000 in debt. At 69, how do I dig myself out of this hole?",
+  "summary": "“I have $164,000 in equity in my home and own a piece of land valued at $60,000.”",
+  "link": "https://www.marketwatch.com/story/i-work-full-time-im-69-have-a-4-000-a-month-income-and-146-000-in-debt-how-do-i-recover-5d2af4ac?mod=mw_rss_topstories",
+  "source": "MarketWatch",
+  "official": false,
+  "time": 1798909200,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "MarketWatch"
+  },
+  "story": "b49a823df7af"
  }
 ]
