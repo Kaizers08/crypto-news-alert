@@ -2053,5 +2053,55 @@
    "origin": "Al Jazeera"
   },
   "story": "0a6f0b7d4a4f"
+ },
+ {
+  "id": "ad7729c7853c",
+  "title": "World reacts to renewed US-Israeli attacks on Iran",
+  "summary": "Countries from around the world are calling for restraint as new US-Israeli attacks have triggered an Iranian response.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/world-reacts-to-renewed-us-israeli-attacks-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798888799,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "e9b85df644f0",
+  "title": "Iran’s top security official vows retaliation",
+  "summary": "‘We will strike them so hard’, Iran’s top security official vows an unprecedented response to US-Israeli strikes.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/irans-top-security-official-vows-retaliation?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798889923,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "e9b85df644f0"
  }
 ]

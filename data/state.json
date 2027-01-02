@@ -2420,6 +2420,38 @@
    ],
    "engine": "local",
    "time": 1798880705
+  },
+  "e9b85df644f0": {
+   "what_happened": "Iran's security official vowed retaliation against US-Israeli strikes.",
+   "already_known": "The headline confirms the threat. It is not a rumor.",
+   "next_effects": "Markets are likely to price in a potential escalation. This is a standard geopolitical risk event.",
+   "case_up": "Oil prices are already up 4.6% in 24 hours. This confirms the market is anticipating supply disruption.",
+   "case_down": "Crypto and stocks are down. This suggests risk-off sentiment is already active.",
+   "would_prove_wrong": "If Iran strikes back immediately, prices might spike violently. If the threat is ignored, prices could revert to the mean.",
+   "status": "confirmed",
+   "affected": [
+    {
+     "symbol": "OIL",
+     "direction": 1
+    },
+    {
+     "symbol": "BTC",
+     "direction": -1
+    },
+    {
+     "symbol": "ETH",
+     "direction": -1
+    },
+    {
+     "symbol": "SP500",
+     "direction": -1
+    }
+   ],
+   "source_ids": [
+    "e9b85df644f0"
+   ],
+   "engine": "local",
+   "time": 1798891755
   }
  },
  "alerts": [
@@ -3626,7 +3658,7 @@
    "stock": 1798884617,
    "exchange": 1798884617,
    "infra": 1798886213,
-   "depin": 1798848503,
+   "depin": 1798891812,
    "storage": 1798889372,
    "oracle": 1798854518,
    "zk": 1798854518,
@@ -7952,7 +7984,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9028,7 +9060,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -10141,7 +10173,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11223,7 +11255,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -15331,7 +15363,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -19848,7 +19880,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -21623,7 +21655,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798887789,
+   "at": 1798891812,
    "source": "coingecko",
    "known": [
     "0G",
@@ -22475,7 +22507,7 @@
     "ZS"
    ],
    "new": {},
-   "tried": 1798887789
+   "tried": 1798891812
   },
   "bybit|spot": {
    "coins": [
@@ -23964,7 +23996,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -25435,7 +25467,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798890945,
+   "at": 1798891812,
    "source": "own",
    "known": [
     "0G",
@@ -26963,21 +26995,21 @@
  "news_alerts": [],
  "monitor": {
   "seen": {
-   "3h": 1798880400,
-   "4h": 1798876800
+   "3h": 1798891200,
+   "4h": 1798891200
   },
   "looks": {
    "3h": {
-    "at": 1798880400,
+    "at": 1798891200,
     "coins": 61,
-    "setups": 20,
+    "setups": 15,
     "pick": null
    },
    "4h": {
-    "at": 1798876800,
+    "at": 1798891200,
     "coins": 61,
-    "setups": 33,
-    "pick": "SUN"
+    "setups": 32,
+    "pick": "TIA"
    }
   }
  },

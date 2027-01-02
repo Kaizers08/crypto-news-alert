@@ -1369,5 +1369,29 @@
   "target": 0.012751428571428572,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798891200-4h-TIA",
+  "s": "TIA",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "hull",
+   "agree"
+  ],
+  "chance": 0.6202,
+  "facts": {
+   "above": 0.066,
+   "btc": -1,
+   "rank": 0.836,
+   "volume": 0.64
+  },
+  "at": 1798891820,
+  "due": 1799236800,
+  "entry": 0.2365,
+  "stop": 0.2542,
+  "target": 0.21880000000000002,
+  "proven": false,
+  "result": null
  }
 ]
