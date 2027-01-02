@@ -2397,5 +2397,89 @@
    "origin": "MarketWatch"
   },
   "story": "60e6c836c692"
+ },
+ {
+  "id": "f18bcec1d4cc",
+  "title": "Turkiye tells Iran ready to help restart diplomacy after US-Israeli strikes",
+  "summary": "Turkish foreign minister expresses concern about attacks by all sides, pushes for dialogue to prevent escalation.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/turkiye-tells-iran-ready-to-help-restart-diplomacy-after-us-israeli-strikes?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798899903,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f18bcec1d4cc"
+ },
+ {
+  "id": "f588136dba09",
+  "title": "US-Israeli strikes hit Karbala religious site, killing 11 worshippers",
+  "summary": "A reported US-Israeli strike hit a religious site in the Iraqi city of Karbala killing 11",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/us-israeli-strikes-hit-karbala-religious-site-killing-11-worshippers?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798899909,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "f588136dba09"
+ },
+ {
+  "id": "681fd1ce5308",
+  "title": "Jerusalem Daily: Israel kills people in Gaza and Iran",
+  "summary": "Israelis partied in a car park as sirens sounded. Earlier in the day, Israel killed at least 20 people in Gaza.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/jerusalem-daily-israel-kills-people-in-gaza-and-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798900166,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "681fd1ce5308"
+ },
+ {
+  "id": "0f6a197ac483",
+  "title": "Surge in heating oil prices after strikes on Iran",
+  "summary": "Some suppliers have been quoting around £330 for 300 litres, which had an average price of £275 on New Year's Eve.",
+  "link": "https://www.bbc.co.uk/news/articles/cmqll2xvedgno?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798900758,
+  "tags": {
+   "assets": [
+    "OIL"
+   ],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "OIL": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "3ae06925c34f"
  }
 ]

@@ -12,14 +12,15 @@
    "local": -1
   },
   "agreement": "agree",
-  "score": 0.73,
+  "score": 0.79,
   "group": "war|crypto|DOWN",
   "notes": [
    "The price had already moved a lot before this call"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "BBC",
    "MarketWatch"
   ],
   "created": 1798851750,
@@ -47,12 +48,13 @@
    "local": 1
   },
   "agreement": "agree",
-  "score": 0.68,
+  "score": 0.727,
   "group": "war|commodity|UP",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "BBC",
    "MarketWatch"
   ],
   "created": 1798851750,
@@ -80,14 +82,15 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.568,
+  "score": 0.627,
   "group": "ai|crypto|DOWN",
   "notes": [
    "The price had already moved a lot before this call"
   ],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "BBC",
    "MarketWatch"
   ],
   "created": 1798851750,
@@ -115,12 +118,13 @@
    "local": -1
   },
   "agreement": "ai_only",
-  "score": 0.631,
+  "score": 0.68,
   "group": "ai|stock|DOWN",
   "notes": [],
   "people": [],
-  "confirmed": false,
+  "confirmed": true,
   "sources": [
+   "BBC",
    "MarketWatch"
   ],
   "created": 1798851750,
