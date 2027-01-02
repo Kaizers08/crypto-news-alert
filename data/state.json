@@ -3306,7 +3306,7 @@
    },
    "ALGO": {
     "name": "Algorand",
-    "rank": 65
+    "rank": 64
    },
    "KORUB": {
     "name": "South Korea Bull 3X ETF (bStocks Tokeniz",
@@ -3432,7 +3432,6 @@
   "unknown": [],
   "stale": [
    "AERO",
-   "ALGO",
    "AMP",
    "ARKM",
    "AT",
@@ -3509,7 +3508,7 @@
    "storage": 1798845981,
    "oracle": 1798854518,
    "zk": 1798854518,
-   "interop": 1798824294,
+   "interop": 1798867862,
    "modular": 1798863913,
    "pay": 1798863913,
    "pow": 1798825075,
@@ -7831,7 +7830,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "1000CAT",
@@ -8907,7 +8906,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
@@ -10020,7 +10019,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11102,7 +11101,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
@@ -15210,7 +15209,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
@@ -19727,7 +19726,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
@@ -23114,7 +23113,7 @@
     "ZRX"
    ],
    "new": {},
-   "tried": 1798845703
+   "tried": 1798848062
   },
   "ourbit|spot": {
    "coins": [
@@ -23841,7 +23840,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
@@ -25312,7 +25311,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798867088,
+   "at": 1798867862,
    "source": "own",
    "known": [
     "0G",
