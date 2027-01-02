@@ -26,7 +26,13 @@
   "news_time": 1798754537,
   "due": 1798845544,
   "entry": 49377.76,
-  "result": null
+  "result": {
+   "time": 1798848000,
+   "price": 47381.01,
+   "move": -0.04044,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "9e80c096d59c-SP500",
@@ -280,7 +286,13 @@
   "news_time": 1798759588,
   "due": 1798846431,
   "entry": 49239.61,
-  "result": null,
+  "result": {
+   "time": 1798848000,
+   "price": 47381.01,
+   "move": -0.03775,
+   "vs_market": null,
+   "hit": true
+  },
   "also": [
    "20e4e4109ada"
   ]
@@ -468,7 +480,8 @@
   "entry": 49425.1,
   "result": null,
   "also": [
-   "3abaf0097f1c"
+   "3abaf0097f1c",
+   "c4cdb75fdff8"
   ]
  },
  {
@@ -498,7 +511,8 @@
   "entry": 7265.60986328125,
   "result": null,
   "also": [
-   "3abaf0097f1c"
+   "3abaf0097f1c",
+   "c4cdb75fdff8"
   ]
  },
  {
@@ -528,7 +542,8 @@
   "entry": 80.63999938964844,
   "result": null,
   "also": [
-   "3abaf0097f1c"
+   "3abaf0097f1c",
+   "c4cdb75fdff8"
   ]
  },
  {
@@ -558,7 +573,8 @@
   "entry": 3588.89990234375,
   "result": null,
   "also": [
-   "3abaf0097f1c"
+   "3abaf0097f1c",
+   "c4cdb75fdff8"
   ]
  },
  {
@@ -590,7 +606,8 @@
   "entry": 1617.47,
   "result": null,
   "also": [
-   "3abaf0097f1c"
+   "3abaf0097f1c",
+   "c4cdb75fdff8"
   ]
  },
  {

@@ -1186,5 +1186,52 @@
   "target": 0.01292142857142857,
   "proven": false,
   "result": null
+ },
+ {
+  "id": "1798848000-3h-ATOM",
+  "s": "ATOM",
+  "frame": "3h",
+  "way": -1,
+  "setups": [
+   "hue"
+  ],
+  "chance": 0.5025,
+  "facts": {
+   "above": 0.082,
+   "btc": -1,
+   "rank": 0.672,
+   "volume": 0.96
+  },
+  "at": 1798848510,
+  "due": 1799366400,
+  "entry": 0.891,
+  "stop": 0.9452857142857143,
+  "target": 0.7824285714285715,
+  "proven": false,
+  "result": null
+ },
+ {
+  "id": "1798848000-4h-QNT",
+  "s": "QNT",
+  "frame": "4h",
+  "way": -1,
+  "setups": [
+   "ma200",
+   "level"
+  ],
+  "chance": 0.622,
+  "facts": {
+   "above": 0.115,
+   "btc": -1,
+   "rank": 0.836,
+   "volume": 6.42
+  },
+  "at": 1798848510,
+  "due": 1799193600,
+  "entry": 119.77,
+  "stop": 128.75714285714287,
+  "target": 110.78285714285711,
+  "proven": false,
+  "result": null
  }
 ]

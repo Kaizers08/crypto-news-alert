@@ -163,7 +163,11 @@
   "created": 1798758252,
   "due": 1798844652,
   "entry": 0.00798,
-  "result": null
+  "result": {
+   "move": -0.00376,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798761649-C98-big",
@@ -175,7 +179,11 @@
   "created": 1798761649,
   "due": 1798848049,
   "entry": 0.00855,
-  "result": null
+  "result": {
+   "move": 0.16491,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798765384-PROVE-trade",

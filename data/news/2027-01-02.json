@@ -853,5 +853,32 @@
    "origin": "Al Jazeera"
   },
   "story": "3abaf0097f1c"
+ },
+ {
+  "id": "5ca12d33b1c4",
+  "title": "Trump says US and Israel have resumed strikes on Iran",
+  "summary": "US President Donald Trump says the US and Israel have resumed strikes on Iran.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/1/trump-says-us-and-israel-have-resumed-strikes-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798846960,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": true,
+   "origin": "Al Jazeera"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]
