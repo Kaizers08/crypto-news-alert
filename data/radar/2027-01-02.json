@@ -229,5 +229,30 @@
   "due": 1798971017,
   "entry": 0.00886,
   "result": null
+ },
+ {
+  "id": "1798885424-BICO",
+  "symbol": "BICO",
+  "class": "crypto",
+  "pair": "BICOUSDT",
+  "kind": "call",
+  "pattern": "crash",
+  "direction": 1,
+  "created": 1798885424,
+  "due": 1798971824,
+  "entry": 0.00901,
+  "result": null
+ },
+ {
+  "id": "1798885424-BICO-big",
+  "symbol": "BICO",
+  "class": "crypto",
+  "pair": "BICOUSDT",
+  "kind": "big",
+  "p": 0.752,
+  "created": 1798885424,
+  "due": 1798971824,
+  "entry": 0.00901,
+  "result": null
  }
 ]
