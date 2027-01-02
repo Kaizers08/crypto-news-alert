@@ -574,5 +574,45 @@
    "origin": "Al Jazeera"
   },
   "story": "dcea7eac96a2"
+ },
+ {
+  "id": "b10490930b0b",
+  "title": "Family mourns infant killed in US strikes on Bandar Abbas",
+  "summary": "A family in Bandar Abbas is mourning an infant killed during US strikes on the Iranian city",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/family-mourns-infant-killed-in-us-strikes-on-bandar-abbas?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798924477,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "b10490930b0b"
+ },
+ {
+  "id": "d75d5227b662",
+  "title": "Why is Iraq caught in the crossfire of renewed US-Israel war on Iran?",
+  "summary": "Prime Minister Ali al-Zaidi accuses US and Israel of 'violating Iraq’s sovereignty'.",
+  "link": "https://www.aljazeera.com/news-analysis/2027/1/2/why-is-iraq-caught-in-the-crossfire-of-renewed-us-israel-war-on-iran?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798924659,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "d75d5227b662"
  }
 ]
