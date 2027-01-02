@@ -28,7 +28,8 @@
   "entry": 46858.21,
   "result": null,
   "also": [
-   "1da176dd5526"
+   "1da176dd5526",
+   "b2e4b0ddf83a"
   ]
  },
  {
@@ -58,7 +59,8 @@
   "entry": 80.63999938964844,
   "result": null,
   "also": [
-   "1da176dd5526"
+   "1da176dd5526",
+   "b2e4b0ddf83a"
   ]
  },
  {
@@ -90,7 +92,8 @@
   "entry": 1537.5,
   "result": null,
   "also": [
-   "f5e8a84783ae"
+   "f5e8a84783ae",
+   "b2e4b0ddf83a"
   ]
  },
  {
@@ -228,7 +231,10 @@
   "news_time": 1798869679,
   "due": 1798957511,
   "entry": 7265.60986328125,
-  "result": null
+  "result": null,
+  "also": [
+   "b2e4b0ddf83a"
+  ]
  },
  {
   "id": "1da176dd5526-GOLD",
@@ -255,6 +261,9 @@
   "news_time": 1798869679,
   "due": 1798957511,
   "entry": 3588.89990234375,
-  "result": null
+  "result": null,
+  "also": [
+   "b2e4b0ddf83a"
+  ]
  }
 ]

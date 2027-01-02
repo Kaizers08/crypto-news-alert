@@ -1401,5 +1401,52 @@
    "origin": "BBC"
   },
   "story": "938bdaee06b4"
+ },
+ {
+  "id": "b2e4b0ddf83a",
+  "title": "Watch: Moment strikes hit Iran, sending clouds of smoke into sky",
+  "summary": "The US and Israel launched missile and drone strikes on Friday night against Iran.",
+  "link": "https://www.bbc.co.uk/news/videos/cw622nvrj0r2o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798872792,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {
+    "BTC": -1,
+    "SP500": -1,
+    "OIL": 1,
+    "GOLD": 1
+   },
+   "opinion": false,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "b2e4b0ddf83a"
+ },
+ {
+  "id": "252f8e7b070a",
+  "title": "Trump wants all of Latin America to do as he says",
+  "summary": "The bombing of Cuba is the latest attempt to enforce a 200-year-old vision of US dominance over the Americas.",
+  "link": "https://www.aljazeera.com/opinions/2027/1/2/trump-wants-all-of-latin-america-to-do-as-he-says?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798872913,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "252f8e7b070a"
  }
 ]
