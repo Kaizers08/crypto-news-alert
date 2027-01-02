@@ -1973,5 +1973,65 @@
    "origin": "Al Jazeera"
   },
   "story": "c4cdb75fdff8"
+ },
+ {
+  "id": "218812485a59",
+  "title": "New wave of US-Iran strikes disrupts air travel across Middle East",
+  "summary": "Gulf and global airlines have delayed and cancelled flights to, from and within the region.",
+  "link": "https://www.aljazeera.com/news/2027/1/2/new-wave-of-us-iran-strikes-disrupts-air-travel-across-middle-east?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798886637,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "218812485a59"
+ },
+ {
+  "id": "53dd6a7dc5be",
+  "title": "Middle East conflict could tip world closer to recession, economist warns",
+  "summary": "Higher energy costs and mortgage rates are \"almost inevitable\" if the latest escalation between the US, Israel, and Iran continues, Professor Mohamed El-Erian says",
+  "link": "https://www.bbc.co.uk/news/articles/cmwyywkxe011o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798887116,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": true,
+   "origin": "BBC"
+  },
+  "story": "53dd6a7dc5be"
+ },
+ {
+  "id": "b9d0d75b7ba6",
+  "title": "Why have the US and Israel launched fresh strikes on Iran?",
+  "summary": "New US-Israeli strikes on Iran have sparked a new wave of hostilities across the Gulf, as explosions have been in Dubai, Qatar, Bahrain, Saudi Arabia, while Israel, Jordan and Kuwait also say they are responding to missile threats",
+  "link": "https://www.bbc.co.uk/news/videos/c699915z3329o?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798887156,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "c4cdb75fdff8"
  }
 ]

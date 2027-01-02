@@ -347,7 +347,11 @@
   "created": 1798798897,
   "due": 1798885297,
   "entry": 0.01172,
-  "result": null
+  "result": {
+   "move": -0.23294,
+   "vs_market": null,
+   "hit": true
+  }
  },
  {
   "id": "1798798897-BICO-big",
