@@ -3617,7 +3617,7 @@
    "privacy": 1798842825,
    "usa": 1798885424,
    "defi": 1798844407,
-   "dex": 1798842034,
+   "dex": 1798886213,
    "perp": 1798880757,
    "lend": 1798880757,
    "stake": 1798881565,
@@ -3626,7 +3626,7 @@
    "token": 1798850903,
    "stock": 1798884617,
    "exchange": 1798884617,
-   "infra": 1798842034,
+   "infra": 1798886213,
    "depin": 1798848503,
    "storage": 1798845981,
    "oracle": 1798854518,
@@ -6270,6 +6270,7 @@
     "AKT",
     "ALAB",
     "ALCH",
+    "ALL",
     "AMAT",
     "AMC",
     "AMD",
@@ -6393,7 +6394,6 @@
     "FARTCOIN",
     "FHE",
     "FIGHT",
-    "FLEX",
     "FLNC",
     "FLOCK",
     "FLUID",
@@ -6475,6 +6475,7 @@
     "MAVIA",
     "MCD",
     "MDB",
+    "MDT",
     "MEDIATEK",
     "MEITUAN",
     "MELANIA",
@@ -6507,6 +6508,7 @@
     "NKE",
     "NOK",
     "NOW",
+    "NU",
     "NVD",
     "NVDA",
     "NVDL",
@@ -6663,8 +6665,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798883140,
-   "source": "coingecko",
+   "at": 1798886213,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -7953,7 +7955,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "1000CAT",
@@ -9029,7 +9031,7 @@
     "ZM",
     "ZORA"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
@@ -10142,7 +10144,7 @@
     "ZEUS",
     "ZYLO"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "1000CAT",
@@ -11224,7 +11226,7 @@
     "ZETA",
     "ZORA"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
@@ -15332,7 +15334,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
@@ -19849,7 +19851,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
@@ -20892,6 +20894,7 @@
     "ETHFI",
     "EUL",
     "F",
+    "FET",
     "FF",
     "FIDA",
     "FIL",
@@ -21266,6 +21269,7 @@
     "ELSA",
     "EQT",
     "ESPORTS",
+    "ETHBTC",
     "ETN",
     "EURUSD",
     "EVAA",
@@ -21624,8 +21628,8 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798883929,
-   "source": "coingecko",
+   "at": 1798886213,
+   "source": "own",
    "known": [
     "0G",
     "1000000MOG",
@@ -22580,7 +22584,6 @@
     "ICP",
     "ID",
     "IMX",
-    "INIT",
     "INJ",
     "IO",
     "JASMY",
@@ -22719,6 +22722,7 @@
    "rest": [
     "AAPLX",
     "ACS",
+    "AEDZ",
     "AIOZ",
     "ALCH",
     "AMZNX",
@@ -22783,6 +22787,7 @@
     "HOODX",
     "HTX",
     "ICNT",
+    "INIT",
     "KAS",
     "KCS",
     "KII",
@@ -22856,8 +22861,8 @@
     "ZIG",
     "ZORA"
    ],
-   "at": 1798872686,
-   "source": "coingecko",
+   "at": 1798886213,
+   "source": "own",
    "known": [
     "0G",
     "1000CAT",
@@ -23964,7 +23969,7 @@
     "ZORA",
     "ZTC"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
@@ -25435,7 +25440,7 @@
     "ZORA",
     "ZS"
    ],
-   "at": 1798885424,
+   "at": 1798886213,
    "source": "own",
    "known": [
     "0G",
