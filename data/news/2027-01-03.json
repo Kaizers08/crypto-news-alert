@@ -400,5 +400,25 @@
    "origin": "MarketWatch"
   },
   "story": "0348cd0191ef"
+ },
+ {
+  "id": "5eb7f5790206",
+  "title": "‘No cessation of fire’: Iran’s Supreme Leader orders troops",
+  "summary": "Iran's Supreme Leader Mojtaba Khamenei has ordered troops to continue fighting after the US and Israel resumed strikes.",
+  "link": "https://www.aljazeera.com/video/newsfeed/2027/1/2/no-cessation-of-fire-irans-supreme-leader-orders-troops?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798916471,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "5eb7f5790206"
  }
 ]
