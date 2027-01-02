@@ -1871,5 +1871,25 @@
    "origin": "Al Jazeera"
   },
   "story": "af13bd7c9f50"
+ },
+ {
+  "id": "c53c50f5e779",
+  "title": "Brighton vs Manchester United LIVE: Premier League",
+  "summary": "Follow updates with build-up and team news coverage from our live text commentary stream as Bruno Fernandes headlines.",
+  "link": "https://www.aljazeera.com/sports/liveblog/2027/1/2/brighton-vs-manchester-united-live-premier-league?traffic_source=rss",
+  "source": "Al Jazeera",
+  "official": false,
+  "time": 1798882370,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "Al Jazeera"
+  },
+  "story": "6b53d00b7aca"
  }
 ]
