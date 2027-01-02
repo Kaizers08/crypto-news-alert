@@ -1065,6 +1065,28 @@
   "story": "c4cdb75fdff8"
  },
  {
+  "id": "2b3e8c5791cd",
+  "title": "'Elbows up': How Carney's Canada is pushing back against Trump",
+  "summary": "Can Canada resist the pressure from its next-door neighbour, asks Lyse Doucet.",
+  "link": "https://www.bbc.co.uk/news/articles/crq8ljw2wx9xo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798854445,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "2b3e8c5791cd"
+ },
+ {
   "id": "f5e8a84783ae",
   "title": "Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran",
   "summary": "Bitcoin Magazine Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran The bitcoin price fell below $47,000 on New Year’s Day after the U.S. and Israel launched new strikes on Iran and Tehran fired missiles toward Israel. This post Bitcoin Price Falls to $47,000 After U.S. and Israel Str…",
@@ -1107,6 +1129,26 @@
   "story": "fa4463d1cbec"
  },
  {
+  "id": "44c399b4e9f8",
+  "title": "Myanmar rings in new year with Rain, the biggest K-pop act to perform since the coup",
+  "summary": "The performance has stirred controversy because Myanmar's government has been largely shunned for years.",
+  "link": "https://www.bbc.co.uk/news/articles/ck9ddqyqg8gwo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798857232,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "44c399b4e9f8"
+ },
+ {
   "id": "6b53d00b7aca",
   "title": "Brighton vs Manchester United: Premier League – teams, prediction, lineups",
   "summary": "Man United seek to build on consecutive EPL wins when they travel to Brighton, who are eyeing a surprise title bid.",
@@ -1145,6 +1187,28 @@
    "origin": "Al Jazeera"
   },
   "story": "52d702dfd9b8"
+ },
+ {
+  "id": "9f416492f3a1",
+  "title": "Analysis: Trump reignites Iran war and readies for fight with Congress",
+  "summary": "The president has launched major military actions in Cuba and Iran just days before Democrats take control of Congress, writes Anthony Zurcher.",
+  "link": "https://www.bbc.co.uk/news/articles/cmkggry0lkxgo?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798860533,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [
+    "Donald Trump"
+   ],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "9f416492f3a1"
  },
  {
   "id": "43f64437bf6c",
@@ -1297,5 +1361,45 @@
    "origin": "Al Jazeera"
   },
   "story": "1da176dd5526"
+ },
+ {
+  "id": "b581578d8702",
+  "title": "David Miliband says 2027 'shaping up to be year of living dangerously'",
+  "summary": "The former UK foreign secretary says \"no one is really in charge\", pointing to the US strike against Cuba and Russia's invasion of Ukraine.",
+  "link": "https://www.bbc.co.uk/news/articles/cr8661pglw9go?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798869682,
+  "tags": {
+   "assets": [],
+   "event": null,
+   "strength": 0,
+   "effects": {},
+   "opinion": false,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "b581578d8702"
+ },
+ {
+  "id": "1dae318b9cb1",
+  "title": "What we know about US and Israel's latest strikes on Iran",
+  "summary": "US says it dropped the 'Mother of All Bombs' on Iran, reported to be their most powerful non-nuclear munition.",
+  "link": "https://www.bbc.co.uk/news/articles/ck9ddqxx042do?at_medium=RSS&at_campaign=rss",
+  "source": "BBC",
+  "official": false,
+  "time": 1798870896,
+  "tags": {
+   "assets": [],
+   "event": "war",
+   "strength": 0.65,
+   "effects": {},
+   "opinion": true,
+   "people": [],
+   "relevant": false,
+   "origin": "BBC"
+  },
+  "story": "938bdaee06b4"
  }
 ]
